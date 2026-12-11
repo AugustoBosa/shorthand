@@ -1,8 +1,10 @@
 import { trilhas } from "../trilhas/index.js";
 import { sequenciaAtual, pendentes } from "../progresso.js";
 import { revisaveis } from "../sessao.js";
+import { usePref } from "../prefs.js";
 
 export default function Inicio({ progresso }) {
+  const [movimento, setMovimento] = usePref("movimento", false);
   return (
     <main>
       <header className="topo">
@@ -11,6 +13,7 @@ export default function Inicio({ progresso }) {
       </header>
       <p>Escolha uma trilha.</p>
       <p className="aviso">Outros métodos em breve.</p>
+      <label className="marcar"><input type="checkbox" checked={movimento} onChange={e => setMovimento(e.target.checked)} /> Estou em movimento: exercícios sem desenhar</label>
       {Object.values(trilhas).map(t => {
         const feitas = t.licoes.filter(l => progresso.licoes[l.id]?.concluida).length;
         const rever = revisaveis(t, pendentes(progresso, t.id)).length;
@@ -25,6 +28,7 @@ export default function Inicio({ progresso }) {
           </div>
         );
       })}
+      <a className="cartao" href="#/treino"><h2>Escrita livre</h2><p>Desenhe um sinal ou palavra e o app reconhece e limpa o traço.</p></a>
       <a className="cartao" href="#/escrever"><h2>Escrever</h2><p>Digite um texto e veja em Gregg.</p></a>
       <p>Consultar sinais: {Object.values(trilhas).map(t => <a key={t.id} className="link" href={`#/sinais/${t.id}`}>{t.nome}</a>)}</p>
       <p className="aviso">Os sinais foram desenhados por nós a partir das regras e conferidos com as fontes.</p>

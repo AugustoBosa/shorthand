@@ -14,24 +14,39 @@ function animar(svg) {
   }
 }
 
+// os traços, sem moldura (dentro de outro svg)
+export function Tracos({ montado: m }) {
+  return (
+    <>
+      {m.postos.map((p, i) => (
+        <g key={i} transform={`translate(${p.dx} ${p.dy}) scale(${p.s})`}>
+          {p.t.map((d, j) => <path key={j} d={d} pathLength="1" />)}
+        </g>
+      ))}
+      {m.extras.map((d, i) => <path key={`e${i}`} d={d} pathLength="1" />)}
+    </>
+  );
+}
+
+// só o desenho, parado (peças, miniaturas)
+export function Desenho({ montado: m, svgRef }) {
+  const [x0, y0, x1, y1] = m.caixa, w = x1 - x0 + 24, h = y1 - y0 + 24;
+  const [ix, iy] = m.postos[0].inicio;
+  return (
+    <svg ref={svgRef} viewBox={`${x0 - 12} ${y0 - 12} ${w} ${h}`} aria-hidden="true">
+      <Tracos montado={m} />
+      <circle className="inicio" cx={ix} cy={iy} r="4" />
+    </svg>
+  );
+}
+
 export default function Sinal({ montado: m }) {
   const ref = useRef(null);
   useEffect(() => { if (ref.current) animar(ref.current); }, [m]);
   if (!m) return <p>Sem desenho para esta palavra.</p>;
-
-  const [x0, y0, x1, y1] = m.caixa, w = x1 - x0 + 24, h = y1 - y0 + 24;
-  const [ix, iy] = m.postos[0].inicio;
   return (
     <button type="button" className="sinal" onClick={() => animar(ref.current)} aria-label="Repetir a animação do traçado">
-      <svg ref={ref} viewBox={`${x0 - 12} ${y0 - 12} ${w} ${h}`} aria-hidden="true">
-        {m.postos.map((p, i) => (
-          <g key={i} transform={`translate(${p.dx} ${p.dy}) scale(${p.s})`}>
-            {p.t.map((d, j) => <path key={j} d={d} pathLength="1" />)}
-          </g>
-        ))}
-        {m.extras.map((d, i) => <path key={`e${i}`} d={d} pathLength="1" />)}
-        <circle className="inicio" cx={ix} cy={iy} r="4" />
-      </svg>
+      <Desenho montado={m} svgRef={ref} />
     </button>
   );
 }

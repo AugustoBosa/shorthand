@@ -1,6 +1,7 @@
 // correção do desenho na tela: compara a linha feita com a do modelo, ponto a ponto, na ordem do traçado
 // ponytail: junta os traços numa linha só e mede a distância média; sem reconhecimento de forma
-const N = 32, LIMITE = 0.13; // reta × tigela dá 0,17; tremido leve, 0,03
+const N = 32;
+export const LIMITE = 0.13; // reta × tigela dá 0,17; tremido leve, 0,03
 
 export function reamostrar(pts, n = N) {
   if (pts.length < 2) return pts.length ? Array(n).fill(pts[0]) : [];

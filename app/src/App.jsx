@@ -9,6 +9,7 @@ import Fim from "./telas/Fim.jsx";
 import Perfil from "./telas/Perfil.jsx";
 import Sinais from "./telas/Sinais.jsx";
 import Escrever from "./telas/Escrever.jsx";
+import Treino from "./telas/Treino.jsx";
 import Ditado from "./telas/Ditado.jsx";
 
 const rota = () => location.hash.replace(/^#\/?/, "").split("/");
@@ -47,5 +48,6 @@ export default function App() {
   if (tela === "perfil") return <Perfil progresso={progresso} atualizar={atualizar} />;
   if (tela === "sinais" && trilhas[id]) return <Sinais sistema={id} />;
   if (tela === "escrever") return <Escrever />;
+  if (tela === "treino") return <Treino progresso={progresso} />;
   return <Inicio progresso={progresso} />;
 }

@@ -62,3 +62,15 @@ button:disabled { cursor: default; }
 .duplo.tres { grid-template-columns: 1fr 1fr 1fr; }
 .marcar { display: flex; gap: 8px; align-items: center; min-height: 40px; }
 .marcar input { width: 22px; height: 22px; }
+.pecas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+.peca { display: grid; gap: 4px; padding: 8px; min-height: 88px; justify-items: center; }
+.peca svg { width: 100%; height: 48px; }
+.peca path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.peca .inicio { display: none; }
+.peca span { font-size: 13px; color: var(--suave); }
+.peca:disabled { opacity: .35; }
+.escolhidas { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; margin: 8px 0; }
+.escolhidas button { width: auto; min-height: 40px; padding: 6px 12px; }
+.quadro .guia { stroke: var(--borda); stroke-width: 1; stroke-dasharray: 4 4; }
+.quadro .limpo path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--destaque); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.resultado-livre { min-height: 32px; margin: 8px 0; text-align: center; }

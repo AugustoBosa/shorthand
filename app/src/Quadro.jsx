@@ -1,0 +1,40 @@
+import { useRef } from "react";
+import { Tracos } from "./Sinal.jsx";
+
+export const L = 320, A = 200;
+
+// área de desenho com dedo ou mouse. Controlado: quem usa guarda os traços (lista de listas de pontos).
+// ajustado = { montado, transform }: mostra o traçado limpo no lugar do rabisco
+export default function Quadro({ tracos, aoMudar, ajustado, travado, guia, aoComecar, aoSoltar }) {
+  const ref = useRef(null), desenhando = useRef(false);
+  const ponto = e => {
+    const r = ref.current.getBoundingClientRect();
+    return [((e.clientX - r.left) * L) / r.width, ((e.clientY - r.top) * A) / r.height];
+  };
+  const comecar = e => {
+    if (travado || ajustado) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    desenhando.current = true;
+    aoComecar?.();
+    aoMudar(t => [...t, [ponto(e)]]);
+  };
+  const mover = e => {
+    if (!desenhando.current) return;
+    const p = ponto(e);
+    aoMudar(t => [...t.slice(0, -1), [...t.at(-1), p]]);
+  };
+  const parar = () => {
+    if (!desenhando.current) return;
+    desenhando.current = false;
+    aoSoltar?.();
+  };
+  return (
+    <svg ref={ref} className="quadro" viewBox={`0 0 ${L} ${A}`} role="img" aria-label="Área para desenhar o sinal com o dedo ou o mouse"
+      onPointerDown={comecar} onPointerMove={mover} onPointerUp={parar} onPointerCancel={parar}>
+      {guia && <line className="guia" x1="12" x2={L - 12} y1={A / 2} y2={A / 2} />}
+      {ajustado
+        ? <g className="limpo" transform={ajustado.transform}><Tracos montado={ajustado.montado} /></g>
+        : tracos.map((t, i) => <polyline key={i} points={t.map(p => p.join(",")).join(" ")} />)}
+    </svg>
+  );
+}
