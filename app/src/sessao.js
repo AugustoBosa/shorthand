@@ -24,24 +24,58 @@ export function pecasDe(certos, aprendidos, rng = Math.random, extras = 3) {
   return embaralhar([...certos, ...dis], rng).map((nome, id) => ({ id, nome }));
 }
 
-// questões pares = ler (sinal → palavra); ímpares alternam tela, montar e papel; distratores vêm desta lição e das anteriores
+// uma questão: ler (sinal → palavra), montar, tela ou papel; distratores vêm desta lição e das anteriores
 // pecas: banco do "montar", presente em toda questão de escrita (o modo "em movimento" troca tela/papel por montar)
-const ESCRITA = ["tela", "montar", "papel"];
-const questoes = (trilha, itens, pool, aprendidos, rng) => itens.map((item, k) => {
-  if (k % 2 === 0) return { tipo: "ler", item, opcoes: embaralhar([item.palavra, ...embaralhar(pool.filter(w => w !== item.palavra), rng).slice(0, 3)], rng) };
+const pergunta = (trilha, item, tipo, pool, aprendidos, rng) => {
+  if (tipo === "ler") return { tipo, item, opcoes: embaralhar([item.palavra, ...embaralhar(pool.filter(w => w !== item.palavra), rng).slice(0, 3)], rng) };
   const rotulos = tracar(trilha.id, item).rotulos;
-  return { tipo: ESCRITA[((k - 1) / 2) % 3], item, pecas: rotulos.length ? pecasDe(rotulos, aprendidos, rng) : null };
-});
+  return { tipo, item, pecas: rotulos.length ? pecasDe(rotulos, aprendidos, rng) : null };
+};
 const ensinados = (trilha, ate) => trilha.licoes.slice(0, ate).flatMap(l => l.sinaisNovos);
 
-export function montarSessao(trilha, indice, rng = Math.random, total = 10) {
-  const itens = itensDa(trilha.licoes[indice]);
+// rampa fácil → difícil: um terço lendo, depois montando, o resto escrevendo (tela e papel se alternam)
+export const rampa = n => {
+  const ler = Math.ceil(n / 3), montar = Math.round((n - ler) / 2);
+  return Array.from({ length: n }, (_, k) => k < ler ? "ler" : k < ler + montar ? "montar" : (k - ler - montar) % 2 ? "papel" : "tela");
+};
+
+const POR_ETAPA = 3; // sinais novos por etapa
+const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
+
+// A lição vira etapas de até 3 sinais novos. Cada etapa mostra os cartões na hora e só cobra palavras
+// escritas com o que já foi ensinado; a última etapa cobra a lição toda. Etapa sem palavra possível
+// passa os cartões para a seguinte. `antigas`: itens de lições anteriores; 1 entra no meio da sessão.
+export function montarSessao(trilha, indice, rng = Math.random, total = 12, antigas = []) {
+  const licao = trilha.licoes[indice];
+  const itens = itensDa(licao);
   const pool = trilha.licoes.slice(0, indice + 1).flatMap(itensDa).map(i => i.palavra);
-  const ordem = [];
-  while (ordem.length < total) ordem.push(...embaralhar(itens, rng));
-  return questoes(trilha, ordem.slice(0, total), pool, ensinados(trilha, indice + 1), rng);
+  const aprendidos = ensinados(trilha, indice + 1);
+  const grupos = chunk(licao.sinaisNovos, POR_ETAPA);
+  const etapas = [];
+  let pendentes = [], sabidos = new Set(ensinados(trilha, indice));
+  grupos.forEach((g, i) => {
+    pendentes = [...pendentes, ...g];
+    g.forEach(x => sabidos.add(x));
+    const ultima = i === grupos.length - 1;
+    const prontos = ultima ? itens : itens.filter(it => tracar(trilha.id, it).rotulos.every(r => sabidos.has(r)) && tracar(trilha.id, it).rotulos.some(r => pendentes.includes(r)));
+    if (!prontos.length) return;
+    etapas.push({ novos: pendentes, itens: prontos, saber: [...sabidos] });
+    pendentes = [];
+  });
+  if (!etapas.length) etapas.push({ novos: [], itens, saber: aprendidos });
+  const por = Math.max(3, Math.round(total / etapas.length));
+  const fila = etapas.flatMap(({ novos, itens: prontos, saber }) => {
+    const ordem = [];
+    while (ordem.length < por) ordem.push(...embaralhar(prontos, rng));
+    const doze = ordem.slice(0, por).sort((a, b) => tracar(trilha.id, a).rotulos.length - tracar(trilha.id, b).rotulos.length);
+    return rampa(por).map((tipo, k) => ({ ...pergunta(trilha, doze[k], tipo, pool, saber, rng), ...(k === 0 && novos.length && { novos }) }));
+  });
+  const velha = antigas.find(i => !itens.some(x => x.palavra === i.palavra));
+  if (velha && fila.length >= 5) fila.splice(2 + Math.floor(rng() * (fila.length - 3)), 0, { ...pergunta(trilha, velha, "ler", pool, aprendidos, rng), revisao: true });
+  return fila;
 }
 
+const ESCRITA = ["tela", "montar", "papel"];
 // revisão: as palavras pendentes, na ordem dada; distratores vêm da trilha toda
 // ditado: palavras das lições já liberadas, sem repetir (pode vir menos que n)
 export const palavrasDoDitado = (trilha, progresso, n = 10, rng = Math.random) =>
@@ -52,5 +86,6 @@ export const revisaveis = (trilha, palavras) => palavras.map(w => trilha.licoes.
 export function montarRevisao(trilha, palavras, rng = Math.random, total = 10) {
   const todos = trilha.licoes.flatMap(itensDa);
   const itens = revisaveis(trilha, palavras).slice(0, total);
-  return questoes(trilha, itens, todos.map(i => i.palavra), ensinados(trilha), rng);
+  const pool = todos.map(i => i.palavra), aprendidos = ensinados(trilha);
+  return itens.map((item, k) => pergunta(trilha, item, k % 2 === 0 ? "ler" : ESCRITA[((k - 1) / 2) % 3], pool, aprendidos, rng));
 }

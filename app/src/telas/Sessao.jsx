@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { montarSessao } from "../sessao.js";
-import { registrarResposta, concluirLicao } from "../progresso.js";
+import { montarSessao, revisaveis } from "../sessao.js";
+import { registrarResposta, concluirLicao, pendentes } from "../progresso.js";
 import Ler from "../exercicios/Ler.jsx";
 import Papel from "../exercicios/Papel.jsx";
 import Tela from "../exercicios/Tela.jsx";
@@ -9,25 +9,32 @@ import { usePref } from "../prefs.js";
 import CartaoSinal from "../CartaoSinal.jsx";
 
 export default function Sessao({ trilha, licao, indice, criar, progresso, atualizar, aoTerminar }) {
-  const [questoes] = useState(() => (criar ? criar() : montarSessao(trilha, indice)));
+  // antigas: palavras de lições anteriores que já pedem revisão; uma entra no meio da lição
+  const [questoes, setQuestoes] = useState(() => (criar ? criar() : montarSessao(trilha, indice, Math.random, 12, revisaveis(trilha, pendentes(progresso, trilha.id)))));
+  const [total] = useState(questoes.length); // sem as repetições dos erros
   const [k, setK] = useState(0);
   const [acertos, setAcertos] = useState(0);
   const [cartao, setCartao] = useState(0);
   const [movimento, setMovimento] = usePref("movimento", false);
   const q = questoes[k];
 
+  // a 1ª tentativa vale para o progresso; o erro volta no fim da lição, sem contar de novo
   function responder(acertou) {
-    const p = registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou });
-    const n = acertos + (acertou ? 1 : 0);
-    if (k + 1 < questoes.length) {
+    const primeira = !q.repeticao;
+    const p = primeira ? registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou }) : progresso;
+    const n = acertos + (primeira && acertou ? 1 : 0);
+    const fila = !acertou && primeira ? [...questoes, { ...q, repeticao: true, novos: undefined }] : questoes;
+    if (k + 1 < fila.length) {
       atualizar(p);
+      setQuestoes(fila);
       setAcertos(n);
+      setCartao(0);
       setK(k + 1);
       return;
     }
     const { progresso: final, xpGanho } = concluirLicao(p, licao.id, n);
     atualizar(final);
-    aoTerminar({ trilhaId: trilha.id, titulo: licao.titulo, acertos: n, total: questoes.length, xpGanho });
+    aoTerminar({ trilhaId: trilha.id, titulo: licao.titulo, acertos: n, total, xpGanho });
   }
 
   if (!q) return (
@@ -36,7 +43,7 @@ export default function Sessao({ trilha, licao, indice, criar, progresso, atuali
       <p>Nada para revisar hoje. Volte amanhã.</p>
     </main>
   );
-  const novos = licao.sinaisNovos;
+  const novos = q.novos ?? [];
   if (cartao < novos.length) {
     const ultimo = cartao === novos.length - 1;
     return (
@@ -62,6 +69,8 @@ export default function Sessao({ trilha, licao, indice, criar, progresso, atuali
       <header className="topo">
         <a href={`#/trilha/${trilha.id}`} aria-label="Sair da lição">✕</a>
         <progress value={k} max={questoes.length} aria-label={`Questão ${k + 1} de ${questoes.length}`} />
+        {q.revisao && <span>Revisão</span>}
+        {q.repeticao && <span>Tente de novo</span>}
       </header>
       <details className="regra" open={k === 0}>
         <summary>{licao.titulo}</summary>

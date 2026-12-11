@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { montarSessao, itensDa, pecasDe } from "../src/sessao.js";
+import { montarSessao, itensDa, pecasDe, rampa } from "../src/sessao.js";
 import { tracar, tracarSinal } from "../src/motor/index.js";
 import { trilhas } from "../src/trilhas/index.js";
 
@@ -12,14 +12,25 @@ describe("sessão", () => {
       .toEqual([{ palavra: "pato" }, { palavra: "cama", sinais: ["K"] }]);
   });
 
-  it.each(Object.values(trilhas))("10 questões alternadas na trilha $id", trilha => {
+  it("rampa: ler, depois montar, depois escrever", () => {
+    expect(rampa(3)).toEqual(["ler", "montar", "tela"]);
+    expect(rampa(12)).toEqual(["ler", "ler", "ler", "ler", "montar", "montar", "montar", "montar", "tela", "papel", "tela", "papel"]);
+  });
+
+  it.each(Object.values(trilhas))("sessão em etapas na trilha $id", trilha => {
     trilha.licoes.forEach((licao, indice) => {
-      const q = montarSessao(trilha, indice, rng());
+      const antiga = indice > 0 ? itensDa(trilha.licoes[0])[0] : null;
+      const q = montarSessao(trilha, indice, rng(), 12, antiga ? [antiga] : []);
       const daLicao = itensDa(licao).map(i => i.palavra);
       const ate = trilha.licoes.slice(0, indice + 1).flatMap(itensDa).map(i => i.palavra);
-      expect(q).toHaveLength(10);
-      q.forEach((x, k) => {
-        expect(x.tipo).toBe(k % 2 === 0 ? "ler" : ["tela", "montar", "papel"][((k - 1) / 2) % 3]);
+      const revisoes = q.filter(x => x.revisao);
+      expect(q.length).toBeGreaterThanOrEqual(12);
+      // os cartões somam os sinais novos da lição, cada um uma vez
+      expect(q.flatMap(x => x.novos ?? [])).toEqual(licao.sinaisNovos);
+      // a revisão nunca é a 1ª nem a última questão, e vale 1 por sessão
+      expect(revisoes).toHaveLength(antiga && !daLicao.includes(antiga.palavra) ? 1 : 0);
+      revisoes.forEach(r => { const k = q.indexOf(r); expect(k).toBeGreaterThan(1); expect(k).toBeLessThan(q.length - 2); });
+      q.filter(x => !x.revisao).forEach(x => {
         expect(daLicao).toContain(x.item.palavra);
         if (x.tipo === "ler") {
           expect(new Set(x.opcoes).size).toBe(4);
@@ -27,6 +38,15 @@ describe("sessão", () => {
           x.opcoes.forEach(o => expect(ate).toContain(o));
         }
       });
+    });
+  });
+
+  it("na lição 1, cada etapa só cobra palavras com os sinais já ensinados", () => {
+    const t = trilhas.gregg, q = montarSessao(t, 0, rng());
+    const sabidos = new Set();
+    q.forEach(x => {
+      (x.novos ?? []).forEach(n => sabidos.add(n));
+      tracar("gregg", x.item).rotulos.forEach(r => expect(sabidos.has(r), `${x.item.palavra}: ${r}`).toBe(true));
     });
   });
 
