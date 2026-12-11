@@ -149,6 +149,40 @@ Por tipo: [GitHub](github.md) · [Sites/cursos/PDFs](sites.md) · [Fóruns](foru
 | PDF | TCE/BA — Conhecendo a Taquigrafia do TCE/BA (2017) | Serviço de taquigrafia; método Nelson de Oliveira | PT | ✅ | https://www.tce.ba.gov.br/files/com_cdspublicacaoinstitucional/publicacoes/arquivo/Manual-da-taquigrafia20221057.pdf |
 | YouTube | Aula 1 — Alfabeto taquigráfico (Sibelli D'Agostini) | Método Martí | PT | ✅ | https://www.youtube.com/watch?v=1_2GbLNIAUk |
 
+## Metodologia de ensino
+
+Testados em 2026-12-11. Usados em [metodologia](../metodologia/index.md). `derekwyatt/shorthand`, `grascii` e `hanzi-writer` estão na tabela acima.
+
+| Tipo | Recurso | Foco | Idioma | Status | URL |
+|---|---|---|---|---|---|
+| Relatório | The Duolingo Method (2023) | Cinco pilares e bibliografia | EN | ✅ | https://duolingo-papers.s3.amazonaws.com/reports/Duolingo_whitepaper_duolingo_method_2023.pdf |
+| Artigo | Portnoff et al. (EDM 2021) | Estrutura do curso, níveis, avaliação | EN | ✅ | https://research.duolingo.com/papers/portnoff.edm21.pdf |
+| Artigo | Settles & Meeder (ACL 2016) | Half-life regression | EN | ✅ | https://aclanthology.org/P16-1174/ |
+| Artigo | Mogavi et al. (2022) | Mau uso da gamificação | EN | ✅ | https://arxiv.org/abs/2203.16175 |
+| Artigo | Revisão sistemática do Duolingo 2012–2020 | Eficácia | EN | 🔒 | https://www.tandfonline.com/doi/full/10.1080/09588221.2021.1933540 |
+| Artigo | CALICO Journal: leitura e escuta | Eficácia | EN | 🔒 | https://utppublishing.com/doi/10.1558/cj.26704 |
+| Artigo | Weinstein et al. (2018) | Testar, espaçar, intercalar | EN | ✅ | https://link.springer.com/article/10.1186/s41235-017-0087-y |
+| Artigo | Zemlock et al. (2018) | Escrever à mão e reconhecer letras | EN | ✅ | https://can.lab.indiana.edu/publications/pub-files/2018-zemlock-vinci-booher-and-james-read-writ.pdf |
+| Artigo | Reconhecimento de formas e escrita à mão | Pré-escolares e adultos | EN | ✅ | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8888515/ |
+| Blog | Duolingo 101 | Unidades, exercícios, vidas | EN | ✅ | https://blog.duolingo.com/duolingo-101-how-to-learn-a-language-on-duolingo |
+| Blog | Novo caminho da tela inicial | Caminho linear | EN | ✅ | https://blog.duolingo.com/new-duolingo-home-screen-design |
+| Blog | Birdbrain | Dificuldade personalizada | EN | ✅ | https://blog.duolingo.com/learning-how-to-help-you-learn-introducing-birdbrain |
+| Site | IEEE Spectrum: a IA do Duolingo | Birdbrain em detalhe | EN | ✅ | https://spectrum.ieee.org/duolingo |
+| Blog | Outros sistemas de escrita | Traçado, tabela de letras | EN | ✅ | https://blog.duolingo.com/learning-other-writing-systems/ |
+| Blog | Ler japonês | Abas de caracteres, exercícios | EN | ✅ | https://blog.duolingo.com/learning-to-read-japanese-characters |
+| Blog | Escritas do japonês | Introdução de kanji | EN | ✅ | https://blog.duolingo.com/japanese-writing-systems |
+| Blog | Melhorando a sequência | Teste A/B do streak | EN | ✅ | https://blog.duolingo.com/improving-the-streak |
+| Blog | Sequência e hábito | Bloqueio de sequência | EN | ✅ | https://blog.duolingo.com/how-duolingo-streak-builds-habit |
+| Blog | How we learn how you learn | Revisão espaçada | EN | ✅ | https://blog.duolingo.com/how-we-learn-how-you-learn |
+| GitHub | duolingo/halflife-regression | Código e dados da revisão | EN | ✅ | https://github.com/duolingo/halflife-regression |
+| GitHub | kantord/LibreLingo | Alternativa aberta (arquivada) | EN | ✅ | https://github.com/kantord/LibreLingo |
+| Site | LibreLingo: filosofia de ensino | Tipos de desafio | EN | ✅ | https://librelingocommunity.github.io/LibreLingo/teaching_philosophy.html |
+| GitHub | sanidhyy/duolingo-clone | Clone | EN | ✅ | https://github.com/sanidhyy/duolingo-clone |
+| GitHub | bryanjenningz/react-duolingo | Clone | EN | ✅ | https://github.com/bryanjenningz/react-duolingo |
+| GitHub | open-spaced-repetition/ts-fsrs | Revisão espaçada | EN | ✅ | https://github.com/open-spaced-repetition/ts-fsrs |
+| GitHub | trentonla/dregg | Treinador de Gregg | EN | ✅ | https://github.com/trentonla/dregg |
+| GitHub | bdoggwoofwoof/shrthnd | Gregg, Teeline, Pitman | EN | ✅ | https://github.com/bdoggwoofwoof/shrthnd |
+
 ## Melhores pontos de partida em PT-BR
 1. **Taquigrafia em Foco** — curso Maron gratuito + vídeos + ditados em áudio.
 2. **CEST (taquigrafos.com.br)** e **Oficina de Taquigrafia** — Leite Alves (o mais usado, segundo a UNATAQ), pagos.

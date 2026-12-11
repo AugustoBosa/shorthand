@@ -12,6 +12,7 @@ Base de estudo para o site de aprendizado de taquigrafia (foco: português). **A
 | [Fundamentos](fundamentos/index.md) | conceitos, história, como estudar | rascunho (1ª versão) |
 | [Sistemas](sistemas/index.md) | Brasil, geométricos, alfabéticos, estenotipia | rascunho (1ª versão) |
 | [Retomada](retomada.md) | estado do projeto e próximos passos | rascunho |
+| [Metodologia](metodologia/index.md) | método Duolingo, base científica, apps similares e plano para as trilhas do app | rascunho |
 | [Trilhas](trilhas/index.md) | planos de estudo prontos (Maron, Gregg/Harter, velocidade) | rascunho |
 | [Técnicas](tecnicas/index.md) | abreviação, corte de vogais, contrações | rascunho (1ª versão) |
 | [Estratégias](estrategias/index.md) | escolher sistema, rotina, progresso | rascunho (1ª versão) |

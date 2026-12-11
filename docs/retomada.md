@@ -8,6 +8,9 @@ fontes: []
 
 > Leia este arquivo primeiro ao retomar. Fim da fase "base de estudo"; próxima fase: **desenvolvimento do site** (a pedido do dono).
 
+## Em andamento (2026-12-11): trilhas no método Duolingo
+- Pesquisa pronta em [metodologia](metodologia/index.md). O [plano para o app](metodologia/plano-para-o-app.md) é proposta: **falta o dono aprovar** antes de mexer no código. Também prontos: [o que aproveitar do derekwyatt (MIT)](metodologia/derekwyatt-aproveitamento.md) e [artigos citados pelo Duolingo](metodologia/artigos-citados.md) (vários só em resumo). Decisão do dono: vidas/ligas não são descartadas por motivo comercial; ligas ficam fora (sociais, exigem servidor); vidas também ficam fora (decidido em 2026-12-11).
+
 ## O que existe
 - **Wiki** em `docs/` (41 páginas, todas `rascunho`, sem revisão humana). Índice: [index.md](index.md).
 - **Referências:** 120 fontes verificadas (✅/🔒/❌/⚠️/❓) em [referencias/index.md](referencias/index.md). Editar as tabelas diretamente (o script gerador era temporário e não está no repo).
