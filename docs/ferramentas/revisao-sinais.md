@@ -129,6 +129,12 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **Frases** (`frasesGregg`): o, um, este, aquele… e os pronomes ligam-se à palavra seguinte (§126, §131); a, de, para, por e os auxiliares (pode, deve, vou…) ligam-se ao infinitivo, que perde a terminação (§132); se antes do verbo = S vírgula, depois (planta-se) = o S do lado contrário (§127). A tela Escrever agrupa o texto em frases no Gregg.
   - Fora: listas de frases (§129–130), omissão de palavras em locuções (§133–134) e intersecção (§135), que são listas ou escolha de quem escreve. O corte da terminação verbal depois do pronome (§131) também fica a critério de quem escreve.
 
+- **Gregg, 17ª rodada (caps. XVII e XVIII, 2026-12-11):** p. 105–112.
+  - **§138:** inicial = sinal da letra + dois risquinhos embaixo (sinal INICIAL); H = ponto. As figuras de C, Q, W, Y e Z foram lidas como S+E, K+E, U+U, I+A e S esquerdo+E (aproximação).
+  - **§143:** algarismos lado a lado (sinais 0–9, desenho próprio, alinhados pelo topo: posição "linha" no montar); zeros redondos = N (cento) e I (mil) embaixo, M (milhão) ao lado.
+  - **§144:** % = S ao lado; kg, litros, metros, réis, horas, escudos, contos e centavos junto do número.
+  - **Cap. XVIII:** só a lição 21 de revisão; o vocabulário (§148) é lista, fica fora.
+
 ## Pendências
 
 - Nenhuma.

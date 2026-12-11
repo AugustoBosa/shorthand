@@ -28,6 +28,18 @@ describe("motor Gregg", () => {
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
+  it("cap. XVII: iniciais e números (§138, §143–144)", () => {
+    const rot = t => motorGregg(t).itens.map(i => i.rotulo);
+    expect(frasesGregg("A. F. Torres")).toEqual(["A.", "F.", "torres"]);
+    expect(rot("A.")).toEqual(["A", "INICIAL"]);
+    expect(rot("400")).toEqual(["4", "N"]); // cento embaixo
+    expect(rot("700.000")).toEqual(["7", "N", "I"]); // cento e mil
+    expect(rot("5.000.000")).toEqual(["5", "M"]); // milhão ao lado
+    expect(rot("6%")).toEqual(["6", "S (vírgula)"]);
+    expect(frasesGregg("36 kg")).toEqual(["36 kg"]);
+    expect(motorGregg("400").itens[1].pos).toBe("abaixo");
+  });
+
   it("cap. XVI: frases num traço só", () => {
     expect(frasesGregg("casa de pedra, eu moro")).toEqual(["casa", "de pedra", "eu moro"]);
     expect(frasesGregg("pode pagar hoje")).toEqual(["pode pagar", "hoje"]); // auxiliar + infinitivo

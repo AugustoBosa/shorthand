@@ -56,4 +56,4 @@ atualizado: 2026-12-11
 - [ ] Site: Maron lições 8–13 (encontros consonantais e taquigramas).
 - [x] Site: Gregg cap. V e VI (lições 7 a 10).
 - [x] Site: limites do motor Gregg (oval escondendo a consoante, timbre de e/o, -o final do §30, §58, ÃO para a esquerda do §59).
-- [ ] Site: Gregg cap. VII em diante (regras para o R); regra §39 do S (ângulo agudo).
+- [x] Site: Gregg completo, caps. III–XVIII (lições 3b, 6b–6d, 8b, 11–21), 2026-12-11. Fora: listas do Harter (decisão do dono) e omissões livres (§108, §111, §133–135). Ver [revisão dos sinais](ferramentas/revisao-sinais.md).

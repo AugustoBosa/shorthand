@@ -121,7 +121,7 @@ function marca(id, [cx, cy], r) {
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
-const VOGAIS = new Set(["U (átono)", "R (círculo)", "SEPARA", "DESUNE", "SOBE", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
+const VOGAIS = new Set(["U (átono)", "R (círculo)", "SEPARA", "DESUNE", "SOBE", "ALINHA", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
 // §30: o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
 // ponytail: lista curta de palavras comuns, sem dicionário; aumentar quando aparecer outro par
@@ -440,10 +440,12 @@ const LIGA = new Set(["o", "a", "os", "as", "um", "uma", "este", "esta", "esse",
 const AUX = /^(deve|devo|devemos|pode|posso|podemos|vou|vai|vamos|quer|quero|queremos)$/;
 const INFINITIVO = /[aeiô]r$/;
 export function frasesGregg(texto) {
-  const ws = texto.toLowerCase().match(/\p{L}+(?:-se(?!\p{L}))?/gu) ?? [], out = [];
+  // iniciais (A.) e números ficam como vieram; o resto em minúsculas
+  const ws = (texto.match(/\p{Lu}\.|\d[\d.,]*%?|\p{L}+(?:-se(?!\p{L}))?/gu) ?? []).map(w => /^\p{Lu}\.$/u.test(w) ? w : w.toLowerCase()), out = [];
   for (let i = 0; i < ws.length; i++) {
     const u = [ws[i]];
-    while (i + 1 < ws.length && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
+    if (/^\d/.test(ws[i]) && UNIDADE[ws[i + 1]]) u.push(ws[++i]); // §144: a unidade vai junto do número
+    while (!/^\d/.test(u[0]) && i + 1 < ws.length && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
     out.push(u.join(" "));
   }
   return out;
@@ -461,9 +463,30 @@ function sinaisFrase(texto, opcoes) {
   return { ids, avisos };
 }
 
+// cap. XVII. §138: inicial = sinal da letra + dois risquinhos embaixo. §143: algarismos lado a lado; zeros redondos
+// viram N (cento) e I (mil) embaixo do último algarismo e M (milhão) ao lado. §144: unidades junto do número
+const INICIAIS = { A: ["A"], B: ["B"], C: ["S (vírgula)", "Ê"], D: ["D"], E: ["Ê"], F: ["F"], G: ["G"], H: ["H (ponto)"], I: ["I"],
+  J: ["J"], K: ["K"], L: ["L"], M: ["M"], N: ["N"], O: ["O"], P: ["P"], Q: ["K", "Ê"], R: ["R"], S: ["S (vírgula)"], T: ["T"],
+  U: ["U"], V: ["V"], W: ["U", "U"], X: ["X (som de ch)"], Y: ["I", "A"], Z: ["S (esquerdo)", "Ê"] };
+const UNIDADE = { "réis": ["DESUNE", "R"], horas: ["R"], kg: ["K", "I"], quilos: ["K", "I"], litros: ["L", "I"], metros: ["M", "Ê"],
+  escudos: ["U"], contos: ["K"], centavos: ["SOBE", "S (vírgula)"] };
+function sinaisNumero(texto) {
+  const [num, unidade] = texto.split(" ");
+  let n = Number(num.replace(/\D/g, "")), fim = [];
+  if (n >= 1e6 && n % 1e6 === 0) [n, fim] = [n / 1e6, ["SEPARA", "M"]];
+  else if (n >= 1000 && n % 1000 === 0) [n, fim] = [n / 1000, ["DESUNE", "I"]];
+  if (n >= 100 && n % 100 === 0) [n, fim] = [n / 100, ["DESUNE", "N", ...fim]];
+  const digitos = String(n).split("").flatMap((d, k) => k ? ["ALINHA", d] : [d]);
+  const extra = num.endsWith("%") ? ["SEPARA", "S (vírgula)"] : UNIDADE[unidade] ?? [];
+  return { ids: [...digitos, ...fim, ...extra], avisos: [] };
+}
+
 export function motorGregg(palavra, opcoes) {
-  const frase = /[\s-]/.test(palavra.trim()) && (opcoes?.ate ?? 99) >= 16;
-  const { ids, avisos } = frase ? sinaisFrase(palavra.trim().toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);
+  const ate = opcoes?.ate ?? 99, p = palavra.trim();
+  const frase = /[\s-]/.test(p) && ate >= 16;
+  const { ids, avisos } = ate >= 17 && /^\p{Lu}\.$/u.test(p) ? { ids: [...INICIAIS[p[0]] ?? [], "DESUNE", "INICIAL"], avisos: [] }
+    : ate >= 17 && /^\d/.test(p) ? sinaisNumero(p)
+    : frase ? sinaisFrase(p.toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);
   const e = escreverGregg(ids);
   avisos.forEach(a => e.avisos.add(a));
   return e;
@@ -475,16 +498,17 @@ export function motorGregg(palavra, opcoes) {
 export function escreverGregg(todos) {
   // nota do §54: "U (átono)" não é um traço; vira um risco embaixo da vogal seguinte
   // §71: "R (círculo)" também não é traço: o círculo anterior gira ao contrário
-  const sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), ids = [];
+  const sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set(), ids = [];
   for (const id of todos) {
     if (id === "SOBE") acima.add(ids.length);
+    else if (id === "ALINHA") linha.add(ids.length);
     else if (id === "U (átono)") sob.add(ids.length);
     else if (id === "DESUNE") baixo.add(ids.length);
     else if (id === "SEPARA") solto.add(ids.length);
     else if (id === "R (círculo)") inv.add(ids.length - 1);
     else ids.push(id);
   }
-  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto, baixo, acima);
+  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto, baixo, acima, linha);
   let e = escrever(ids, {});
   if (!e.colisao) return e;
   const fixos = {};
@@ -501,8 +525,8 @@ export function escreverGregg(todos) {
 }
 
 // fixos: índice da vogal -> [troca de lado?, quina na entrada, quina na saída] já decididos
-function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set()) {
-  const pos = i => solto.has(i) ? { pos: "lado" } : baixo.has(i) ? { pos: "abaixo" } : acima.has(i) ? { pos: "acima" } : {};
+function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set()) {
+  const pos = i => solto.has(i) ? { pos: "lado" } : baixo.has(i) ? { pos: "abaixo" } : acima.has(i) ? { pos: "acima" } : linha.has(i) ? { pos: "linha" } : {};
   const e = escrita(gregg);
   e.custo = 0; e.colisao = 0;
   // a pena anda como em montar(): cada sinal começa onde o anterior terminou; guarda onde ficaram os círculos

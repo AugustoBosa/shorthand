@@ -684,6 +684,50 @@
         "para vender",
         "pode pagar"
       ]
+    },
+    {
+      "id": "gregg-20",
+      "cap": 17,
+      "titulo": "Iniciais e números",
+      "regra": "Uma inicial (A., F.) é o sinal da própria letra com dois risquinhos embaixo. Números se escrevem com algarismos. Em números redondos, os zeros viram letras: N embaixo do último algarismo vale cento, I embaixo vale mil, e M ao lado vale milhão. O sinal de por cento é um S ao lado; quilos (K e I), litros, metros e réis vão junto do número.",
+      "sinaisNovos": [
+        "INICIAL",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "palavras": [
+        "A.",
+        "F.",
+        "400",
+        "16.000",
+        "5.000.000",
+        "6%",
+        "36 kg",
+        "20 réis"
+      ]
+    },
+    {
+      "id": "gregg-21",
+      "cap": 18,
+      "titulo": "Revisão final",
+      "regra": "Revisão de tudo: círculos e ganchos, R no círculo, prefixos e sufixos unidos e desunidos, terminações de verbos e frases. Escreva primeiro devagar, conferindo cada regra; depois tente escrever cada palavra sem parar a caneta. A rapidez vem da prática diária e da leitura do que você mesmo escreveu.",
+      "sinaisNovos": [],
+      "palavras": [
+        "esperava",
+        "construção",
+        "transporte",
+        "felicidade",
+        "de vender",
+        "o vendedor",
+        "verificação",
+        "porcentagem",
+        "contramão"
+      ]
     }
   ]
 }

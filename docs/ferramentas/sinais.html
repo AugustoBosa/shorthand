@@ -106,6 +106,18 @@ const gregg = [
     ["AÉ", "AI com ponto embaixo: aé (hiato)", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M98.2 62.4 L101.7 69.4", ponto(103, 96)]],
     ["U (átono)", "risco embaixo da vogal: u átono antes dela", ["M92 92 h16"]],
     ["R (círculo)", "círculo girado ao contrário: vogal + R", ["M97.35 60.69 a20 13 -26.6 0 0 -11.63 23.25 a20 13 -26.6 0 0 11.63 -23.25", "M84 66 L86 60 L91 63"]],
+    ["INICIAL", "dois risquinhos embaixo: o sinal é uma inicial", ["M90 74 L97 70", "M92 80 L99 76"]],
+    ["H (ponto)", "ponto: a inicial H", [ponto(100, 70)]],
+    ["0", "algarismo 0", ["M100 58 C92 58 92 84 100 84 C108 84 108 58 100 58"]],
+    ["1", "algarismo 1", ["M96 63 L102 58 L102 84"]],
+    ["2", "algarismo 2", ["M93 64 C95 56 108 56 107 64 C106 70 96 76 93 84 L108 84"]],
+    ["3", "algarismo 3", ["M93 60 C100 54 109 58 104 66 C102 69 99 70 98 70 C108 70 110 80 102 84 C98 86 94 84 92 82"]],
+    ["4", "algarismo 4", ["M104 84 L104 58 L92 76 L110 76"]],
+    ["5", "algarismo 5", ["M107 58 L95 58 L94 69 C104 64 110 72 106 80 C102 86 95 84 92 81"]],
+    ["6", "algarismo 6", ["M106 58 C96 60 92 72 94 79 C96 86 106 86 107 78 C108 70 98 69 94 76"]],
+    ["7", "algarismo 7", ["M92 58 L108 58 L98 84"]],
+    ["8", "algarismo 8", ["M100 70 C92 66 94 58 100 58 C106 58 108 66 100 70 C90 74 92 84 100 84 C108 84 110 74 100 70"]],
+    ["9", "algarismo 9", ["M106 66 C106 58 94 56 93 64 C92 72 104 72 106 66 L104 84"]],
     ["EA", "círculo grande com ponto dentro", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", ponto(103.2, 72.3)]],
     ["IA", "círculo grande com risco dentro", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M99.2 74.3 L106.2 70.3"]],
     ["AIA", "círculo pequeno dentro do grande", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M101.4 68.7 a6 4 -26.6 0 1 3.6 7.2 a6 4 -26.6 0 1 -3.6 -7.2"]],
@@ -591,6 +603,7 @@ function montar({ itens, marcas, sublinha }) {
     if (postos.length) {
       const ant = postos.at(-1).caixa;
       if (it.pos === "lado") dx = tudo[2] + 14 - x0;
+      if (it.pos === "linha") { dx = tudo[2] + 6 - x0; dy = ant[1] - y0; } // ao lado, alinhado pelo topo (algarismos)
       if (it.pos === "acima") { dx = tudo[2] + 8 - x0; dy = ant[1] + 6 - y1; }
       if (it.pos === "abaixo") { dx = pena[0] - x0 - 4; dy = ant[3] + 10 - y0; }
       if (it.pos === "cruza") { dx = pena[0] - (x0 + x1) / 2; dy = pena[1] - (y0 + y1) / 2 - 4; }

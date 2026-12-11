@@ -1,6 +1,6 @@
 ---
 status: rascunho
-atualizado: 2026-12-09
+atualizado: 2026-12-11
 fontes: [Internet Archive — Estenografia Gregg (Harter), Internet Archive — Livro do Mestre]
 ---
 
@@ -79,6 +79,24 @@ Cada capítulo traz: regras, **exercício geral**, **abreviaturas e frases**, **
 - **Sequência pedagógica pronta:** consoantes → vogais → ligações → R → abreviaturas → prefixos/sufixos → frases → vocabulário.
 - A abordagem de Harter converge com a didática de Cury: poucos princípios por vez, dominar antes de avançar, estudo diário (ver [como estudar](../../fundamentos/como-estudar.md)).
 - Ideia de módulo: ditar uma palavra em português e mostrar a forma Gregg — como faz o projeto em espanhol [taquigrafia-gregg](https://github.com/Facofra/taquigrafia-gregg).
+
+## No site (2026-12-11)
+O app cobre o livro inteiro com 21 lições próprias (palavras e textos nossos, nada copiado). Cada lição diz o capítulo, e o motor só aplica as regras até ele.
+
+| Caps. | Lições | O que entra |
+|---|---|---|
+| I–II | 1–2 | consoantes, círculos, ligações |
+| III | 3, 3b | ganchos, ganchos deitados, LD |
+| IV | 4–6, 6b–6d | S, ÇÃO, ent/end, US, um, NG/NK, in-/con-, -ando/-ado/-mente/-agem |
+| V–VI | 7–10, 8b | vogais combinadas, -ão, aí/aé, u átono, consoantes combinadas |
+| VII | 11 | círculo ao contrário = R, S contrário = ser, R omitido |
+| IX | 12 | terminações dos verbos em -ar; dizer, fazer, poder |
+| X–XII | 13–15 | prefixos unidos e desunidos |
+| XIII–XV | 16–18 | per/pro/por, consoantes leves, sufixos unidos e desunidos |
+| XVI–XVII | 19–20 | frases, iniciais, números |
+| XVIII | 21 | revisão final |
+
+Fora, por decisão do dono: as listas (abreviaturas do cap. VIII, frases, estados, dias e meses, vocabulário). Fora porque dependem de quem escreve: omissões livres (§108, §111, §133–135). Detalhes e divergências: [revisão dos sinais](../../ferramentas/revisao-sinais.md).
 
 ## Trilha
 Plano de ~15 semanas: [trilhas/gregg-harter.md](../../trilhas/gregg-harter.md).

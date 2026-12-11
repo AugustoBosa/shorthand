@@ -95,8 +95,9 @@ fontes: []
   - §59: o ÃO vira para a esquerda depois de L ou R ("calarão", "melão").
   - Continuam de fora: "õe" singular ("põe"), que o Harter não trata; a oval opcional do ei inicial ou final (nota do §58).
   - O limite 0,13 da correção do desenho só pode ser ajustado com uso real.
-- **Fechar o Gregg (em andamento, 2026-12-11)**: plano aprovado pelo dono, um capítulo por volta, commit local sem push. Listas do Harter (abreviaturas, frases, estados, vocabulário) ficam de fora por decisão do dono.
+- **Fechar o Gregg (concluído, 2026-12-11)**: um capítulo por volta, commits locais, sem push (o push fica para o dono). Listas do Harter (abreviaturas, frases, estados, vocabulário) ficam de fora por decisão do dono.
   - O motor tem nível por capítulo: cada lição tem `cap` em `gregg.json` e o motor só aplica as regras até ele. Um snapshot em `test/__snapshots__` acusa qualquer mudança nas palavras das lições.
+  - Caps. XVII e XVIII (lições 20: iniciais e números; 21: revisão final). **Gregg fechado.**
   - Cap. XVI (lição 19: frases; a tela Escrever liga as palavras).
   - Cap. XV (lição 18: sufixos desunidos).
   - Cap. XIV (lição 17: sufixos unidos).

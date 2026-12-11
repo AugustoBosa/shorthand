@@ -29,6 +29,7 @@ export function montar({ itens, marcas, sublinha }) {
     if (postos.length) {
       const ant = postos.at(-1).caixa;
       if (it.pos === "lado") dx = tudo[2] + 14 - x0;
+      if (it.pos === "linha") { dx = tudo[2] + 6 - x0; dy = ant[1] - y0; } // ao lado, alinhado pelo topo (algarismos)
       if (it.pos === "acima") { dx = tudo[2] + 8 - x0; dy = ant[1] + 6 - y1; }
       if (it.pos === "abaixo") { dx = pena[0] - x0 - 4; dy = ant[3] + 10 - y0; }
       if (it.pos === "cruza") { dx = pena[0] - (x0 + x1) / 2; dy = pena[1] - (y0 + y1) / 2 - 4; }
