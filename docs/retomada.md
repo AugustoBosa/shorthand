@@ -97,6 +97,7 @@ fontes: []
   - O limite 0,13 da correção do desenho só pode ser ajustado com uso real.
 - **Fechar o Gregg (em andamento, 2026-12-11)**: plano aprovado pelo dono, um capítulo por volta, commit local sem push. Listas do Harter (abreviaturas, frases, estados, vocabulário) ficam de fora por decisão do dono.
   - O motor tem nível por capítulo: cada lição tem `cap` em `gregg.json` e o motor só aplica as regras até ele. Um snapshot em `test/__snapshots__` acusa qualquer mudança nas palavras das lições.
+  - Cap. XIV (lição 17: sufixos unidos).
   - Cap. XIII (lição 16: per/pro/por, consoantes leves).
   - Caps. XI e XII (lições 14 e 15: prefixos desunidos).
   - Cap. X (lição 13: prefixos unidos).

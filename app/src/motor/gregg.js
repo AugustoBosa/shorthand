@@ -198,6 +198,37 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   // §49: -ando/-endo/-indo = ponto ao lado; -ado/-ido = D; -mente/-mento = M; -agem = J (palavras com raiz de 2+ sons)
   let sufixo = null;
   const fim = (...l) => l.every((x, j) => x.includes(f[f.length - l.length + j] ?? "-"));
+  // §117: sufixos unidos. tira() apaga os sons do fim mantendo q (qualidade das vogais) alinhado
+  const tira = (...posicoes) => posicoes.map(j => f.length + j).sort((a, b) => b - a).forEach(j => {
+    if (ehVogal(f[j])) { const k = f.slice(0, j).filter(ehVogal).length; q.splice(k, 1); if (q.tonica > k) q.tonica--; }
+    f.splice(j, 1);
+  });
+  // §110: consoante de som leve some (admirar, advogado, adjetivo, digno, capturar); antes dos sufixos,
+  // para não pegar pares que o corte junta ("Bragança")
+  if (ate >= 13) f = f.filter((c, j) => !(j > 0 && ((c === "d" && /^[mvj]$/.test(f[j + 1] ?? "")) || (c === "g" && f[j + 1] === "n") || (c === "p" && f[j + 1] === "t"))));
+  const antes = f.length;
+  if (ate >= 14 && !atono && !plural && f.length >= 4) {
+    if (cao && fim("p", "u", "t", "a")) tira(-2, -1); // putação = PU + ção
+    else if (cao && fim("p", "o", "sz", "iI")) tira(-2, -1); // posição = PO + ção
+    else if (cao && fim("s", "k", "r", "i")) tira(-1); // scrição = SKR + ção
+    else if (!cao) {
+      if (fim("ai", "n", "t", "e")) f[f.length - 4] = "e"; // ante, inte = ENT (como ente)
+      else if (fim("a", "d", "o", "r")) [sufixo, f] = ["O", f.slice(0, -4)]; // ador = O
+      else if (fim("ei", "d", "o", "r")) [sufixo, f] = [["Ê", "O"], f.slice(0, -4)]; // idor, edor = EO
+      else if (fim("a", "n", "s", "a") || fim("a", "n", "s", "i", "a")) { tira(...fim("i", "a") ? [-2, -1] : [-1]); tira(-3); } // ança, ância = NS
+      else if (fim("eiI", "n", "s", "a")) tira(-1); // ença = ENS
+      else if (fim("eiI", "n", "s", "i", "a")) tira(-2, -1); // ência, íncia = ENS
+      else if (fim("a", "r", "i", "oa")) tira(-4, -1); // ário, ária = RI
+      else if (fim("a", "v", "e", "l")) [sufixo, f] = ["V", f.slice(0, -4)]; // ável = V
+      else if (fim("iI", "v", "e", "l")) tira(-2, -1); // ível = IV
+      else if (fim("t", "u", "d", "e")) tira(-3, -2, -1); // tude = T
+      else if (fim("t", "u", "r", "ao")) tira(-3); // tur = TR
+      else if (fim("uU", "r", "ao")) tira(-2); // ur = U (puro, ternura)
+      else if (fim("uU", "r", "i", "ao")) tira(-3); // úria, úrio
+      else if (fim("iI", "s", "i", "m", "oa")) tira(-5, -3, -1); // íssimo = SM
+      else if (fim("a", "l") && f.length >= 5) tira(-2); // al = L
+    }
+  }
   if (ate >= 4 && !cao && !atono && !plural) {
     if (f.length > 5 && fim("aeiI", "n", "d", "o")) [sufixo, f] = ["-ANDO", f.slice(0, -4)];
     else if (f.length > 4 && fim("aiI", "d", "o")) [sufixo, f] = ["D", f.slice(0, -3)];
@@ -233,8 +264,6 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
     // §109: per, pro, por no começo = PR (só com resto de 4+ sons: "porta", "perto" ficam)
     if (ate >= 13 && i === 0 && c === "p" && ((/^[eo]$/.test(n1 ?? "") && n2 === "r") || (n1 === "r" && n2 === "o"))
       && f[3] && !ehVogal(f[3]) && f.length >= 7) { out.push("P", "R"); i = 2; v++; continue; }
-    // §110: consoante de som leve some (admirar, advogado, adjetivo, digno, capturar)
-    if (ate >= 13 && i > 0 && ((c === "d" && /^[mvj]$/.test(n1 ?? "")) || (c === "g" && n1 === "n") || (c === "p" && n1 === "t"))) continue;
     // §72: sar, ser, sir antes de reta = o S escrito ao contrário (a vogal e o R somem)
     if (ate >= 7 && "sz".includes(c) && "aei".includes(n1 ?? "-") && n2 === "r" && RETA[CONS[f[i + 3]]]) { out.push("S (ser)"); i += 2; v++; continue; }
     if (ate >= 7 && c === "r") {
@@ -300,7 +329,8 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
       if ("ãõ".includes(base)) { out.push("N"); if (n1 && ehVogal(n1)) avisos.push(`${palavra}: ditongo nasal aproximado.`); }
       continue;
     }
-    const nasal = "mn".includes(c) && i > 0 && ehVogal(f[i - 1]) && !(n1 && ehVogal(n1));
+    // um M ou N que ficou no fim porque o sufixo foi cortado não é nasal ("amável")
+    const nasal = "mn".includes(c) && i > 0 && ehVogal(f[i - 1]) && !(n1 && ehVogal(n1)) && !(!n1 && f.length < antes);
     if (nasal && c === "n" && td(n1)) { out.push("ENT"); i++; continue; } // §65: ent, end
     if (ate >= 4 && nasal && c === "n" && (n1 === "g" || n1 === "k")) { out.push(n1 === "g" ? "NG" : "NK"); i++; continue; } // §47
     if (nasal) { out.push(n1 && "pb".includes(n1) ? "M" : "N"); continue; }

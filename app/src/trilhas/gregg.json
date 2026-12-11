@@ -630,6 +630,24 @@
         "ignorar",
         "adaptar"
       ]
+    },
+    {
+      "id": "gregg-17",
+      "cap": 14,
+      "titulo": "Sufixos unidos",
+      "regra": "Muitos finais encurtam e continuam ligados à palavra. Ante, inte: ENT. Ador: O; edor, idor: E e O. Ança, ância: N e S; ença, ência: E, N e S. Ário: R e I. Al: L. Ável: V; ível: I e V. Ura, uro: o R cai. Tude: T; tura: T e R. Íssimo: S e M. Putação: P, U e ção; posição: P, O e ção.",
+      "sinaisNovos": [],
+      "palavras": [
+        "vendedor",
+        "jogador",
+        "esperança",
+        "ciência",
+        "diário",
+        "final",
+        "possível",
+        "cultura",
+        "riquíssimo"
+      ]
     }
   ]
 }

@@ -28,6 +28,20 @@ describe("motor Gregg", () => {
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
+  it("cap. XIV: sufixos unidos (§117)", () => {
+    const sg = w => sinaisGregg(w).ids;
+    expect(sg("falante")).toEqual(["F", "A", "L", "ENT"]); // ante = NT
+    expect(sg("medidor")).toEqual(["M", "Ê", "D", "Ê", "O"]); // idor = EO
+    expect(sg("bragança")).toEqual(["B", "R", "A", "G", "N", "S (esquerdo)"]); // ança = NS
+    expect(sg("armário").slice(-2)).toEqual(["R", "I"]); // ário = RI
+    expect(sg("natal")).toEqual(["N", "A", "T", "L"]); // al = L
+    expect(sg("amável")).toEqual(["A", "M", "V"]); // ável = V
+    expect(sg("atitude")).toEqual(["A", "T", "I", "T"]); // tude = T
+    expect(sg("fatura")).toEqual(["F", "A", "T", "R", "A"]); // tur = TR
+    expect(sg("computação")).toEqual(["K", "P", "U", "ÇÃO"]); // putação
+    expect(sg("composição")).toEqual(["K", "P", "O", "ÇÃO"]); // posição
+  });
+
   it("cap. XIII: per/pro/por = PR (§109) e consoantes leves (§110)", () => {
     const sg = w => sinaisGregg(w).ids;
     expect(sg("perseguir").slice(0, 2)).toEqual(["P", "R"]);
@@ -226,7 +240,8 @@ describe("motor Gregg", () => {
 
   it("men/mem, ted/ded/det e ses (§67)", () => {
     expect(ids("menino")).toEqual(["MEN", "I", "N"]);
-    expect(ids("dedal")).toEqual(["TED", "A", "L"]);
+    expect(ids("dedal", 6)).toEqual(["TED", "A", "L"]);
+    expect(ids("dedal")).toEqual(["TED", "L"]); // §117: al = L
     expect(ids("meses")).toEqual(["M", "Ê", "SES"]);
   });
 

@@ -116,6 +116,11 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - Fora: §108 (qualquer vogal que atrase) e §111 (hábito de abreviar), que dependem do julgamento de quem escreve.
   - Corrigido: o R no fim do radical, antes de um sufixo verbal (admir-ar), contava como fim de palavra.
 
+- **Gregg, 14ª rodada (cap. XIV, 2026-12-11):** p. 86–88.
+  - **§117:** sufixos unidos no fim da palavra: ante/inte = ENT, ador = O, edor/idor = E O, ança/ância = N S, ença/ência = E N S, ário = R I, al = L (palavra de 5+ sons), ável = V, ível = I V, ura/uro sem o R, tude = T, tura = T R, íssimo = S M, putação = P U ção, posição = P O ção, scrição = S K R ção. Mente/mento e agem já vinham do cap. IV.
+  - Fora: sum (assume) e screv (prescreve), sem forma clara na figura.
+  - O §110 passou a rodar antes dos sufixos, para não apagar o G que o corte junta ao N ("Bragança"). M ou N que fica no fim por causa do corte não vira nasal ("amável").
+
 ## Pendências
 
 - Nenhuma.
