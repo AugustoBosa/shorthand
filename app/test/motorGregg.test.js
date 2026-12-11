@@ -3,6 +3,8 @@ import { motorGregg, sinaisGregg, frasesGregg } from "../src/motor/gregg.js";
 import { trilhas } from "../src/trilhas/index.js";
 import { tracar } from "../src/motor/index.js";
 
+import { gregg } from "../src/motor/sinais.js";
+const sinaisO = gregg.flatMap(g => g[2]).find(x => x[0] === "Ó")[2][0];
 const ids = (w, ate) => motorGregg(w, { ate }).itens.map(i => i.rotulo);
 // o motor não sabe se o e/o sem acento é aberto ou fechado: compara sem a qualidade
 const sem = l => l.map(s => (/^[ÉÊ]$/.test(s) ? "E" : /^[ÓÔO]$/.test(s) ? "O" : s));
@@ -38,6 +40,23 @@ describe("motor Gregg", () => {
     expect(rot("6%")).toEqual(["6", "S (vírgula)"]);
     expect(frasesGregg("36 kg")).toEqual(["36 kg"]);
     expect(motorGregg("400").itens[1].pos).toBe("abaixo");
+  });
+
+  it("ganchos O/U: raso e inclinado; depois de P ou B só a ponta que sobe; marca longe da tinta", () => {
+    expect(motorGregg("pó").itens[1].t[0]).toBe("M100 70 C105 79 112 80 118 66"); // §25: pó, bota
+    expect(motorGregg("dó").itens[1].t[0]).toBe(sinaisO);
+    const lob = motorGregg("lôba"), risco = lob.itens[1].t[1]; // risco do Ô à esquerda do B
+    expect(+risco.match(/M(-?[\d.]+)/)[1]).toBeLessThan(100);
+  });
+
+  it("números: N, I, M e unidades saem pequenos junto dos algarismos (§143–144)", () => {
+    const it = motorGregg("36 kg").itens;
+    expect(it.filter(x => /^\d$/.test(x.rotulo)).every(x => x.s === 1)).toBe(true);
+    expect(it.filter(x => !/^\d$/.test(x.rotulo)).every(x => x.s < 1)).toBe(true);
+  });
+
+  it("inicial Y = círculo com risco dentro (IA, §138)", () => {
+    expect(motorGregg("Y.").itens.map(i => i.rotulo)).toEqual(["IA", "INICIAL"]);
   });
 
   it("cap. XVI: frases num traço só", () => {
@@ -235,7 +254,9 @@ describe("motor Gregg", () => {
   it("AI e ÃE: o traço entra no círculo grande (§55); hiato com acento fica separado", () => {
     expect(ids("pai")).toEqual(["P", "AI"]);
     expect(ids("baile")).toEqual(["B", "AI", "L", "I"]);
-    expect(ids("mãe")).toEqual(["M", "AI"]);
+    expect(ids("mãe")).toEqual(["M", "AI", "N"]); // figura do §55: a nasal fica
+    expect(ids("Maria")).toEqual(["M", "A", "R", "IA"]); // sem acento não é o sufixo -ária (§117)
+    expect(ids("pó")).toEqual(["P", "Ó"]);
     expect(ids("país", 4).slice(0, 3)).toEqual(["P", "A", "I"]);
     expect(ids("país")).toEqual(["P", "AÍ", "S (esquerdo)"]); // §55: aí com a marca do I embaixo
     expect(ids("saé").at(-1)).toBe("AÉ");

@@ -135,6 +135,18 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **§144:** % = S ao lado; kg, litros, metros, réis, horas, escudos, contos e centavos junto do número.
   - **Cap. XVIII:** só a lição 21 de revisão; o vocabulário (§148) é lista, fica fora.
 
+- **Gregg, 18ª rodada (pedido do dono: "ó" ligado pelo lugar errado, pontos e riscos fora do lugar):** comparação palavra a palavra com as figuras dos caps. I–V.
+  - **Ganchos O e U:** eram fundos e em pé, e ficavam pendurados abaixo do traço anterior. Agora são rasos e inclinados, como a letra: o traço entra pela lateral (dó, cota, choca, tu, juta).
+  - **O depois de P ou B (pó, bota):** a curva da consoante já faz o lado esquerdo; o gancho só vira para cima.
+  - **RR, LH, NH:** o ponto flutuava longe; agora fica logo acima do sinal.
+  - **ãe:** faltava o N depois do círculo (figura do §55: "mãe").
+  - **-ária/-ário:** só com acento; "Maria" perdia o A.
+  - **Marcas (ponto e risco):** ficam logo embaixo do sinal, mas fora da tinta vizinha ("mirra", "guilha"); antes de traço que desce ("lôba", "povo") vão para a esquerda dele, como no livro.
+  - **Iniciais (§138):** os dois risquinhos ficam colados no ponto mais baixo do sinal; Y é o círculo com risco dentro (IA).
+  - **Números (§143–144):** N, I, M, K, R… saem pequenos (0,4) junto dos algarismos, como nas figuras (o M mede ~3 algarismos); as unidades kg, litros, metros, escudos e contos ficam ao lado.
+  - **Capítulos comparados nesta rodada:** I a XVII, por figura (alfabeto, palavras dos exercícios gerais, prefixos, sufixos, iniciais e números). Regras e formas batem, salvo o que está abaixo.
+  - **Limites que continuam (sem dicionário):** o motor não sabe se e/o sem acento é aberto ou fechado; o R de "orbe", "mármore" e outros some por regra, onde o livro às vezes o escreve (§73); os prefixos desunidos ficam um pouco mais afastados do resto do que no livro; as listas de conjugação (cap. IX) e de frases ficam fora por decisão do dono. A comparação foi feita a olho, palavra por palavra, não por medição.
+
 ## Pendências
 
 - Nenhuma.

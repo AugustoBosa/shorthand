@@ -18,6 +18,28 @@ export function pontos(d) {
   }
   return pts;
 }
+
+// pontos ao longo de M, L e C (curvas de Bézier amostradas); outros comandos usam os pontos de pontos()
+export function amostrar(d) {
+  if (!/^[MLC\d\s.,-]+$/.test(d)) return pontos(d);
+  const v = d.match(/-?\d*\.?\d+/g).map(Number), out = [[v[0], v[1]]];
+  const cmds = d.match(/[MLC]/g).slice(1);
+  let k = 2;
+  for (const c of cmds) {
+    const p = out.at(-1);
+    if (c === "L") {
+      for (let s = 1; s <= 8; s++) out.push([p[0] + (v[k] - p[0]) * s / 8, p[1] + (v[k + 1] - p[1]) * s / 8]);
+      k += 2;
+      continue;
+    }
+    const [x1, y1, x2, y2, x, y] = v.slice(k, k + 6); k += 6;
+    for (let s = 1; s <= 8; s++) {
+      const t = s / 8, u = 1 - t;
+      out.push([u * u * u * p[0] + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x, u * u * u * p[1] + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y]);
+    }
+  }
+  return out;
+}
 export const caixa = pts => [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))];
 export function montar({ itens, marcas, sublinha }) {
   let pena = [0, 0], tudo = null;
@@ -28,10 +50,14 @@ export function montar({ itens, marcas, sublinha }) {
     let dx = pena[0] - ini[0], dy = pena[1] - ini[1];
     if (postos.length) {
       const ant = postos.at(-1).caixa;
-      if (it.pos === "lado") dx = tudo[2] + 14 - x0;
+      if (it.pos === "lado") dx = tudo[2] + (s < 1 ? 4 : 14) - x0;
       if (it.pos === "linha") { dx = tudo[2] + 6 - x0; dy = ant[1] - y0; } // ao lado, alinhado pelo topo (algarismos)
       if (it.pos === "acima") { dx = tudo[2] + 8 - x0; dy = ant[1] + 6 - y1; }
       if (it.pos === "abaixo") { dx = pena[0] - x0 - 4; dy = ant[3] + 10 - y0; }
+      if (it.rotulo === "INICIAL") { // §138: os dois risquinhos ficam logo embaixo do ponto mais baixo do sinal da letra
+        const a = postos.at(-1), baixo = a.t.flatMap(amostrar).map(p => [p[0] * a.s + a.dx, p[1] * a.s + a.dy]).reduce((m, p) => p[1] > m[1] ? p : m);
+        dx = baixo[0] - (x0 + x1) / 2; dy = ant[3] + 5 - y0;
+      }
       if (it.pos === "cruza") { dx = pena[0] - (x0 + x1) / 2; dy = pena[1] - (y0 + y1) / 2 - 4; }
     }
     const c = [x0 + dx, y0 + dy, x1 + dx, y1 + dy];

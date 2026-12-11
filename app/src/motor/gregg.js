@@ -1,6 +1,7 @@
 import { escrita } from "./escrita.js";
 import { gregg } from "./sinais.js";
-import { pontos, caixa } from "./montar.js";
+import { pontos, caixa, amostrar } from "./montar.js";
+export { amostrar };
 import { fonemas } from "./fala.js";
 
 const SINAL = Object.fromEntries(gregg.flatMap(g => g[2]).map(s => [s[0], s[2]]));
@@ -10,6 +11,21 @@ const SINAL = Object.fromEntries(gregg.flatMap(g => g[2]).map(s => [s[0], s[2]])
 const OVAL = { A: [20, 13], AI: [20, 13], "AÍ": [20, 13], "AÉ": [20, 13], EA: [20, 13], IA: [20, 13], AIA: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8], EI: [11, 8], IE: [11, 8], IEI: [11, 8] };
 const RAIO = Object.fromEntries(Object.entries(OVAL).map(([k, [a, b]]) => [k, (a + b) / 2])); // raio médio, para colisões
 const ehCurva = t => /C/.test(t[0]);
+const GANCHO_CURTO = "M100 70 C105 79 112 80 118 66";
+// ponto e risco ficam logo embaixo do sinal, mas fora da tinta vizinha (no livro, "lôba": o risco fica à esquerda do B)
+const deslocar = (d, dx, dy) => d.replace(/([ML])\s*(-?[\d.]+)[ ,]+(-?[\d.]+)/g, (_, c, x, y) => `${c}${+(+x + dx).toFixed(2)} ${+(+y + dy).toFixed(2)}`);
+const AFASTAR = [[0, 0], [-6, 2], [6, 2], [-12, 2], [12, 2], [-18, 4], [18, 4], [0, 8], [-10, 8], [10, 8]];
+function afastar(marcas, tinta, folga = 7, cands = AFASTAR) {
+  const pts = marcas.flatMap(amostrar);
+  const dist = (dx, dy) => Math.min(...pts.map(([x, y]) => Math.min(...tinta.map(([a, b]) => Math.hypot(x + dx - a, y + dy - b)))));
+  let melhor = cands[0], md = -1;
+  for (const c of cands) {
+    const d = dist(...c);
+    if (d >= folga) { melhor = c; break; }
+    if (d > md) [melhor, md] = [c, d];
+  }
+  return marcas.map(m => deslocar(m, ...melhor));
+}
 
 // direção do traço no começo (fim = false) ou no fim (fim = true)
 function tangente(d, fim) {
@@ -72,28 +88,6 @@ function norma([x, y], [cx, cy], a, b) {
 }
 const girar = ([x, y], g) => { const r = g * Math.PI / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
 const QUINAS = [0, 30, -30, 60, -60]; // graus: a mão faz quina na junção quando a oval tangente cobriria o traço
-// pontos ao longo de M, L e C (curvas de Bézier amostradas); outros comandos usam os pontos de pontos()
-export function amostrar(d) {
-  if (!/^[MLC\d\s.,-]+$/.test(d)) return pontos(d);
-  const v = d.match(/-?\d*\.?\d+/g).map(Number), out = [[v[0], v[1]]];
-  const cmds = d.match(/[MLC]/g).slice(1);
-  let k = 2;
-  for (const c of cmds) {
-    const p = out.at(-1);
-    if (c === "L") {
-      for (let s = 1; s <= 8; s++) out.push([p[0] + (v[k] - p[0]) * s / 8, p[1] + (v[k + 1] - p[1]) * s / 8]);
-      k += 2;
-      continue;
-    }
-    const [x1, y1, x2, y2, x, y] = v.slice(k, k + 6); k += 6;
-    for (let s = 1; s <= 8; s++) {
-      const t = s / 8, u = 1 - t;
-      out.push([u * u * u * p[0] + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x, u * u * u * p[1] + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y]);
-    }
-  }
-  return out;
-}
-
 // amostrar() com 4 vezes mais pontos: para medir o que fica escondido
 const fino = d => amostrar(d).flatMap((p, i, l) => i ? [1, 2, 3, 4].map(s => [l[i - 1][0] + (p[0] - l[i - 1][0]) * s / 4, l[i - 1][1] + (p[1] - l[i - 1][1]) * s / 4]) : [p]);
 
@@ -237,7 +231,7 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
       else if (fim("a", "n", "s", "a") || fim("a", "n", "s", "i", "a")) { tira(...fim("i", "a") ? [-2, -1] : [-1]); tira(-3); } // ança, ância = NS
       else if (fim("eiI", "n", "s", "a")) tira(-1); // ença = ENS
       else if (fim("eiI", "n", "s", "i", "a")) tira(-2, -1); // ência, íncia = ENS
-      else if (fim("a", "r", "i", "oa")) tira(-4, -1); // ário, ária = RI
+      else if (fim("a", "r", "i", "oa") && /ári[oa]s?$/i.test(palavra)) tira(-4, -1); // ário, ária = RI
       else if (fim("a", "v", "e", "l")) [sufixo, f] = ["V", f.slice(0, -4)]; // ável = V
       else if (fim("iI", "v", "e", "l")) tira(-2, -1); // ível = IV
       else if (fim("t", "u", "d", "e")) tira(-3, -2, -1); // tude = T
@@ -337,7 +331,7 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
         if (ate >= 5 && c === "a" && (n1 === "I" || (n1 === "e" && q[v] === "É"))) { out.push(n1 === "I" ? "AÍ" : "AÉ"); i++; v++; continue; }
         if (n1 === "i" || (c === "ã" && n1 === "e")) { // §55 (i átono: sem acento) e §57
           const aia = n2 === "a";
-          out.push(aia ? "AIA" : "AI"); i += aia ? 2 : 1; v += aia ? 2 : 1; continue;
+          out.push(aia ? "AIA" : "AI", ...(c === "ã" ? ["N"] : [])); i += aia ? 2 : 1; v += aia ? 2 : 1; continue;
         }
       }
       if ((c === "e" || c === "i") && !acento && n1 === "a") { out.push(c === "e" ? "EA" : "IA"); i++; v++; continue; } // §56
@@ -467,9 +461,10 @@ function sinaisFrase(texto, opcoes) {
 // viram N (cento) e I (mil) embaixo do último algarismo e M (milhão) ao lado. §144: unidades junto do número
 const INICIAIS = { A: ["A"], B: ["B"], C: ["S (vírgula)", "Ê"], D: ["D"], E: ["Ê"], F: ["F"], G: ["G"], H: ["H (ponto)"], I: ["I"],
   J: ["J"], K: ["K"], L: ["L"], M: ["M"], N: ["N"], O: ["O"], P: ["P"], Q: ["K", "Ê"], R: ["R"], S: ["S (vírgula)"], T: ["T"],
-  U: ["U"], V: ["V"], W: ["U", "U"], X: ["X (som de ch)"], Y: ["I", "A"], Z: ["S (esquerdo)", "Ê"] };
-const UNIDADE = { "réis": ["DESUNE", "R"], horas: ["R"], kg: ["K", "I"], quilos: ["K", "I"], litros: ["L", "I"], metros: ["M", "Ê"],
-  escudos: ["U"], contos: ["K"], centavos: ["SOBE", "S (vírgula)"] };
+  U: ["U"], V: ["V"], W: ["U", "U"], X: ["X (som de ch)"], Y: ["IA"], Z: ["S (esquerdo)", "Ê"] };
+const UNIDADE = { "réis": ["DESUNE", "R"], horas: ["R"], kg: ["SEPARA", "K", "I"], quilos: ["SEPARA", "K", "I"], litros: ["SEPARA", "L", "I"], metros: ["SEPARA", "M", "Ê"],
+  escudos: ["SEPARA", "U"], contos: ["SEPARA", "K"], centavos: ["SOBE", "S (vírgula)"] };
+const ESCALA_NUMERO = 0.4;
 function sinaisNumero(texto) {
   const [num, unidade] = texto.split(" ");
   let n = Number(num.replace(/\D/g, "")), fim = [];
@@ -488,6 +483,8 @@ export function motorGregg(palavra, opcoes) {
     : ate >= 17 && /^\d/.test(p) ? sinaisNumero(p)
     : frase ? sinaisFrase(p.toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);
   const e = escreverGregg(ids);
+  // §143–144: junto dos algarismos, N, I, M, K, R… são escritos pequenos (no livro, o M mede ~3 algarismos)
+  if (ate >= 17 && /^\d/.test(p)) e.itens.forEach(it => { if (!/^\d$/.test(it.rotulo)) it.s = ESCALA_NUMERO; });
   avisos.forEach(a => e.avisos.add(a));
   return e;
 }
@@ -546,8 +543,17 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     // o 1º traço é o sinal; ponto e risco são marcas: a pena segue do fim do traço, não da marca
     const risco = ([x0, , x1, y1]) => `M${(x0 + x1) / 2 - 7} ${y1 + 9} h14`;
     if (!r) {
-      const n = e.itens.length, t = SINAL[id];
-      e.por(sob.has(i) && t ? [id, [...t, risco(caixa(pontos(t[0])))]] : id, `sinal ${id}`, { fimNo: 0, ...pos(i) });
+      // §25: depois de P ou B a própria curva já faz o lado esquerdo do gancho; ele só vira para cima (pó, bota)
+      const curto = /^[OÓÔ]$/.test(id) && /^(P|B)$/.test(ids[i - 1]);
+      const n = e.itens.length, t = curto ? [GANCHO_CURTO, ...{ O: [], "Ó": ["M108 86h0.1"], "Ô": ["M103 95 L108 85"] }[id]] : SINAL[id];
+      let tt = t;
+      if (t && t.length > 1 && /^[OÓÔ]/.test(id)) { // marca do gancho: longe da tinta já escrita e do traço seguinte
+        const ini = pontos(t[0])[0], fimH = pontos(t[0]).at(-1), px = SINAL[ids[i + 1]] && !RAIO[ids[i + 1]] ? amostrar(SINAL[ids[i + 1]][0]) : [];
+        const tinta2 = [...tinta.map(([x, y]) => [x - pena[0] + ini[0], y - pena[1] + ini[1]]), ...px.map(([x, y]) => [x - px[0][0] + fimH[0], y - px[0][1] + fimH[1]]), ...amostrar(t[0])];
+        // antes de traço que desce (lôba, povo) o livro põe a marca à esquerda dele
+        tt = [t[0], ...afastar(t.slice(1), tinta2, 7, DESCE.has(ids[i + 1]) ? [[-10, 2], ...AFASTAR] : AFASTAR)];
+      }
+      e.por(tt ? [id, sob.has(i) ? [...tt, risco(caixa(pontos(tt[0])))] : tt] : id, `sinal ${id}`, { fimNo: 0, ...pos(i) });
       if (e.itens.length > n) andar(); return;
     }
     const ant = !RAIO[ids[i - 1]] && SINAL[ids[i - 1]], prox = !RAIO[ids[i + 1]] && SINAL[ids[i + 1]];
@@ -597,7 +603,12 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     const sobU = sob.has(i) ? [risco([o.centro[0] - ea, 0, o.centro[0] + ea, o.centro[1] + eb + (marca(id, o.centro, ea).length && /[ÉÍI]$/.test(id) ? 14 : 0)])] : [];
     if (sob.has(i)) regra += "; risco embaixo: U átono antes (§54)";
     if (solto.has(i)) regra += "; desligado do prefixo (§93)";
-    e.por([id, [o.d, ...marca(id, o.centro, ea), ...sobU]], regra, { ...pos(i), fimNo: 0, centro: o.centro, oval: [ea, eb], lado });
+    let marcas = marca(id, o.centro, ea);
+    if (/^[ÉI]$/.test(id)) { // ponto/risco embaixo do círculo: fora da tinta vizinha (mirra, guilha)
+      const seg = depois.map(([x, y]) => [x - depois[0][0] + o.fim[0], y - depois[0][1] + o.fim[1]]);
+      marcas = afastar(marcas, [...antes, ...seg, ...fino(o.d)]);
+    }
+    e.por([id, [o.d, ...marcas, ...sobU]], regra, { ...pos(i), fimNo: 0, centro: o.centro, oval: [ea, eb], lado });
     andar(); // a pena segue do fim do laço
   });
   return e;

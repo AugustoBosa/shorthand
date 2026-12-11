@@ -20,7 +20,7 @@ export function Tracos({ montado: m }) {
     <>
       {m.postos.map((p, i) => (
         <g key={i} transform={`translate(${p.dx} ${p.dy}) scale(${p.s})`}>
-          {p.t.map((d, j) => <path key={j} d={d} pathLength="1" />)}
+          {p.t.map((d, j) => <path key={j} d={d} pathLength="1" style={p.s !== 1 ? { strokeWidth: 4 / p.s } : undefined} />)}
         </g>
       ))}
       {m.extras.map((d, i) => <path key={`e${i}`} d={d} pathLength="1" />)}
