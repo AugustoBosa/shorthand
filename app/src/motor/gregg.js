@@ -432,8 +432,38 @@ function deitar(l, ate) {
   });
 }
 
+// cap. XVI: frases. §126 e §131: o, um, este, aquele… e os pronomes ligam-se à palavra seguinte; §132: a, de, para,
+// por e os auxiliares ligam-se ao infinitivo, que perde a terminação; §127: se antes do verbo = S vírgula ligado,
+// depois (planta-se) = o S do lado contrário. ponytail: fora as listas de frases (§129–130, §133–135)
+const LIGA = new Set(["o", "a", "os", "as", "um", "uma", "este", "esta", "esse", "essa", "aquele", "aquela", "aquilo",
+  "eu", "tu", "nós", "vós", "ele", "eles", "ela", "elas", "se", "de", "para", "por"]);
+const AUX = /^(deve|devo|devemos|pode|posso|podemos|vou|vai|vamos|quer|quero|queremos)$/;
+const INFINITIVO = /[aeiô]r$/;
+export function frasesGregg(texto) {
+  const ws = texto.toLowerCase().match(/\p{L}+(?:-se(?!\p{L}))?/gu) ?? [], out = [];
+  for (let i = 0; i < ws.length; i++) {
+    const u = [ws[i]];
+    while (i + 1 < ws.length && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
+    out.push(u.join(" "));
+  }
+  return out;
+}
+const OPOSTO = { "S (esquerdo)": "S (vírgula)", "S (vírgula)": "S (esquerdo)" };
+function sinaisFrase(texto, opcoes) {
+  const ws = texto.split(" "), ids = [], avisos = [];
+  ws.forEach((w, k) => {
+    let palavra = w, depois = [];
+    if (w.endsWith("-se")) { palavra = w.slice(0, -3); const s = sinaisGregg(palavra + "s", opcoes).ids.at(-1); depois = [OPOSTO[s] ?? s]; }
+    if (k > 0 && (/^(a|de|para|por)$/.test(ws[k - 1]) || AUX.test(ws[k - 1])) && INFINITIVO.test(palavra) && palavra.length > 4) palavra = palavra.slice(0, -2);
+    const r = w === "se" ? { ids: ["S (vírgula)"], avisos: [] } : sinaisGregg(palavra, opcoes);
+    ids.push(...r.ids, ...depois); avisos.push(...r.avisos);
+  });
+  return { ids, avisos };
+}
+
 export function motorGregg(palavra, opcoes) {
-  const { ids, avisos } = sinaisGregg(palavra, opcoes);
+  const frase = /[\s-]/.test(palavra.trim()) && (opcoes?.ate ?? 99) >= 16;
+  const { ids, avisos } = frase ? sinaisFrase(palavra.trim().toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);
   const e = escreverGregg(ids);
   avisos.forEach(a => e.avisos.add(a));
   return e;

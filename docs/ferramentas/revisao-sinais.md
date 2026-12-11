@@ -125,6 +125,10 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **§121:** sufixos desunidos, escritos ao lado (SEPARA) ou acima (SOBE): bilidade B, grama G, ficação F (fica ligado = F), áculo/ículo/ical K, ridade/lidade/cidade R/L/S, tico círculo grande, stico S T, ógrafo O, ólogo/lógico O deitado, égrafo/igrafia círculo pequeno acima. Ula/ular perdem o L.
   - Fora: -ado/-ido desunido (o cap. IV já faz o D ligado), midade/nidade (curvas MT/NT sem sinal próprio) e os compostos de ul-.
 
+- **Gregg, 16ª rodada (cap. XVI, 2026-12-11):** p. 98–104.
+  - **Frases** (`frasesGregg`): o, um, este, aquele… e os pronomes ligam-se à palavra seguinte (§126, §131); a, de, para, por e os auxiliares (pode, deve, vou…) ligam-se ao infinitivo, que perde a terminação (§132); se antes do verbo = S vírgula, depois (planta-se) = o S do lado contrário (§127). A tela Escrever agrupa o texto em frases no Gregg.
+  - Fora: listas de frases (§129–130), omissão de palavras em locuções (§133–134) e intersecção (§135), que são listas ou escolha de quem escreve. O corte da terminação verbal depois do pronome (§131) também fica a critério de quem escreve.
+
 ## Pendências
 
 - Nenhuma.

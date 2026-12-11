@@ -666,6 +666,24 @@
         "prático",
         "biógrafo"
       ]
+    },
+    {
+      "id": "gregg-19",
+      "cap": 16,
+      "titulo": "Frases",
+      "regra": "Palavras que andam juntas podem ser escritas num traço só, sem tirar a caneta. O, um, este, aquele e os pronomes (eu, ele, nós…) ligam-se à palavra seguinte. A, de, para, por e verbos auxiliares (pode, deve, vou) ligam-se ao infinitivo, que perde a terminação. Se antes do verbo é o S vírgula; depois do verbo (lava-se), use o S do lado contrário, para não confundir com -sse.",
+      "sinaisNovos": [],
+      "palavras": [
+        "eu canto",
+        "ele fala",
+        "o carro",
+        "um dia",
+        "se lava",
+        "lava-se",
+        "de comprar",
+        "para vender",
+        "pode pagar"
+      ]
     }
   ]
 }

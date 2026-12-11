@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { motorGregg, sinaisGregg } from "../src/motor/gregg.js";
+import { motorGregg, sinaisGregg, frasesGregg } from "../src/motor/gregg.js";
 import { trilhas } from "../src/trilhas/index.js";
 import { tracar } from "../src/motor/index.js";
 
@@ -26,6 +26,15 @@ describe("motor Gregg", () => {
     expect(ids("gula")).toEqual(["G", "U (deitado)", "L", "A"]);
     expect(ids("molde")).toEqual(["M", "O (deitado)", "LD", "I"]);
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
+  });
+
+  it("cap. XVI: frases num traço só", () => {
+    expect(frasesGregg("casa de pedra, eu moro")).toEqual(["casa", "de pedra", "eu moro"]);
+    expect(frasesGregg("pode pagar hoje")).toEqual(["pode pagar", "hoje"]); // auxiliar + infinitivo
+    expect(frasesGregg("planta-se")).toEqual(["planta-se"]);
+    expect(ids("de formar")).toEqual(["D", "I", "F", "M"]); // §132: infinitivo sem a terminação
+    expect(ids("lava-se").at(-1)).not.toBe(ids("lavasse").at(-2)); // §127: S contrário
+    expect(ids("se lava")[0]).toBe("S (vírgula)");
   });
 
   it("cap. XV: sufixos desunidos (§121)", () => {

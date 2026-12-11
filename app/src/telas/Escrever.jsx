@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { tracar } from "../motor/index.js";
+import { frasesGregg } from "../motor/gregg.js";
 import Sinal from "../Sinal.jsx";
 
 function Palavra({ palavra, sistema }) {
@@ -19,7 +20,8 @@ function Palavra({ palavra, sistema }) {
 export default function Escrever() {
   const [texto, setTexto] = useState("casa de pedra");
   const [sistema, setSistema] = useState("gregg");
-  const palavras = texto.split(/[^\p{L}]+/u).filter(Boolean).slice(0, 12);
+  // no Gregg, palavras que formam frase (cap. XVI) saem num traço só
+  const palavras = (sistema === "gregg" ? frasesGregg(texto) : texto.split(/[^\p{L}]+/u).filter(Boolean)).slice(0, 12);
   return (
     <main>
       <header className="topo"><a href="#/" aria-label="Voltar">←</a><h1>Escrever</h1></header>
