@@ -32,6 +32,6 @@ describe.each(Object.values(trilhas))("trilha $id", trilha => {
 });
 
 it("acharLicao", () => {
-  expect(acharLicao("maron-2").indice).toBe(1);
+  expect(acharLicao("gregg-2").indice).toBe(1);
   expect(acharLicao("nada-1")).toBeNull();
 });

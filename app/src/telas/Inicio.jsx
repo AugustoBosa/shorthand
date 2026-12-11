@@ -10,6 +10,7 @@ export default function Inicio({ progresso }) {
         <a href="#/perfil" aria-label="Perfil">🔥 {sequenciaAtual(progresso)} · ⭐ {progresso.xp} XP</a>
       </header>
       <p>Escolha uma trilha.</p>
+      <p className="aviso">Outros métodos em breve.</p>
       {Object.values(trilhas).map(t => {
         const feitas = t.licoes.filter(l => progresso.licoes[l.id]?.concluida).length;
         const rever = revisaveis(t, pendentes(progresso, t.id)).length;
@@ -24,7 +25,7 @@ export default function Inicio({ progresso }) {
           </div>
         );
       })}
-      <a className="cartao" href="#/escrever"><h2>Escrever</h2><p>Digite um texto e veja em Gregg ou Maron.</p></a>
+      <a className="cartao" href="#/escrever"><h2>Escrever</h2><p>Digite um texto e veja em Gregg.</p></a>
       <p>Consultar sinais: {Object.values(trilhas).map(t => <a key={t.id} className="link" href={`#/sinais/${t.id}`}>{t.nome}</a>)}</p>
       <p className="aviso">Os sinais foram desenhados por nós a partir das regras e conferidos com as fontes.</p>
     </main>
