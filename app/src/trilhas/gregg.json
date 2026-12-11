@@ -543,6 +543,23 @@
         "sertão",
         "barco"
       ]
+    },
+    {
+      "id": "gregg-12",
+      "cap": 9,
+      "titulo": "Terminações de verbos",
+      "regra": "Nos verbos em -ar, o A da terminação cai quando a palavra continua clara: -ar vira só R, -amos só M, -ava só V (e -avam, V e N). Três verbos muito usados encurtam o radical: dizer perde o IZ, fazer perde o ZE (ou o Ç), poder perde o OD, UD ou OSS.",
+      "sinaisNovos": [],
+      "palavras": [
+        "jogar",
+        "levar",
+        "tocar",
+        "pagamos",
+        "cantava",
+        "ficavam",
+        "fazer",
+        "dizer"
+      ]
     }
   ]
 }

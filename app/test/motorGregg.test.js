@@ -28,6 +28,19 @@ describe("motor Gregg", () => {
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
+  it("cap. IX: terminações de verbos em -ar sem o A (§86) e dizer, fazer, poder (§89)", () => {
+    const sg = w => sinaisGregg(w).ids;
+    expect(sg("calar")).toEqual(["K", "A", "L", "R"]);
+    expect(sg("calamos")).toEqual(["K", "A", "L", "M"]);
+    expect(sg("calava")).toEqual(["K", "A", "L", "V"]);
+    expect(sg("calavam")).toEqual(["K", "A", "L", "V", "N"]);
+    expect(sg("amar")).toEqual(["A", "M", "A", "R (círculo)"]); // raiz curta: fica
+    expect(sg("fazer")).toEqual(["F", "A", "R"]); // §89: sem o ZE
+    expect(sg("dizer")[0]).toBe("D"); // sem o IZ
+    expect(sg("fazenda")).toContain("ENT"); // não é forma de fazer
+    expect(sinaisGregg("calar", { ate: 8 }).ids).toEqual(["K", "A", "L", "A", "R"]);
+  });
+
   it("cap. VII: círculo ao contrário = R, S contrário = ser, R omitido", () => {
     const sg = w => sinaisGregg(w).ids;
     expect(sg("arte")).toEqual(["A", "R (círculo)", "T", "I"]); // §71a antes da reta

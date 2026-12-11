@@ -173,6 +173,7 @@ function combinada(c, a, b, d) {
 
 // ate: último capítulo cujas regras valem (as lições passam o seu; a tela Escrever usa todos)
 export function sinaisGregg(palavra, { ate = 99 } = {}) {
+  if (ate >= 9) palavra = semRadical(palavra);
   const q = qualidades(palavra), avisos = [];
   let f = fonemas(palavra);
   // §60: no plural de -ão só se acrescenta S, ainda que o ditongo mude (ões, ães)
@@ -195,6 +196,16 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
     else if (f.length > 4 && fim("aiI", "d", "o")) [sufixo, f] = ["D", f.slice(0, -3)];
     else if (f.length > 6 && fim("m", "e", "n", "t", "eo")) [sufixo, f] = ["M", f.slice(0, -5)];
     else if (f.length > 5 && fim("a", "j", "e", "m")) [sufixo, f] = ["J", f.slice(0, -4)];
+  }
+  // §86–87: nas terminações dos verbos em -ar o A cai (calar, calamos, calava, calavam).
+  // ponytail: sem dicionário não se sabe o que é verbo; só terminações quase sempre verbais, e a raiz precisa de
+  // 2 consoantes ("mar", "amar" ficam). "lugar" também perde o A: o livro aceita onde não confunde
+  const raiz = n => f.slice(0, -n).filter(x => !ehVogal(x)).length >= 2;
+  if (ate >= 9 && !sufixo && !cao && !plural) {
+    const VERBO = [[["a", "v", "a", "m", "o", "s"], ["V", "M"]], [["a", "v", "N"], ["V", "N"]], [["a", "v", "a", "s"], ["V", "S"]],
+      [["a", "v", "a"], ["V"]], [["a", "m", "o", "s"], ["M"]], [["a", "r"], ["R"]]];
+    const v86 = VERBO.find(([fs]) => fim(...fs) && raiz(fs.length) && !ehVogal(f[f.length - fs.length - 1])); // "pentear": o EA fica
+    if (v86) [sufixo, f] = [v86[1], f.slice(0, -v86[0].length)];
   }
   const out = [];
   let v = 0;
@@ -270,7 +281,7 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
     out.push(CONS[c] ?? (avisos.push(`Sem sinal para ${c}.`), null));
   }
   if (cao) out.push("ÇÃO");
-  if (sufixo) out.push(sufixo);
+  if (sufixo) out.push(...[].concat(sufixo));
   if (plural) out.push("S");
   // escolha do S: §42 (começa com so), §41 (só S e vogais), §40 (junto de X ou J), §39 (ângulo agudo com reta)
   // e §38 (gira com a curva vizinha)
@@ -301,6 +312,16 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
 
 // cap. III: ganchos deitados. §26: O antes de N, M, R, L, menos depois de traço que desce (fome, somo);
 // §27: nem antes de R ou L depois de um círculo (teor). §31: U depois de N ou M, e entre K/G e R/L
+// §89: dizer perde o IZ, fazer o ZE (ou o Ç), poder o OD, UD ou OSS, nas formas do verbo
+// ponytail: só as formas listadas nas regex; "fazenda", "dissertar", "podre" ficam fora
+function semRadical(palavra) {
+  const w = palavra.toLowerCase().normalize("NFC");
+  return w.replace(/^diz(?=(er|endo|es|emos|eis|em|ia|ias|íamos|iam|ido)$)/, "d")
+    .replace(/^diss(?=(e|er|este|emos|eram|esse|essem)$)/, "ds")
+    .replace(/^faze(?=(r|ndo|mos|is|m)$)/, "fa").replace(/^faç(?=(o|a|as|amos|am)$)/, "fa")
+    .replace(/^p(?:od|ud|oss)(?=(er|e|es|emos|em|ia|iam|ido|endo|a|as|am|era|eram|esse|essem|este)$)/, "p");
+}
+
 // cap. VII: direção das retas, para o círculo ao contrário (§71)
 const RETA = { T: "sobe", D: "sobe", TED: "sobe", ENT: "sobe", N: "horiz", M: "horiz", NH: "horiz", MEN: "horiz", NG: "horiz", NK: "horiz", "X (som de ch)": "desce", J: "desce" };
 const HORIZ = /^(K|G|R|L|N|M|RR|LH|NH)$/;

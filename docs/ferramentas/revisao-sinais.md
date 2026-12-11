@@ -94,6 +94,11 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **§72:** sar, ser, sir antes de reta = o S do lado oposto ao da regra (sermão, sardinha). O livro diz "pode"; o motor aplica sempre. Diverge em "certo", que o livro põe no §73.
   - **§73:** fora desses casos, no meio da palavra, o R depois do círculo não se escreve (margem, termo); depois de O ou U, antes de consoante, também não (porta, surdo). O livro diz "em muitas palavras"; o motor aplica sempre.
 
+- **Gregg, 10ª rodada (caps. VIII e IX, 2026-12-11):** figuras das p. 55–61.
+  - **Cap. VIII fica fora:** os §79–82 dependem da lista de abreviaturas (pulada por decisão do dono) e o §83 (plural e gênero omitidos quando o sentido mostra) depende da frase, não da palavra.
+  - **§86–87:** nos verbos em -ar o A da terminação cai: -ar = R, -amos = M, -ava = V, -avas = V S, -avam = V N, -ávamos = V M (calar, calava). Sem dicionário, o motor só aplica essas terminações e exige raiz com 2 consoantes; "lugar" também perde o A. As demais formas da tabela de conjugação (lista) ficam fora.
+  - **§89:** dizer sem IZ, fazer sem ZE ou Ç, poder sem OD, UD ou OSS, só nas formas do verbo (regex); "fazenda" e "podre" ficam inteiras.
+
 ## Pendências
 
 - Nenhuma.
