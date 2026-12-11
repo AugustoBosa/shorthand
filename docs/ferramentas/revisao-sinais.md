@@ -23,7 +23,7 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
 | Sistema | Sinais | Revisados | Corrigidos | Rascunho |
 |---|---|---|---|---|
 | Maron | 30 | 30 | 3 (Ç, CH, I) | 0 |
-| Gregg | 28 | 28 | 12 (Ó, Ô, U; 2ª rodada: P, B, F, V, os dois S, O, círculos) | 0 |
+| Gregg | 33 | 30 | 12 (Ó, Ô, U; 2ª rodada: P, B, F, V, os dois S, O, círculos) | 3 (EA, IA, AIA, do cap. V) |
 
 ## Correções
 
@@ -56,9 +56,14 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - O traço seguinte pode cruzar a consoante, como no Harter em "bate" e "pena" (§18). O que não pode é correr por cima dela.
   - Limite: em "mapa" o P ainda fica espremido entre as duas ovais.
 
+- **Gregg, cap. V (vogais combinadas):**
+  - Sinais novos: AI (o traço entra no círculo grande, §55), EA (risco dentro, §56), IA (ponto dentro, §56), AIA (círculo pequeno dentro do grande, §57) e ÃO (ganchinho com arremate para cima, o mesmo sinal de *um*, §59).
+  - AI e ÃO foram comparados com as figuras de "pai", "mãe", "pão", "mão" e "cão". EA, IA e AIA seguem só o texto da regra.
+  - Fora por enquanto: AÉ e AÍ com marca embaixo (§55), o ponto ou risco no lugar do E/I (§58), o U átono com reta embaixo (nota do §54) e o ÃO escrito para a esquerda depois de L ou R (§59).
+
 ## Pendências
 
-- Nenhuma. Os dois S foram conferidos no capítulo IV (§37).
+- Conferir EA, IA e AIA com as figuras do cap. V (Dea, Maria, Tiago, aia, saias, baías).
 
 ## Fontes
 

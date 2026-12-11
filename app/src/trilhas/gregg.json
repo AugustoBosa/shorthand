@@ -319,7 +319,50 @@
         "sopa",
         "sofá",
         "solo",
-        "caixas"
+        "chás"
+      ]
+    },
+    {
+      "id": "gregg-7",
+      "titulo": "Vogais combinadas",
+      "regra": "Duas vogais seguidas se escrevem na ordem em que se ouvem: mau é A e depois U. Alguns pares usam o círculo grande com uma marca: no ai, o traço entra no círculo; E antes de A é um risco dentro dele; I antes de A, um ponto dentro; e aia é o círculo pequeno dentro do grande.",
+      "sinaisNovos": [
+        "AI",
+        "EA",
+        "IA",
+        "AIA"
+      ],
+      "palavras": [
+        "mau",
+        "deu",
+        "lua",
+        "pai",
+        "baile",
+        "dia",
+        "real",
+        "teatro",
+        "praia",
+        "saia"
+      ]
+    },
+    {
+      "id": "gregg-8",
+      "titulo": "O -ão",
+      "regra": "O -ão tônico (pão, mão) tem sinal próprio: um ganchinho com arremate para cima. O -am átono dos verbos (falam) é só um N. No plural, mesmo quando o som muda (pães, leões), só se acrescenta o S.",
+      "sinaisNovos": [
+        "ÃO"
+      ],
+      "palavras": [
+        "pão",
+        "mão",
+        "cão",
+        "chão",
+        "irmão",
+        "limão",
+        "falam",
+        "pães",
+        "mãos",
+        "leões"
       ]
     }
   ]

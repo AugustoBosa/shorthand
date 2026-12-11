@@ -47,7 +47,36 @@ describe("motor Gregg", () => {
     expect(ids("nação")).toEqual(["N", "A", "ÇÃO"]);
     expect(ids("fusão")).toEqual(["F", "U", "ÇÃO"]);
     expect(ids("ocasião")).toEqual(["O", "K", "A", "ÇÃO"]);
-    expect(ids("pão")).toEqual(["P", "A", "N", "O"]); // sem S antes: continua aproximado
+  });
+
+  it("vogais combinadas ligam-se na ordem da pronúncia (§54)", () => {
+    expect(ids("mau")).toEqual(["M", "A", "U"]);
+    expect(ids("deu")).toEqual(["D", "Ê", "U"]);
+    expect(ids("lua")).toEqual(["L", "U", "A"]);
+  });
+
+  it("AI e ÃE: o traço entra no círculo grande (§55); hiato com acento fica separado", () => {
+    expect(ids("pai")).toEqual(["P", "AI"]);
+    expect(ids("baile")).toEqual(["B", "AI", "L", "I"]);
+    expect(ids("mãe")).toEqual(["M", "AI"]);
+    expect(ids("país").slice(0, 3)).toEqual(["P", "A", "I"]);
+  });
+
+  it("E ou I antes de A: risco ou ponto dentro do círculo grande (§56); AIA: círculo dentro (§57)", () => {
+    expect(ids("dia")).toEqual(["D", "IA"]);
+    expect(ids("real")).toEqual(["RR", "EA", "L"]);
+    expect(ids("saia")[1]).toBe("AIA");
+    expect(ids("praia")).toEqual(["P", "R", "AIA"]);
+  });
+
+  it("-ão tônico tem sinal próprio; -am átono é só N; no plural só se acrescenta S (§59–60)", () => {
+    expect(ids("pão")).toEqual(["P", "ÃO"]);
+    expect(ids("mão")).toEqual(["M", "ÃO"]);
+    expect(ids("falam")).toEqual(["F", "A", "L", "N"]);
+    expect(ids("cães").slice(0, 2)).toEqual(["K", "ÃO"]);
+    expect(ids("cães")[2]).toMatch(/^S /);
+    expect(ids("leões").slice(0, 3)).toEqual(["L", "Ê", "ÃO"]);
+    expect(ids("nações")).toEqual(["N", "A", "ÇÃO", "S (vírgula)"]);
   });
 
   it("regras do S vírgula (§40–42)", () => {

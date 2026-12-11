@@ -77,7 +77,11 @@ fontes: []
 - **Publicado (2026-12-11)**: repositório público [AugustoBosa/shorthand](https://github.com/AugustoBosa/shorthand), branch `main`.
   - Site no ar: https://augustobosa.github.io/shorthand/.
   - A cada push na `main`, o workflow `.github/workflows/pages.yml` roda os testes, faz o build e publica.
+- **Gregg cap. V (2026-12-11)**: lições 7 (vogais combinadas) e 8 (-ão). São 107 testes.
+  - Sinais novos: AI, EA, IA, AIA e ÃO. O motor junta *ai/ãe*, *ea*, *ia* e *aia* nesses sinais. O -ão tônico usa o ÃO, o -am átono vira N e no plural só se acrescenta S.
+  - Em "caixas" o motor agora usa o AI, que só é ensinado na lição 7. Por isso, na lição 6, "caixas" virou "chás".
+  - Fora por enquanto: §58 e o ÃO para a esquerda depois de L/R. Detalhes em [revisão dos sinais](ferramentas/revisao-sinais.md).
 - Próximos passos possíveis:
   - Maron lições 8–13 (encontros consonantais) e taquigramas;
-  - Gregg cap. V em diante;
+  - Gregg cap. VI em diante (consoantes combinadas);
   - regra §39 do S.

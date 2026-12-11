@@ -46,6 +46,13 @@ export const gregg = [
     ["Ô", "gancho em U, risco embaixo", ["M94 62 C88 84 104 88 110 64", "M93 102 L98 92"]],
     ["U", "gancho em arco", ["M90 84 C94 64 114 62 112 82"]],
   ]],
+  ["Vogais combinadas", "Cap. V: na ordem da pronúncia; alguns pares viram o círculo grande com marca.", [
+    ["AI", "círculo grande com o traço entrando: ai, ãe", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M98.2 62.4 L101.7 69.4"]],
+    ["EA", "círculo grande com risco dentro", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M99.2 72.3 L107.2 72.3"]],
+    ["IA", "círculo grande com ponto dentro", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", ponto(103.2, 72.3)]],
+    ["AIA", "círculo pequeno dentro do grande", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M101.4 68.7 a6 4 -26.6 0 1 3.6 7.2 a6 4 -26.6 0 1 -3.6 -7.2"]],
+    ["ÃO", "ganchinho com arremate para cima: -ão tônico", ["M92 66 C93 79 101 81 105 73 C107 68 110 65 114 64"]],
+  ]],
 ];
 
 // ---------- Maron (curso de Waldir Cury) ----------

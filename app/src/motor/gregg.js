@@ -6,7 +6,8 @@ import { fonemas } from "./fala.js";
 const SINAL = Object.fromEntries(gregg.flatMap(g => g[2]).map(s => [s[0], s[2]]));
 // semi-eixos [a, b] das ovais. Harter (§7–9, exercício geral): o A tem ~1/3 do L e ~2/3 do K ("placa", "cave")
 // e largura de 2/3; o pequeno tem menos da metade do A
-const OVAL = { A: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8] };
+// AI, EA, IA e AIA (cap. V, §55–57) são o círculo grande com uma marca dentro
+const OVAL = { A: [20, 13], AI: [20, 13], EA: [20, 13], IA: [20, 13], AIA: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8] };
 const RAIO = Object.fromEntries(Object.entries(OVAL).map(([k, [a, b]]) => [k, (a + b) / 2])); // raio médio, para colisões
 const ehCurva = t => /C/.test(t[0]);
 
@@ -94,17 +95,22 @@ export function amostrar(d) {
 }
 
 function marca(id, [cx, cy], r) {
+  const f = n => n.toFixed(1);
+  if (id === "AI") return [`M${f(100 + (cx - 100) * 0.15)} ${f(70 + (cy - 70) * 0.15)} L${f(100 + (cx - 100) * 0.75)} ${f(70 + (cy - 70) * 0.75)}`]; // o traço entra no círculo (§55)
+  if (id === "EA") return [`M${f(cx - 4)} ${f(cy)} L${f(cx + 4)} ${f(cy)}`]; // risco dentro (§56)
+  if (id === "IA") return [`M${f(cx)} ${f(cy)}h0.1`]; // ponto dentro (§56)
+  if (id === "AIA") return [`M${f(cx - 1.8)} ${f(cy - 3.6)} a6 4 -26.6 0 1 3.6 7.2 a6 4 -26.6 0 1 -3.6 -7.2`]; // círculo pequeno dentro (§57)
   if (id === "É") return [`M${cx.toFixed(1)} ${(cy + r + 12).toFixed(1)}h0.1`];
   if (id === "I") return [`M${(cx - 5).toFixed(1)} ${(cy + r + 14).toFixed(1)} L${(cx + 2).toFixed(1)} ${(cy + r + 3).toFixed(1)}`];
   return [];
 }
 
-// ---------- palavra -> sinais (Harter, cap. I–IV) ----------
-// ponytail: sem dicionário; e/o sem acento saem neutros (Ê e O), o -o final cai sempre, ão é aproximado
+// ---------- palavra -> sinais (Harter, cap. I–V) ----------
+// ponytail: sem dicionário; e/o sem acento saem neutros (Ê e O), o -o final cai sempre, hiato sem acento ("sair") vira ditongo
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
-const VOGAIS = new Set(["A", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
+const VOGAIS = new Set(["A", "AI", "EA", "IA", "AIA", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
 
 // qualidade de cada vogal escrita, na ordem em que fonemas() as devolve
@@ -122,29 +128,47 @@ function qualidades(palavra) {
 export function sinaisGregg(palavra) {
   const q = qualidades(palavra), avisos = [];
   let f = fonemas(palavra);
+  // §60: no plural de -ão só se acrescenta S, ainda que o ditongo mude (ões, ães)
+  const plural = f.at(-1) === "s" && ["õe", "ãe", "ão"].includes(f.at(-3) + f.at(-2));
+  if (plural) f = [...f.slice(0, -3), "ã", "o"];
+  // §59: -ão átono (verbo em -am, ou palavra com outro acento: órfão) é só N
+  const w = palavra.toLowerCase().normalize("NFC");
+  const atono = f.at(-1) === "o" && f.at(-2) === "ã" && (/am$/.test(w) || /[áéíóúâêô]/.test(w));
   // §45: -ção, -são, -sião finais viram a reta pequena
   let k = f.length - 3;
   if (/^[iI]$/.test(f[k])) k--;
   const cao = f.at(-1) === "o" && f.at(-2) === "ã" && "sz".includes(f[k] ?? "-") && k >= 0;
   if (cao) f = f.slice(0, k);
+  else if (atono) f = [...f.slice(0, -2), "N"];
   const out = [];
   let v = 0;
-  f.forEach((c, i) => {
+  for (let i = 0; i < f.length; i++) {
+    const c = f[i], n1 = f[i + 1], n2 = f[i + 2];
+    if (c === "N") { out.push("N"); continue; } // -ão átono
     if (ehVogal(c)) {
       const acento = q[v++], fim = i === f.length - 1 && !cao, base = c.toLowerCase();
-      if (fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1])) return; // §30: -o final cai
+      if (fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1])) continue; // §30: -o final cai
+      if (c === "a" || c === "ã") {
+        if (c === "ã" && n1 === "o") { out.push("ÃO"); i++; v++; continue; } // §59
+        if (n1 === "i" || (c === "ã" && n1 === "e")) { // §55 (i átono: sem acento) e §57
+          const aia = n2 === "a";
+          out.push(aia ? "AIA" : "AI"); i += aia ? 2 : 1; v += aia ? 2 : 1; continue;
+        }
+      }
+      if ((c === "e" || c === "i") && !acento && n1 === "a") { out.push(c === "e" ? "EA" : "IA"); i++; v++; continue; } // §56
       if (base === "a" || base === "ã") out.push("A");
       else if (base === "e") out.push(acento ?? (fim ? "I" : "Ê"));
       else if (base === "o" || base === "õ") out.push(acento ?? "O");
       else out.push(base.toUpperCase());
-      if ("ãõ".includes(base)) { out.push("N"); if (f[i + 1] && ehVogal(f[i + 1])) avisos.push(`${palavra}: ditongo nasal aproximado.`); }
-      return;
+      if ("ãõ".includes(base)) { out.push("N"); if (n1 && ehVogal(n1)) avisos.push(`${palavra}: ditongo nasal aproximado.`); }
+      continue;
     }
-    const nasal = "mn".includes(c) && i > 0 && ehVogal(f[i - 1]) && !(f[i + 1] && ehVogal(f[i + 1]));
-    if (nasal) return out.push("pb".includes(f[i + 1] ?? "") ? "M" : "N");
+    const nasal = "mn".includes(c) && i > 0 && ehVogal(f[i - 1]) && !(n1 && ehVogal(n1));
+    if (nasal) { out.push("pb".includes(n1 ?? "") ? "M" : "N"); continue; }
     out.push(CONS[c] ?? (avisos.push(`Sem sinal para ${c}.`), null));
-  });
+  }
   if (cao) out.push("ÇÃO");
+  if (plural) out.push("S");
   // escolha do S: §42 (começa com so), §41 (só S e vogais), §40 (junto de X ou J) e §38 (gira com a curva vizinha)
   // ponytail: §39 (ângulo agudo com T, D, N, M) não entra; precisa medir o ângulo
   const ids = out.filter(Boolean).map((id, k, l) => {
