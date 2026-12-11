@@ -8,7 +8,7 @@ import fichas from "./fichas.json";
 export const tabelas = { maron, gregg };
 
 export function tracar(sistema, item) {
-  const e = sistema === "maron" ? motorMaron(item.palavra) : item.sinais ? escreverGregg(item.sinais) : motorGregg(item.palavra);
+  const e = sistema === "maron" ? motorMaron(item.palavra) : item.sinais ? escreverGregg(item.sinais) : motorGregg(item.palavra, { ate: item.cap });
   return { montado: montar(e), avisos: [...e.avisos], rotulos: e.itens.map(i => i.rotulo) };
 }
 

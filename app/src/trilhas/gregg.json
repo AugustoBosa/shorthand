@@ -5,6 +5,7 @@
   "licoes": [
     {
       "id": "gregg-1",
+      "cap": 1,
       "titulo": "Consoantes horizontais, T, D e vogais-círculo",
       "regra": "Escreve-se pelo som. K, G, R, L, N e M vão da esquerda para a direita; T e D sobem. As vogais são círculos: grande é A, pequeno é Ê, pequeno com ponto embaixo é É e pequeno com risquinho é I.",
       "sinaisNovos": [
@@ -100,6 +101,7 @@
     },
     {
       "id": "gregg-2",
+      "cap": 2,
       "titulo": "P, B, F, V, X e J",
       "regra": "P, B, F, V, X (som de ch) e J descem, de cima para baixo. O comprimento separa os pares: B é um P mais longo, V é um F mais longo, J é um X mais longo.",
       "sinaisNovos": [
@@ -185,6 +187,7 @@
     },
     {
       "id": "gregg-3",
+      "cap": 3,
       "titulo": "Ganchos O e U",
       "regra": "O e U são ganchos. O gancho sozinho é O; com ponto embaixo é Ó (aberto); com risquinho é Ô (fechado). O -o final com som de U, em substantivos e adjetivos, costuma ser omitido.",
       "sinaisNovos": [
@@ -265,6 +268,7 @@
     },
     {
       "id": "gregg-4",
+      "cap": 4,
       "titulo": "S",
       "regra": "O S são duas curvinhas, traçadas de cima para baixo. Junto de uma curva, o S gira no mesmo sentido dela, mesmo com um círculo no meio. O -e final soa como I e se escreve com o círculo do I.",
       "sinaisNovos": [
@@ -284,6 +288,7 @@
     },
     {
       "id": "gregg-5",
+      "cap": 4,
       "titulo": "RR, LH, NH e nasal",
       "regra": "RR, LH e NH são o R, o L e o N com um ponto em cima. A nasal se escreve com N depois da vogal; antes de P ou B, com M.",
       "sinaisNovos": [
@@ -304,6 +309,7 @@
     },
     {
       "id": "gregg-6",
+      "cap": 4,
       "titulo": "-ção e o S vírgula",
       "regra": "Nas terminações -ção, -são e -sião, o S vira uma reta pequena. Usa-se o S vírgula quando a palavra começa com so, quando só há S e vogais, e junto do X ou do J.",
       "sinaisNovos": [
@@ -324,6 +330,7 @@
     },
     {
       "id": "gregg-7",
+      "cap": 5,
       "titulo": "Vogais combinadas",
       "regra": "Duas vogais seguidas se escrevem na ordem em que se ouvem: mau é A e depois U. Alguns pares usam o círculo grande com uma marca: no ai, o traço entra no círculo; E antes de A é um ponto dentro dele; I antes de A, um risquinho dentro; e aia é o círculo pequeno dentro do grande.",
       "sinaisNovos": [
@@ -347,6 +354,7 @@
     },
     {
       "id": "gregg-8",
+      "cap": 5,
       "titulo": "O -ão",
       "regra": "O -ão tônico (pão, mão) tem sinal próprio: um ganchinho com arremate para cima. O -am átono dos verbos (falam) é só um N. No plural, mesmo quando o som muda (pães, leões), só se acrescenta o S.",
       "sinaisNovos": [
@@ -367,6 +375,7 @@
     },
     {
       "id": "gregg-9",
+      "cap": 6,
       "titulo": "Consoantes combinadas: ten, ent, men, ted",
       "regra": "Quando dois traços se juntam num ângulo aberto, a mão não marca o ângulo e faz uma curva. O E do meio não se escreve. T ou D com N é o TEN, que sobe e curva para a direita; com M é o TEM, mais longo. N com T ou D é o ENT, que vai para a direita e curva para cima. M com N é uma reta mais longa que o M, e T com D é uma subida mais longa que o D.",
       "sinaisNovos": [
@@ -391,6 +400,7 @@
     },
     {
       "id": "gregg-10",
+      "cap": 6,
       "titulo": "Consoantes combinadas: def, jent, ses",
       "regra": "D ou T com F ou V (def, dev, tiv) se escreve num só movimento: sobe, faz a volta e desce. J ou P com ent ou end (gente, pente) também: desce, faz a curva e sobe. E dois S seguidos, com um E no meio, se ligam num sinal só.",
       "sinaisNovos": [

@@ -3,14 +3,19 @@ import { motorGregg } from "../src/motor/gregg.js";
 import { trilhas } from "../src/trilhas/index.js";
 import { tracar } from "../src/motor/index.js";
 
-const ids = w => motorGregg(w).itens.map(i => i.rotulo);
+const ids = (w, ate) => motorGregg(w, { ate }).itens.map(i => i.rotulo);
 // o motor não sabe se o e/o sem acento é aberto ou fechado: compara sem a qualidade
 const sem = l => l.map(s => (/^[ÉÊ]$/.test(s) ? "E" : /^[ÓÔO]$/.test(s) ? "O" : s));
 
 describe("motor Gregg", () => {
   it("reproduz as palavras escolhidas à mão (sem a qualidade da vogal)", () => {
     for (const l of trilhas.gregg.licoes)
-      for (const p of l.palavras.filter(p => p.sinais)) expect(sem(ids(p.palavra)), p.palavra).toEqual(sem(p.sinais));
+      for (const p of l.palavras.filter(p => p.sinais)) expect(sem(ids(p.palavra, l.cap)), p.palavra).toEqual(sem(p.sinais));
+  });
+
+  it("regras de capítulos novos não mudam as lições antigas (snapshot)", () => {
+    const todas = Object.fromEntries(trilhas.gregg.licoes.flatMap(l => l.palavras.map(p => p.palavra ?? p).map(w => [`${l.id} ${w}`, ids(w, l.cap).join(" ")])));
+    expect(todas).toMatchSnapshot();
   });
 
   it("o acento escolhe a qualidade", () => {

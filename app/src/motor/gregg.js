@@ -167,7 +167,8 @@ function combinada(c, a, b, d) {
   return null;
 }
 
-export function sinaisGregg(palavra) {
+// ate: último capítulo cujas regras valem (as lições passam o seu; a tela Escrever usa todos)
+export function sinaisGregg(palavra, { ate = 99 } = {}) {
   const q = qualidades(palavra), avisos = [];
   let f = fonemas(palavra);
   // §60: no plural de -ão só se acrescenta S, ainda que o ditongo mude (ões, ães)
@@ -242,8 +243,8 @@ export function sinaisGregg(palavra) {
   return { ids, avisos };
 }
 
-export function motorGregg(palavra) {
-  const { ids, avisos } = sinaisGregg(palavra);
+export function motorGregg(palavra, opcoes) {
+  const { ids, avisos } = sinaisGregg(palavra, opcoes);
   const e = escreverGregg(ids);
   avisos.forEach(a => e.avisos.add(a));
   return e;

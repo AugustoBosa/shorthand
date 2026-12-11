@@ -1,6 +1,7 @@
 import { liberada } from "./progresso.js";
 
-export const itensDa = licao => licao.palavras.map(p => (typeof p === "string" ? { palavra: p } : p));
+// cap: capítulo do Harter da lição; o motor Gregg só aplica as regras até ele
+export const itensDa = licao => licao.palavras.map(p => ({ ...(typeof p === "string" ? { palavra: p } : p), ...(licao.cap && { cap: licao.cap }) }));
 
 export function embaralhar(lista, rng = Math.random) {
   const a = [...lista];
