@@ -121,7 +121,7 @@ function marca(id, [cx, cy], r) {
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
-const VOGAIS = new Set(["U (átono)", "R (círculo)", "SEPARA", "DESUNE", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
+const VOGAIS = new Set(["U (átono)", "R (círculo)", "SEPARA", "DESUNE", "SOBE", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
 // §30: o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
 // ponytail: lista curta de palavras comuns, sem dicionário; aumentar quando aparecer outro par
@@ -207,7 +207,26 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   // para não pegar pares que o corte junta ("Bragança")
   if (ate >= 13) f = f.filter((c, j) => !(j > 0 && ((c === "d" && /^[mvj]$/.test(f[j + 1] ?? "")) || (c === "g" && f[j + 1] === "n") || (c === "p" && f[j + 1] === "t"))));
   const antes = f.length;
-  if (ate >= 14 && !atono && !plural && f.length >= 4) {
+  // §121: sufixos desunidos, escritos ao lado (SEPARA) ou acima (SOBE) do resto
+  let semCao = false;
+  if (ate >= 15 && !atono && !plural && f.length >= 5) {
+    const S15 = [
+      [["b", "i", "l", "i", "d", "a", "d", "e"], ["SEPARA", "B"]], [["g", "r", "a", "m", "a"], ["SEPARA", "G"]],
+      [["aeiouIU", "r", "i", "d", "a", "d", "e"], ["SEPARA", "R"]], [["aeiouIU", "l", "i", "d", "a", "d", "e"], ["SEPARA", "L"]],
+      [["aeiouIU", "sz", "i", "d", "a", "d", "e"], ["SEPARA", "S"]],
+      [["s", "t", "i", "k", "oa"], ["SEPARA", "S", "T"]], [["t", "i", "k", "oa"], ["SEPARA", "A"]],
+      [["aiI", "k", "u", "l", "o"], ["SEPARA", "K"]], [["i", "k", "a", "l"], ["SEPARA", "K"]],
+      [["l", "o", "j", "i", "k", "oa"], ["SEPARA", "O (deitado)"]], [["l", "o", "g", "oa"], ["SEPARA", "O (deitado)"]],
+      [["o", "g", "r", "a", "f", "oa"], ["SEPARA", "O"]], [["eiI", "g", "r", "a", "f", "oa"], ["SOBE", "I"]],
+      [["i", "g", "r", "a", "f", "i", "a"], ["SOBE", "I"]], [["f", "i", "k", "a"], ["F"]], // fica, ligado = F (nota)
+    ];
+    const s15 = !cao && S15.find(([fs]) => fim(...fs) && f.length > fs.length); // "lógico" fica inteiro
+    if (cao && fim("f", "i", "k", "a")) [sufixo, f, semCao] = [["SEPARA", "F"], f.slice(0, -4), true]; // ficação = F
+    else if (s15) [sufixo, f] = [s15[1], f.slice(0, -s15[0].length)];
+    else if (!cao && fim("u", "l", "ao")) tira(-2, -1); // ul = U (modula)
+    else if (!cao && fim("u", "l", "a", "r")) tira(-3, -2); // ular = U R
+  }
+  if (ate >= 14 && !sufixo && !semCao && !atono && !plural && f.length >= 4) {
     if (cao && fim("p", "u", "t", "a")) tira(-2, -1); // putação = PU + ção
     else if (cao && fim("p", "o", "sz", "iI")) tira(-2, -1); // posição = PO + ção
     else if (cao && fim("s", "k", "r", "i")) tira(-1); // scrição = SKR + ção
@@ -229,7 +248,7 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
       else if (fim("a", "l") && f.length >= 5) tira(-2); // al = L
     }
   }
-  if (ate >= 4 && !cao && !atono && !plural) {
+  if (ate >= 4 && !sufixo && !cao && !atono && !plural) {
     if (f.length > 5 && fim("aeiI", "n", "d", "o")) [sufixo, f] = ["-ANDO", f.slice(0, -4)];
     else if (f.length > 4 && fim("aiI", "d", "o")) [sufixo, f] = ["D", f.slice(0, -3)];
     else if (f.length > 6 && fim("m", "e", "n", "t", "eo")) [sufixo, f] = ["M", f.slice(0, -5)];
@@ -337,7 +356,7 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
     if (ate >= 3 && c === "l" && n1 === "d") { out.push("LD"); i++; continue; } // nota do §31
     out.push(CONS[c] ?? (avisos.push(`Sem sinal para ${c}.`), null));
   }
-  if (cao) out.push("ÇÃO");
+  if (cao && !semCao) out.push("ÇÃO");
   if (sufixo) out.push(...[].concat(sufixo));
   if (plural) out.push("S");
   // escolha do S: §42 (começa com so), §41 (só S e vogais), §40 (junto de X ou J), §39 (ângulo agudo com reta)
@@ -426,15 +445,16 @@ export function motorGregg(palavra, opcoes) {
 export function escreverGregg(todos) {
   // nota do §54: "U (átono)" não é um traço; vira um risco embaixo da vogal seguinte
   // §71: "R (círculo)" também não é traço: o círculo anterior gira ao contrário
-  const sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), ids = [];
+  const sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), ids = [];
   for (const id of todos) {
-    if (id === "U (átono)") sob.add(ids.length);
+    if (id === "SOBE") acima.add(ids.length);
+    else if (id === "U (átono)") sob.add(ids.length);
     else if (id === "DESUNE") baixo.add(ids.length);
     else if (id === "SEPARA") solto.add(ids.length);
     else if (id === "R (círculo)") inv.add(ids.length - 1);
     else ids.push(id);
   }
-  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto, baixo);
+  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto, baixo, acima);
   let e = escrever(ids, {});
   if (!e.colisao) return e;
   const fixos = {};
@@ -451,8 +471,8 @@ export function escreverGregg(todos) {
 }
 
 // fixos: índice da vogal -> [troca de lado?, quina na entrada, quina na saída] já decididos
-function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set()) {
-  const pos = i => solto.has(i) ? { pos: "lado" } : baixo.has(i) ? { pos: "abaixo" } : {};
+function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set()) {
+  const pos = i => solto.has(i) ? { pos: "lado" } : baixo.has(i) ? { pos: "abaixo" } : acima.has(i) ? { pos: "acima" } : {};
   const e = escrita(gregg);
   e.custo = 0; e.colisao = 0;
   // a pena anda como em montar(): cada sinal começa onde o anterior terminou; guarda onde ficaram os círculos

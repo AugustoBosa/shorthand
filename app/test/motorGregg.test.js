@@ -28,6 +28,20 @@ describe("motor Gregg", () => {
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
+  it("cap. XV: sufixos desunidos (§121)", () => {
+    const sg = w => sinaisGregg(w).ids;
+    expect(sg("habilidade")).toEqual(["A", "SEPARA", "B"]); // bilidade = B
+    expect(sg("telegrama").slice(-2)).toEqual(["SEPARA", "G"]);
+    expect(sg("verificação").slice(-2)).toEqual(["SEPARA", "F"]); // ficação
+    expect(sg("verifica").at(-1)).toBe("F"); // fica, ligado
+    expect(sg("vertical").slice(-2)).toEqual(["SEPARA", "K"]); // ical
+    expect(sg("felicidade").slice(-2)).toEqual(["SEPARA", "S (esquerdo)"]); // cidade
+    expect(sg("político").slice(-2)).toEqual(["SEPARA", "A"]); // tic = círculo grande
+    expect(sg("telégrafo").slice(-2)).toEqual(["SOBE", "I"]); // egraf: círculo pequeno acima
+    expect(sg("análogo").slice(-2)).toEqual(["SEPARA", "O (deitado)"]); // log
+    expect(motorGregg("telégrafo").itens.at(-1).pos).toBe("acima");
+  });
+
   it("cap. XIV: sufixos unidos (§117)", () => {
     const sg = w => sinaisGregg(w).ids;
     expect(sg("falante")).toEqual(["F", "A", "L", "ENT"]); // ante = NT

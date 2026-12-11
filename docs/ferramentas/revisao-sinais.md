@@ -121,6 +121,10 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - Fora: sum (assume) e screv (prescreve), sem forma clara na figura.
   - O §110 passou a rodar antes dos sufixos, para não apagar o G que o corte junta ao N ("Bragança"). M ou N que fica no fim por causa do corte não vira nasal ("amável").
 
+- **Gregg, 15ª rodada (cap. XV, 2026-12-11):** p. 92–94.
+  - **§121:** sufixos desunidos, escritos ao lado (SEPARA) ou acima (SOBE): bilidade B, grama G, ficação F (fica ligado = F), áculo/ículo/ical K, ridade/lidade/cidade R/L/S, tico círculo grande, stico S T, ógrafo O, ólogo/lógico O deitado, égrafo/igrafia círculo pequeno acima. Ula/ular perdem o L.
+  - Fora: -ado/-ido desunido (o cap. IV já faz o D ligado), midade/nidade (curvas MT/NT sem sinal próprio) e os compostos de ul-.
+
 ## Pendências
 
 - Nenhuma.

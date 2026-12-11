@@ -648,6 +648,24 @@
         "cultura",
         "riquíssimo"
       ]
+    },
+    {
+      "id": "gregg-18",
+      "cap": 15,
+      "titulo": "Sufixos desunidos",
+      "regra": "Alguns finais longos viram um sinal escrito separado, logo depois da palavra. Bilidade: B. Grama: G. Ficação: F (fica, ligado: F). Áculo, ical: K. Ridade, lidade, cidade: R, L, S. Tico: círculo grande; stico: S e T. Ógrafo: O; ólogo, lógico: O deitado. Égrafo, igrafia: círculo pequeno em cima do traço anterior. Ula, ular: o L cai.",
+      "sinaisNovos": [],
+      "palavras": [
+        "possibilidade",
+        "identificação",
+        "classifica",
+        "obstáculo",
+        "musical",
+        "raridade",
+        "velocidade",
+        "prático",
+        "biógrafo"
+      ]
     }
   ]
 }
