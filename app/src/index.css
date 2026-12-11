@@ -80,3 +80,4 @@ button:disabled { cursor: default; }
 .opcoes.desenhos button svg { max-width: 100%; height: 64px; }
 .opcoes.desenhos path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .opcoes.desenhos .inicio { display: none; }
+.opcoes.formas button { padding: 12px; min-height: 96px; }

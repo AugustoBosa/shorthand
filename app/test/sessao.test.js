@@ -58,6 +58,18 @@ describe("sessão", () => {
     sinais.forEach(x => { expect(x.opcoes).toContain(x.sinal); expect(new Set(x.opcoes).size).toBe(x.opcoes.length); expect(x.opcoes.length).toBeGreaterThanOrEqual(2); });
   });
 
+  it("lições de regra pedem a forma que segue a regra, e as duas formas diferem", () => {
+    const t = trilhas.gregg;
+    ["gregg-12", "gregg-13", "gregg-17", "gregg-18"].forEach(id => {
+      const q = montarSessao(t, t.licoes.findIndex(l => l.id === id), rng()).filter(x => x.tipo === "regra");
+      expect(q.length, id).toBeGreaterThan(0);
+      q.forEach(x => {
+        expect([...x.ordem].sort()).toEqual([0, 1]);
+        expect(JSON.stringify(tracar("gregg", x.item).montado)).not.toBe(JSON.stringify(tracar("gregg", { ...x.item, cap: x.item.cap - 1 }).montado));
+      });
+    });
+  });
+
   it("pecasDe traz os sinais certos, distratores parecidos primeiro e sem repetir o certo", () => {
     const p = pecasDe(["K", "A", "M", "A"], ["K", "G", "R", "L", "N", "M", "A", "Ê"], rng()).map(x => x.nome);
     expect(p.filter(n => n === "A")).toHaveLength(2);

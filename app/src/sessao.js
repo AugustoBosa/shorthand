@@ -38,6 +38,8 @@ const perguntaSinal = (sinal, modo, saber, rng) => {
   const dis = [...embaralhar(parecidos.filter(x => saber.includes(x)), rng), ...embaralhar(outros, rng)].slice(0, 3);
   return { tipo: "sinal", sinal, modo, opcoes: embaralhar([sinal, ...dis], rng) };
 };
+// a palavra muda com a regra do capítulo? (só então vale perguntar "qual segue a regra?")
+const mudaComARegra = (trilha, item) => item.cap > 1 && JSON.stringify(tracar(trilha.id, item).montado) !== JSON.stringify(tracar(trilha.id, { ...item, cap: item.cap - 1 }).montado);
 const ensinados = (trilha, ate) => trilha.licoes.slice(0, ate).flatMap(l => l.sinaisNovos);
 
 // rampa fácil → difícil: um terço lendo, depois montando, o resto escrevendo (tela e papel se alternam)
@@ -77,7 +79,13 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     const doze = ordem.slice(0, por).sort((a, b) => tracar(trilha.id, a).rotulos.length - tracar(trilha.id, b).rotulos.length);
     const sinais = novos.filter(x => tracarSinal(trilha.id, x).montado && saber.length > 1)
       .map((x, i) => perguntaSinal(x, i % 2 ? "desenho" : "nome", saber, rng));
-    const qs = [...sinais, ...rampa(por).map((tipo, k) => pergunta(trilha, doze[k], tipo, pool, saber, rng))];
+    // lição de regra (quase sem sinal novo): até 2 questões de ler pedem a forma que segue a regra do capítulo
+    const regras = (trilha.id === "gregg" && novos.length < 2 ? embaralhar(prontos.filter(it => mudaComARegra(trilha, it)), rng) : []).slice(0, 2);
+    const tipos = rampa(por);
+    const slots = tipos.map((t, k) => (t === "ler" ? k : -1)).filter(k => k >= 0).slice(-regras.length || undefined);
+    const qs = [...sinais, ...tipos.map((tipo, k) => slots.includes(k) && regras.length
+      ? { tipo: "regra", item: regras[slots.indexOf(k)], ordem: embaralhar([0, 1], rng) }
+      : pergunta(trilha, doze[k], tipo, pool, saber, rng))];
     return qs.map((x, k) => (k === 0 && novos.length ? { ...x, novos } : x)); // os cartões abrem a etapa
   });
   const velha = antigas.find(i => !itens.some(x => x.palavra === i.palavra));
