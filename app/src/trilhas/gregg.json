@@ -560,6 +560,23 @@
         "fazer",
         "dizer"
       ]
+    },
+    {
+      "id": "gregg-13",
+      "cap": 10,
+      "titulo": "Prefixos unidos",
+      "regra": "Alguns começos de palavra viram um sinal só, ligado ao resto. Com e con: K (antes de vogal, R ou L, K e M ou K e N, sem o O); can antes de D: K. For: F. Ox e aux: O e S. Ul: U. Sub: S (antes de R, L, X, J ou gancho, do lado contrário; antes de círculo, desligado). Des e dis: D e S. In, im, en, em perdem a vogal, menos antes de vogal, N ou M.",
+      "sinaisNovos": [],
+      "palavras": [
+        "forma",
+        "submarino",
+        "distante",
+        "desligar",
+        "comandar",
+        "conversar",
+        "ultrapassar",
+        "comer"
+      ]
     }
   ]
 }

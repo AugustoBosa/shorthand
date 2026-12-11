@@ -97,6 +97,7 @@ fontes: []
   - O limite 0,13 da correção do desenho só pode ser ajustado com uso real.
 - **Fechar o Gregg (em andamento, 2026-12-11)**: plano aprovado pelo dono, um capítulo por volta, commit local sem push. Listas do Harter (abreviaturas, frases, estados, vocabulário) ficam de fora por decisão do dono.
   - O motor tem nível por capítulo: cada lição tem `cap` em `gregg.json` e o motor só aplica as regras até ele. Um snapshot em `test/__snapshots__` acusa qualquer mudança nas palavras das lições.
+  - Cap. X (lição 13: prefixos unidos).
   - Cap. IX (lição 12: terminações de verbos). Cap. VIII fora (só abreviaturas e sentido da frase).
   - Cap. VII completo (lição 11: o R no círculo). O cap. VI já existia.
   - Cap. V completo (lição 8b: aí, aé, u átono).

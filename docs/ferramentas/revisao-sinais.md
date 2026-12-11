@@ -99,6 +99,11 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **§86–87:** nos verbos em -ar o A da terminação cai: -ar = R, -amos = M, -ava = V, -avas = V S, -avam = V N, -ávamos = V M (calar, calava). Sem dicionário, o motor só aplica essas terminações e exige raiz com 2 consoantes; "lugar" também perde o A. As demais formas da tabela de conjugação (lista) ficam fora.
   - **§89:** dizer sem IZ, fazer sem ZE ou Ç, poder sem OD, UD ou OSS, só nas formas do verbo (regex); "fazenda" e "podre" ficam inteiras.
 
+- **Gregg, 11ª rodada (cap. X, 2026-12-11):** p. 63–66.
+  - **§92–93:** com/con = K; antes de vogal, R ou L = K M / K N (o O cai, como em "comédia"; por isso "come" e "comer" também perdem o O). Can antes de D = K. For = F, ox/aux = O S, ul = U. Sub = S; antes de R, L, X, J ou gancho o S vai do lado contrário; antes de círculo fica desligado (sinal ao lado). In/im/en/em mantêm a vogal antes de vogal, N ou M.
+  - **§94:** des e dis = D S. Os outros prefixos compostos saem das regras simples; per/pre/pro ficam para o cap. XIII.
+  - Corrigido: N no fim da palavra (depois de tirar um sufixo) virava M.
+
 ## Pendências
 
 - Nenhuma.

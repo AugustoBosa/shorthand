@@ -19,13 +19,27 @@ describe("motor Gregg", () => {
   });
 
   it("ganchos deitados e LD (cap. III, §26–27, §31)", () => {
-    expect(ids("come")).toEqual(["K", "Ô (deitado)", "M", "I"]); // antes de M
+    expect(ids("come", 3)).toEqual(["K", "Ô (deitado)", "M", "I"]); // antes de M
     expect(ids("fome")).toEqual(["F", "Ô", "M", "I"]); // depois de traço que desce, não deita
     expect(ids("teor")).toEqual(["T", "Ê", "Ô", "R"]); // §27: depois de círculo, antes de R
     expect(ids("nuca")).toEqual(["N", "U (deitado)", "K", "A"]);
     expect(ids("gula")).toEqual(["G", "U (deitado)", "L", "A"]);
     expect(ids("molde")).toEqual(["M", "O (deitado)", "LD", "I"]);
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
+  });
+
+  it("cap. X: prefixos unidos (§92–94)", () => {
+    const sg = w => sinaisGregg(w).ids;
+    expect(sg("comédia").slice(0, 2)).toEqual(["K", "M"]); // com + vogal = KM
+    expect(sg("conrado").slice(0, 2)).toEqual(["K", "N"]);
+    expect(sg("candidato").slice(0, 2)).toEqual(["K", "D"]); // can antes de D
+    expect(sg("forte")).toEqual(["F", "T", "I"]); // for = F
+    expect(sg("oxigênio").slice(0, 2)).toEqual(["O", "S (vírgula)"]); // ox = OS
+    expect(sg("último").slice(0, 2)).toEqual(["U", "T"]); // ul = U
+    expect(sg("imortal").slice(0, 2)).toEqual(["I", "M"]); // vogal do prefixo fica antes de vogal
+    expect(sg("subeditor").slice(0, 2)).toEqual(["S (vírgula)", "SEPARA"]); // sub desligado antes de círculo
+    expect(motorGregg("subeditor").itens[1].pos).toBe("lado");
+    expect(sg("desprevenido").slice(0, 3)).toEqual(["D", "S (esquerdo)", "P"]); // §94: des
   });
 
   it("cap. IX: terminações de verbos em -ar sem o A (§86) e dizer, fazer, poder (§89)", () => {
