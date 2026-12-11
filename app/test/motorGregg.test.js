@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { motorGregg } from "../src/motor/gregg.js";
+import { motorGregg, sinaisGregg } from "../src/motor/gregg.js";
 import { trilhas } from "../src/trilhas/index.js";
 import { tracar } from "../src/motor/index.js";
 
@@ -111,14 +111,20 @@ describe("motor Gregg", () => {
   it("vogais combinadas ligam-se na ordem da pronúncia (§54)", () => {
     expect(ids("mau")).toEqual(["M", "A", "U"]);
     expect(ids("deu")).toEqual(["D", "Ê", "U"]);
-    expect(ids("lua")).toEqual(["L", "U", "A"]);
+    expect(ids("lua")).toEqual(["L", "U", "A"]); // u tônico: escrito
+    // nota do §54: u átono = risco embaixo da vogal seguinte (não vira item do desenho)
+    expect(sinaisGregg("guarani").ids.slice(0, 3)).toEqual(["G", "U (átono)", "A"]);
+    expect(sinaisGregg("possuir").ids.slice(-3)).toEqual(["U (átono)", "I", "R"]);
+    expect(motorGregg("guarani").itens[1].regra).toMatch(/§54/);
   });
 
   it("AI e ÃE: o traço entra no círculo grande (§55); hiato com acento fica separado", () => {
     expect(ids("pai")).toEqual(["P", "AI"]);
     expect(ids("baile")).toEqual(["B", "AI", "L", "I"]);
     expect(ids("mãe")).toEqual(["M", "AI"]);
-    expect(ids("país").slice(0, 3)).toEqual(["P", "A", "I"]);
+    expect(ids("país", 4).slice(0, 3)).toEqual(["P", "A", "I"]);
+    expect(ids("país")).toEqual(["P", "AÍ", "S (esquerdo)"]); // §55: aí com a marca do I embaixo
+    expect(ids("saé").at(-1)).toBe("AÉ");
   });
 
   it("E ou I antes de A: risco ou ponto dentro do círculo grande (§56); AIA: círculo dentro (§57)", () => {

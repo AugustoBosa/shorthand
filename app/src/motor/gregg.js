@@ -1,13 +1,13 @@
 import { escrita } from "./escrita.js";
 import { gregg } from "./sinais.js";
-import { pontos } from "./montar.js";
+import { pontos, caixa } from "./montar.js";
 import { fonemas } from "./fala.js";
 
 const SINAL = Object.fromEntries(gregg.flatMap(g => g[2]).map(s => [s[0], s[2]]));
 // semi-eixos [a, b] das ovais. Harter (§7–9, exercício geral): o A tem ~1/3 do L e ~2/3 do K ("placa", "cave")
 // e largura de 2/3; o pequeno tem menos da metade do A
 // AI, EA, IA e AIA (cap. V, §55–57) são o círculo grande com uma marca dentro
-const OVAL = { A: [20, 13], AI: [20, 13], EA: [20, 13], IA: [20, 13], AIA: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8], EI: [11, 8], IE: [11, 8], IEI: [11, 8] };
+const OVAL = { A: [20, 13], AI: [20, 13], "AÍ": [20, 13], "AÉ": [20, 13], EA: [20, 13], IA: [20, 13], AIA: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8], EI: [11, 8], IE: [11, 8], IEI: [11, 8] };
 const RAIO = Object.fromEntries(Object.entries(OVAL).map(([k, [a, b]]) => [k, (a + b) / 2])); // raio médio, para colisões
 const ehCurva = t => /C/.test(t[0]);
 
@@ -99,6 +99,7 @@ const fino = d => amostrar(d).flatMap((p, i, l) => i ? [1, 2, 3, 4].map(s => [l[
 
 function marca(id, [cx, cy], r) {
   const f = n => n.toFixed(1);
+  if (id === "AÍ" || id === "AÉ") return [...marca("AI", [cx, cy], r), ...marca(id === "AÍ" ? "I" : "É", [cx, cy], 13)];
   if (id === "AI") return [`M${f(100 + (cx - 100) * 0.15)} ${f(70 + (cy - 70) * 0.15)} L${f(100 + (cx - 100) * 0.75)} ${f(70 + (cy - 70) * 0.75)}`]; // o traço entra no círculo (§55)
   // §56: o texto diz risco para E e ponto para I, mas as figuras (Dea, Maria, Tiago) mostram o contrário,
   // como no É (ponto) e no I (risco); seguimos as figuras
@@ -120,7 +121,7 @@ function marca(id, [cx, cy], r) {
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
-const VOGAIS = new Set(["A", "AI", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
+const VOGAIS = new Set(["U (átono)", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
 // §30: o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
 // ponytail: lista curta de palavras comuns, sem dicionário; aumentar quando aparecer outro par
@@ -137,7 +138,9 @@ function qualidades(palavra) {
     q.push(ACENTO[w[i]] ?? null);
     pos.push(i);
   }
-  if (/[áàâãéêíóôõú]/.test(w)) return q; // o acento já diz a tônica e a qualidade
+  // q.tonica: índice da vogal tônica (nota do §54 só vale para U átono)
+  const acentuada = [/[áâéêíóôú]/, /[ãõ]/].map(r => pos.findIndex(p => r.test(w[p]))).find(k => k >= 0);
+  if (acentuada !== undefined) return Object.assign(q, { tonica: acentuada }); // o acento já diz a tônica e a qualidade
   // sem acento: acha a tônica (oxítona se termina em r, l, z, x, i, u, im, um; senão paroxítona)
   // e aplica só as regras de timbre que quase não têm exceção. O resto fica neutro.
   // ponytail: sem dicionário; "estrela" (ê) sai aberta pela regra do -ela, "nota" e "solo" ficam neutras
@@ -145,6 +148,7 @@ function qualidades(palavra) {
   pos.forEach((p, k) => (k && p === pos[k - 1] + 1 && /[iu]/.test(w[p]) ? nucleos.at(-1) : nucleos[nucleos.push([]) - 1]).push(k));
   const oxitona = /([rlzx]|[iu]s?|[iu][mn]s?)$/.test(w);
   const k = (oxitona ? nucleos.at(-1) : nucleos.at(-2) ?? nucleos.at(-1))?.[0];
+  q.tonica = oxitona && /[iu][rlz]$/.test(w) ? nucleos.at(-1).at(-1) : k; // sair, possuir: hiato, o i é a tônica
   const t = w[pos[k]];
   if (t !== "e" && t !== "o") return q;
   const fechada = /^(m|n)/.test(w.slice(pos[k] + 1)) || /(or|er|ez|eza|esa|oso)$/.test(w);
@@ -209,6 +213,8 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
     if (ehVogal(c)) {
       const acento = q[v++], fim = i === f.length - 1 && !cao && !sufixo, base = c.toLowerCase();
       if (c === "e" && n1 === "n" && td(n2)) continue; // §65: ent, end (o E some)
+      // nota do §54: U átono antes de outra vogal, no meio da palavra = risco embaixo da vogal seguinte
+      if (ate >= 5 && c === "u" && i > 0 && v - 1 !== q.tonica && n1 && ehVogal(n1)) { out.push("U (átono)"); continue; }
       if (ate >= 4 && i === 0 && c === "e" && n1 === "s" && n2 && !ehVogal(n2)) continue; // nota do §38: E inicial antes de S + consoante cai
       if (ate >= 4 && i === 0 && "ei".includes(c) && "mn".includes(n1 ?? "-") && n2 && !ehVogal(n2)) continue; // §48: im-, in-, em-, en- sem vogal
       // §43: us sem ângulo no começo, depois de traço que desce ou de K/G
@@ -225,6 +231,8 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
       }
       if (c === "a" || c === "ã") {
         if (c === "ã" && n1 === "o") { out.push(/^(L|R|RR|LH)$/.test(out.at(-1)) ? "ÃO (esquerda)" : "ÃO"); i++; v++; continue; } // §59: para a esquerda depois de L ou R
+        // §55: aí e aé (hiato) = o círculo do AI com a marca do I ou do É embaixo
+        if (ate >= 5 && c === "a" && (n1 === "I" || (n1 === "e" && q[v] === "É"))) { out.push(n1 === "I" ? "AÍ" : "AÉ"); i++; v++; continue; }
         if (n1 === "i" || (c === "ã" && n1 === "e")) { // §55 (i átono: sem acento) e §57
           const aia = n2 === "a";
           out.push(aia ? "AIA" : "AI"); i += aia ? 2 : 1; v += aia ? 2 : 1; continue;
@@ -297,7 +305,10 @@ export function motorGregg(palavra, opcoes) {
 // ponytail: só as vogais-círculo seguem as regras de ligação de Harter; ganchos O/U e RR/LH/NH com ponto ligam direto
 // cada vogal escolhe o melhor laço para si (guloso). Se alguma oval acaba em cima de outra, refaz vogal a vogal
 // olhando adiante: para cada candidato, escreve o resto da palavra e fica com o menor custo total
-export function escreverGregg(ids) {
+export function escreverGregg(todos) {
+  // nota do §54: "U (átono)" não é um traço; vira um risco embaixo da vogal seguinte
+  const sob = new Set(), ids = todos.filter((id, k) => id === "U (átono)" ? (sob.add(k - sob.size), false) : true);
+  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob);
   let e = escrever(ids, {});
   if (!e.colisao) return e;
   const fixos = {};
@@ -314,7 +325,7 @@ export function escreverGregg(ids) {
 }
 
 // fixos: índice da vogal -> [troca de lado?, quina na entrada, quina na saída] já decididos
-function escrever(ids, fixos) {
+function escreverUm(ids, fixos, sob = new Set()) {
   const e = escrita(gregg);
   e.custo = 0; e.colisao = 0;
   // a pena anda como em montar(): cada sinal começa onde o anterior terminou; guarda onde ficaram os círculos
@@ -332,7 +343,12 @@ function escrever(ids, fixos) {
     const r = RAIO[id];
     if (id === "-ANDO") { e.por(id, "-ando, -endo, -indo: ponto ao lado (§49)", { pos: "lado" }); return; }
     // o 1º traço é o sinal; ponto e risco são marcas: a pena segue do fim do traço, não da marca
-    if (!r) { const n = e.itens.length; e.por(id, `sinal ${id}`, { fimNo: 0 }); if (e.itens.length > n) andar(); return; }
+    const risco = ([x0, , x1, y1]) => `M${(x0 + x1) / 2 - 7} ${y1 + 9} h14`;
+    if (!r) {
+      const n = e.itens.length, t = SINAL[id];
+      e.por(sob.has(i) && t ? [id, [...t, risco(caixa(pontos(t[0])))]] : id, `sinal ${id}`, { fimNo: 0 });
+      if (e.itens.length > n) andar(); return;
+    }
     const ant = !RAIO[ids[i - 1]] && SINAL[ids[i - 1]], prox = !RAIO[ids[i + 1]] && SINAL[ids[i + 1]];
     const a = ant && tangente(ant[0], true), b = prox && tangente(prox[0], false);
     const ca = ant && ehCurva(ant), cp = prox && ehCurva(prox);
@@ -376,7 +392,9 @@ function escrever(ids, fixos) {
     if (trocou) { lado = -lado; regra += "; trocado de lado para não se sobrepor ao traço vizinho"; }
     if (quina) regra += "; com quina na junção para não cobrir o traço";
     circulos.push({ c: noPapel(o.centro), r });
-    e.por([id, [o.d, ...marca(id, o.centro, ea)]], regra, { fimNo: 0, centro: o.centro, oval: [ea, eb], lado });
+    const sobU = sob.has(i) ? [risco([o.centro[0] - ea, 0, o.centro[0] + ea, o.centro[1] + eb + (marca(id, o.centro, ea).length && /[ÉÍI]$/.test(id) ? 14 : 0)])] : [];
+    if (sob.has(i)) regra += "; risco embaixo: U átono antes (§54)";
+    e.por([id, [o.d, ...marca(id, o.centro, ea), ...sobU]], regra, { fimNo: 0, centro: o.centro, oval: [ea, eb], lado });
     andar(); // a pena segue do fim do laço
   });
   return e;

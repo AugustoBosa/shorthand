@@ -85,6 +85,10 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - Corrigido: depois de um sinal com marca (RR, LH, NH, Ó, Ô…) o traço seguinte começava no ponto da marca; agora segue do fim do traço.
   - Fora: o risco opcional do S brando (§44) e o círculo opcional que separa verbos em -er/-ir dos em -ar (nota do §49).
 
+- **Gregg, 8ª rodada (cap. V completo, 2026-12-11):** figuras das p. 30–31 do scan.
+  - **§55 aí, aé:** no hiato com acento, o círculo do AI leva embaixo a marca da vogal tônica (risco do I, ponto do É). Sinais AÍ e AÉ.
+  - **Nota do §54:** o U átono antes de outra vogal, no meio da palavra, não se escreve; um risco curto vai embaixo da vogal seguinte (possuir, Guarani). O motor acha a tônica (acento ou regra da oxítona/paroxítona; hiato em -uir, -air é tônico no i) e só aplica a regra fora dela ("lua", "rua" ficam com o U).
+
 ## Pendências
 
 - Nenhuma.
