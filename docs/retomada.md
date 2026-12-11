@@ -69,6 +69,13 @@ fontes: []
   - **Ditado cronometrado** em `#/ditado/<sistema>` (link no mapa da trilha):
     - 10 palavras das lições liberadas, a 10, 20 ou 30 por minuto, lidas pela voz do navegador;
     - no fim, a pessoa marca o que acertou, e isso conta para o XP e para a revisão.
+- **Sinais Gregg refeitos (2026-12-11)**: 97 testes. Detalhes em [revisão dos sinais](ferramentas/revisao-sinais.md), da 2ª à 4ª rodada.
+  - P, B, F, V e os S foram redesenhados.
+  - As vogais viraram ovais inclinadas ~30°. Nas palavras, cada vogal é um laço: entra na direção do traço anterior e sai noutro ponto, na direção do seguinte.
+  - Limite: em palavras com P, V ou S, as ovais ainda ficam empilhadas.
+- **Publicado (2026-12-11)**: repositório público [AugustoBosa/shorthand](https://github.com/AugustoBosa/shorthand), branch `main`.
+  - Site no ar: https://augustobosa.github.io/shorthand/.
+  - A cada push na `main`, o workflow `.github/workflows/pages.yml` roda os testes, faz o build e publica.
 - Próximos passos possíveis:
   - Maron lições 8–13 (encontros consonantais) e taquigramas;
   - Gregg cap. V em diante;
