@@ -44,5 +44,5 @@ describe("sessão", () => {
       expect(rotulos.length, item.palavra).toBeGreaterThan(0);
       rotulos.forEach(r => expect(tracarSinal("gregg", r).montado, `${item.palavra}: ${r}`).not.toBeNull());
     }
-  }, 60000);
+  });
 });
