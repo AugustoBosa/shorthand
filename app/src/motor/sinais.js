@@ -1,0 +1,95 @@
+// copiado de docs/ferramentas/sinais.html; arte própria, ainda rascunho
+// cada sinal: [nome, dica, traços na ordem de escrita, "grosso"?]; pauta em y=90
+export const circulo = (r, y = 70) => `M100 ${y - r} a${r} ${r} 0 1 1 -0.1 0`; // sentido horário
+export const ponto = (x, y) => `M${x} ${y}h0.1`;
+
+// ---------- Gregg (Harter) ----------
+const K = "M70 82 C86 64 134 60 128 83", G = "M35 82 C70 56 178 50 166 84";
+const R = "M76 68 C64 92 102 90 130 70", L = "M46 66 C24 98 104 94 166 66";
+const N = "M76 75 L124 75", M = "M42 75 L158 75";
+export const gregg = [
+  ["Consoantes na horizontal", "Da esquerda para a direita.", [
+    ["K", "curva por cima, fecha no fim", [K]],
+    ["G", "igual ao K, mais longo", [G]],
+    ["R", "curva por baixo, abre no começo", [R]],
+    ["L", "igual ao R, mais longo", [L]],
+    ["N", "reta curta", [N]],
+    ["M", "reta longa", [M]],
+    ["RR", "R com ponto em cima", [R, ponto(102, 52)]],
+    ["LH", "L com ponto em cima", [L, ponto(104, 50)]],
+    ["NH", "N com ponto em cima", [N, ponto(100, 58)]],
+  ]],
+  ["Consoantes que sobem", "De baixo para cima, com a base na pauta.", [
+    ["T", "reta curta inclinada", ["M82 90 L120 64"]],
+    ["D", "igual ao T, mais longo", ["M62 90 L142 36"]],
+  ]],
+  ["Consoantes que descem", "De cima para baixo.", [
+    ["P", "curva à esquerda, fecha embaixo", ["M116 44 C98 50 82 78 92 90"]],
+    ["B", "igual ao P, mais longo", ["M140 14 C106 30 66 76 80 90"]],
+    ["F", "curva à direita, fecha em cima", ["M96 44 C112 48 110 72 84 90"]],
+    ["V", "igual ao F, mais longo", ["M112 16 C134 26 118 64 70 90"]],
+    ["X (som de ch)", "reta curta quase em pé", ["M110 46 L92 90"]],
+    ["J", "igual ao X, mais longo", ["M126 12 L92 90"]],
+  ]],
+  ["S", "Duas curvinhas, de cima para baixo.", [
+    ["S (esquerdo)", "mini P", ["M114 62 C100 66 88 82 98 90"]],
+    ["S (vírgula)", "mini F", ["M96 62 C114 62 110 80 88 90"]],
+    ["ÇÃO", "reta pequena: -ção, -são, -sião", ["M106 76 L96 90"]],
+  ]],
+  ["Vogais", "Círculos e ganchos.", [
+    ["A", "oval grande, inclinada", ["M96 58 a24 16 -26.6 0 1 14.31 28.62 a24 16 -26.6 0 1 -14.31 -28.62"]],
+    ["Ê", "círculo pequeno", ["M98 77 a11 8 -26.6 0 1 7.16 14.31 a11 8 -26.6 0 1 -7.16 -14.31"]],
+    ["É", "círculo pequeno, ponto embaixo", ["M98 77 a11 8 -26.6 0 1 7.16 14.31 a11 8 -26.6 0 1 -7.16 -14.31", ponto(102, 99)]],
+    ["I", "círculo pequeno, risco embaixo", ["M98 77 a11 8 -26.6 0 1 7.16 14.31 a11 8 -26.6 0 1 -7.16 -14.31", "M97 104 L102 94"]],
+    ["O", "gancho em U, sem marca", ["M94 62 C88 84 104 88 110 64"]],
+    ["Ó", "gancho em U, ponto embaixo", ["M94 62 C88 84 104 88 110 64", ponto(98, 94)]],
+    ["Ô", "gancho em U, risco embaixo", ["M94 62 C88 84 104 88 110 64", "M93 102 L98 92"]],
+    ["U", "gancho em arco", ["M90 84 C94 64 114 62 112 82"]],
+  ]],
+];
+
+// ---------- Maron (curso de Waldir Cury) ----------
+export const maron = [
+  ["Curvas", "Cada sinal já inclui a vogal: o B serve para ba, be, bi, bo, bu.", [
+    ["B", "tigela", ["M80 68 C82 98 118 98 120 68"]],
+    ["P", "arco para cima", ["M80 90 C82 58 118 58 120 90"]],
+    ["D", "barriga à direita", ["M92 52 C124 52 124 90 92 90"]],
+    ["G", "como um C", ["M112 54 C78 46 78 98 112 88"]],
+    ["M", "longa e aberta, desce", ["M70 52 C100 56 120 70 130 90"]],
+    ["N", "longa e aberta, sobe", ["M72 90 C80 68 100 52 128 46"]],
+    ["NH", "longa e aberta, de cima para baixo", ["M80 46 C86 70 102 86 130 90"]],
+    ["LH", "longa e aberta, de baixo para cima", ["M72 90 C102 86 120 70 128 46"]],
+  ]],
+  ["Retas", "", [
+    ["T", "horizontal", ["M70 76 L130 76"]],
+    ["F", "vertical", ["M100 45 L100 90"]],
+    ["V", "inclinada, desce para a direita", ["M80 52 L118 90"]],
+    ["K", "inclinada, desce para a esquerda", ["M120 52 L82 90"]],
+  ]],
+  ["Com círculo", "O círculo vem primeiro, no sentido anti-horário.", [
+    ["R fraco", "círculo + vertical", ["M100 56 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 L100 90"]],
+    ["RR (forte)", "círculo + horizontal", ["M88 82 a8 8 0 1 0 0 -16 a8 8 0 1 0 0 16 L130 82"]],
+    ["Ç", "círculo + traço para a esquerda", ["M106.3 63.7 a8 8 0 1 0 11.4 -11.4 a8 8 0 1 0 -11.4 11.4 L80 90"]],
+    ["CH", "círculo + traço para a direita", ["M92 66 a8 8 0 1 0 0 -16 a8 8 0 1 0 0 16 L118 94"]],
+    ["J", "círculo embaixo, sobe", ["M91.7 85.7 a8 8 0 1 0 -11.4 -11.4 a8 8 0 1 0 11.4 11.4 L126 54"]],
+  ]],
+  ["Laçadas", "", [
+    ["L", "sobe e depois desce", ["M100 90 C112 70 112 44 103 44 C94 44 94 70 100 90"]],
+    ["Z", "desce e depois sobe", ["M108 52 C116 62 104 90 94 90 C84 90 92 62 108 52"]],
+  ]],
+  ["Vogais", "Um terço do tamanho. Só no começo ou no fim da palavra.", [
+    ["A", "arquinho", ["M92 84 C92 72 108 72 108 84"]],
+    ["E", "um c pequeno", ["M106 76 C92 72 92 92 106 88"]],
+    ["I", "curva de canto", ["M92 90 C100 90 108 84 108 74"]],
+    ["O", "parêntese direito", ["M96 74 C111 76 111 88 96 90"]],
+    ["U", "um u pequeno", ["M92 76 C92 90 108 90 108 76"]],
+  ]],
+  ["Terminais", "Sinais pequenos para o fim da palavra.", [
+    ["-ar -er -ir", "tracinho vertical (também -or, -ur)", ["M100 74 L100 90"]],
+    ["-as -es -is", "tracinho inclinado (também -os, -us)", ["M106 78 L94 90"]],
+    ["-al -el -il", "um L pequeno (também -ol, -ul)", ["M100 90 C106 82 106 72 102 72 C98 72 97 82 100 90"]],
+    ["Nasal", "um Z pequeno: ã, am, em, an, en…", ["M104 73 C108 78 102 90 97 90 C92 90 96 78 104 73"]],
+    ["-ão", "um n pequeno", ["M94 88 C96 79 102 76 110 78"]],
+    ["-ção -são", "dois pontos", [ponto(92, 80), ponto(108, 80)]],
+  ]],
+];

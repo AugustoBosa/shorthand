@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinais de taquigrafia</title>
+<style>
+  body{margin:0 auto;max-width:760px;padding:0 12px 40vh;font:16px/1.45 system-ui,sans-serif;background:#faf8f4;color:#1f1d1a}
+  h1{font-size:20px;margin:12px 0 4px}
+  h2{font-size:18px;margin:32px 0 4px;padding-top:12px;border-top:2px solid #d8d1c4;scroll-margin-top:60px}
+  h3{font-size:15px;margin:18px 0 6px}
+  p,li{margin:4px 0;color:#6b655c;font-size:14px}
+  a{color:#8a3b12}
+  nav{position:sticky;top:0;background:#faf8f4;display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+  nav a{flex:none;padding:6px 12px;border:1px solid #d8d1c4;border-radius:99px;text-decoration:none;font-size:14px}
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+  button{font:inherit;color:inherit;text-align:left;padding:8px;background:#fff;border:1px solid #d8d1c4;border-radius:10px;cursor:pointer}
+  svg{display:block;width:100%}
+  .pauta{stroke:#cdd8e4;stroke-width:1}
+  path{fill:none;stroke:#1f1d1a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  .grosso path{stroke-width:9}
+  .inicio{fill:#c2551c}
+  b{display:block}
+  .linha{display:flex;gap:8px;margin:6px 0}
+  input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid #d8d1c4;border-radius:10px;background:#fff;color:inherit}
+  .escrito{display:block;width:100%;margin:8px 0}
+  .escrito .palavras{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
+  .escrito svg{width:auto;max-width:100%}
+  details{margin:-4px 0 10px;font-size:13px;color:#6b655c}
+  small{color:#6b655c;display:block;font-size:12px}
+</style>
+</head>
+<body>
+<h1>Sinais de taquigrafia</h1>
+<p>Toque num sinal para ver o traçado. O ponto laranja marca onde começa.</p>
+<p>Todos são <strong>rascunhos desenhados por nós</strong>: confira na fonte antes de estudar por eles.</p>
+<form id="escrever">
+<label for="texto"><b>Escrever em taquigrafia</b></label>
+<div class="linha"><input id="texto" value="pato" autocomplete="off" autocapitalize="off" maxlength="80"><button>Escrever</button></div>
+<small>Maron, Leite Alves, Martí e Taylor. Toque no resultado para ver o traçado. Nome próprio com inicial maiúscula.</small>
+</form>
+<div id="resultado" aria-live="polite"></div>
+<nav></nav>
+<main></main>
+<script>
+// cada sinal: [nome, dica, traços na ordem de escrita, "grosso"?]; pauta em y=90
+const circulo = (r, y = 70) => `M100 ${y - r} a${r} ${r} 0 1 1 -0.1 0`; // sentido horário
+const ponto = (x, y) => `M${x} ${y}h0.1`;
+
+// ---------- Gregg (Harter) ----------
+const K = "M70 82 C86 64 134 60 128 83", G = "M35 82 C70 56 178 50 166 84";
+const R = "M76 68 C64 92 102 90 130 70", L = "M46 66 C24 98 104 94 166 66";
+const N = "M76 75 L124 75", M = "M42 75 L158 75";
+const gregg = [
+  ["Consoantes na horizontal", "Da esquerda para a direita.", [
+    ["K", "curva por cima, fecha no fim", [K]],
+    ["G", "igual ao K, mais longo", [G]],
+    ["R", "curva por baixo, abre no começo", [R]],
+    ["L", "igual ao R, mais longo", [L]],
+    ["N", "reta curta", [N]],
+    ["M", "reta longa", [M]],
+    ["RR", "R com ponto em cima", [R, ponto(102, 52)]],
+    ["LH", "L com ponto em cima", [L, ponto(104, 50)]],
+    ["NH", "N com ponto em cima", [N, ponto(100, 58)]],
+  ]],
+  ["Consoantes que sobem", "De baixo para cima, com a base na pauta.", [
+    ["T", "reta curta inclinada", ["M82 90 L120 64"]],
+    ["D", "igual ao T, mais longo", ["M62 90 L142 36"]],
+  ]],
+  ["Consoantes que descem", "De cima para baixo.", [
+    ["P", "curva à esquerda, fecha embaixo", ["M116 44 C98 50 82 78 92 90"]],
+    ["B", "igual ao P, mais longo", ["M140 14 C106 30 66 76 80 90"]],
+    ["F", "curva à direita, fecha em cima", ["M96 44 C112 48 110 72 84 90"]],
+    ["V", "igual ao F, mais longo", ["M112 16 C134 26 118 64 70 90"]],
+    ["X (som de ch)", "reta curta quase em pé", ["M110 46 L92 90"]],
+    ["J", "igual ao X, mais longo", ["M126 12 L92 90"]],
+  ]],
+  ["S", "Duas curvinhas, de cima para baixo.", [
+    ["S (esquerdo)", "mini P", ["M114 62 C100 66 88 82 98 90"]],
+    ["S (vírgula)", "mini F", ["M96 62 C114 62 110 80 88 90"]],
+    ["ÇÃO", "reta pequena: -ção, -são, -sião", ["M106 76 L96 90"]],
+  ]],
+  ["Vogais", "Círculos e ganchos.", [
+    ["A", "oval grande, inclinada", ["M96 58 a24 16 -26.6 0 1 14.31 28.62 a24 16 -26.6 0 1 -14.31 -28.62"]],
+    ["Ê", "círculo pequeno", ["M98 77 a11 8 -26.6 0 1 7.16 14.31 a11 8 -26.6 0 1 -7.16 -14.31"]],
+    ["É", "círculo pequeno, ponto embaixo", ["M98 77 a11 8 -26.6 0 1 7.16 14.31 a11 8 -26.6 0 1 -7.16 -14.31", ponto(102, 99)]],
+    ["I", "círculo pequeno, risco embaixo", ["M98 77 a11 8 -26.6 0 1 7.16 14.31 a11 8 -26.6 0 1 -7.16 -14.31", "M97 104 L102 94"]],
+    ["O", "gancho em U, sem marca", ["M94 62 C88 84 104 88 110 64"]],
+    ["Ó", "gancho em U, ponto embaixo", ["M94 62 C88 84 104 88 110 64", ponto(98, 94)]],
+    ["Ô", "gancho em U, risco embaixo", ["M94 62 C88 84 104 88 110 64", "M93 102 L98 92"]],
+    ["U", "gancho em arco", ["M90 84 C94 64 114 62 112 82"]],
+  ]],
+];
+
+// ---------- Taylor (adaptação do livro INESP) ----------
+const taylor = [
+  ["Curvas", "Sílaba = consoante + qualquer vogal.", [
+    ["CA · QUE", "arco para cima", ["M78 90 C78 52 122 52 122 90"]],
+    ["NA", "arco para baixo", ["M78 52 C78 100 122 100 122 52"]],
+    ["VA", "meia-lua aberta à direita", ["M118 54 C70 44 70 100 118 88"]],
+    ["JA · GA", "meia-lua aberta à esquerda", ["M82 54 C130 44 130 100 82 88"]],
+    ["RA", "curva que sobe", ["M80 90 C84 68 100 52 122 50"]],
+    ["RRA", "curva que desce", ["M120 48 C116 70 102 84 80 90"]],
+  ]],
+  ["Retas", "", [
+    ["TA", "vertical", ["M100 45 L100 90"]],
+    ["DA", "inclinada para a direita", ["M118 45 L84 90"]],
+    ["FA", "inclinada para a esquerda", ["M82 50 L118 90"]],
+    ["SA · ZA", "horizontal", ["M78 75 L122 75"]],
+  ]],
+  ["Com laçada", "", [
+    ["BA", "laçada + FA", ["M92 56 C102 40 80 34 78 46 C76 56 86 58 92 56 L122 90"]],
+    ["PA", "laçada + TA", ["M98 58 C122 52 118 32 106 36 C98 40 98 50 98 90"]],
+    ["CHA · XA", "DA com laçada no alto", ["M82 90 L108 56 C124 36 130 56 108 56"]],
+    ["LA", "laçada embaixo, sobe", ["M96 80 C88 64 72 78 78 87 C86 96 96 84 122 54"]],
+    ["MA", "laçada + reta", ["M92 76 C86 62 72 68 76 77 C80 84 90 80 92 76 L126 76"]],
+    ["NHA", "laçada cruzada", ["M80 52 C98 52 112 70 104 84 C96 96 88 86 94 72 C100 58 110 52 124 52"]],
+    ["LHA", "laçada alta com pés", ["M80 90 L90 90 C108 86 118 44 102 44 C86 44 90 86 110 90 L122 90"]],
+  ]],
+];
+
+// ---------- Pitman (inglês) ----------
+const par = (a, b, dica, d) => [[a, dica, [d]], [b, "igual ao " + a + ", grosso", [d], "grosso"]];
+const pitman = [
+  ["Pares: som surdo fino, som sonoro grosso", "Retas e curvas escritas para baixo; K e G da esquerda para a direita.", [
+    ...par("P", "B", "reta que desce à direita", "M84 48 L116 90"),
+    ...par("T", "D", "vertical", "M100 45 L100 90"),
+    ...par("CH", "J", "reta que desce à esquerda", "M116 48 L84 90"),
+    ...par("K", "G", "horizontal", "M76 80 L124 80"),
+    ...par("F", "V", "curva em canto", "M88 50 C88 78 98 90 120 90"),
+    ...par("TH", "DH", "parêntese esquerdo", "M112 45 C90 55 90 80 112 90"),
+    ...par("S", "Z", "parêntese direito", "M88 45 C110 55 110 80 88 90"),
+    ...par("SH", "ZH", "curva em canto invertida", "M112 50 C112 78 102 90 80 90"),
+  ]],
+  ["Demais consoantes", "", [
+    ["M", "arco para cima", ["M76 84 C88 68 112 68 124 84"]],
+    ["N", "arco para baixo", ["M76 74 C88 90 112 90 124 74"]],
+    ["NG", "N grosso", ["M76 74 C88 90 112 90 124 74"], "grosso"],
+    ["L", "curva que sobe", ["M84 90 C84 64 98 54 120 54"]],
+    ["R (subindo)", "reta inclinada, sobe", ["M80 90 L122 60"]],
+    ["R (descendo)", "curva", ["M82 56 C102 54 114 68 114 90"]],
+    ["W", "gancho + subida", ["M80 78 C82 92 94 92 102 84 L128 58"]],
+    ["Y", "gancho invertido + subida", ["M94 92 C82 94 78 82 90 76 L124 50"]],
+    ["H", "círculo + subida", ["M92 80 C80 74 74 90 84 92 C94 94 98 84 92 80 L124 50"]],
+  ]],
+];
+
+// ---------- Teeline (inglês) ----------
+const teeline = [
+  ["Alfabeto", "Letras comuns simplificadas. Algumas têm uma segunda forma, não desenhada aqui.", [
+    ["A", "ponta para cima", ["M88 90 L100 64 L110 90"]],
+    ["B", "como um 6", ["M110 50 C92 60 82 90 100 90 C118 90 116 68 90 76"]],
+    ["C", "como o c", ["M114 64 C84 54 82 96 114 88"]],
+    ["D", "barriga à direita", ["M96 60 L96 90 C132 98 128 44 96 60"]],
+    ["E", "canto pequeno", ["M92 74 L92 90 L112 90"]],
+    ["F", "haste com volta", ["M94 90 L94 56 C122 48 118 82 94 90"]],
+    ["G", "gancho que passa da pauta", ["M86 70 C98 50 124 62 108 84 L96 106"]],
+    ["H", "vertical alta", ["M100 36 L100 90"]],
+    ["I", "tracinho com pé", ["M112 70 L96 86 L108 84"]],
+    ["J", "curva que desce", ["M108 52 C116 76 108 104 88 108"]],
+    ["K", "ponta para a esquerda", ["M116 52 L88 70 L116 86"]],
+    ["L", "curva alta", ["M106 44 C88 58 86 80 98 90"]],
+    ["M", "arco largo", ["M70 90 C84 66 116 66 130 90"]],
+    ["N", "ganchinho", ["M90 70 C106 56 114 72 106 88"]],
+    ["O", "tigela rasa", ["M92 76 C96 86 104 86 108 76"]],
+    ["P", "vertical que cruza a pauta", ["M100 52 L100 112"]],
+    ["Q", "U grande", ["M86 46 L86 76 C86 98 114 98 114 76 L114 46"]],
+    ["R", "reta que sobe", ["M84 90 L118 60"]],
+    ["S", "círculo pequeno", [circulo(8, 80)]],
+    ["T", "traço curto no alto", ["M88 52 L112 52"]],
+    ["U", "u pequeno", ["M92 70 L92 80 C92 92 108 92 108 80 L108 70"]],
+    ["V", "como o v", ["M86 58 L100 90 L114 58"]],
+    ["W", "tigela larga", ["M68 68 C82 98 118 98 132 68"]],
+    ["X", "dois traços", ["M86 66 L114 90", "M114 66 L86 90"]],
+    ["Y", "u com haste", ["M88 60 L88 78 C88 92 112 92 112 76", "M112 60 L112 90"]],
+    ["Z", "volta com cauda", ["M108 76 C98 64 86 78 94 86 C104 94 112 82 108 74 C116 90 108 104 94 108"]],
+  ]],
+];
+
+// ---------- Maron (curso de Waldir Cury) ----------
+const maron = [
+  ["Curvas", "Cada sinal já inclui a vogal: o B serve para ba, be, bi, bo, bu.", [
+    ["B", "tigela", ["M80 68 C82 98 118 98 120 68"]],
+    ["P", "arco para cima", ["M80 90 C82 58 118 58 120 90"]],
+    ["D", "barriga à direita", ["M92 52 C124 52 124 90 92 90"]],
+    ["G", "como um C", ["M112 54 C78 46 78 98 112 88"]],
+    ["M", "longa e aberta, desce", ["M70 52 C100 56 120 70 130 90"]],
+    ["N", "longa e aberta, sobe", ["M72 90 C80 68 100 52 128 46"]],
+    ["NH", "longa e aberta, de cima para baixo", ["M80 46 C86 70 102 86 130 90"]],
+    ["LH", "longa e aberta, de baixo para cima", ["M72 90 C102 86 120 70 128 46"]],
+  ]],
+  ["Retas", "", [
+    ["T", "horizontal", ["M70 76 L130 76"]],
+    ["F", "vertical", ["M100 45 L100 90"]],
+    ["V", "inclinada, desce para a direita", ["M80 52 L118 90"]],
+    ["K", "inclinada, desce para a esquerda", ["M120 52 L82 90"]],
+  ]],
+  ["Com círculo", "O círculo vem primeiro, no sentido anti-horário.", [
+    ["R fraco", "círculo + vertical", ["M100 56 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0 L100 90"]],
+    ["RR (forte)", "círculo + horizontal", ["M88 82 a8 8 0 1 0 0 -16 a8 8 0 1 0 0 16 L130 82"]],
+    ["Ç", "círculo + traço para a esquerda", ["M106.3 63.7 a8 8 0 1 0 11.4 -11.4 a8 8 0 1 0 -11.4 11.4 L80 90"]],
+    ["CH", "círculo + traço para a direita", ["M92 66 a8 8 0 1 0 0 -16 a8 8 0 1 0 0 16 L118 94"]],
+    ["J", "círculo embaixo, sobe", ["M91.7 85.7 a8 8 0 1 0 -11.4 -11.4 a8 8 0 1 0 11.4 11.4 L126 54"]],
+  ]],
+  ["Laçadas", "", [
+    ["L", "sobe e depois desce", ["M100 90 C112 70 112 44 103 44 C94 44 94 70 100 90"]],
+    ["Z", "desce e depois sobe", ["M108 52 C116 62 104 90 94 90 C84 90 92 62 108 52"]],
+  ]],
+  ["Vogais", "Um terço do tamanho. Só no começo ou no fim da palavra.", [
+    ["A", "arquinho", ["M92 84 C92 72 108 72 108 84"]],
+    ["E", "um c pequeno", ["M106 76 C92 72 92 92 106 88"]],
+    ["I", "curva de canto", ["M92 90 C100 90 108 84 108 74"]],
+    ["O", "parêntese direito", ["M96 74 C111 76 111 88 96 90"]],
+    ["U", "um u pequeno", ["M92 76 C92 90 108 90 108 76"]],
+  ]],
+  ["Terminais", "Sinais pequenos para o fim da palavra.", [
+    ["-ar -er -ir", "tracinho vertical (também -or, -ur)", ["M100 74 L100 90"]],
+    ["-as -es -is", "tracinho inclinado (também -os, -us)", ["M106 78 L94 90"]],
+    ["-al -el -il", "um L pequeno (também -ol, -ul)", ["M100 90 C106 82 106 72 102 72 C98 72 97 82 100 90"]],
+    ["Nasal", "um Z pequeno: ã, am, em, an, en…", ["M104 73 C108 78 102 90 97 90 C92 90 96 78 104 73"]],
+    ["-ão", "um n pequeno", ["M94 88 C96 79 102 76 110 78"]],
+    ["-ção -são", "dois pontos", [ponto(92, 80), ponto(108, 80)]],
+  ]],
+];
+
+// ---------- Leite Alves ----------
+const leiteAlves = [
+  ["Consoantes", "Os 10 sinais. Sozinho, o sinal se lê com E (be, te, fe…).", [
+    ["P · B", "curva que sobe para a direita", ["M82 90 C102 87 114 74 114 52"]],
+    ["T · D", "arco para cima, da esquerda", ["M74 82 C84 62 116 62 126 82"]],
+    ["F · V", "arco para baixo, da esquerda", ["M74 68 C84 88 116 88 126 68"]],
+    ["K · G · Q", "parêntese esquerdo, desce", ["M112 52 C90 60 90 82 112 90"]],
+    ["M", "parêntese direito, desce", ["M90 52 C112 60 112 82 90 90"]],
+    ["N · NH", "curva que sobe e vira à direita", ["M86 90 C86 68 98 56 120 54"]],
+    ["R", "reta inclinada, sobe", ["M84 90 L118 48"]],
+    ["L · LH", "reta inclinada, desce", ["M118 48 L84 90"]],
+    ["J · X · CH", "vertical, desce", ["M100 45 L100 90"]],
+    ["S · Z · Ç", "horizontal, da esquerda", ["M70 76 L130 76"]],
+  ]],
+  ["Vogais", "Ligadas ao fim da consoante. O tamanho diferencia A de O.", [
+    ["A", "círculo pequeno", [circulo(7, 80)]],
+    ["E", "tracinho (junto da consoante não se escreve)", ["M96 76 L104 86"]],
+    ["I", "u pequeno", ["M91 76 C93 90 107 90 109 76"]],
+    ["O", "círculo grande", [circulo(18, 70)]],
+    ["U", "arco pequeno", ["M91 86 C93 72 107 72 109 86"]],
+  ]],
+  ["Encontros e finais nasais", "Duas outras vogais juntas: escreve-se só a segunda, com trema.", [
+    ["EU", "gancho aberto à esquerda", ["M93 74 C112 72 112 90 93 88"]],
+    ["EI", "gancho aberto à direita", ["M107 74 C88 72 88 90 107 88"]],
+    ["OI", "círculo com ponto", [circulo(10, 80), ponto(100, 80)]],
+    ["Ã · AM", "círculo pequeno cortado", [circulo(7, 80), "M86 80 L114 80"]],
+    ["ÃO · OM", "círculo grande cortado", [circulo(13, 76), "M80 76 L120 76"]],
+  ]],
+];
+
+// ---------- Martí (aula 1 de Sibelli D'Agostini) ----------
+const marti = [
+  ["Consoantes", "Cada sinal vale para a consoante com E (be, que, de…).", [
+    ["B · V · W", "um U", ["M82 55 C82 100 118 100 118 55"]],
+    ["C · Q · K", "vertical, desce", ["M100 46 L100 90"]],
+    ["D", "inclinada, desce para a direita", ["M80 52 L118 90"]],
+    ["F", "um c com base esticada", ["M96 72 C74 66 72 92 92 90 L134 87"]],
+    ["G (gue)", "parêntese direito", ["M88 54 C124 50 124 94 88 90"]],
+    ["J · GE", "um C", ["M114 56 C78 46 78 98 114 88"]],
+    ["L", "gancho com a perna direita longa", ["M88 68 C90 44 116 44 110 68 L106 90"]],
+    ["M", "horizontal longa", ["M68 78 L132 78"]],
+    ["N", "arco e volta para a esquerda", ["M88 62 C96 44 124 52 108 68 L86 90"]],
+    ["P", "arco e desce reto", ["M114 60 C112 44 94 48 94 66 L94 90"]],
+    ["T", "arco e desce para a direita", ["M82 70 C88 48 110 50 108 66 L124 90"]],
+    ["X · CH", "arco para cima", ["M80 90 C80 52 120 52 120 90"]],
+    ["LH", "um c com cauda para baixo", ["M114 60 C92 46 70 68 94 74 L120 90"]],
+  ]],
+  ["R e S: duas direções", "No começo da palavra, de cima para baixo. No meio e no fim, de baixo para cima.", [
+    ["R inicial", "gancho e desce para a esquerda", ["M118 64 C112 50 100 56 80 90"]],
+    ["R meio e fim", "o mesmo, de baixo para cima", ["M80 90 C100 56 112 50 118 64"]],
+    ["S inicial", "inclinada, desce (também Z, Ç)", ["M118 54 L84 90"]],
+    ["S meio e fim", "inclinada, sobe", ["M84 90 L118 54"]],
+  ]],
+  ["Vogais", "Sinais pequenos. O A tem três formas.", [
+    ["A (forma 1)", "risco que desce à direita", ["M94 76 L106 88"]],
+    ["A (forma 2)", "risco que desce à esquerda", ["M106 76 L94 88"]],
+    ["A (forma 3)", "parêntese pequeno", ["M97 76 C108 76 108 88 97 88"]],
+    ["E", "arco pequeno", ["M93 88 C93 74 107 74 107 88"]],
+    ["É (verbo ser)", "tracinho horizontal", ["M92 82 L108 82"]],
+    ["I", "tracinho vertical", ["M100 74 L100 88"]],
+    ["O", "círculo pequeno", [circulo(6, 82)]],
+    ["U", "u pequeno", ["M93 76 C93 90 107 90 107 76"]],
+  ]],
+];
+
+const sistemas = [
+  ["Gregg", "Adaptação de Harter ao português.", "https://archive.org/details/estenografia-gregg", gregg],
+  ["Maron", "Método usado no Brasil, do curso do Prof. Waldir Cury. O sentido das vogais e terminais foi presumido.", "http://www.taquigrafiaemfoco.com.br/curso_de_taquigrafia_online_em_pdf.htm", maron],
+  ["Leite Alves", "O método mais usado no Brasil, como ensinado nas aulas em vídeo do canal Navide.", "https://www.youtube.com/playlist?list=PLVo6s7m8eyLqzvDPlJBoM8ERv0UZGj2C9", leiteAlves],
+  ["Martí", "Método espanhol usado no Brasil, da aula 1 de Sibelli D'Agostini. Falta o NH. Onde o vídeo não mostra seta, o sentido foi presumido.", "https://www.youtube.com/watch?v=1_2GbLNIAUk", marti],
+  ["Taylor", "Adaptação brasileira do livro do INESP, páginas 53–54 do PDF. As formas com vogal inicial não foram desenhadas. O sentido de cada traço foi presumido.", "https://www.al.ce.gov.br/publicacoes-inesp/downloads/pelo-id/266", taylor],
+  ["Pitman", "Consoantes do inglês. Não há adaptação em português entre as fontes que achamos.", "https://en.wikipedia.org/wiki/Pitman_shorthand", pitman],
+  ["Teeline", "Alfabeto do inglês. Não há adaptação em português entre as fontes que achamos.", "https://en.wikipedia.org/wiki/Teeline_shorthand", teeline],
+];
+const semDesenho = [
+  "<strong>Nelson de Oliveira:</strong> não temos uma referência confiável dos sinais.",
+  "<strong>Forkner:</strong> não temos uma referência dos sinais.",
+  "<strong>Speedwriting e Dutton Speedwords:</strong> usam as letras comuns.",
+  "<strong>Estenotipia (Plover e teoria BR):</strong> é digitada num teclado, não desenhada.",
+];
+
+// ---------- motores de escrita ----------
+// fala: palavra -> sílabas {on: consoantes, v: vogais, nas: nasal, coda: "r"|"s"|"l"|""}
+// ponytail: fonética por regras de grafia; sem dicionário, erra o X e hiatos raros.
+const VOGAL = "aeiouãõ";
+function fonemas(palavra) {
+  let w = palavra.toLowerCase().normalize("NFC").replace(/[^a-záàâãéêíóôõúüç]/g, "");
+  w = w.replace(/([a-zç]{2})am$/, "$1ão"); // foram, falam: som de ão
+  const tonica = w.replace(/[íú]/g, c => c === "í" ? "I" : "U"); // acento separa o hiato
+  w = tonica.replace(/[áàâ]/g, "a").replace(/[éê]/g, "e").replace(/[óô]/g, "o").replace(/ü/g, "u");
+  const vog = c => !!c && (VOGAL + "IU").includes(c);
+  const f = [];
+  for (let i = 0; i < w.length; i++) {
+    const c = w[i], p = w[i - 1], n = w[i + 1], nn = w[i + 2], ei = n && "eiI".includes(n);
+    if (c === "c" && n === "h") { f.push("x"); i++; }
+    else if ((c === "l" || c === "n") && n === "h") { f.push(c + "h"); i++; }
+    else if (c === "r" && n === "r") { f.push("rr"); i++; }
+    else if (c === "s" && n === "s") { f.push("s"); i++; }
+    else if ((c === "s" || c === "x") && n === "c" && nn && "eiI".includes(nn)) { f.push("s"); i++; }
+    else if (c === "q") { f.push("k"); if (n === "u" && nn && "eiI".includes(nn)) i++; }
+    else if (c === "g" && n === "u" && nn && "eiI".includes(nn)) { f.push("g"); i++; }
+    else if (c === "c") f.push(ei ? "s" : "k");
+    else if (c === "ç") f.push("s");
+    else if (c === "g") f.push(ei ? "j" : "g");
+    else if (c === "h") continue;
+    else if (c === "y") f.push("i");
+    else if (c === "w") f.push("v");
+    else if (c === "s") f.push(vog(p) && vog(n) ? "z" : "s");
+    else if (c === "z") f.push(vog(n) ? "z" : "s");
+    else if (c === "r") f.push(!p || "nls".includes(p) ? "rr" : "r");
+    else if (c === "x") f.push(!p ? "x" : !vog(n) ? "s" : (i === 1 && p === "e") ? "z" : "x");
+    else f.push(c);
+  }
+  return f;
+}
+function silabas(palavra) {
+  const f = fonemas(palavra), vog = c => !!c && (VOGAL + "IU").includes(c);
+  const sil = [];
+  let cons = [];
+  for (let i = 0; i < f.length; i++) {
+    if (!vog(f[i])) { cons.push(f[i]); continue; }
+    // reparte as consoantes entre a coda anterior e o ataque desta sílaba
+    let k = cons.length - 1;
+    if (k >= 1 && "rl".includes(cons[k]) && "pbtdkgfv".includes(cons[k - 1])) k--;
+    const on = cons.slice(Math.max(k, 0)), antes = cons.slice(0, Math.max(k, 0));
+    fechar(antes);
+    cons = [];
+    let v = f[i];
+    // ditongo: i/u átono em seguida, ou ão/ãe/õe
+    while (f[i + 1] && (("ãõ".includes(v) && "oe".includes(f[i + 1])) ||
+           ("iu".includes(f[i + 1]) && f[i + 1] !== v.slice(-1) && f[i + 2] !== "nh" &&
+            !(["r", "l", "n", "m", "s"].includes(f[i + 2]) && !vog(f[i + 3]) && f[i + 2] !== "s")))) v += f[++i];
+    v = v.toLowerCase();
+    sil.push({ on, v, nas: /[ãõ]/.test(v), coda: "" });
+  }
+  fechar(cons);
+  function fechar(sobra) {
+    for (const c of sobra) {
+      const s = sil.at(-1);
+      if (s && !s.coda && (c === "m" || c === "n") && !s.nas) s.nas = true;
+      else if (s && !s.coda && ["r", "rr", "s", "l"].includes(c)) s.coda = c === "rr" ? "r" : c;
+      else sil.push({ on: [c], v: "", nas: false, coda: "" });
+    }
+  }
+  return sil;
+}
+
+// ---------- peças comuns ----------
+const sinaisDe = grupos => Object.fromEntries(grupos.flatMap(g => g[2]).map(s => [s[0], s[2]]));
+function escrita(grupos) {
+  const tab = sinaisDe(grupos);
+  const itens = [], marcas = [], avisos = new Set();
+  return {
+    itens, marcas, avisos,
+    // põe um sinal; "nome" é o nome na tabela ou [rótulo, traços]
+    por(nome, regra, extra = {}) {
+      const [rotulo, t] = Array.isArray(nome) ? nome : [nome, tab[nome]];
+      if (!t) { avisos.add(`Sem desenho para ${rotulo}.`); return; }
+      itens.push({ rotulo, t, regra, s: 1, pos: "liga", ...extra });
+    },
+    ponto(n, regra) { marcas.push({ i: Math.max(itens.length - 1, 0), n, regra }); },
+  };
+}
+
+// ---------- Leite Alves ----------
+const LA = { p: "P · B", b: "P · B", t: "T · D", d: "T · D", f: "F · V", v: "F · V", k: "K · G · Q", g: "K · G · Q",
+  m: "M", n: "N · NH", nh: "N · NH", r: "R", rr: "R", l: "L · LH", lh: "L · LH", j: "J · X · CH", x: "J · X · CH", s: "S · Z · Ç", z: "S · Z · Ç" };
+function motorLeiteAlves(palavra) {
+  const e = escrita(leiteAlves), sil = silabas(palavra);
+  sil.forEach((s, i) => {
+    const fim = i === sil.length - 1;
+    if (s.on.length > 1) e.por(LA[s.on[0]], `${s.on.join("")}: o ${s.on[1].toUpperCase()} aumenta o sinal`, { s: 1.35 });
+    else if (s.on[0]) e.por(LA[s.on[0]], `consoante ${s.on[0].toUpperCase()}`);
+    const v = s.v;
+    if (!v) return;
+    if (s.nas && fim) {
+      if (/^(ão|o|õ)/.test(v)) e.por("ÃO · OM", "final nasal ão/om: círculo grande cortado");
+      else if (/^[aã]/.test(v)) e.por("Ã · AM", "final nasal ã/am: círculo pequeno cortado");
+      else { e.por(v[0].toUpperCase(), "vogal"); e.por("M", "M no fim"); e.avisos.add("Final nasal em, im, um: regra não documentada."); }
+    } else if (v.length > 1) {
+      if (["eu", "ei", "oi"].includes(v)) e.por(v.toUpperCase(), `encontro ${v}: sinal próprio`);
+      else { const u = v.at(-1).toUpperCase(); e.por(u, `${v}: só a segunda vogal, com trema`); e.ponto(2, "trema"); }
+    } else {
+      const meio = !(i === 0 && !s.on.length) && !(fim && !s.coda);
+      if (v === "e" && s.on.length) { /* o sinal sozinho já se lê com E */ }
+      else if ("iu".includes(v) && meio) { /* I e U no meio não se escrevem */ }
+      else e.por({ ã: "A", õ: "O" }[v] || v.toUpperCase(), `vogal ${v}`);
+    }
+    if (s.coda && fim) e.por(LA[s.coda], `${s.coda.toUpperCase()} no fim`);
+  });
+  return e;
+}
+
+// ---------- Maron ----------
+const MA = { b: "B", p: "P", d: "D", g: "G", m: "M", n: "N", nh: "NH", lh: "LH", t: "T", f: "F", v: "V", k: "K",
+  r: "R fraco", rr: "RR (forte)", s: "Ç", x: "CH", j: "J", l: "L", z: "Z" };
+const TERMINAL = { r: "-ar -er -ir", s: "-as -es -is", l: "-al -el -il" };
+function motorMaron(palavra) {
+  const e = escrita(maron), sil = silabas(palavra);
+  let prox = null; // como a sílaba anterior (com N, S, R ou L) desloca esta
+  sil.forEach((s, i) => {
+    const fim = i === sil.length - 1, mod = prox || {};
+    prox = null;
+    const efeito = s.nas ? { s: .6, pos: "abaixo" } : s.coda === "s" ? { s: .6, pos: "acima" }
+      : s.coda === "r" ? { s: .6, pos: "abaixo" } : s.coda === "l" ? { s: .6, pos: "cruza" } : null;
+    const porque = s.nas ? "nasal" : s.coda.toUpperCase();
+    if (!s.on.length && s.v) {
+      if (i === 0 && !fim && efeito) {
+        if (sil.length === 2 && (s.coda === "r" || s.coda === "l")) e.por(TERMINAL[s.coda], "terminal usado no começo");
+        else prox = { ...efeito, s: sil.length === 2 ? 1 : .6, regra: `começo com ${porque} não se escreve` };
+        return;
+      }
+      if (i > 0 && !fim) { e.ponto(1, `vogal ${s.v} no meio vira ponto`); return; }
+      e.por({ ã: "A", õ: "O" }[s.v[0]] || s.v[0].toUpperCase(), `vogal ${fim ? "final" : "inicial"}`, mod);
+      if (s.v.length > 1) e.ponto(s.v.length - 1, `${s.v}: ponto`);
+    } else if (s.on.length) {
+      if (fim && s.v === "ão" && s.on[0] === "s") { e.por("-ção -são", "terminação -ção/-são: dois pontos", mod); return; }
+      if (s.on.length > 1) {
+        e.por(["laço do encontro", ["M100 76 a5 5 0 1 0 0.1 0"]], `encontro ${s.on.join("")}: círculo antes do sinal (forma aproximada)`, mod);
+        e.por(MA[s.on[0]], `sinal do ${s.on[0].toUpperCase()}`, mod.s ? { s: mod.s } : {});
+        e.avisos.add("Encontro consonantal (lição 8): forma aproximada.");
+      } else e.por(MA[s.on[0]], mod.regra ? `${s.on[0].toUpperCase()} pequeno: ${mod.regra}` : `sinal do ${s.on[0].toUpperCase()} (já inclui a vogal)`, mod);
+    }
+    if (fim) {
+      if (s.v === "ão") e.por("-ão", "terminal -ão");
+      else if (s.nas) e.por("Nasal", "terminal nasal");
+      else if (s.coda) {
+        // lições 14 e 15: o terminal muda quando teria a mesma direção do sinal anterior
+        const antes = e.itens.at(-1)?.rotulo;
+        if (s.coda === "r" && ["F", "M", "P"].includes(antes)) e.por(["terminal R inclinado", ["M96 74 L108 90"]], "terminal com R, inclinado para não sumir no sinal anterior");
+        else if (s.coda === "s" && ["K", "Ç"].includes(antes)) e.por(["terminal S subindo", ["M94 90 L106 78"]], "terminal com S, sobe para não sumir no sinal anterior");
+        else e.por(TERMINAL[s.coda], `terminal com ${s.coda.toUpperCase()}`);
+      }
+      else if (s.on.length && s.v.length > 1) e.ponto(s.v.length - 1, `${s.v}: ponto`);
+    } else {
+      if (s.v.length > 1 && !s.nas && s.on.length) e.ponto(s.v.length - 1, `${s.v}: ponto`);
+      if (efeito) prox = { ...efeito, regra: `sílaba depois de ${porque}` };
+    }
+  });
+  if (/^\p{Lu}/u.test(palavra)) e.sublinha = "nome próprio sublinhado";
+  return e;
+}
+
+// ---------- Martí ----------
+const MT = { b: "B · V · W", v: "B · V · W", k: "C · Q · K", d: "D", f: "F", g: "G (gue)", j: "J · GE", l: "L", m: "M", n: "N", p: "P", t: "T", x: "X · CH", lh: "LH" };
+function motorMarti(palavra) {
+  const e = escrita(marti), sil = silabas(palavra);
+  if (palavra.toLowerCase() === "é") { e.por("É (verbo ser)", "é, do verbo ser: sinal próprio"); return e; }
+  const consoante = c => {
+    const onde = e.itens.length ? "meio e fim" : "inicial";
+    const nome = c === "r" || c === "rr" ? `R ${onde}` : c === "s" || c === "z" ? `S ${onde}` : MT[c] || c.toUpperCase();
+    const antes = e.itens.at(-1);
+    e.por(nome, /^[RS] /.test(nome) ? `${nome[0]} ${onde === "inicial" ? "no começo: de cima para baixo" : "no meio ou fim: de baixo para cima"}` : `consoante ${c.toUpperCase()}`);
+    if (antes && antes.rotulo[0] === nome[0] && ["D", "C", "M", "S"].includes(nome[0])) {
+      e.marcas.push({ i: e.itens.length - 1, n: 1, noInicio: true, regra: "dois traços iguais: ponto marca a divisão" });
+    }
+  };
+  sil.forEach((s, i) => {
+    s.on.forEach(consoante);
+    if (!s.on.length && s.v) {
+      const v = { ã: "a", õ: "o" }[s.v[0]] || s.v[0];
+      e.por(v === "a" ? "A (forma 1)" : v.toUpperCase(), "vogal sem consoante antes");
+    }
+    if (s.nas && s.v !== "ão") consoante("n");
+    if (s.coda) consoante(s.coda);
+  });
+  if (!sil.every(s => !s.on.length)) e.avisos.add("Vogais depois de consoante omitidas, como nos exemplos da aula 1.");
+  if (/^\p{Lu}/u.test(palavra)) e.sublinha = "nome próprio sublinhado";
+  return e;
+}
+
+// ---------- Taylor ----------
+const TY = { p: "PA", b: "BA", m: "MA", x: "CHA · XA", l: "LA", t: "TA", d: "DA", f: "FA", v: "VA", s: "SA · ZA", z: "SA · ZA",
+  k: "CA · QUE", n: "NA", j: "JA · GA", g: "JA · GA", rr: "RRA", r: "RA", lh: "LHA", nh: "NHA" };
+const laco = ["laço AL", ["M88 84 C100 82 110 70 100 68 C90 68 90 90 104 90 C108 90 112 87 114 84"]];
+const lacoNasal = ["laço nasal", ["M86 84 C90 90 108 92 108 80 C108 68 90 70 92 78 C96 84 108 80 118 76"]];
+function motorTaylor(palavra) {
+  const e = escrita(taylor), sil = silabas(palavra);
+  let prox = null;
+  sil.forEach((s, i) => {
+    const fim = i === sil.length - 1, mod = prox || {};
+    prox = null;
+    if (s.on.length) {
+      e.por(TY[s.on[0]], mod.regra || `sílaba com ${s.on[0].toUpperCase()}: vogal não se escreve`, mod);
+      if (s.on[1] === "r") e.por(["haste do R", ["M94 86 L106 74"]], "encontro com R: haste para a direita");
+      if (s.on[1] === "l") e.por(["haste do L", ["M94 74 L106 86"]], "encontro com L: haste para a esquerda");
+    } else if (i === 0 && !s.nas && !s.coda) {
+      e.avisos.add("Vogal no começo: o Taylor tem um segundo alfabeto, ainda não desenhado.");
+    }
+    if (s.nas) e.por(lacoNasal, "som nasal: e pequeno ao contrário", s.on.length ? {} : mod);
+    else if (s.coda === "l") e.por(laco, "som AL: e pequeno", s.on.length ? {} : mod);
+    else if (s.coda === "r") {
+      if (i === 0 && !s.on.length) { e.por(["ponto do AR", [circulo(2, 80)]], "AR no começo: ponto antes"); prox = { pos: "lado", regra: "depois do ponto" }; }
+      else if (fim) e.por(["haste final do R", ["M96 76 L104 90"]], "R no fim: haste pequena");
+      else prox = { pos: "lado", regra: "R no meio: sinal separado, ao lado" };
+    } else if (s.coda === "s") {
+      if (i === 0 && !s.on.length) e.por(["haste do AS", ["M80 100 C104 90 120 70 126 46"]], "AS no começo: haste grande antes");
+      else if (fim) e.por("SA · ZA", "S no fim: só o S", { s: .5 });
+      else prox = { pos: "acima", regra: "S no meio: sinal separado, acima" };
+    }
+  });
+  return e;
+}
+
+const motores = [["Maron", motorMaron], ["Leite Alves", motorLeiteAlves], ["Martí", motorMarti], ["Taylor", motorTaylor]];
+
+// ---------- montagem: liga o começo de cada sinal ao fim do anterior ----------
+function pontos(d) {
+  let x = 0, y = 0;
+  const pts = [];
+  for (const [, c, n] of d.matchAll(/([MLCah])([^MLCah]*)/g)) {
+    const v = n.match(/-?\d*\.?\d+/g).map(Number);
+    if (c === "a") for (let i = 0; i < v.length; i += 7) {
+      const r = v[i];
+      pts.push([x - r, y - r], [x + r, y + r]);
+      x += v[i + 5]; y += v[i + 6];
+      pts.push([x, y]);
+    } else if (c === "h") { x += v[0]; pts.push([x, y]); }
+    else { for (let i = 0; i < v.length; i += 2) pts.push([v[i], v[i + 1]]); [x, y] = pts.at(-1); }
+  }
+  return pts;
+}
+const caixa = pts => [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))];
+function montar({ itens, marcas, sublinha }) {
+  let pena = [0, 0], tudo = null;
+  const postos = [];
+  for (const it of itens) {
+    const pts = it.t.flatMap(pontos), s = it.s ?? 1, [x0, y0, x1, y1] = caixa(pts).map(n => n * s);
+    const ini = pts[0].map(n => n * s), fim = pontos(it.t.at(-1)).at(-1).map(n => n * s);
+    let dx = pena[0] - ini[0], dy = pena[1] - ini[1];
+    if (postos.length) {
+      const ant = postos.at(-1).caixa;
+      if (it.pos === "lado") dx = tudo[2] + 14 - x0;
+      if (it.pos === "acima") { dx = tudo[2] + 8 - x0; dy = ant[1] + 6 - y1; }
+      if (it.pos === "abaixo") { dx = pena[0] - x0 - 4; dy = ant[3] + 10 - y0; }
+      if (it.pos === "cruza") { dx = pena[0] - (x0 + x1) / 2; dy = pena[1] - (y0 + y1) / 2 - 4; }
+    }
+    const c = [x0 + dx, y0 + dy, x1 + dx, y1 + dy];
+    postos.push({ ...it, s, dx, dy, caixa: c, inicio: [ini[0] + dx, ini[1] + dy] });
+    pena = [fim[0] + dx, fim[1] + dy];
+    tudo = tudo ? [Math.min(tudo[0], c[0]), Math.min(tudo[1], c[1]), Math.max(tudo[2], c[2]), Math.max(tudo[3], c[3])] : [...c];
+  }
+  if (!tudo) return null;
+  const extras = [];
+  for (const m of marcas) {
+    const p = postos[Math.min(m.i, postos.length - 1)];
+    const [x, y] = m.noInicio ? [p.inicio[0] + 8, p.inicio[1] - 2] : [(p.caixa[0] + p.caixa[2]) / 2 + 6, p.caixa[1] - 9];
+    for (let k = 0; k < m.n; k++) extras.push(ponto(+(x + k * 9).toFixed(1), +y.toFixed(1)));
+  }
+  if (sublinha) extras.push(`M${tudo[0]} ${tudo[3] + 12} L${Math.max(tudo[2], tudo[0] + 20)} ${tudo[3] + 12}`);
+  const todos = caixa([[tudo[0], tudo[1]], [tudo[2], tudo[3]], ...extras.flatMap(pontos)]);
+  return { postos, extras, caixa: todos };
+}
+
+function animar(botao) {
+  let atraso = 0;
+  for (const p of botao.querySelectorAll("path")) {
+    const dur = Math.max(250, p.getTotalLength() * 8);
+    p.getAnimations().forEach(a => a.cancel());
+    p.animate([{ strokeDasharray: "1 2", strokeDashoffset: 1, visibility: "visible" },
+               { strokeDasharray: "1 2", strokeDashoffset: 0, visibility: "visible" }],
+              { duration: dur, delay: atraso, fill: "backwards" });
+    if (atraso) p.animate([{ visibility: "hidden" }, { visibility: "hidden" }], { duration: atraso });
+    atraso += dur + 200;
+  }
+}
+function cartao([nome, dica, tracos, classe = ""]) {
+  const b = document.createElement("button");
+  const [, x, y] = tracos[0].match(/M([\d.]+) ([\d.]+)/);
+  b.className = classe;
+  b.innerHTML = `<svg viewBox="20 0 160 118" aria-hidden="true"><line class="pauta" x1="20" y1="90" x2="180" y2="90"/>` +
+    tracos.map(d => `<path d="${d}" pathLength="1"/>`).join("") +
+    `<circle class="inicio" cx="${x}" cy="${y}" r="4"/></svg><b>${nome}</b><small>${dica}</small>`;
+  b.onclick = () => animar(b);
+  return b;
+}
+const main = document.querySelector("main"), nav = document.querySelector("nav");
+for (const [nome, nota, fonte, grupos] of sistemas) {
+  nav.insertAdjacentHTML("beforeend", `<a href="#${nome}">${nome}</a>`);
+  main.insertAdjacentHTML("beforeend", `<h2 id="${nome}">${nome}</h2><p>${nota} <a href="${fonte}">Fonte</a></p>`);
+  for (const [titulo, sub, sinais] of grupos) {
+    main.insertAdjacentHTML("beforeend", `<h3>${titulo}</h3><p>${sub}</p>`);
+    const grade = document.createElement("div");
+    grade.className = "grade";
+    grade.append(...sinais.map(cartao));
+    main.append(grade);
+  }
+}
+nav.insertAdjacentHTML("beforeend", `<a href="#outros">Outros</a>`);
+main.insertAdjacentHTML("beforeend", `<h2 id="outros">Sem desenho</h2><ul>${semDesenho.map(t => `<li>${t}</li>`).join("")}</ul>`);
+
+function desenhar(m) {
+  const [x0, y0, x1, y1] = m.caixa, w = x1 - x0 + 24, h = y1 - y0 + 24;
+  const [ix, iy] = m.postos[0].inicio;
+  return `<svg viewBox="${x0 - 12} ${y0 - 12} ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">` +
+    m.postos.map(p => `<g transform="translate(${p.dx} ${p.dy}) scale(${p.s})">${p.t.map(d => `<path d="${d}" pathLength="1"/>`).join("")}</g>`).join("") +
+    m.extras.map(d => `<path d="${d}" pathLength="1"/>`).join("") +
+    `<circle class="inicio" cx="${ix}" cy="${iy}" r="4"/></svg>`;
+}
+function escreverTexto() {
+  const palavras = document.getElementById("texto").value.trim().split(/\s+/).filter(w => /\p{L}/u.test(w));
+  const saida = document.getElementById("resultado");
+  saida.innerHTML = "";
+  if (!palavras.length) return;
+  for (const [nome, motor] of motores) {
+    const feitas = palavras.map(w => [w, motor(w)]);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "escrito";
+    b.innerHTML = `<b>${nome}</b><span class="palavras">${feitas.map(([, e]) => { const m = montar(e); return m ? desenhar(m) : "<small>sem desenho</small>"; }).join("")}</span>`;
+    b.onclick = () => animar(b);
+    // palavras e regras vêm só de letras filtradas pelo motor; o texto digitado entra como textContent
+    const d = document.createElement("details");
+    d.innerHTML = "<summary>Regras usadas</summary>";
+    for (const [w, e] of feitas) {
+      const t = document.createElement("p");
+      const regras = [...e.itens.map(i => `${i.rotulo}: ${i.regra}`), ...e.marcas.map(m => m.regra), ...(e.sublinha ? [e.sublinha] : []), ...[...e.avisos].map(a => "⚠️ " + a)];
+      t.textContent = `${w} → ${regras.join(" · ")}`;
+      d.append(t);
+    }
+    saida.append(b, d);
+  }
+}
+document.getElementById("escrever").onsubmit = ev => { ev.preventDefault(); escreverTexto(); };
+escreverTexto();
+</script>
+</body>
+</html>

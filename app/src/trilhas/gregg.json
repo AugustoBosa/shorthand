@@ -1,0 +1,326 @@
+{
+  "id": "gregg",
+  "nome": "Gregg",
+  "descricao": "Sistema de curvas e círculos, na adaptação de Harter ao português.",
+  "licoes": [
+    {
+      "id": "gregg-1",
+      "titulo": "Consoantes horizontais, T, D e vogais-círculo",
+      "regra": "Escreve-se pelo som. K, G, R, L, N e M vão da esquerda para a direita; T e D sobem. As vogais são círculos: grande é A, pequeno é Ê, pequeno com ponto embaixo é É e pequeno com risquinho é I.",
+      "sinaisNovos": [
+        "K",
+        "G",
+        "R",
+        "L",
+        "N",
+        "M",
+        "T",
+        "D",
+        "A",
+        "Ê",
+        "É",
+        "I"
+      ],
+      "palavras": [
+        {
+          "palavra": "cama",
+          "sinais": [
+            "K",
+            "A",
+            "M",
+            "A"
+          ]
+        },
+        {
+          "palavra": "dama",
+          "sinais": [
+            "D",
+            "A",
+            "M",
+            "A"
+          ]
+        },
+        {
+          "palavra": "nata",
+          "sinais": [
+            "N",
+            "A",
+            "T",
+            "A"
+          ]
+        },
+        {
+          "palavra": "lata",
+          "sinais": [
+            "L",
+            "A",
+            "T",
+            "A"
+          ]
+        },
+        {
+          "palavra": "mala",
+          "sinais": [
+            "M",
+            "A",
+            "L",
+            "A"
+          ]
+        },
+        {
+          "palavra": "tela",
+          "sinais": [
+            "T",
+            "É",
+            "L",
+            "A"
+          ]
+        },
+        {
+          "palavra": "dica",
+          "sinais": [
+            "D",
+            "I",
+            "K",
+            "A"
+          ]
+        },
+        {
+          "palavra": "canela",
+          "sinais": [
+            "K",
+            "A",
+            "N",
+            "É",
+            "L",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gregg-2",
+      "titulo": "P, B, F, V, X e J",
+      "regra": "P, B, F, V, X (som de ch) e J descem, de cima para baixo. O comprimento separa os pares: B é um P mais longo, V é um F mais longo, J é um X mais longo.",
+      "sinaisNovos": [
+        "P",
+        "B",
+        "F",
+        "V",
+        "X (som de ch)",
+        "J"
+      ],
+      "palavras": [
+        {
+          "palavra": "pata",
+          "sinais": [
+            "P",
+            "A",
+            "T",
+            "A"
+          ]
+        },
+        {
+          "palavra": "vaca",
+          "sinais": [
+            "V",
+            "A",
+            "K",
+            "A"
+          ]
+        },
+        {
+          "palavra": "faca",
+          "sinais": [
+            "F",
+            "A",
+            "K",
+            "A"
+          ]
+        },
+        {
+          "palavra": "jaca",
+          "sinais": [
+            "J",
+            "A",
+            "K",
+            "A"
+          ]
+        },
+        {
+          "palavra": "chá",
+          "sinais": [
+            "X (som de ch)",
+            "A"
+          ]
+        },
+        {
+          "palavra": "bife",
+          "sinais": [
+            "B",
+            "I",
+            "F",
+            "I"
+          ]
+        },
+        {
+          "palavra": "fila",
+          "sinais": [
+            "F",
+            "I",
+            "L",
+            "A"
+          ]
+        },
+        {
+          "palavra": "beca",
+          "sinais": [
+            "B",
+            "É",
+            "K",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gregg-3",
+      "titulo": "Ganchos O e U",
+      "regra": "O e U são ganchos. O gancho sozinho é O; com ponto embaixo é Ó (aberto); com risquinho é Ô (fechado). O -o final com som de U, em substantivos e adjetivos, costuma ser omitido.",
+      "sinaisNovos": [
+        "O",
+        "Ó",
+        "Ô",
+        "U"
+      ],
+      "palavras": [
+        {
+          "palavra": "bola",
+          "sinais": [
+            "B",
+            "Ó",
+            "L",
+            "A"
+          ]
+        },
+        {
+          "palavra": "nota",
+          "sinais": [
+            "N",
+            "Ó",
+            "T",
+            "A"
+          ]
+        },
+        {
+          "palavra": "uva",
+          "sinais": [
+            "U",
+            "V",
+            "A"
+          ]
+        },
+        {
+          "palavra": "lua",
+          "sinais": [
+            "L",
+            "U",
+            "A"
+          ]
+        },
+        {
+          "palavra": "muda",
+          "sinais": [
+            "M",
+            "U",
+            "D",
+            "A"
+          ]
+        },
+        {
+          "palavra": "povo",
+          "sinais": [
+            "P",
+            "Ô",
+            "V"
+          ]
+        },
+        {
+          "palavra": "bolo",
+          "sinais": [
+            "B",
+            "Ô",
+            "L"
+          ]
+        },
+        {
+          "palavra": "gato",
+          "sinais": [
+            "G",
+            "A",
+            "T"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gregg-4",
+      "titulo": "S",
+      "regra": "O S são duas curvinhas, traçadas de cima para baixo. Junto de uma curva, o S gira no mesmo sentido dela, mesmo com um círculo no meio. O -e final soa como I e se escreve com o círculo do I.",
+      "sinaisNovos": [
+        "S (esquerdo)",
+        "S (vírgula)"
+      ],
+      "palavras": [
+        "sala",
+        "casa",
+        "mesa",
+        "sapo",
+        "massa",
+        "doce",
+        "fase",
+        "peso"
+      ]
+    },
+    {
+      "id": "gregg-5",
+      "titulo": "RR, LH, NH e nasal",
+      "regra": "RR, LH e NH são o R, o L e o N com um ponto em cima. A nasal se escreve com N depois da vogal; antes de P ou B, com M.",
+      "sinaisNovos": [
+        "RR",
+        "LH",
+        "NH"
+      ],
+      "palavras": [
+        "carro",
+        "malha",
+        "banha",
+        "filha",
+        "lã",
+        "tampa",
+        "canta",
+        "manha"
+      ]
+    },
+    {
+      "id": "gregg-6",
+      "titulo": "-ção e o S vírgula",
+      "regra": "Nas terminações -ção, -são e -sião, o S vira uma reta pequena. Usa-se o S vírgula quando a palavra começa com so, quando só há S e vogais, e junto do X ou do J.",
+      "sinaisNovos": [
+        "ÇÃO"
+      ],
+      "palavras": [
+        "nação",
+        "lição",
+        "missão",
+        "sessão",
+        "fusão",
+        "ação",
+        "sopa",
+        "sofá",
+        "solo",
+        "caixas"
+      ]
+    }
+  ]
+}

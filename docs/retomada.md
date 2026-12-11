@@ -1,0 +1,75 @@
+---
+status: rascunho
+atualizado: 2026-12-09
+fontes: []
+---
+
+# Retomada — estado do projeto (2026-12-09)
+
+> Leia este arquivo primeiro ao retomar. Fim da fase "base de estudo"; próxima fase: **desenvolvimento do site** (a pedido do dono).
+
+## O que existe
+- **Wiki** em `docs/` (41 páginas, todas `rascunho`, sem revisão humana). Índice: [index.md](index.md).
+- **Referências:** 120 fontes verificadas (✅/🔒/❌/⚠️/❓) em [referencias/index.md](referencias/index.md). Editar as tabelas diretamente (o script gerador era temporário e não está no repo).
+- **Sistemas documentados:** Brasil (Leite Alves, Maron, Taylor, Nelson de Oliveira), Gregg, Pitman, Teeline, Forkner, Speedwriting, Dutton Speedwords, Plover, teoria BR.
+- **Material estudado a fundo:**
+  - Maron: 19 lições lidas → [maron-licoes.md](sistemas/brasil/maron-licoes.md).
+  - Gregg em português (Harter, 1942) → [gregg-harter-licoes.md](sistemas/geometricos/gregg-harter-licoes.md).
+  - Comparativo → [comparativo-harter-maron.md](sistemas/comparativo-harter-maron.md).
+- **Trilhas em papel:** [Maron 8 semanas](trilhas/maron.md), [Gregg/Harter ~15 semanas](trilhas/gregg-harter.md), [velocidade](trilhas/velocidade.md). Prazos são sugestões nossas.
+- **Glossário:** [fundamentos/glossario.md](fundamentos/glossario.md).
+
+## Decisões e fatos importantes
+- Foco **pt-BR**. Taquigrafia (papel) ≠ estenotipia (máquina, Plover).
+- Maron: curso gratuito do Prof. Waldir Cury (Taquigrafia em Foco). Estrutura: 2 sinais por lição; vogal já embutida no sinal consonantal; vogal no meio = ponto; terminais (ar/er…, as/es…, al/el…, ão, ção); posição na pauta carrega informação.
+- Gregg (Harter): foi o estilo que o dono mais gostou. Só existe o scan (Internet Archive); **OCR não traz os sinais**.
+- **Direitos:** não reproduzir sinais, exercícios nem listas do Harter (1942) nem do Maron. Linkar e resumir regras.
+- **Ao desenvolver o site:** os sinais taquigráficos precisarão de arte própria (SVG) ou de licença; não copiar imagens dos PDFs/scan sem checar direitos.
+- Datas em conflito (Leite Alves 1923×1936, Silva Velho 1844×1854, Harter 1927×1942) estão no [roadmap](roadmap.md).
+- Verificação de links: PowerShell `Invoke-WebRequest`, não curl do Git Bash (ver CLAUDE.md).
+
+## Fontes brutas (fora do repo, em pasta temporária; podem sumir)
+- Curso Maron em PDF: http://www.taquigrafiaemfoco.com.br/curso_de_taquigrafia_online_em_pdf.htm (links `curso_online/pdf_curso_de_taquigrafia_online/...`).
+- Harter e Livro do Mestre: Internet Archive (links em gregg-harter-licoes.md).
+- Extração de texto: `pypdf`; renderização de página: `pymupdf` (`fitz`).
+
+## Pendências humanas
+- Revisar páginas (`rascunho` → `revisado`); abrir 🔒 no navegador; contatar UNATAQ; Instagram/Facebook em PT (não encontrados).
+
+## Sinais
+- Há um [estúdio para desenhar e animar sinais](ferramentas/criar-sinais.md) com arte própria.
+
+## Site (decidido em 2026-12-10)
+- Design aprovado: [subprojeto 1](superpowers/specs/2026-12-10-app-trilhas-design.md). Vite + React, estilo Duolingo, trilhas Maron e Gregg, progresso no navegador, celular primeiro, sem PWA.
+- Ordem: 1 casca/trilhas/progresso → 2 sinais SVG → 3 motor Gregg → 5 revisão espaçada → 4 escrita na tela.
+- Plano de implementação do subprojeto 1: [2026-12-10-app-trilhas.md](superpowers/plans/2026-12-10-app-trilhas.md) (7 tarefas).
+- **Subprojeto 1 pronto (2026-12-10)** em `app/`: 41 testes Vitest, build ok, lições Maron e Gregg testadas no navegador em tamanho de celular.
+  - Rodar: `cd app`, `npm install`, `npm run dev` (abre em http://localhost:5173). Testes: `npm test`.
+  - O motor em `app/src/motor/` é cópia de `sinais.html`. Se mudar um, mudar o outro.
+- **Subprojeto 2 pronto (2026-12-10)**: [spec](superpowers/specs/2026-12-10-sinais-revisados-design.md), [plano](superpowers/plans/2026-12-10-sinais-revisados.md). 52 testes, build ok.
+  - Sinais conferidos com as fontes: [revisão dos sinais](ferramentas/revisao-sinais.md). A ficha de cada sinal fica em `app/src/motor/fichas.json`.
+  - Na lição, os sinais novos aparecem em cartões antes das questões.
+  - Há uma tela de catálogo em `#/sinais/maron` e `#/sinais/gregg`.
+  - Gregg: as vogais-círculo seguem as regras de ligação de Harter (dentro da curva; sentido horário entre retas).
+  - Limites conhecidos:
+    - em "lata", o T é curto e os dois círculos A se encostam;
+    - os ganchos O/U e o RR/LH/NH com ponto ainda não têm regra de ligação.
+- **Subprojetos 3, 4 e 5 prontos (2026-12-10)**: [decisões](superpowers/specs/2026-12-10-subprojetos-3-4-5-design.md). 74 testes, build ok, testados no navegador.
+  - 3: `motorGregg` escreve qualquer palavra em Gregg. Tela **Escrever** em `#/escrever`. Lições Gregg 4 (S) e 5 (RR, LH, NH, nasal) feitas pelo motor.
+  - 4: exercício "tela": desenhar com o dedo; `correcao.js` confere forma e sentido do traço.
+  - 5: revisão espaçada (Leitner) em `progresso.revisao`; botão "Revisar" no Início; rota `#/revisao/<sistema>`.
+  - Limites conhecidos:
+    - o motor não sabe se o e/o sem acento é aberto ou fechado (usa Ê e O neutros);
+    - o -o final cai sempre;
+    - ão/ãe saem aproximados;
+    - a correção mede só a forma da linha inteira; o limite 0,13 pode precisar de ajuste com uso real.
+- **Mais conteúdo e ditado (2026-12-10)**: 80 testes, build ok.
+  - Maron com 9 lições: entraram L/Z/J, -al, nasal, -ão/-ção. As palavras e os textos das regras são próprios.
+  - Gregg com 6 lições: entrou o sinal ÇÃO (reta pequena, §45) e as regras do S vírgula (§40–42). A §39 (ângulo agudo) fica de fora.
+  - **Ditado cronometrado** em `#/ditado/<sistema>` (link no mapa da trilha):
+    - 10 palavras das lições liberadas, a 10, 20 ou 30 por minuto, lidas pela voz do navegador;
+    - no fim, a pessoa marca o que acertou, e isso conta para o XP e para a revisão.
+- Próximos passos possíveis:
+  - Maron lições 8–13 (encontros consonantais) e taquigramas;
+  - Gregg cap. V em diante;
+  - regra §39 do S.

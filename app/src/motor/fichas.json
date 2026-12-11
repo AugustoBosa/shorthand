@@ -1,0 +1,296 @@
+{
+ "maron": {
+  "B": {
+   "status": "revisado",
+   "fonte": "Maron, 1ª lição",
+   "nota": "Tigela pequena, começa no alto à esquerda."
+  },
+  "P": {
+   "status": "revisado",
+   "fonte": "Maron, 1ª lição",
+   "nota": "Arco pequeno, começa embaixo à esquerda."
+  },
+  "D": {
+   "status": "revisado",
+   "fonte": "Maron, 1ª lição",
+   "nota": "Curva pequena aberta à esquerda, começa em cima."
+  },
+  "G": {
+   "status": "revisado",
+   "fonte": "Maron, 1ª lição",
+   "nota": "Como um C, começa no alto à direita."
+  },
+  "M": {
+   "status": "revisado",
+   "fonte": "Maron, 2ª lição",
+   "nota": "Longa e aberta: vai para a direita e desce."
+  },
+  "N": {
+   "status": "revisado",
+   "fonte": "Maron, 2ª lição",
+   "nota": "Longa e aberta: sobe e vai para a direita."
+  },
+  "NH": {
+   "status": "revisado",
+   "fonte": "Maron, 3ª lição",
+   "nota": "Longa e aberta, de cima para baixo."
+  },
+  "LH": {
+   "status": "revisado",
+   "fonte": "Maron, 3ª lição",
+   "nota": "Longa e aberta, de baixo para cima."
+  },
+  "T": {
+   "status": "revisado",
+   "fonte": "Maron, 1ª lição",
+   "nota": "Reta horizontal, da esquerda para a direita."
+  },
+  "F": {
+   "status": "revisado",
+   "fonte": "Maron, 1ª lição",
+   "nota": "Reta vertical, de cima para baixo."
+  },
+  "V": {
+   "status": "revisado",
+   "fonte": "Maron, 1ª lição",
+   "nota": "Reta que desce para a direita."
+  },
+  "K": {
+   "status": "revisado",
+   "fonte": "Maron, 1ª lição",
+   "nota": "Reta que desce para a esquerda."
+  },
+  "R fraco": {
+   "status": "revisado",
+   "fonte": "Maron, 4ª lição",
+   "nota": "Círculo anti-horário e reta vertical para baixo."
+  },
+  "RR (forte)": {
+   "status": "revisado",
+   "fonte": "Maron, 4ª lição",
+   "nota": "Círculo anti-horário e reta horizontal."
+  },
+  "Ç": {
+   "status": "revisado",
+   "fonte": "Maron, 5ª lição",
+   "nota": "Corrigido: a reta sai da parte de baixo do círculo; o círculo fica à direita, em cima."
+  },
+  "CH": {
+   "status": "revisado",
+   "fonte": "Maron, 5ª lição",
+   "nota": "Corrigido: o círculo fica em cima e a reta desce para a direita a partir da base dele."
+  },
+  "J": {
+   "status": "revisado",
+   "fonte": "Maron, 6ª lição",
+   "nota": "Círculo anti-horário embaixo; a reta sobe inclinada."
+  },
+  "L": {
+   "status": "revisado",
+   "fonte": "Maron, 6ª lição",
+   "nota": "Laçada que sobe e depois desce; começa embaixo."
+  },
+  "Z": {
+   "status": "revisado",
+   "fonte": "Maron, 6ª lição",
+   "nota": "Laçada que desce e depois sobe, no sentido horário; começa em cima."
+  },
+  "A": {
+   "status": "revisado",
+   "fonte": "Maron, 7ª lição",
+   "nota": "Arquinho, um terço do tamanho das consoantes."
+  },
+  "E": {
+   "status": "revisado",
+   "fonte": "Maron, 7ª lição",
+   "nota": "Um c pequeno."
+  },
+  "I": {
+   "status": "revisado",
+   "fonte": "Maron, 7ª lição",
+   "nota": "Corrigido: a curvinha começa embaixo à esquerda e sobe para a direita."
+  },
+  "O": {
+   "status": "revisado",
+   "fonte": "Maron, 7ª lição",
+   "nota": "Parêntese direito pequeno."
+  },
+  "U": {
+   "status": "revisado",
+   "fonte": "Maron, 7ª lição",
+   "nota": "Um u pequeno."
+  },
+  "-ar -er -ir": {
+   "status": "revisado",
+   "fonte": "Maron, 14ª lição",
+   "nota": "Tracinho vertical de cima para baixo, o fim do R fraco."
+  },
+  "-as -es -is": {
+   "status": "revisado",
+   "fonte": "Maron, 15ª lição",
+   "nota": "Tracinho inclinado, desce da direita para a esquerda."
+  },
+  "-al -el -il": {
+   "status": "revisado",
+   "fonte": "Maron, 16ª lição",
+   "nota": "Um L pequeno."
+  },
+  "Nasal": {
+   "status": "revisado",
+   "fonte": "Maron, 17ª lição",
+   "nota": "Um Z pequeno, mesma direção do Z."
+  },
+  "-ão": {
+   "status": "revisado",
+   "fonte": "Maron, 18ª lição",
+   "nota": "Um N pequeno."
+  },
+  "-ção -são": {
+   "status": "revisado",
+   "fonte": "Maron, 19ª lição",
+   "nota": "Dois pontos na horizontal."
+  }
+ },
+ "gregg": {
+  "K": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Curva curta por cima, da esquerda para a direita."
+  },
+  "G": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Igual ao K, mais longo."
+  },
+  "R": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Curva curta por baixo, da esquerda para a direita."
+  },
+  "L": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Igual ao R, mais longo."
+  },
+  "N": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Reta horizontal curta."
+  },
+  "M": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Reta horizontal longa."
+  },
+  "RR": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "R com ponto em cima."
+  },
+  "LH": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "L com ponto em cima."
+  },
+  "NH": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "N com ponto em cima."
+  },
+  "T": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Reta curta inclinada, de baixo para cima, base na pauta."
+  },
+  "D": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Igual ao T, mais longo."
+  },
+  "P": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. II",
+   "nota": "Curva aberta à direita, de cima para baixo."
+  },
+  "B": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. II",
+   "nota": "Igual ao P, mais longo."
+  },
+  "F": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. II",
+   "nota": "Curva aberta à esquerda, de cima para baixo, quase em pé."
+  },
+  "V": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. II",
+   "nota": "Igual ao F, mais longo."
+  },
+  "X (som de ch)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. II",
+   "nota": "Reta curta quase em pé, de cima para baixo."
+  },
+  "J": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. II",
+   "nota": "Igual ao X, mais longo."
+  },
+  "S (esquerdo)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. IV",
+   "nota": "Curvinha como um ( pequeno, de cima para baixo (§37)."
+  },
+  "S (vírgula)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. IV",
+   "nota": "Curvinha como um ) pequeno, de cima para baixo (§37)."
+  },
+  "A": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Corrigido: oval inclinada ~30° (como a letra), do comprimento do K e com largura de 2/3. Nas palavras vira laço: entra na direção do traço anterior e sai noutro ponto, na direção do seguinte (§7–9 e exercício geral)."
+  },
+  "Ê": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Corrigido: oval pequena, com a mesma inclinação do A e menos da metade do tamanho dele."
+  },
+  "É": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Círculo pequeno com ponto embaixo."
+  },
+  "I": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "Círculo pequeno com risco embaixo, traçado de baixo para cima."
+  },
+  "Ó": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "Corrigido: gancho menor, do tamanho de um círculo pequeno; ponto embaixo."
+  },
+  "Ô": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "Corrigido: gancho menor; risco embaixo, de baixo para cima."
+  },
+  "U": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "Corrigido: gancho em arco menor, a parte de cima de uma elipse pequena."
+  },
+  "O": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "Gancho O sem marca, para quando não se sabe se o o é aberto ou fechado (§25)."
+  },
+  "ÇÃO": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. IV",
+   "nota": "Nas terminações -ção, -são e -sião, o S vira uma reta pequena, que desce para a esquerda (§45)."
+  }
+ }
+}

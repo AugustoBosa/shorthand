@@ -1,0 +1,82 @@
+const CHAVE = "taquigrafia:v1";
+const LIMITE = 2000; // ponytail: guarda só as últimas respostas; a revisão espaçada resume por palavra em `revisao`
+
+export const vazio = () => ({ xp: 0, sequencia: { dias: 0, ultimoDia: null }, licoes: {}, respostas: [], revisao: {} });
+
+export function hoje(d = new Date()) {
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function somaDias(dia, n) {
+  const [a, m, d] = dia.split("-").map(Number);
+  return hoje(new Date(a, m - 1, d + n));
+}
+const ontemDe = dia => somaDias(dia, -1);
+
+// revisão espaçada (Leitner): acerto sobe uma caixa, erro volta à 0 e fica pendente hoje
+const INTERVALOS = [1, 2, 4, 7, 15, 30];
+function revisar(revisao = {}, chave, acertou, dia) {
+  const caixa = acertou ? Math.min((revisao[chave]?.caixa ?? 0) + 1, INTERVALOS.length) : 0;
+  return { ...revisao, [chave]: { caixa, proxima: acertou ? somaDias(dia, INTERVALOS[caixa - 1]) : dia } };
+}
+export const pendentes = (p, sistema, dia = hoje()) => Object.entries(p.revisao ?? {})
+  .filter(([k, r]) => k.startsWith(sistema + ":") && r.proxima <= dia)
+  .sort((a, b) => a[1].proxima.localeCompare(b[1].proxima))
+  .map(([k]) => k.slice(sistema.length + 1));
+
+// o arquivo importado vem de fora: confere a forma antes de aceitar
+export function valido(p) {
+  return !!p && typeof p === "object" && !Array.isArray(p)
+    && Number.isFinite(p.xp) && p.xp >= 0
+    && !!p.sequencia && Number.isInteger(p.sequencia.dias) && p.sequencia.dias >= 0
+    && (p.sequencia.ultimoDia === null || /^\d{4}-\d{2}-\d{2}$/.test(p.sequencia.ultimoDia))
+    && !!p.licoes && typeof p.licoes === "object" && !Array.isArray(p.licoes)
+    && Array.isArray(p.respostas)
+    && (p.revisao === undefined || (!!p.revisao && typeof p.revisao === "object" && !Array.isArray(p.revisao)
+      && Object.values(p.revisao).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))));
+}
+
+export function carregar(armazem = localStorage) {
+  try {
+    const p = JSON.parse(armazem.getItem(CHAVE));
+    return valido(p) ? p : vazio();
+  } catch {
+    return vazio();
+  }
+}
+export const salvar = (p, armazem = localStorage) => armazem.setItem(CHAVE, JSON.stringify(p));
+
+export function registrarResposta(p, { palavra, sistema, acertou }, dia = hoje()) {
+  return { ...p, respostas: [...p.respostas, { palavra, sistema, acertou, data: dia }].slice(-LIMITE),
+    revisao: revisar(p.revisao, `${sistema}:${palavra}`, acertou, dia) };
+}
+
+export function concluirLicao(p, licaoId, acertos, dia = hoje()) {
+  const xpGanho = 10 + acertos;
+  const { dias, ultimoDia } = p.sequencia;
+  const novosDias = ultimoDia === dia ? dias : ultimoDia === ontemDe(dia) ? dias + 1 : 1;
+  const melhor = Math.max(acertos, p.licoes[licaoId]?.melhor ?? 0);
+  return {
+    xpGanho,
+    progresso: {
+      ...p,
+      xp: p.xp + xpGanho,
+      sequencia: { dias: novosDias, ultimoDia: dia },
+      licoes: licaoId ? { ...p.licoes, [licaoId]: { concluida: true, melhor } } : p.licoes, // null = revisão
+    },
+  };
+}
+
+export function sequenciaAtual(p, dia = hoje()) {
+  const { dias, ultimoDia } = p.sequencia;
+  return ultimoDia === dia || ultimoDia === ontemDe(dia) ? dias : 0;
+}
+
+export const liberada = (trilha, p, indice) => indice === 0 || !!p.licoes[trilha.licoes[indice - 1].id]?.concluida;
+
+export const exportar = p => JSON.stringify(p, null, 2);
+export function importar(texto) {
+  const p = JSON.parse(texto);
+  if (!valido(p)) throw new Error("Arquivo de progresso inválido.");
+  return p;
+}

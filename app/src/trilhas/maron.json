@@ -1,0 +1,204 @@
+{
+  "id": "maron",
+  "nome": "Maron",
+  "descricao": "Método brasileiro. Cada sinal já carrega a vogal.",
+  "licoes": [
+    {
+      "id": "maron-1",
+      "titulo": "B, D, T, V, K, F, G, P e vogais",
+      "regra": "Cada sinal de consoante já traz a vogal: o B vale para ba, be, bi, bo e bu. A vogal no começo ou no fim da palavra tem um sinal pequeno.",
+      "sinaisNovos": [
+        "B",
+        "D",
+        "T",
+        "V",
+        "K",
+        "F",
+        "G",
+        "P",
+        "A",
+        "E",
+        "I",
+        "O",
+        "U"
+      ],
+      "palavras": [
+        "pato",
+        "bode",
+        "gato",
+        "dedo",
+        "faca",
+        "vida",
+        "peteca",
+        "cubo",
+        "ovo",
+        "uva"
+      ]
+    },
+    {
+      "id": "maron-2",
+      "titulo": "M e N",
+      "regra": "M e N são curvas longas e abertas. O M desce; o N sobe.",
+      "sinaisNovos": [
+        "M",
+        "N"
+      ],
+      "palavras": [
+        "meta",
+        "menino",
+        "mapa",
+        "nome",
+        "mito",
+        "nada",
+        "cama",
+        "tomate"
+      ]
+    },
+    {
+      "id": "maron-3",
+      "titulo": "LH e NH",
+      "regra": "LH e NH também são curvas longas e abertas. O NH vai de cima para baixo; o LH vai de baixo para cima.",
+      "sinaisNovos": [
+        "LH",
+        "NH"
+      ],
+      "palavras": [
+        "banho",
+        "vinho",
+        "ninho",
+        "manha",
+        "filho",
+        "folha",
+        "milho",
+        "unha"
+      ]
+    },
+    {
+      "id": "maron-4",
+      "titulo": "R fraco, R forte e o terminal -ar",
+      "regra": "O R começa com um círculo pequeno. Com haste vertical é o R fraco (caro); com haste horizontal é o R forte (carro, rato). No fim da palavra, -ar, -er, -ir, -or e -ur viram um tracinho vertical. Depois de F, M ou P, o tracinho fica inclinado.",
+      "sinaisNovos": [
+        "R fraco",
+        "RR (forte)",
+        "-ar -er -ir",
+        "terminal R inclinado"
+      ],
+      "palavras": [
+        "caro",
+        "carro",
+        "rato",
+        "roda",
+        "fera",
+        "muro",
+        "dar",
+        "comer",
+        "mar",
+        "ver"
+      ]
+    },
+    {
+      "id": "maron-5",
+      "titulo": "Ç, CH e o terminal -as",
+      "regra": "Ç e CH começam com um círculo. Todo som de S usa o sinal do Ç (sapo, doce, massa). No fim da palavra, -as, -es, -is, -os e -us viram um tracinho inclinado. Depois de K ou Ç, o tracinho sobe.",
+      "sinaisNovos": [
+        "Ç",
+        "CH",
+        "-as -es -is",
+        "terminal S subindo"
+      ],
+      "palavras": [
+        "sapo",
+        "chave",
+        "bicho",
+        "doce",
+        "massa",
+        "caça",
+        "gatos",
+        "peças",
+        "chato",
+        "sopa"
+      ]
+    },
+    {
+      "id": "maron-6",
+      "titulo": "L, Z e J",
+      "regra": "L e Z são laçadas. O L sobe e depois desce, como o l da letra de mão; o Z desce e depois sobe. O J tem um círculo embaixo e uma reta que sobe inclinada. O S entre vogais soa como Z (casa, mesa).",
+      "sinaisNovos": [
+        "L",
+        "Z",
+        "J"
+      ],
+      "palavras": [
+        "bola",
+        "lado",
+        "mesa",
+        "casa",
+        "jogo",
+        "janela",
+        "beleza",
+        "loja",
+        "gelo",
+        "caju"
+      ]
+    },
+    {
+      "id": "maron-7",
+      "titulo": "Terminal -al",
+      "regra": "No fim da palavra, -al, -el, -il, -ol e -ul viram um L pequeno, que cruza o fim do sinal anterior.",
+      "sinaisNovos": [
+        "-al -el -il"
+      ],
+      "palavras": [
+        "papel",
+        "anel",
+        "sol",
+        "mal",
+        "canal",
+        "funil",
+        "jornal",
+        "azul"
+      ]
+    },
+    {
+      "id": "maron-8",
+      "titulo": "Nasal",
+      "regra": "No fim da palavra, o som nasal (ã, am, em, im, om, um) vira um Z pequeno. No meio da palavra, a nasal não se escreve: a sílaba seguinte vem menor, logo abaixo.",
+      "sinaisNovos": [
+        "Nasal"
+      ],
+      "palavras": [
+        "bem",
+        "som",
+        "fim",
+        "lã",
+        "maçã",
+        "jardim",
+        "tempo",
+        "canto",
+        "ponte",
+        "batom"
+      ]
+    },
+    {
+      "id": "maron-9",
+      "titulo": "-ão e -ção",
+      "regra": "O -ão final vira um N pequeno. O -ção e o -são finais viram dois pontos lado a lado.",
+      "sinaisNovos": [
+        "-ão",
+        "-ção -são"
+      ],
+      "palavras": [
+        "pão",
+        "mão",
+        "feijão",
+        "chão",
+        "limão",
+        "botão",
+        "canção",
+        "nação",
+        "lição",
+        "missão"
+      ]
+    }
+  ]
+}
