@@ -15,4 +15,5 @@ fontes: []
 | [Base científica e críticas](base-cientifica.md) | Em que literatura o método se apoia e o que estudos independentes dizem |
 | [Apps similares](apps-similares.md) | Projetos de código aberto e o que aproveitar de cada um |
 | [derekwyatt: aproveitamento](derekwyatt-aproveitamento.md) | O que adaptar do treinador de Gregg em MIT: corretor, animação, série de sinais parecidos |
+| [Cobertura do conteúdo](cobertura-do-conteudo.md) | Como as 26 lições do Gregg, o Maron e a velocidade entram no método; lacunas |
 | [Artigos citados](artigos-citados.md) | O que se conseguiu ler dos artigos do relatório do Duolingo (e o que ficou fechado) |

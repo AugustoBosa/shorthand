@@ -8,7 +8,7 @@ fontes: [páginas desta seção, app/src]
 
 > O maior problema não é falta de XP ou animação: é a lição. A 1ª mostra 12 sinais de uma vez e depois cobra palavras inteiras.
 
-Proposta nossa, a partir do [método](metodo-duolingo.md). Ainda não aprovada. Os números marcados como "sugestão" não vêm de estudo.
+Proposta nossa, a partir do [método](metodo-duolingo.md). **Cobertura do Gregg, Maron e velocidade: [cobertura-do-conteudo](cobertura-do-conteudo.md)** (as lições de regras, sem sinais novos, precisam de outro tipo de unidade). Ainda não aprovada. Os números marcados como "sugestão" não vêm de estudo.
 
 ## Diagnóstico
 
@@ -96,13 +96,20 @@ Cada unidade vai precisar de mais palavras que isso (sugestão: 12+). O motor Gr
 
 | Fase | Entrega | Mexe em |
 |---|---|---|
-| **1. Lição** | Rampa fácil→difícil, sinal novo apresentado na hora, erro volta no fim, 1 revisão por lição. Reorganizar as primeiras lições em unidades de 2–3 sinais | `sessao.js`, `Sessao.jsx`, `gregg.json` |
+| **1. Lição** (feita em 2026-12-11, ver abaixo) | Rampa fácil→difícil, sinal novo apresentado na hora, erro volta no fim, 1 revisão por lição. Reorganizar as primeiras lições em unidades de 2–3 sinais | `sessao.js`, `Sessao.jsx`, `gregg.json` |
 | **2. Exercícios** | Sinal→som, som→sinal, parear, montar, contornar | `exercicios/` |
 | **3. Caminho** | Seções, unidades, níveis, guia da unidade, desafio | `Mapa.jsx`, `progresso.js`, `gregg.json` |
 | **4. Domínio** | Revisão por sinal, tabela de sinais que acende, feedback com motivo | `progresso.js`, `telas/Sinais.jsx` |
 | **5. Hábito** | Meta diária, bloqueio de sequência | `progresso.js`, `Inicio.jsx` |
 
 A fase 1 resolve a maior parte da diferença. Progresso salvo no navegador precisa de migração quando os ids das lições mudarem.
+
+### Fase 1: o que foi feito
+
+- `sessao.js`: a lição vira **etapas de até 3 sinais novos**; cada etapa mostra os cartões na hora e só cobra palavras com o que já foi ensinado (a última cobra a lição toda). 12 questões, com **rampa** ler → montar → escrever. Uma questão de **revisão** de lição anterior entra no meio (nunca nas 2 primeiras nem nas 2 últimas).
+- `Sessao.jsx`: o erro **volta no fim**; só a 1ª tentativa conta para acertos e revisão.
+- `gregg.json`: lição 1 reordenada (A, K, M, N, T, L, D, R, G, Ê, É, I), para a 1ª etapa já ter palavra.
+- Limites: lições com poucas palavras repetem a mesma palavra na etapa (falta conteúdo, ver [cobertura](cobertura-do-conteudo.md)); alternativas do "ler" ainda vêm de toda a lição, inclusive palavras de sinais ainda não vistos; lições de regras (sem sinais novos) ficam numa etapa só.
 
 ## Fora do escopo por enquanto
 
