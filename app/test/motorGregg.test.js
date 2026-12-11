@@ -28,6 +28,20 @@ describe("motor Gregg", () => {
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
+  it("caps. XI e XII: prefixos desunidos acima da linha (§98, §103)", () => {
+    const sg = w => sinaisGregg(w).ids;
+    expect(sg("contrato")).toEqual(["K", "DESUNE", "T"]); // contr + a
+    expect(sg("construir")).toEqual(["K", "S (vírgula)", "DESUNE", "I", "R"]);
+    expect(sg("intriga")).toEqual(["N", "DESUNE", "G", "A"]);
+    expect(sg("elétrico").slice(0, 3)).toEqual(["Ê", "L", "DESUNE"]);
+    expect(sg("transpor").slice(0, 2)).toEqual(["T", "DESUNE"]); // §103
+    expect(sg("suspeito").slice(0, 3)).toEqual(["S (vírgula)", "S (vírgula)", "DESUNE"]);
+    expect(sg("postal").slice(0, 2)).toEqual(["P", "SEPARA"]); // pos: na linha
+    expect(sg("antes")[1]).toBe("ENT"); // resto curto: não é prefixo
+    expect(motorGregg("contrato").itens[1].pos).toBe("abaixo");
+    expect(sinaisGregg("contrato", { ate: 10 }).ids).not.toContain("DESUNE");
+  });
+
   it("cap. X: prefixos unidos (§92–94)", () => {
     const sg = w => sinaisGregg(w).ids;
     expect(sg("comédia").slice(0, 2)).toEqual(["K", "M"]); // com + vogal = KM

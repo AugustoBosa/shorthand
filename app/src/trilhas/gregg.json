@@ -577,6 +577,42 @@
         "ultrapassar",
         "comer"
       ]
+    },
+    {
+      "id": "gregg-14",
+      "cap": 11,
+      "titulo": "Prefixos desunidos com TR",
+      "regra": "Alguns começos com TR (e a vogal logo depois) viram uma letra escrita acima da linha; o resto da palavra vai embaixo, um pouco à direita. Contr: K. Constr: K e S. Extr, excl: E e S. Intr, inter, entre: N. Instr: N e S. Retr: R. Restr: R e S. Detr: D. Destr, distr: D e S. Eletr: E e L. Alter: A e L. Ultra: U. Centr: S e N.",
+      "sinaisNovos": [],
+      "palavras": [
+        "contramão",
+        "construtor",
+        "extrato",
+        "interno",
+        "instrutor",
+        "retrato",
+        "destruir",
+        "alterar",
+        "ultrapassado"
+      ]
+    },
+    {
+      "id": "gregg-15",
+      "cap": 12,
+      "titulo": "Mais prefixos desunidos",
+      "regra": "Mais começos escritos acima da linha. Agr e ant: círculo grande. Incl: círculo pequeno. Multi: M e U. Magn: M. Decl: D e E. Recl: R e E. Para: P. Circu, circum: o S ao contrário. Sobre: S e O. Super, supr: S vírgula. Susp: dois S. Trans, tras: T. Pos e post também viram P, mas na linha, perto do resto.",
+      "sinaisNovos": [],
+      "palavras": [
+        "agradar",
+        "incluso",
+        "multiplicar",
+        "parabólica",
+        "circuito",
+        "sobremesa",
+        "supremo",
+        "suspirar",
+        "transporte"
+      ]
     }
   ]
 }

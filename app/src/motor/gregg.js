@@ -121,7 +121,7 @@ function marca(id, [cx, cy], r) {
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
-const VOGAIS = new Set(["U (átono)", "R (círculo)", "SEPARA", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
+const VOGAIS = new Set(["U (átono)", "R (círculo)", "SEPARA", "DESUNE", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
 // §30: o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
 // ponytail: lista curta de palavras comuns, sem dicionário; aumentar quando aparecer outro par
@@ -173,6 +173,13 @@ function combinada(c, a, b, d) {
 
 // ate: último capítulo cujas regras valem (as lições passam o seu; a tela Escrever usa todos)
 export function sinaisGregg(palavra, { ate = 99 } = {}) {
+  // §98: prefixo desunido, escrito acima; o resto da palavra vai embaixo, à direita
+  let prefixo = null, junta;
+  if (ate >= 11) {
+    const w0 = palavra.toLowerCase().normalize("NFC"), p = DESUNIDOS.find(([r]) => r.test(w0));
+    const m = p && w0.match(p[0])[0];
+    if (p && w0.length > m.length) [prefixo, palavra, junta] = [p[1], w0.slice(m.length), p[2] === "lado" ? "SEPARA" : "DESUNE"];
+  }
   if (ate >= 9) palavra = semRadical(palavra);
   const q = qualidades(palavra), avisos = [];
   let f = fonemas(palavra);
@@ -301,9 +308,10 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   // e §38 (gira com a curva vizinha)
   const oposto = { "S (esquerdo)": "S (vírgula)", "S (vírgula)": "S (esquerdo)" };
   const contraSub = id => /^(R|L|RR|LH|LD|X \(som de ch\)|J|[OÓÔU])/.test(id ?? ""); // nota a do §93
-  const ids = deitar(out.filter(Boolean), ate).map((id, k, l) => id === "S (ser)" || (id === "S (sub)" && contraSub(l[k + 1])) ? oposto[escolheS(k, l)]
+  const resolve = lista => lista.map((id, k, l) => id === "S (ser)" || (id === "S (sub)" && contraSub(l[k + 1])) ? oposto[escolheS(k, l)]
     : /^S( \(sub\))?$/.test(id) ? escolheS(k, l) : id);
-  return { ids, avisos };
+  const ids = resolve(deitar(out.filter(Boolean), ate));
+  return { ids: prefixo ? [...resolve(prefixo), junta, ...ids] : ids, avisos };
 
   function escolheS(k, l) {
     const perto = passo => { let j = k + passo; while (VOGAIS.has(l[j])) j += passo; return l[j]; }; // pula círculos e ganchos
@@ -328,6 +336,21 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
 
 // cap. III: ganchos deitados. §26: O antes de N, M, R, L, menos depois de traço que desce (fome, somo);
 // §27: nem antes de R ou L depois de um círculo (teor). §31: U depois de N ou M, e entre K/G e R/L
+// §98: prefixos desunidos. A vogal depois do TR (ou CL) vai junto com o prefixo
+const V = "[aeiouáéíóúâêô]";
+const DESUNIDOS = [
+  [new RegExp(`^constr${V}`), ["K", "S"]], [new RegExp(`^(contr${V}|cont[eé]r)`), ["K"]],
+  [new RegExp(`^(extr${V}|excl${V}|ext[eé]r)`), ["Ê", "S"]], [new RegExp(`^instr${V}`), ["N", "S"]],
+  [new RegExp(`^(intr${V}|int[eé]r|entre|ent[eé]r|intel)`), ["N"]], [new RegExp(`^restr${V}`), ["R", "S"]],
+  [new RegExp(`^retr${V}`), ["R"]], [new RegExp(`^(destr|distr)${V}`), ["D", "S"]], [new RegExp(`^detr${V}`), ["D"]],
+  [new RegExp(`^el[eé]tr${V}`), ["Ê", "L"]], [/^alt[eé]r/, ["A", "L"]], [/^ultra/, ["U"]], [new RegExp(`^centr${V}`), ["S", "N"]],
+  // cap. XII (§103). ponytail: "ant", "para", "pos" pedem resto de 3+ letras ("antes", "parar" ficam inteiras)
+  [/^agr/, ["A"]], [/^ant(?=.{3})/, ["A"]], [/^incl/, ["I"]], [/^multi/, ["M", "U"]], [/^magn/, ["M"]],
+  [/^decl/, ["D", "Ê"]], [/^recl/, ["R", "Ê"]], [/^para(?=.{3})/, ["P"]], [/^(post|pos(?=[ptc]))(?=.{2})/, ["P"], "lado"],
+  [/^circum?/, ["S (esquerdo)"]], [/^sobre(?=.{2})/, ["S", "O"]], [/^(super|supr)/, ["S (vírgula)"]], [/^susp/, ["S", "S"]],
+  [/^tran?s(?=.{2})/, ["T"]],
+];
+
 // §89: dizer perde o IZ, fazer o ZE (ou o Ç), poder o OD, UD ou OSS, nas formas do verbo
 // ponytail: só as formas listadas nas regex; "fazenda", "dissertar", "podre" ficam fora
 function semRadical(palavra) {
@@ -367,14 +390,15 @@ export function motorGregg(palavra, opcoes) {
 export function escreverGregg(todos) {
   // nota do §54: "U (átono)" não é um traço; vira um risco embaixo da vogal seguinte
   // §71: "R (círculo)" também não é traço: o círculo anterior gira ao contrário
-  const sob = new Set(), inv = new Set(), solto = new Set(), ids = [];
+  const sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), ids = [];
   for (const id of todos) {
     if (id === "U (átono)") sob.add(ids.length);
+    else if (id === "DESUNE") baixo.add(ids.length);
     else if (id === "SEPARA") solto.add(ids.length);
     else if (id === "R (círculo)") inv.add(ids.length - 1);
     else ids.push(id);
   }
-  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto);
+  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto, baixo);
   let e = escrever(ids, {});
   if (!e.colisao) return e;
   const fixos = {};
@@ -391,7 +415,8 @@ export function escreverGregg(todos) {
 }
 
 // fixos: índice da vogal -> [troca de lado?, quina na entrada, quina na saída] já decididos
-function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set()) {
+function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set()) {
+  const pos = i => solto.has(i) ? { pos: "lado" } : baixo.has(i) ? { pos: "abaixo" } : {};
   const e = escrita(gregg);
   e.custo = 0; e.colisao = 0;
   // a pena anda como em montar(): cada sinal começa onde o anterior terminou; guarda onde ficaram os círculos
@@ -412,7 +437,7 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     const risco = ([x0, , x1, y1]) => `M${(x0 + x1) / 2 - 7} ${y1 + 9} h14`;
     if (!r) {
       const n = e.itens.length, t = SINAL[id];
-      e.por(sob.has(i) && t ? [id, [...t, risco(caixa(pontos(t[0])))]] : id, `sinal ${id}`, { fimNo: 0, ...solto.has(i) && { pos: "lado" } });
+      e.por(sob.has(i) && t ? [id, [...t, risco(caixa(pontos(t[0])))]] : id, `sinal ${id}`, { fimNo: 0, ...pos(i) });
       if (e.itens.length > n) andar(); return;
     }
     const ant = !RAIO[ids[i - 1]] && SINAL[ids[i - 1]], prox = !RAIO[ids[i + 1]] && SINAL[ids[i + 1]];
@@ -462,7 +487,7 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     const sobU = sob.has(i) ? [risco([o.centro[0] - ea, 0, o.centro[0] + ea, o.centro[1] + eb + (marca(id, o.centro, ea).length && /[ÉÍI]$/.test(id) ? 14 : 0)])] : [];
     if (sob.has(i)) regra += "; risco embaixo: U átono antes (§54)";
     if (solto.has(i)) regra += "; desligado do prefixo (§93)";
-    e.por([id, [o.d, ...marca(id, o.centro, ea), ...sobU]], regra, { ...solto.has(i) && { pos: "lado" }, fimNo: 0, centro: o.centro, oval: [ea, eb], lado });
+    e.por([id, [o.d, ...marca(id, o.centro, ea), ...sobU]], regra, { ...pos(i), fimNo: 0, centro: o.centro, oval: [ea, eb], lado });
     andar(); // a pena segue do fim do laço
   });
   return e;

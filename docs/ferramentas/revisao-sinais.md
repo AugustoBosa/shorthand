@@ -104,6 +104,12 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **§94:** des e dis = D S. Os outros prefixos compostos saem das regras simples; per/pre/pro ficam para o cap. XIII.
   - Corrigido: N no fim da palavra (depois de tirar um sufixo) virava M.
 
+- **Gregg, 12ª rodada (caps. XI e XII, 2026-12-11):** p. 69–77.
+  - **§98 e §103:** prefixos desunidos viram letras acima da linha; o resto da palavra vai embaixo, à direita (montar, posição "abaixo"). Formas lidas nas figuras: contr K, constr K S, extr/excl E S, intr/inter/entre N, instr N S, retr R, restr R S, detr D, destr/distr D S, eletr E L, alter A L, ultra U, centr S N; agr/ant círculo grande, incl círculo pequeno, multi M U, magn M, decl D E, recl R E, para P, circu S reverso, sobre S O, super/supr S vírgula, susp S S, trans/tras T. Pos e post = P na linha, ao lado.
+  - A vogal depois do TR vai junto com o prefixo ("contrato" = K acima + T).
+  - "ant", "para", "pos" só contam com resto de 3+ letras ("antes", "parar" ficam inteiras). Sem dicionário, "antigo" também vira prefixo.
+  - Fora: os compostos do §99 e do §104 (concentrar, desinclinar), que juntam prefixos unidos e desunidos.
+
 ## Pendências
 
 - Nenhuma.
