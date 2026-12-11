@@ -4,9 +4,9 @@ import { pontos } from "./montar.js";
 import { fonemas } from "./fala.js";
 
 const SINAL = Object.fromEntries(gregg.flatMap(g => g[2]).map(s => [s[0], s[2]]));
-// semi-eixos [a, b] das ovais. Harter (§7–9, exercício geral): o A tem o comprimento do K (~0,4 do L)
+// semi-eixos [a, b] das ovais. Harter (§7–9, exercício geral): o A tem ~1/3 do L e ~2/3 do K ("placa", "cave")
 // e largura de 2/3; o pequeno tem menos da metade do A
-const OVAL = { A: [24, 16], "Ê": [11, 8], "É": [11, 8], I: [11, 8] };
+const OVAL = { A: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8] };
 const RAIO = Object.fromEntries(Object.entries(OVAL).map(([k, [a, b]]) => [k, (a + b) / 2])); // raio médio, para colisões
 const ehCurva = t => /C/.test(t[0]);
 
@@ -63,15 +63,16 @@ export function ovalLigado(a, b, entrada, saida, lado) {
   return { d, centro, fim, volta: +(volta * 180 / Math.PI).toFixed(1) };
 }
 
-// quantos pontos do traço seguinte (começando em inicio, o fim do laço) atravessam o miolo da oval;
-// roçar a borda não conta: é o que "dentro da curva" pede
-function invade(prox, [cx, cy], [ix, iy], r) {
-  if (!prox) return 0;
-  const [x0, y0] = amostrar(prox[0])[0];
-  return prox.flatMap(amostrar).filter(([x, y]) => Math.hypot(x - x0 + ix - cx, y - y0 + iy - cy) < r * 0.6).length;
+// distância normalizada de p à oval inclinada (1 = na borda, < 1 = dentro)
+function norma([x, y], [cx, cy], a, b) {
+  const th = INCLINACAO * Math.PI / 180, dx = x - cx, dy = y - cy;
+  const lx = dx * Math.cos(th) + dy * Math.sin(th), ly = -dx * Math.sin(th) + dy * Math.cos(th);
+  return (lx / a) ** 2 + (ly / b) ** 2;
 }
+const girar = ([x, y], g) => { const r = g * Math.PI / 180; return [x * Math.cos(r) - y * Math.sin(r), x * Math.sin(r) + y * Math.cos(r)]; };
+const QUINAS = [0, 30, -30, 60, -60]; // graus: a mão faz quina na junção quando a oval tangente cobriria o traço
 // pontos ao longo de M, L e C (curvas de Bézier amostradas); outros comandos usam os pontos de pontos()
-function amostrar(d) {
+export function amostrar(d) {
   if (!/^[MLC\d\s.,-]+$/.test(d)) return pontos(d);
   const v = d.match(/-?\d*\.?\d+/g).map(Number), out = [[v[0], v[1]]];
   const cmds = d.match(/[MLC]/g).slice(1);
@@ -167,17 +168,39 @@ export function motorGregg(palavra) {
 }
 
 // ponytail: só as vogais-círculo seguem as regras de ligação de Harter; ganchos O/U e RR/LH/NH com ponto ligam direto
+// cada vogal escolhe o melhor laço para si (guloso). Se alguma oval acaba em cima de outra, refaz vogal a vogal
+// olhando adiante: para cada candidato, escreve o resto da palavra e fica com o menor custo total
 export function escreverGregg(ids) {
+  let e = escrever(ids, {});
+  if (!e.colisao) return e;
+  const fixos = {};
+  ids.forEach((id, i) => {
+    if (!OVAL[id]) return;
+    let melhor = null;
+    for (const troca of [false, true]) for (const gi of QUINAS) for (const gs of QUINAS) {
+      const t = escrever(ids, { ...fixos, [i]: [troca, gi, gs] });
+      if (!melhor || t.custo < melhor.custo - 1e-9) [melhor, fixos[i]] = [t, [troca, gi, gs]];
+    }
+    e = melhor;
+  });
+  return e;
+}
+
+// fixos: índice da vogal -> [troca de lado?, quina na entrada, quina na saída] já decididos
+function escrever(ids, fixos) {
   const e = escrita(gregg);
+  e.custo = 0; e.colisao = 0;
   // a pena anda como em montar(): cada sinal começa onde o anterior terminou; guarda onde ficaram os círculos
   let pena = [0, 0];
-  const circulos = [];
+  const circulos = [], tinta = []; // tinta: pontos já desenhados, no papel
   const andar = () => {
     const it = e.itens.at(-1), ini = pontos(it.t[0])[0], fim = pontos(it.t[it.fimNo ?? it.t.length - 1]).at(-1);
+    amostrar(it.t[0]).forEach(([x, y]) => tinta.push([pena[0] + x - ini[0], pena[1] + y - ini[1]]));
     pena = [pena[0] + fim[0] - ini[0], pena[1] + fim[1] - ini[1]];
   };
   const noPapel = c => [pena[0] + c[0] - 100, pena[1] + c[1] - 70];
-  const colide = (c, r) => circulos.some(o => Math.hypot(o.c[0] - noPapel(c)[0], o.c[1] - noPapel(c)[1]) < o.r + r + 2);
+  // quanto (em px) a oval invade outra já escrita; 0 = não encosta
+  const colide = (c, r) => Math.max(0, ...circulos.map(o => o.r + r + 2 - Math.hypot(o.c[0] - noPapel(c)[0], o.c[1] - noPapel(c)[1])));
   ids.forEach((id, i) => {
     const r = RAIO[id];
     if (!r) { const n = e.itens.length; e.por(id, `sinal ${id}`); if (e.itens.length > n) andar(); return; }
@@ -193,14 +216,26 @@ export function escreverGregg(ids) {
     else [lado, regra] = [1, "círculo em sentido horário (retas, §8)"];
     const entrada = a || b || [2, -1], saida = b || null; // sozinha: inclinada como a letra cursiva
     const [ea, eb] = OVAL[id];
-    let o = ovalLigado(ea, eb, entrada, saida, lado);
-    // se o traço seguinte atravessa a oval, ou ela cai em cima de outra, vai para o outro lado
-    const custo = v => invade(prox, v.centro, v.fim, r) + (colide(v.centro, r) ? 10 : 0);
-    const outro = ovalLigado(ea, eb, entrada, saida, -lado);
-    if (custo(outro) < custo(o)) {
-      [o, lado] = [outro, -lado];
-      regra += "; trocado de lado para não se sobrepor ao traço vizinho";
+    // candidatos: lado da regra ou o oposto, entrada e saída tangentes ou com quina. Custo = pontos de tinta
+    // (já desenhada ou do traço seguinte) que caem dentro ou rente à oval; trocar de lado e fazer quina custam um pouco
+    const antes = tinta.map(([x, y]) => [x - pena[0] + 100, y - pena[1] + 70]).filter(p => Math.hypot(p[0] - 100, p[1] - 70) > 10);
+    const depois = prox ? prox.flatMap(amostrar) : [];
+    const cobre = (pts, v) => pts.filter(p => norma(p, v.centro, ea, eb) < 1.4).length;
+    const custo = (v, l, gi, gs) => {
+      const seg = depois.map(([x, y]) => [x - depois[0][0] + v.fim[0], y - depois[0][1] + v.fim[1]]).filter(p => Math.hypot(p[0] - v.fim[0], p[1] - v.fim[1]) > 10);
+      const rente = seg.filter(p => antes.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 6)).length; // traço seguinte por cima de um anterior
+      return cobre(antes, v) + cobre(seg, v) + rente + colide(v.centro, r) * 3 + (l !== lado ? 2 : 0) + (Math.abs(gi) + Math.abs(gs)) / 30;
+    };
+    let o, melhor = Infinity, quina = false, trocou = false;
+    const lados = fixos[i] ? [fixos[i][0] ? -lado : lado] : [lado, -lado];
+    for (const l of lados) for (const gi of fixos[i] ? [fixos[i][1]] : QUINAS) for (const gs of !saida ? [0] : fixos[i] ? [fixos[i][2]] : QUINAS) {
+      const v = ovalLigado(ea, eb, girar(entrada, gi), saida && girar(saida, gs), l), c = custo(v, l, gi, gs);
+      if (c < melhor - 1e-9) [o, melhor, quina, trocou] = [v, c, gi !== 0 || gs !== 0, l !== lado];
     }
+    e.custo += melhor;
+    e.colisao += colide(o.centro, r);
+    if (trocou) { lado = -lado; regra += "; trocado de lado para não se sobrepor ao traço vizinho"; }
+    if (quina) regra += "; com quina na junção para não cobrir o traço";
     circulos.push({ c: noPapel(o.centro), r });
     e.por([id, [o.d, ...marca(id, o.centro, ea)]], regra, { fimNo: 0, centro: o.centro, oval: [ea, eb], lado });
     andar(); // a pena segue do fim do laço

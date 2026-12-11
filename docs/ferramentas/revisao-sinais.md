@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-10
+atualizado: 2026-12-11
 fontes: [Maron (curso de Waldir Cury), Harter (1942)]
 ---
 
@@ -41,13 +41,20 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
     - entre curvas em sentido contrário, fica fora da primeira (§9);
     - se o traço seguinte atravessaria o círculo, ou se ele cairia em cima de outro círculo ("casa", "massa", "mesa"), vai para o outro lado.
 - **Gregg, 3ª rodada (pedido do dono: o A "não acompanhava o tamanho e a direção da escrita"):**
-  - Medido nas palavras dos §7–9 e do exercício geral (cap. I): o A não é um círculo redondo. É uma **oval inclinada ~30°**, a mesma inclinação da letra, com o comprimento do K (~0,4 do L) e largura de 2/3 desse comprimento. O círculo pequeno (Ê, É, I) é uma oval do mesmo tipo, com menos da metade do tamanho.
+  - Medido nas palavras dos §7–9 e do exercício geral (cap. I): o A não é um círculo redondo. É uma **oval inclinada ~30°**, a mesma inclinação da letra, com ~1/3 do L (~2/3 do K) e largura de 2/3 desse comprimento (medida refeita na 5ª rodada, em "placa", "cave" e "queche"). O círculo pequeno (Ê, É, I) é uma oval do mesmo tipo, com menos da metade do tamanho.
   - A inclinação não muda com o traço vizinho. Em "aca", "cana" e "cara" a oval fica igual, mesmo depois do K, que termina descendo.
   - A pena entra na oval sem quina: o motor calcula o ponto da borda onde a oval já segue a direção do traço que chega (`ovalLigado` em `app/src/motor/gregg.js`).
 - **Gregg, 4ª rodada (pedido do dono: a vogal "vira um laço", não termina no mesmo ponto):**
   - Nas palavras do Harter ("mal", "lar", "cal", "lama"), a vogal não fecha onde começou. A pena entra na oval, dá a volta, cruza o próprio traço e sai em outro ponto da borda, já na direção da consoante seguinte.
   - O motor desenha a vogal como um laço de curvas de Bézier pela borda da oval inclinada. A pena entra onde a borda segue o traço que chega e sai onde a borda segue o traço seguinte, sem quina nas duas pontas. Se essa saída deixaria a oval aberta (menos de 200° de volta), o laço dá mais uma volta e cruza o próprio traço.
   - Quando a vogal é a última letra, o laço fecha na junção.
+- **Gregg, 5ª rodada (palavras com P, T, V e S ficavam ilegíveis):**
+  - Em "pata", "vaca", "papa" e "sapo", a oval entrava tangente a um traço que também sobe ~30°. Ela ficava deitada ao longo dele e escondia a consoante.
+  - A oval do A estava grande demais. Medida de novo em "placa", "cave" e "queche" (exercício geral, cap. II): tem ~1/3 do L e ~2/3 do K. Passou de 24×16 para 20×13.
+  - O motor agora testa vários laços para cada vogal: no lado da regra ou no oposto, e com entrada e saída tangentes ou com quina de 30° ou 60°. Fica com o laço que menos cobre a tinta já escrita e o traço seguinte, e que não corre por cima de outra consoante. Trocar de lado e fazer quina custam um pouco, então a regra de Harter vale sempre que não há conflito.
+  - Se mesmo assim uma oval cair em cima de outra, como em "massa", o motor refaz a palavra olhando adiante. Para cada laço possível da vogal, ele escreve o resto da palavra e fica com o menor custo total.
+  - O traço seguinte pode cruzar a consoante, como no Harter em "bate" e "pena" (§18). O que não pode é correr por cima dela.
+  - Limite: em "mapa" o P ainda fica espremido entre as duas ovais.
 
 ## Pendências
 

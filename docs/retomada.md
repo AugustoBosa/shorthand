@@ -72,7 +72,8 @@ fontes: []
 - **Sinais Gregg refeitos (2026-12-11)**: 97 testes. Detalhes em [revisão dos sinais](ferramentas/revisao-sinais.md), da 2ª à 4ª rodada.
   - P, B, F, V e os S foram redesenhados.
   - As vogais viraram ovais inclinadas ~30°. Nas palavras, cada vogal é um laço: entra na direção do traço anterior e sai noutro ponto, na direção do seguinte.
-  - Limite: em palavras com P, V ou S, as ovais ainda ficam empilhadas.
+  - 5ª rodada: a oval do A diminuiu para 20×13 (~1/3 do L). Cada vogal testa laços com e sem quina e dos dois lados, e fica com o que menos cobre os traços. "pata", "vaca", "papa" e "sapo" ficaram legíveis. São 103 testes.
+  - Limite: em "mapa" o P ainda fica espremido entre as duas ovais.
 - **Publicado (2026-12-11)**: repositório público [AugustoBosa/shorthand](https://github.com/AugustoBosa/shorthand), branch `main`.
   - Site no ar: https://augustobosa.github.io/shorthand/.
   - A cada push na `main`, o workflow `.github/workflows/pages.yml` roda os testes, faz o build e publica.

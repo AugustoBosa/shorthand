@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { escreverGregg, ovalLigado, motorGregg } from "../src/motor/gregg.js";
+import { escreverGregg, ovalLigado, motorGregg, amostrar } from "../src/motor/gregg.js";
 import { pontos, montar } from "../src/motor/montar.js";
 
 const vogal = (ids, i) => escreverGregg(ids).itens[i];
@@ -55,8 +55,8 @@ describe("ligações do Gregg", () => {
     expect(vogal(["D", "A", "M", "A"], 1).lado).toBe(1);
   });
 
-  it("o A é uma oval do comprimento do K (~0,4 do L), com largura de 2/3; o pequeno tem menos da metade", () => {
-    expect(vogal(["K", "A"], 1).oval).toEqual([24, 16]);
+  it("o A é uma oval de ~1/3 do L e ~2/3 do K, com largura de 2/3; o pequeno tem menos da metade", () => {
+    expect(vogal(["K", "A"], 1).oval).toEqual([20, 13]);
     expect(vogal(["K", "Ê"], 1).oval).toEqual([11, 8]);
   });
 
@@ -86,6 +86,26 @@ describe("ligações do Gregg", () => {
     const c = m.postos.filter(p => p.centro).map(p => [p.centro[0] + p.dx, p.centro[1] + p.dy, raioMedio(p)]);
     expect(c).toHaveLength(2);
     expect(Math.hypot(c[0][0] - c[1][0], c[0][1] - c[1][1])).toBeGreaterThanOrEqual(c[0][2] + c[1][2]);
+  });
+
+  it.each([["pata"], ["vaca"], ["papa"], ["sapo"], ["tato"], ["dado"]])("em %s a oval não cobre as consoantes", palavra => {
+    const m = montar(motorGregg(palavra));
+    const ovais = m.postos.filter(p => p.centro);
+    const tracos = m.postos.filter(p => !p.centro);
+    tracos.forEach(t => {
+      const pts = amostrar(t.t[0]).map(([x, y]) => [x + t.dx, y + t.dy]);
+      const [ini, fim] = [pts[0], pts.at(-1)];
+      const meio = pts.filter(p => Math.hypot(p[0] - ini[0], p[1] - ini[1]) > 10 && Math.hypot(p[0] - fim[0], p[1] - fim[1]) > 10);
+      ovais.forEach(o => {
+        const c = [o.centro[0] + o.dx, o.centro[1] + o.dy];
+        expect(meio.filter(p => naOval(p, c, ...o.oval) < 1.4).length).toBeLessThanOrEqual(1);
+      });
+      // nem corre por cima de outra consoante; cruzar pode (Harter, §18: "bate", "pena")
+      tracos.filter(u => u !== t).forEach(u => {
+        const outros = amostrar(u.t[0]).map(([x, y]) => [x + u.dx, y + u.dy]);
+        expect(meio.filter(p => outros.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 5)).length).toBeLessThanOrEqual(2);
+      });
+    });
   });
 
   it("a pena segue do fim do laço, não da marca do É", () => {
