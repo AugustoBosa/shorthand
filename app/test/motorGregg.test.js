@@ -18,6 +18,34 @@ describe("motor Gregg", () => {
     expect(todas).toMatchSnapshot();
   });
 
+  it("ganchos deitados e LD (cap. III, §26–27, §31)", () => {
+    expect(ids("come")).toEqual(["K", "Ô (deitado)", "M", "I"]); // antes de M
+    expect(ids("fome")).toEqual(["F", "Ô", "M", "I"]); // depois de traço que desce, não deita
+    expect(ids("teor")).toEqual(["T", "Ê", "Ô", "R"]); // §27: depois de círculo, antes de R
+    expect(ids("nuca")).toEqual(["N", "U (deitado)", "K", "A"]);
+    expect(ids("gula")).toEqual(["G", "U (deitado)", "L", "A"]);
+    expect(ids("molde")).toEqual(["M", "O (deitado)", "LD", "I"]);
+    expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
+  });
+
+  it("cap. IV: S junto de reta, US, um, NG/NK, começo e fim da palavra", () => {
+    expect(ids("seta")[0]).toBe("S (vírgula)"); // §39: volta fechada com o T
+    expect(ids("das").at(-1)).toBe("S (esquerdo)");
+    expect(ids("doce")).toEqual(["D", "O", "S (vírgula)", "I"]); // gancho no meio: §39 não vale
+    expect(ids("custo")).toEqual(["K", "US", "T"]); // §43
+    expect(ids("uma")).toEqual(["UM", "A"]); // §46
+    expect(ids("sanga")).toEqual(["S (vírgula)", "A", "NG", "A"]); // §47
+    expect(ids("manque")).toEqual(["M", "A", "NK", "I"]);
+    expect(ids("complicar")[0]).toBe("K"); // §48
+    expect(ids("embalar").slice(0, 2)).toEqual(["M", "B"]);
+    expect(ids("escada")[0]).toMatch(/^S /); // nota do §38: E inicial cai
+    expect(ids("notando").at(-1)).toBe("-ANDO"); // §49
+    expect(ids("trocado").at(-1)).toBe("D");
+    expect(ids("somente")).toEqual(["S (vírgula)", "O", "M"]);
+    expect(ids("coragem").at(-1)).toBe("J");
+    expect(ids("lado")).toEqual(["L", "A", "D"]); // raiz curta: não é sufixo
+  });
+
   it("o acento escolhe a qualidade", () => {
     expect(ids("café")).toEqual(["K", "A", "F", "É"]);
     expect(ids("vovô")).toEqual(["V", "O", "V", "Ô"]);
@@ -28,9 +56,9 @@ describe("motor Gregg", () => {
     expect(ids("bola")[1]).toBe("Ó"); // -ola
     expect(ids("tela")[1]).toBe("É"); // -ela
     expect(ids("mesa")[1]).toBe("Ê"); // -esa
-    expect(ids("nome")[1]).toBe("Ô"); // antes de M ou N
-    expect(ids("amor")).toEqual(["A", "M", "Ô", "R"]); // -or
-    expect(ids("farol").at(-2)).toBe("Ó"); // -ol
+    expect(ids("nome")[1]).toBe("Ô (deitado)"); // antes de M ou N
+    expect(ids("amor")).toEqual(["A", "M", "Ô (deitado)", "R"]); // -or
+    expect(ids("farol").at(-2)).toBe("Ó (deitado)"); // -ol (e deitado antes de L)
     expect(ids("nota")[1]).toBe("O"); // sem regra: neutro
   });
 
@@ -44,7 +72,8 @@ describe("motor Gregg", () => {
   it("nasal com N, e M antes de P e B", () => {
     expect(ids("lã")).toEqual(["L", "A", "N"]);
     expect(ids("tampa")).toEqual(["T", "A", "M", "P", "A"]);
-    expect(ids("banco")).toEqual(["B", "A", "N", "K"]);
+    expect(ids("banco", 3)).toEqual(["B", "A", "N", "K"]);
+    expect(ids("banco")).toEqual(["B", "A", "NK"]); // §47
   });
 
   it("dígrafos e S", () => {
@@ -110,7 +139,7 @@ describe("motor Gregg", () => {
   });
 
   it("consoantes combinadas: o E do meio some e o ângulo vira curva (§65)", () => {
-    expect(ids("tenor")).toEqual(["TEN", "Ô", "R"]);
+    expect(ids("tenor")).toEqual(["TEN", "Ô (deitado)", "R"]);
     expect(ids("temer")).toEqual(["TEM", "Ê", "R"]);
     expect(ids("vento")).toEqual(["V", "ENT"]);
     expect(ids("canta")).toEqual(["K", "A", "ENT", "A"]);

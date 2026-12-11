@@ -95,6 +95,9 @@ fontes: []
   - §59: o ÃO vira para a esquerda depois de L ou R ("calarão", "melão").
   - Continuam de fora: "õe" singular ("põe"), que o Harter não trata; a oval opcional do ei inicial ou final (nota do §58).
   - O limite 0,13 da correção do desenho só pode ser ajustado com uso real.
+- **Fechar o Gregg (em andamento, 2026-12-11)**: plano aprovado pelo dono, um capítulo por volta, commit local sem push. Listas do Harter (abreviaturas, frases, estados, vocabulário) ficam de fora por decisão do dono.
+  - O motor tem nível por capítulo: cada lição tem `cap` em `gregg.json` e o motor só aplica as regras até ele. Um snapshot em `test/__snapshots__` acusa qualquer mudança nas palavras das lições.
+  - Caps. III e IV completos: lições 3b (ganchos deitados, LD), 6b (S junto de reta, US, um), 6c (NG, NK, prefixos) e 6d (sufixos). Detalhes na 7ª rodada de [revisão dos sinais](ferramentas/revisao-sinais.md).
 - Próximos passos possíveis:
   - Maron lições 8–13 (encontros consonantais) e taquigramas;
   - Gregg cap. VII em diante (regras para o R);

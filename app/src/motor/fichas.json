@@ -315,7 +315,7 @@
   "ÃO": {
    "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "O -ão tônico usa o mesmo sinal de um (§59). O -am átono dos verbos é só N, e no plural (ões, ães) só se acrescenta S (§60). Depois de L ou R vira para a esquerda (sinal ÃO esquerdo). Desenho próprio."
+   "nota": "O -ão tônico usa o mesmo sinal de um (§59, §46): meio U, que sobe e vira para a direita (pão, mão). Redesenhado em 2026-12-11: antes descia primeiro. O -am átono dos verbos é só N, e no plural (ões, ães) só se acrescenta S (§60). Desenho próprio."
   },
   "EI": {
    "status": "rascunho",
@@ -335,7 +335,7 @@
   "ÃO (esquerda)": {
    "status": "rascunho",
    "fonte": "Harter (1942), cap. V",
-   "nota": "Depois de L ou R o sinal do -ão é escrito para a esquerda (§59), como em \"calarão\". Desenho próprio, espelho do ÃO."
+   "nota": "Depois de L ou R o meio U do -ão vira para a esquerda (§59, calarão). Desenho próprio, espelho do ÃO."
   },
   "TEN": {
    "status": "revisado",
@@ -376,6 +376,56 @@
    "status": "revisado",
    "fonte": "Harter (1942), cap. VI",
    "nota": "Os dois sinais do S ligados (§67). Desenho próprio."
+  },
+  "O (deitado)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "§26: antes de N, M, R, L o gancho O fica deitado, aberto para a direita (honra, come, mole). Não deita depois de traço que desce (fome, pole), nem antes de R ou L quando vem depois de um círculo (§27: teor). Desenho próprio."
+  },
+  "Ó (deitado)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "O aberto com o gancho deitado (§25–26). Desenho próprio."
+  },
+  "Ô (deitado)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "O fechado com o gancho deitado (§25–26; honra). Desenho próprio."
+  },
+  "U (deitado)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "§31: o gancho U deita, aberto para a esquerda, depois de N ou M (nuca, mude) e entre K ou G e R ou L (gula, cura). Desenho próprio."
+  },
+  "LD": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. III",
+   "nota": "Nota do §31: LD é o L com o fim virado para cima numa curva acentuada (molde, caldo). Desenho próprio."
+  },
+  "US": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. IV",
+   "nota": "§43: no começo da palavra, ou depois de traço que desce ou de K/G, o gancho U emenda no S sem ângulo (use, pus, custo). Desenho próprio."
+  },
+  "UM": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. IV",
+   "nota": "§46: um, un se escrevem só com a primeira metade do U, um arco que sobe e vira para a direita (um, uns, uma). É o mesmo sinal do -ão (§59). Desenho próprio."
+  },
+  "NG": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. IV",
+   "nota": "§47: o som de G depois do N se escreve inclinando o N um pouco para baixo (sanga, tango). Desenho próprio."
+  },
+  "NK": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. IV",
+   "nota": "§47: o som de K depois do N prolonga a reta inclinada do NG (sanca, manque). Desenho próprio."
+  },
+  "-ANDO": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. IV",
+   "nota": "§49: -ando, -endo e -indo são um ponto junto ao último traço (notando, batendo, agindo). -ado/-ido = D, -mente/-mento = M, -agem = J. Desenho próprio."
   }
  }
 }

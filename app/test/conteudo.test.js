@@ -1,8 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { trilhas, acharLicao } from "../src/trilhas/index.js";
 import { tracar } from "../src/motor/index.js";
-
-const itens = l => l.palavras.map(p => (typeof p === "string" ? { palavra: p } : p));
+import { itensDa as itens } from "../src/sessao.js";
 
 describe.each(Object.values(trilhas))("trilha $id", trilha => {
   it("ids de lição únicos e com prefixo da trilha", () => {

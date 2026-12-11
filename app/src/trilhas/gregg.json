@@ -189,12 +189,13 @@
       "id": "gregg-3",
       "cap": 3,
       "titulo": "Ganchos O e U",
-      "regra": "O e U são ganchos. O gancho sozinho é O; com ponto embaixo é Ó (aberto); com risquinho é Ô (fechado). O -o final com som de U, em substantivos e adjetivos, costuma ser omitido.",
+      "regra": "O e U são ganchos. O gancho sozinho é O; com ponto embaixo é Ó (aberto); com risquinho é Ô (fechado). O -o final com som de U, em substantivos e adjetivos, costuma ser omitido. Depois de N ou M, o gancho U fica deitado.",
       "sinaisNovos": [
         "O",
         "Ó",
         "Ô",
-        "U"
+        "U",
+        "U (deitado)"
       ],
       "palavras": [
         {
@@ -235,7 +236,7 @@
           "palavra": "muda",
           "sinais": [
             "M",
-            "U",
+            "U (deitado)",
             "D",
             "A"
           ]
@@ -264,6 +265,28 @@
             "T"
           ]
         }
+      ]
+    },
+    {
+      "id": "gregg-3b",
+      "cap": 3,
+      "titulo": "Ganchos deitados e LD",
+      "regra": "Antes de N, M, R ou L, o gancho O fica deitado: abre para a direita e sai reto para a consoante. Ele não deita depois de um traço que desce (P, B, F, V, X, J, S), nem antes de R ou L quando vem depois de um círculo. O gancho U deita, aberto para a esquerda, depois de N ou M, e entre K ou G e R ou L. L seguido de D é um traço só: o L termina virando para cima.",
+      "sinaisNovos": [
+        "O (deitado)",
+        "Ó (deitado)",
+        "Ô (deitado)",
+        "LD"
+      ],
+      "palavras": [
+        "como",
+        "tomar",
+        "mula",
+        "muro",
+        "gordo",
+        "calda",
+        "toldo",
+        "goma"
       ]
     },
     {
@@ -303,7 +326,7 @@
         "filha",
         "lã",
         "tampa",
-        "banco",
+        "campo",
         "manha"
       ]
     },
@@ -326,6 +349,65 @@
         "sofá",
         "solo",
         "chás"
+      ]
+    },
+    {
+      "id": "gregg-6b",
+      "cap": 4,
+      "titulo": "S junto de reta, US e um",
+      "regra": "Junto de T, D, N ou M, use o S que faz a volta mais fechada com a reta, mesmo com um círculo no meio. No começo da palavra, ou depois de um traço que desce ou de K e G, o U e o S formam uma curva só, sem ângulo. Um, uns e uma usam só a primeira metade do U: um arco que sobe e vira para a direita.",
+      "sinaisNovos": [
+        "US",
+        "UM"
+      ],
+      "palavras": [
+        "susto",
+        "busca",
+        "fuso",
+        "uns",
+        "uma",
+        "algum",
+        "seda",
+        "tese"
+      ]
+    },
+    {
+      "id": "gregg-6c",
+      "cap": 4,
+      "titulo": "NG, NK e o começo da palavra",
+      "regra": "Depois de N, o som de G se marca inclinando o N um pouco para baixo; o som de K, deixando essa reta mais longa. No começo da palavra: in-, im-, en-, em- perdem a vogal antes de consoante, e con-, com- viram K. O E do começo some antes de S com outra consoante (escola).",
+      "sinaisNovos": [
+        "NG",
+        "NK"
+      ],
+      "palavras": [
+        "manga",
+        "longo",
+        "tanque",
+        "contar",
+        "comprar",
+        "embora",
+        "invadir",
+        "escola"
+      ]
+    },
+    {
+      "id": "gregg-6d",
+      "cap": 4,
+      "titulo": "Sufixos: -ando, -ado, -mente, -agem",
+      "regra": "Alguns finais viram um sinal só. -ando, -endo e -indo: um ponto ao lado do último traço. -ado e -ido: um D. -mente e -mento: um M. -agem: um J.",
+      "sinaisNovos": [
+        "-ANDO"
+      ],
+      "palavras": [
+        "falando",
+        "partindo",
+        "cansado",
+        "ligado",
+        "somente",
+        "calmamente",
+        "viagem",
+        "garagem"
       ]
     },
     {

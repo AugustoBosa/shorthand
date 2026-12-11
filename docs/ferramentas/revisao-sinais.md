@@ -76,6 +76,15 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **§30:** o -o final fica quando, sem ele, a palavra igualaria outra: "solo" (sol), "rolo" (rol).
   - Fora: a oval opcional do ei inicial ou final (nota do §58) e o "õe" singular ("põe"), que o Harter não trata.
 
+- **Gregg, 7ª rodada (caps. III e IV completos, 2026-12-11):** conferido nas figuras das p. 14–26 do scan.
+  - **Ganchos deitados (§26–27, §31):** antes de N, M, R, L o gancho O deita, aberto para a direita (honra, come, mole). Não deita depois de traço que desce (fome, somo) nem antes de R/L depois de círculo (teor). O U deita, aberto para a esquerda, depois de N/M e entre K/G e R/L (nuca, gula, cura).
+  - **LD (nota do §31):** o L termina virando para cima (molde, caldo).
+  - **§39:** junto de T, D, N, M o motor mede as direções na junção e usa o S que faz a volta mais fechada (seta, sede, sino, más). Só um círculo pode ficar no meio; com gancho no meio vale o §38 ("doce").
+  - **§43 US, §46 UM, §47 NG e NK, §48 prefixos (in-, im-, en-, em-, con-, com-), §49 sufixos (-ando = ponto ao lado, -ado/-ido = D, -mente/-mento = M, -agem = J)** e a nota do §38 (E inicial antes de S + consoante cai).
+  - **ÃO redesenhado:** a figura de "um" (§46) e as de "mão" e "pão" mostram um meio U que sobe e vira para a direita ("╭"). O §59 diz que o -ão é o mesmo sinal. O desenho antigo descia primeiro. O ÃO para a esquerda é o espelho ("╮").
+  - Corrigido: depois de um sinal com marca (RR, LH, NH, Ó, Ô…) o traço seguinte começava no ponto da marca; agora segue do fim do traço.
+  - Fora: o risco opcional do S brando (§44) e o círculo opcional que separa verbos em -er/-ir dos em -ar (nota do §49).
+
 ## Pendências
 
 - Nenhuma.

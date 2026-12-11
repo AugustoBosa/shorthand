@@ -115,12 +115,12 @@ function marca(id, [cx, cy], r) {
   return [];
 }
 
-// ---------- palavra -> sinais (Harter, cap. I–VI) ----------
+// ---------- palavra -> sinais (Harter) ----------
 // ponytail: sem dicionário; timbre e -o final por regras e listas curtas, hiato sem acento ("sair") vira ditongo
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
-const VOGAIS = new Set(["A", "AI", "EA", "IA", "AIA", "EI", "IE", "IEI", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
+const VOGAIS = new Set(["A", "AI", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
 // §30: o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
 // ponytail: lista curta de palavras comuns, sem dicionário; aumentar quando aparecer outro par
@@ -183,11 +183,22 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   const cao = f.at(-1) === "o" && f.at(-2) === "ã" && "sz".includes(f[k] ?? "-") && k >= 0;
   if (cao) f = f.slice(0, k);
   else if (atono) f = [...f.slice(0, -2), "N"];
+  // §49: -ando/-endo/-indo = ponto ao lado; -ado/-ido = D; -mente/-mento = M; -agem = J (palavras com raiz de 2+ sons)
+  let sufixo = null;
+  const fim = (...l) => l.every((x, j) => x.includes(f[f.length - l.length + j] ?? "-"));
+  if (ate >= 4 && !cao && !atono && !plural) {
+    if (f.length > 5 && fim("aeiI", "n", "d", "o")) [sufixo, f] = ["-ANDO", f.slice(0, -4)];
+    else if (f.length > 4 && fim("aiI", "d", "o")) [sufixo, f] = ["D", f.slice(0, -3)];
+    else if (f.length > 6 && fim("m", "e", "n", "t", "eo")) [sufixo, f] = ["M", f.slice(0, -5)];
+    else if (f.length > 5 && fim("a", "j", "e", "m")) [sufixo, f] = ["J", f.slice(0, -4)];
+  }
   const out = [];
   let v = 0;
   for (let i = 0; i < f.length; i++) {
     const c = f[i], n1 = f[i + 1], n2 = f[i + 2];
     if (c === "N") { out.push("N"); continue; } // -ão átono
+    // §48: con-, com- = K antes de consoante
+    if (ate >= 4 && i === 0 && c === "k" && n1 === "o" && "mn".includes(n2 ?? "-") && f[3] && !ehVogal(f[3])) { out.push("K"); i = 2; v++; continue; }
     const comb = !ehVogal(c) && combinada(c, n1, n2, f[i + 3]);
     if (comb) {
       out.push(comb[0]);
@@ -196,8 +207,14 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
       continue;
     }
     if (ehVogal(c)) {
-      const acento = q[v++], fim = i === f.length - 1 && !cao, base = c.toLowerCase();
+      const acento = q[v++], fim = i === f.length - 1 && !cao && !sufixo, base = c.toLowerCase();
       if (c === "e" && n1 === "n" && td(n2)) continue; // §65: ent, end (o E some)
+      if (ate >= 4 && i === 0 && c === "e" && n1 === "s" && n2 && !ehVogal(n2)) continue; // nota do §38: E inicial antes de S + consoante cai
+      if (ate >= 4 && i === 0 && "ei".includes(c) && "mn".includes(n1 ?? "-") && n2 && !ehVogal(n2)) continue; // §48: im-, in-, em-, en- sem vogal
+      // §43: us sem ângulo no começo, depois de traço que desce ou de K/G
+      if (ate >= 4 && c === "u" && "sz".includes(n1 ?? "-") && (i === 0 || DESCE.has(out.at(-1)) || /^(K|G)$/.test(out.at(-1)))) { out.push("US"); i++; continue; }
+      // §46: um, un (fim de palavra, com ou sem S, e uma/umas) = meio U
+      if (ate >= 4 && c === "u" && "mn".includes(n1 ?? "-") && (!n2 || (n2 === "s" && !f[i + 3]) || /umas?$/.test(w) && i === f.length - (w.endsWith("s") ? 4 : 3))) { out.push("UM"); i++; continue; }
       if (fim && !acento && c === "e" && td(f[i - 1]) && f[i - 2] === "n") continue; // -nte, -nde: o -e final cai (ente, dente, gente)
       const par = /[nrls]$/.test(w.slice(0, -1)) && SEM_O.has(w.slice(0, -1).normalize("NFD").replace(/[̀-ͯ]/g, ""));
       if (fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1]) && !par) continue; // §30: -o final cai
@@ -223,24 +240,51 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
     }
     const nasal = "mn".includes(c) && i > 0 && ehVogal(f[i - 1]) && !(n1 && ehVogal(n1));
     if (nasal && c === "n" && td(n1)) { out.push("ENT"); i++; continue; } // §65: ent, end
+    if (ate >= 4 && nasal && c === "n" && (n1 === "g" || n1 === "k")) { out.push(n1 === "g" ? "NG" : "NK"); i++; continue; } // §47
     if (nasal) { out.push("pb".includes(n1 ?? "") ? "M" : "N"); continue; }
+    if (ate >= 3 && c === "l" && n1 === "d") { out.push("LD"); i++; continue; } // nota do §31
     out.push(CONS[c] ?? (avisos.push(`Sem sinal para ${c}.`), null));
   }
   if (cao) out.push("ÇÃO");
+  if (sufixo) out.push(sufixo);
   if (plural) out.push("S");
-  // escolha do S: §42 (começa com so), §41 (só S e vogais), §40 (junto de X ou J) e §38 (gira com a curva vizinha)
-  // ponytail: §39 (ângulo agudo com T, D, N, M) não entra; precisa medir o ângulo
-  const ids = out.filter(Boolean).map((id, k, l) => {
+  // escolha do S: §42 (começa com so), §41 (só S e vogais), §40 (junto de X ou J), §39 (ângulo agudo com reta)
+  // e §38 (gira com a curva vizinha)
+  const ids = deitar(out.filter(Boolean), ate).map((id, k, l) => {
     if (id !== "S") return id;
     const perto = passo => { let j = k + passo; while (VOGAIS.has(l[j])) j += passo; return l[j]; }; // pula círculos e ganchos
     const viz = [perto(-1), perto(1)];
-    if (k === 0 && /^[OÓÔ]$/.test(l[1] ?? "")) return "S (vírgula)";
+    if (k === 0 && /^[OÓÔ]( \(deitado\))?$/.test(l[1] ?? "")) return "S (vírgula)";
     if (l.every(x => x === "S" || VOGAIS.has(x))) return "S (vírgula)";
     if (viz.some(x => x === "X (som de ch)" || x === "J")) return "S (vírgula)";
+    // §39: junto de T, D, N ou M, o S que faz a volta mais fechada (direções quase opostas na junção)
+    // aqui só o círculo pode ficar entre o S e a reta; o gancho não ("doce")
+    const viz39 = [-1, 1].map(passo => { let j = k + passo; while (OVAL[l[j]]) j += passo; return l[j]; });
+    const reta = x => ate >= 4 && /^(T|D|N|M|NH|TED|MEN|NG|NK)$/.test(x ?? "");
+    if (reta(viz39[0]) || reta(viz39[1])) {
+      const cos = (a, b) => (a[0] * b[0] + a[1] * b[1]) / (Math.hypot(...a) * Math.hypot(...b));
+      const volta = nome => (reta(viz39[0]) ? cos(tangente(SINAL[viz39[0]][0], true), tangente(SINAL[nome][0], false)) : 0)
+        + (reta(viz39[1]) ? cos(tangente(SINAL[nome][0], true), tangente(SINAL[viz39[1]][0], false)) : 0);
+      return volta("S (esquerdo)") < volta("S (vírgula)") ? "S (esquerdo)" : "S (vírgula)";
+    }
     const curva = viz.map(x => SINAL[x]).find(t => t && ehCurva(t));
     return curva && giro(curva) < 0 ? "S (esquerdo)" : "S (vírgula)";
   });
   return { ids, avisos };
+}
+
+// cap. III: ganchos deitados. §26: O antes de N, M, R, L, menos depois de traço que desce (fome, somo);
+// §27: nem antes de R ou L depois de um círculo (teor). §31: U depois de N ou M, e entre K/G e R/L
+const DESCE = new Set(["P", "B", "F", "V", "X (som de ch)", "J", "S", "JENT", "DEF"]);
+const RL = /^(R|L|RR|LH|LD)$/;
+function deitar(l, ate) {
+  if (ate < 3) return l;
+  return l.map((id, k) => {
+    const ant = l[k - 1] ?? "", prox = l[k + 1] ?? "";
+    if (/^[OÓÔ]$/.test(id) && /^(N|M|NH|MEN|ENT|NG|NK)$|^(R|L|RR|LH|LD)$/.test(prox) && !DESCE.has(ant) && !(OVAL[ant] && RL.test(prox))) return `${id} (deitado)`;
+    if (id === "U" && (/^(N|M|NH|MEN)$/.test(ant) || (/^(K|G)$/.test(ant) && RL.test(prox)))) return "U (deitado)";
+    return id;
+  });
 }
 
 export function motorGregg(palavra, opcoes) {
@@ -286,7 +330,9 @@ function escrever(ids, fixos) {
   const colide = (c, r) => Math.max(0, ...circulos.map(o => o.r + r + 2 - Math.hypot(o.c[0] - noPapel(c)[0], o.c[1] - noPapel(c)[1])));
   ids.forEach((id, i) => {
     const r = RAIO[id];
-    if (!r) { const n = e.itens.length; e.por(id, `sinal ${id}`); if (e.itens.length > n) andar(); return; }
+    if (id === "-ANDO") { e.por(id, "-ando, -endo, -indo: ponto ao lado (§49)", { pos: "lado" }); return; }
+    // o 1º traço é o sinal; ponto e risco são marcas: a pena segue do fim do traço, não da marca
+    if (!r) { const n = e.itens.length; e.por(id, `sinal ${id}`, { fimNo: 0 }); if (e.itens.length > n) andar(); return; }
     const ant = !RAIO[ids[i - 1]] && SINAL[ids[i - 1]], prox = !RAIO[ids[i + 1]] && SINAL[ids[i + 1]];
     const a = ant && tangente(ant[0], true), b = prox && tangente(prox[0], false);
     const ca = ant && ehCurva(ant), cp = prox && ehCurva(prox);
