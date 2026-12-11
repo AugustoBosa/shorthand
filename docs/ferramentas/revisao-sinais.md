@@ -60,13 +60,21 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - Sinais novos: AI (o traço entra no círculo grande, §55), EA (ponto dentro, §56), IA (risquinho dentro, §56), AIA (círculo pequeno dentro do grande, §57) e ÃO (ganchinho com arremate para cima, o mesmo sinal de *um*, §59).
   - Todos foram comparados com as figuras: "pai", "mãe", "pão", "mão", "cão", "Dea", "Maria", "Tiago", "saias" e "baías".
   - **Divergência no §56:** o texto diz "risco" para E antes de A e "ponto" para I antes de A. As figuras mostram o contrário: ponto em "Dea" e risquinho em "Maria" e "Tiago". Esse é o mesmo padrão do É (ponto) e do I (risco). Seguimos as figuras e marcamos EA e IA como `divergente` nas fichas.
-  - Fora por enquanto: AÉ e AÍ com marca embaixo (§55), o ponto ou risco no lugar do E/I (§58), o U átono com reta embaixo (nota do §54) e o ÃO escrito para a esquerda depois de L ou R (§59).
+  - Fora por enquanto: AÉ e AÍ com marca embaixo (§55) e o U átono com reta embaixo (nota do §54).
 
 - **Gregg, cap. VI (consoantes combinadas):**
   - Sinais novos: TEN (ten, den) e TEM (tem, dem), §65; ENT (ent, end), §65; DEF (def, dev, tiv) e JENT (jent, pent), §66; MEN (men, mem), TED (ted, ded, det) e SES, §67.
   - Comparados com as figuras dos §65–68 ("tenor", "temer", "tempo", "dente", "manda", "mundo", "menino", "dedal", "dever", "motivo", "gente", "pentear", "tosses").
   - Nas figuras de "ente", "dente" e "gente", o -e final depois de -nte não se escreve. O motor faz o mesmo.
   - O motor só omite o E entre as consoantes. A nota do §65 diz que às vezes some outra vogal; isso fica de fora.
+
+- **Gregg, 6ª rodada (pedido do dono: resolver os limites do motor):**
+  - **Oval escondendo a consoante:** o custo de cada laço agora mede a fração da consoante anterior e da seguinte que fica colada à borda da oval (a menos de 6 unidades, a espessura do traço com folga). Em "lapa" o P passou de 19% para 53% visível; em "vaca" o K, de 50% para 81%.
+  - **"mapa":** o P fica com ~53% visível, como em "papa" e "capa". Com as proporções do Harter, nenhum laço deixa mais.
+  - **§58 (conferido na figura da p. 32):** em ei, ie e iei fica um círculo só, a última vogal. O E que vem antes vira ponto e o I vira risco: "leis" (círculo com ponto), "fiel" (risco e círculo), "crieis" (risco, círculo e ponto). Sinais EI, IE e IEI. O ie de -ente continua no ENT ("cliente").
+  - **§59:** depois de L ou R, o ÃO é escrito para a esquerda ("calarão", "melão", "barão"). Sinal "ÃO (esquerda)", espelho do ÃO.
+  - **§30:** o -o final fica quando, sem ele, a palavra igualaria outra: "solo" (sol), "rolo" (rol).
+  - Fora: a oval opcional do ei inicial ou final (nota do §58) e o "õe" singular ("põe"), que o Harter não trata.
 
 ## Pendências
 

@@ -1,6 +1,6 @@
 ---
 status: rascunho
-atualizado: 2026-12-09
+atualizado: 2026-12-11
 fontes: []
 ---
 
@@ -23,8 +23,7 @@ fontes: []
 - Foco **pt-BR**. Taquigrafia (papel) ≠ estenotipia (máquina, Plover).
 - Maron: curso gratuito do Prof. Waldir Cury (Taquigrafia em Foco). Estrutura: 2 sinais por lição; vogal já embutida no sinal consonantal; vogal no meio = ponto; terminais (ar/er…, as/es…, al/el…, ão, ção); posição na pauta carrega informação.
 - Gregg (Harter): foi o estilo que o dono mais gostou. Só existe o scan (Internet Archive); **OCR não traz os sinais**.
-- **Direitos:** não reproduzir sinais, exercícios nem listas do Harter (1942) nem do Maron. Linkar e resumir regras.
-- **Ao desenvolver o site:** os sinais taquigráficos precisarão de arte própria (SVG) ou de licença; não copiar imagens dos PDFs/scan sem checar direitos.
+- **Direitos (decidido pelo dono em 2026-12-11):** não vamos usar nenhum material do Taquigrafia em Foco nem do Harter, e não vamos pedir licença. As fontes servem só de inspiração: ler as regras e desenhar tudo do zero (sinais, palavras, textos). Não reproduzir sinais, exercícios nem listas.
 - Datas em conflito (Leite Alves 1923×1936, Silva Velho 1844×1854, Harter 1927×1942) estão no [roadmap](roadmap.md).
 - Verificação de links: PowerShell `Invoke-WebRequest`, não curl do Git Bash (ver CLAUDE.md).
 
@@ -34,7 +33,9 @@ fontes: []
 - Extração de texto: `pypdf`; renderização de página: `pymupdf` (`fitz`).
 
 ## Pendências humanas
-- Revisar páginas (`rascunho` → `revisado`); abrir 🔒 no navegador; contatar UNATAQ; Instagram/Facebook em PT (não encontrados).
+- Revisar páginas (`rascunho` → `revisado`): só **depois que o site estiver pronto**.
+- Abrir os 🔒 no navegador: depois.
+- Contatar a UNATAQ: **descartado** pelo dono (2026-12-11).
 
 ## Sinais
 - Há um [estúdio para desenhar e animar sinais](ferramentas/criar-sinais.md) com arte própria.
@@ -85,6 +86,15 @@ fontes: []
 - **Gregg cap. VI (2026-12-11)**: lições 9 e 10 (consoantes combinadas). São 110 testes.
   - Sinais novos: TEN, TEM, ENT, MEN, TED, DEF, JENT e SES. O E do meio não se escreve, e o -e final depois de -nte/-nde cai.
   - Na lição 5, "canta" virou "banco", porque "canta" agora usa o ENT, ensinado só na lição 9.
+- **Limites do motor Gregg resolvidos (2026-12-11)**: 114 testes.
+  - "lapa", "vaca", "bala": a oval não esconde mais a consoante vizinha. O custo do laço agora mede quanto da consoante anterior e da seguinte fica coberto pela borda da oval. Um teste mede a parte visível de cada traço.
+  - "mapa": o P fica com ~53% visível, igual a "papa" e "capa". É o limite com as proporções do Harter (P ≈ K, A ≈ 2/3 do K).
+  - e/o sem acento: a tônica ganha timbre pelas regras que quase não falham (antes de M/N, -or, -er, -ez, -eza, -esa, -oso = fechada; -ol, -el, -ela, -ola, -osa = aberta). O resto fica neutro. Erro conhecido: "estrela" sai aberta.
+  - -o final (§30): fica quando, sem ele, a palavra igualaria outra ("solo"/"sol", "rolo"/"rol"). Usa uma lista curta de palavras (`SEM_O` em `gregg.js`).
+  - §58: ei, ie e iei num círculo só; o E antes vira ponto e o I vira risco ("leis", "fiel", "crieis"). Sinais EI, IE e IEI.
+  - §59: o ÃO vira para a esquerda depois de L ou R ("calarão", "melão").
+  - Continuam de fora: "õe" singular ("põe"), que o Harter não trata; a oval opcional do ei inicial ou final (nota do §58).
+  - O limite 0,13 da correção do desenho só pode ser ajustado com uso real.
 - Próximos passos possíveis:
   - Maron lições 8–13 (encontros consonantais) e taquigramas;
   - Gregg cap. VII em diante (regras para o R);

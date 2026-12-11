@@ -7,7 +7,7 @@ const SINAL = Object.fromEntries(gregg.flatMap(g => g[2]).map(s => [s[0], s[2]])
 // semi-eixos [a, b] das ovais. Harter (§7–9, exercício geral): o A tem ~1/3 do L e ~2/3 do K ("placa", "cave")
 // e largura de 2/3; o pequeno tem menos da metade do A
 // AI, EA, IA e AIA (cap. V, §55–57) são o círculo grande com uma marca dentro
-const OVAL = { A: [20, 13], AI: [20, 13], EA: [20, 13], IA: [20, 13], AIA: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8] };
+const OVAL = { A: [20, 13], AI: [20, 13], EA: [20, 13], IA: [20, 13], AIA: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8], EI: [11, 8], IE: [11, 8], IEI: [11, 8] };
 const RAIO = Object.fromEntries(Object.entries(OVAL).map(([k, [a, b]]) => [k, (a + b) / 2])); // raio médio, para colisões
 const ehCurva = t => /C/.test(t[0]);
 
@@ -94,6 +94,9 @@ export function amostrar(d) {
   return out;
 }
 
+// amostrar() com 4 vezes mais pontos: para medir o que fica escondido
+const fino = d => amostrar(d).flatMap((p, i, l) => i ? [1, 2, 3, 4].map(s => [l[i - 1][0] + (p[0] - l[i - 1][0]) * s / 4, l[i - 1][1] + (p[1] - l[i - 1][1]) * s / 4]) : [p]);
+
 function marca(id, [cx, cy], r) {
   const f = n => n.toFixed(1);
   if (id === "AI") return [`M${f(100 + (cx - 100) * 0.15)} ${f(70 + (cy - 70) * 0.15)} L${f(100 + (cx - 100) * 0.75)} ${f(70 + (cy - 70) * 0.75)}`]; // o traço entra no círculo (§55)
@@ -102,28 +105,52 @@ function marca(id, [cx, cy], r) {
   if (id === "EA") return [`M${f(cx)} ${f(cy)}h0.1`]; // ponto dentro
   if (id === "IA") return [`M${f(cx - 4)} ${f(cy + 2)} L${f(cx + 3)} ${f(cy - 2)}`]; // risco dentro
   if (id === "AIA") return [`M${f(cx - 1.8)} ${f(cy - 3.6)} a6 4 -26.6 0 1 3.6 7.2 a6 4 -26.6 0 1 -3.6 -7.2`]; // círculo pequeno dentro (§57)
+  // §58: o E antes do círculo vira ponto, o I vira risco
+  const pto = `M${f(cx + 1)} ${f(cy - 14)}h0.1`, risco = `M${f(cx - 12)} ${f(cy - 8)} L${f(cx - 7)} ${f(cy - 17)}`;
+  if (id === "EI") return [pto];
+  if (id === "IE") return [risco];
+  if (id === "IEI") return [risco, `M${f(cx + 4)} ${f(cy - 14)}h0.1`];
   if (id === "É") return [`M${cx.toFixed(1)} ${(cy + r + 12).toFixed(1)}h0.1`];
   if (id === "I") return [`M${(cx - 5).toFixed(1)} ${(cy + r + 14).toFixed(1)} L${(cx + 2).toFixed(1)} ${(cy + r + 3).toFixed(1)}`];
   return [];
 }
 
-// ---------- palavra -> sinais (Harter, cap. I–V) ----------
-// ponytail: sem dicionário; e/o sem acento saem neutros (Ê e O), o -o final cai sempre, hiato sem acento ("sair") vira ditongo
+// ---------- palavra -> sinais (Harter, cap. I–VI) ----------
+// ponytail: sem dicionário; timbre e -o final por regras e listas curtas, hiato sem acento ("sair") vira ditongo
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
-const VOGAIS = new Set(["A", "AI", "EA", "IA", "AIA", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
+const VOGAIS = new Set(["A", "AI", "EA", "IA", "AIA", "EI", "IE", "IEI", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
+// §30: o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
+// ponytail: lista curta de palavras comuns, sem dicionário; aumentar quando aparecer outro par
+const SEM_O = new Set(["rol", "sol", "cal", "mal", "gel", "mel", "fel", "gol", "mil", "til", "cor", "for", "por", "mor",
+  "par", "mar", "lar", "bar", "ser", "ver", "dar", "ler", "tour", "cais", "gas", "mes", "pus", "nos", "vos", "atlas"]);
 
 // qualidade de cada vogal escrita, na ordem em que fonemas() as devolve
 function qualidades(palavra) {
   const w = palavra.toLowerCase().normalize("NFC").replace(/[^a-záàâãéêíóôõúüç]/g, "");
-  const q = [];
+  const q = [], pos = [];
   for (let i = 0; i < w.length; i++) {
     if (!/[aáàâãeéêiíoóôõuúüy]/.test(w[i])) continue;
     if (/[uü]/.test(w[i]) && /[qg]/.test(w[i - 1] ?? "") && /[eéêií]/.test(w[i + 1] ?? "")) continue;
     q.push(ACENTO[w[i]] ?? null);
+    pos.push(i);
   }
+  if (/[áàâãéêíóôõú]/.test(w)) return q; // o acento já diz a tônica e a qualidade
+  // sem acento: acha a tônica (oxítona se termina em r, l, z, x, i, u, im, um; senão paroxítona)
+  // e aplica só as regras de timbre que quase não têm exceção. O resto fica neutro.
+  // ponytail: sem dicionário; "estrela" (ê) sai aberta pela regra do -ela, "nota" e "solo" ficam neutras
+  const nucleos = []; // índices em q; ai, ei, oi, ou… (i/u depois de vogal) ficam no mesmo núcleo
+  pos.forEach((p, k) => (k && p === pos[k - 1] + 1 && /[iu]/.test(w[p]) ? nucleos.at(-1) : nucleos[nucleos.push([]) - 1]).push(k));
+  const oxitona = /([rlzx]|[iu]s?|[iu][mn]s?)$/.test(w);
+  const k = (oxitona ? nucleos.at(-1) : nucleos.at(-2) ?? nucleos.at(-1))?.[0];
+  const t = w[pos[k]];
+  if (t !== "e" && t !== "o") return q;
+  const fechada = /^(m|n)/.test(w.slice(pos[k] + 1)) || /(or|er|ez|eza|esa|oso)$/.test(w);
+  const aberta = /(ol|el|ela|ola|osa|osas|osos)$/.test(w);
+  if (fechada) q[k] = t === "e" ? "Ê" : "Ô";
+  else if (aberta) q[k] = t === "e" ? "É" : "Ó";
   return q;
 }
 
@@ -171,9 +198,15 @@ export function sinaisGregg(palavra) {
       const acento = q[v++], fim = i === f.length - 1 && !cao, base = c.toLowerCase();
       if (c === "e" && n1 === "n" && td(n2)) continue; // §65: ent, end (o E some)
       if (fim && !acento && c === "e" && td(f[i - 1]) && f[i - 2] === "n") continue; // -nte, -nde: o -e final cai (ente, dente, gente)
-      if (fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1])) continue; // §30: -o final cai
+      const par = /[nrls]$/.test(w.slice(0, -1)) && SEM_O.has(w.slice(0, -1).normalize("NFD").replace(/[̀-ͯ]/g, ""));
+      if (fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1]) && !par) continue; // §30: -o final cai
+      // §58: ei, ie e iei num círculo só (menos o ie de -ente, que vira ENT)
+      const g58 = [["i", "e", "i"], ["e", "i"], ["i", "e"]].find(g => g.every((x, j) => f[i + j] === x));
+      if (g58 && !(f[i + g58.length] === "n" && td(f[i + g58.length + 1]))) {
+        out.push(g58.join("").toUpperCase()); i += g58.length - 1; v += g58.length - 1; continue;
+      }
       if (c === "a" || c === "ã") {
-        if (c === "ã" && n1 === "o") { out.push("ÃO"); i++; v++; continue; } // §59
+        if (c === "ã" && n1 === "o") { out.push(/^(L|R|RR|LH)$/.test(out.at(-1)) ? "ÃO (esquerda)" : "ÃO"); i++; v++; continue; } // §59: para a esquerda depois de L ou R
         if (n1 === "i" || (c === "ã" && n1 === "e")) { // §55 (i átono: sem acento) e §57
           const aia = n2 === "a";
           out.push(aia ? "AIA" : "AI"); i += aia ? 2 : 1; v += aia ? 2 : 1; continue;
@@ -269,11 +302,21 @@ function escrever(ids, fixos) {
     // (já desenhada ou do traço seguinte) que caem dentro ou rente à oval; trocar de lado e fazer quina custam um pouco
     const antes = tinta.map(([x, y]) => [x - pena[0] + 100, y - pena[1] + 70]).filter(p => Math.hypot(p[0] - 100, p[1] - 70) > 10);
     const depois = prox ? prox.flatMap(amostrar) : [];
+    // a borda da oval colada à consoante vizinha esconde a consoante ("mapa", "lapa"): fração escondida, 0 a 1
+    const fimAnt = ant && pontos(ant[0]).at(-1);
+    const vizAnt = ant ? fino(ant[0]).map(([x, y]) => [x - fimAnt[0] + 100, y - fimAnt[1] + 70]) : [];
+    const vizProx = prox ? fino(prox[0]) : [];
+    const escondida = (pts, junta, borda) => {
+      const longe = pts.filter(p => Math.hypot(p[0] - junta[0], p[1] - junta[1]) > 6);
+      return longe.length ? longe.filter(p => borda.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 6)).length / longe.length : 0;
+    };
     const cobre = (pts, v) => pts.filter(p => norma(p, v.centro, ea, eb) < 1.4).length;
     const custo = (v, l, gi, gs) => {
       const seg = depois.map(([x, y]) => [x - depois[0][0] + v.fim[0], y - depois[0][1] + v.fim[1]]).filter(p => Math.hypot(p[0] - v.fim[0], p[1] - v.fim[1]) > 10);
       const rente = seg.filter(p => antes.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 6)).length; // traço seguinte por cima de um anterior
-      return cobre(antes, v) + cobre(seg, v) + rente + colide(v.centro, r) * 3 + (l !== lado ? 2 : 0) + (Math.abs(gi) + Math.abs(gs)) / 30;
+      const borda = fino(v.d), px = vizProx.map(([x, y]) => [x - vizProx[0][0] + v.fim[0], y - vizProx[0][1] + v.fim[1]]);
+      const some = escondida(vizAnt, [100, 70], borda) + escondida(px, v.fim, borda);
+      return cobre(antes, v) + cobre(seg, v) + rente + some * 20 + colide(v.centro, r) * 3 + (l !== lado ? 2 : 0) + (Math.abs(gi) + Math.abs(gs)) / 30;
     };
     let o, melhor = Infinity, quina = false, trocou = false;
     const lados = fixos[i] ? [fixos[i][0] ? -lado : lado] : [lado, -lado];

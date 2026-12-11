@@ -1,6 +1,6 @@
 ---
 status: rascunho
-atualizado: 2026-12-09
+atualizado: 2026-12-11
 ---
 
 # Roadmap
@@ -20,10 +20,10 @@ atualizado: 2026-12-09
 - [x] Ferramentas para sinais pesquisadas e [estúdio próprio](ferramentas/criar-sinais.md) criado.
 
 ## Pendente: só você consegue
-- [ ] Revisar as páginas e promover `rascunho` → `revisado`.
-- [ ] Contatar a UNATAQ (sem site oficial; há e-mail antigo de 2015 e a UNALE como intermediária).
-- [ ] Abrir 🔒 que exigem verificação humana: plover.wiki, Open Library, doaj, core.ac.uk. Três cópias no Scribd não foram reabertas.
-- [ ] Pedir ou confirmar licença antes de reutilizar material (Taquigrafia em Foco, Harter).
+- [ ] Revisar as páginas e promover `rascunho` → `revisado` (depois que o site estiver pronto).
+- [ ] Abrir 🔒 que exigem verificação humana: plover.wiki, Open Library, doaj, core.ac.uk. Três cópias no Scribd não foram reabertas (depois).
+- ~~Contatar a UNATAQ~~: descartado pelo dono (2026-12-11).
+- ~~Pedir licença do Taquigrafia em Foco e do Harter~~: não vamos usar material deles. As fontes servem só de inspiração; tudo é feito do zero (decisão de 2026-12-11).
 
 ## Pendente: pesquisa
 - [x] Gregg PT: regras conferidas nas imagens do scan (amostra das páginas de regras); nenhuma adaptação PT mais recente que a de Harter encontrada.
@@ -54,4 +54,6 @@ atualizado: 2026-12-09
 - [x] Site: ditado cronometrado (`#/ditado/<sistema>`).
 - [x] Site: sinal Gregg próprio para ÇÃO (Harter, §45).
 - [ ] Site: Maron lições 8–13 (encontros consonantais e taquigramas).
-- [ ] Site: Gregg cap. V em diante; regra §39 do S (ângulo agudo).
+- [x] Site: Gregg cap. V e VI (lições 7 a 10).
+- [x] Site: limites do motor Gregg (oval escondendo a consoante, timbre de e/o, -o final do §30, §58, ÃO para a esquerda do §59).
+- [ ] Site: Gregg cap. VII em diante (regras para o R); regra §39 do S (ângulo agudo).

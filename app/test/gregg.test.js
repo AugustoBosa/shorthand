@@ -115,4 +115,20 @@ describe("ligações do Gregg", () => {
     expect(l.inicio[0]).toBeCloseTo(fim[0] + e.dx);
     expect(l.inicio[1]).toBeCloseTo(fim[1] + e.dy);
   });
+
+  it("a oval não esconde a consoante vizinha (lapa, vaca)", () => {
+    // fração de cada traço a mais de 6 unidades (espessura do traço + folga) de qualquer outro
+    const visivel = w => {
+      const { postos } = montar(motorGregg(w));
+      const fino = d => amostrar(d).flatMap((p, i, l) => i ? [1, 2, 3, 4].map(s => [l[i - 1][0] + (p[0] - l[i - 1][0]) * s / 4, l[i - 1][1] + (p[1] - l[i - 1][1]) * s / 4]) : [p]);
+      const pts = postos.map(p => fino(p.t[0]).map(([x, y]) => [x + p.dx, y + p.dy]));
+      return pts.map((meus, i) => {
+        const outros = pts.filter((_, j) => j !== i).flat();
+        return meus.filter(a => !outros.some(b => Math.hypot(a[0] - b[0], a[1] - b[1]) < 6)).length / meus.length;
+      });
+    };
+    expect(visivel("lapa")[2]).toBeGreaterThan(0.45); // P; antes ficava em 0,19
+    expect(visivel("vaca")[2]).toBeGreaterThan(0.7); // K; antes 0,5
+    expect(visivel("mapa")[2]).toBeGreaterThan(0.45); // P
+  });
 });

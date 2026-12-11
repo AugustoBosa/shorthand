@@ -19,9 +19,21 @@ describe("motor Gregg", () => {
     expect(ids("avó")).toEqual(["A", "V", "Ó"]);
   });
 
+  it("sem acento, a tônica ganha timbre só pelas regras seguras; o resto fica neutro", () => {
+    expect(ids("bola")[1]).toBe("Ó"); // -ola
+    expect(ids("tela")[1]).toBe("É"); // -ela
+    expect(ids("mesa")[1]).toBe("Ê"); // -esa
+    expect(ids("nome")[1]).toBe("Ô"); // antes de M ou N
+    expect(ids("amor")).toEqual(["A", "M", "Ô", "R"]); // -or
+    expect(ids("farol").at(-2)).toBe("Ó"); // -ol
+    expect(ids("nota")[1]).toBe("O"); // sem regra: neutro
+  });
+
   it("-e final vira I; -o final depois de consoante cai", () => {
-    expect(ids("leite")).toEqual(["L", "Ê", "I", "T", "I"]);
+    expect(ids("leite")).toEqual(["L", "EI", "T", "I"]);
     expect(ids("gato")).toEqual(["G", "A", "T"]);
+    expect(sem(ids("solo"))).toEqual(["S (vírgula)", "O", "L", "O"]); // §30: sem o -o seria "sol"
+    expect(sem(ids("rolo")).at(-1)).toBe("O");
   });
 
   it("nasal com N, e M antes de P e B", () => {
@@ -47,6 +59,19 @@ describe("motor Gregg", () => {
     expect(ids("nação")).toEqual(["N", "A", "ÇÃO"]);
     expect(ids("fusão")).toEqual(["F", "U", "ÇÃO"]);
     expect(ids("ocasião")).toEqual(["O", "K", "A", "ÇÃO"]);
+  });
+
+  it("ei, ie e iei num círculo só, com ponto (E) e risco (I) (§58)", () => {
+    expect(ids("leis")).toEqual(["L", "EI", "S (esquerdo)"]);
+    expect(ids("fiel")).toEqual(["F", "IE", "L"]);
+    expect(ids("crieis")).toEqual(["K", "R", "IEI", "S (esquerdo)"]);
+    expect(ids("cliente")).toEqual(["K", "L", "I", "ENT"]); // o E de -ente continua no ENT
+  });
+
+  it("-ão para a esquerda depois de L ou R (§59)", () => {
+    expect(ids("calarão").at(-1)).toBe("ÃO (esquerda)");
+    expect(ids("melão").at(-1)).toBe("ÃO (esquerda)");
+    expect(ids("limão").at(-1)).toBe("ÃO");
   });
 
   it("vogais combinadas ligam-se na ordem da pronúncia (§54)", () => {
@@ -80,7 +105,7 @@ describe("motor Gregg", () => {
   });
 
   it("consoantes combinadas: o E do meio some e o ângulo vira curva (§65)", () => {
-    expect(ids("tenor")).toEqual(["TEN", "O", "R"]);
+    expect(ids("tenor")).toEqual(["TEN", "Ô", "R"]);
     expect(ids("temer")).toEqual(["TEM", "Ê", "R"]);
     expect(ids("vento")).toEqual(["V", "ENT"]);
     expect(ids("canta")).toEqual(["K", "A", "ENT", "A"]);

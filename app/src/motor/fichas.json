@@ -315,7 +315,27 @@
   "ÃO": {
    "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "O -ão tônico usa o mesmo sinal de um (§59). O -am átono dos verbos é só N, e no plural (ões, ães) só se acrescenta S (§60). Depois de L ou R o Harter escreve o sinal para a esquerda; aqui ainda não. Desenho próprio."
+   "nota": "O -ão tônico usa o mesmo sinal de um (§59). O -am átono dos verbos é só N, e no plural (ões, ães) só se acrescenta S (§60). Depois de L ou R vira para a esquerda (sinal ÃO esquerdo). Desenho próprio."
+  },
+  "EI": {
+   "status": "rascunho",
+   "fonte": "Harter (1942), cap. V",
+   "nota": "§58: em ei, éi um círculo só; o E vira um ponto (leis). A nota do §58 permite uma oval no ei inicial ou final; aqui não. Desenho próprio."
+  },
+  "IE": {
+   "status": "rascunho",
+   "fonte": "Harter (1942), cap. V",
+   "nota": "§58: em ie um círculo só; o I vira um risco antes dele (fiel). Desenho próprio."
+  },
+  "IEI": {
+   "status": "rascunho",
+   "fonte": "Harter (1942), cap. V",
+   "nota": "§58: em iei um círculo só, com o risco do I e o ponto do E (crieis). Desenho próprio."
+  },
+  "ÃO (esquerda)": {
+   "status": "rascunho",
+   "fonte": "Harter (1942), cap. V",
+   "nota": "Depois de L ou R o sinal do -ão é escrito para a esquerda (§59), como em \"calarão\". Desenho próprio, espelho do ÃO."
   },
   "TEN": {
    "status": "revisado",
