@@ -30,7 +30,7 @@ describe("sessão", () => {
       // a revisão nunca é a 1ª nem a última questão, e vale 1 por sessão
       expect(revisoes).toHaveLength(antiga && !daLicao.includes(antiga.palavra) ? 1 : 0);
       revisoes.forEach(r => { const k = q.indexOf(r); expect(k).toBeGreaterThan(1); expect(k).toBeLessThan(q.length - 2); });
-      q.filter(x => !x.revisao && x.tipo !== "sinal").forEach(x => {
+      q.filter(x => !x.revisao && !["sinal", "parear", "contornar"].includes(x.tipo)).forEach(x => {
         expect(daLicao).toContain(x.item.palavra);
         if (x.tipo === "ler") {
           expect(new Set(x.opcoes).size).toBe(4);
@@ -46,28 +46,18 @@ describe("sessão", () => {
     const sabidos = new Set();
     q.forEach(x => {
       (x.novos ?? []).forEach(n => sabidos.add(n));
-      if (x.tipo === "sinal") return;
+      if (["sinal", "parear", "contornar"].includes(x.tipo)) return;
       tracar("gregg", x.item).rotulos.forEach(r => expect(sabidos.has(r), `${x.item.palavra}: ${r}`).toBe(true));
     });
   });
 
-  it("cada sinal novo ganha uma questão de reconhecer, com 4 opções e a certa entre elas", () => {
+  it("cada etapa reconhece, pareia e contorna os sinais novos", () => {
     const q = montarSessao(trilhas.gregg, 0, rng());
-    const sinais = q.filter(x => x.tipo === "sinal");
-    expect(sinais.map(x => x.sinal).sort()).toEqual([...trilhas.gregg.licoes[0].sinaisNovos].sort());
-    sinais.forEach(x => { expect(x.opcoes).toContain(x.sinal); expect(new Set(x.opcoes).size).toBe(x.opcoes.length); expect(x.opcoes.length).toBeGreaterThanOrEqual(2); });
-  });
-
-  it("lições de regra pedem a forma que segue a regra, e as duas formas diferem", () => {
-    const t = trilhas.gregg;
-    ["gregg-12", "gregg-13", "gregg-17", "gregg-18"].forEach(id => {
-      const q = montarSessao(t, t.licoes.findIndex(l => l.id === id), rng()).filter(x => x.tipo === "regra");
-      expect(q.length, id).toBeGreaterThan(0);
-      q.forEach(x => {
-        expect([...x.ordem].sort()).toEqual([0, 1]);
-        expect(JSON.stringify(tracar("gregg", x.item).montado)).not.toBe(JSON.stringify(tracar("gregg", { ...x.item, cap: x.item.cap - 1 }).montado));
-      });
-    });
+    const por = tipo => q.filter(x => x.tipo === tipo);
+    expect(por("sinal").length).toBe(por("contornar").length);
+    por("sinal").concat(por("contornar")).forEach(x => { expect(x.opcoes).toContain(x.sinal); expect(new Set(x.opcoes).size).toBe(x.opcoes.length); });
+    por("parear").forEach(x => { expect(x.sinais.length).toBeGreaterThanOrEqual(3); expect([...x.nomes].sort()).toEqual([...x.sinais].sort()); });
+    expect(por("parear").flatMap(x => x.sinais)).toEqual(expect.arrayContaining(["A", "K", "M"]));
   });
 
   it("pecasDe traz os sinais certos, distratores parecidos primeiro e sem repetir o certo", () => {

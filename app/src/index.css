@@ -81,3 +81,11 @@ button:disabled { cursor: default; }
 .opcoes.desenhos path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .opcoes.desenhos .inicio { display: none; }
 .opcoes.formas button { padding: 12px; min-height: 96px; }
+/* contornar e parear */
+.quadro .modelo path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--borda); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.parear { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.parear .coluna { display: grid; gap: 10px; align-content: start; }
+.parear button { min-height: 72px; display: flex; align-items: center; justify-content: center; }
+.parear svg { max-width: 100%; height: 56px; }
+.parear path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.parear .inicio { display: none; }

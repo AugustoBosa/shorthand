@@ -40,6 +40,12 @@ const perguntaSinal = (sinal, modo, saber, rng) => {
 };
 // a palavra muda com a regra do capítulo? (só então vale perguntar "qual segue a regra?")
 const mudaComARegra = (trilha, item) => item.cap > 1 && JSON.stringify(tracar(trilha.id, item).montado) !== JSON.stringify(tracar(trilha.id, { ...item, cap: item.cap - 1 }).montado);
+// parear: os sinais novos da etapa + parecidos/conhecidos até 4, nomes em outra ordem
+const perguntaParear = (novos, saber, rng) => {
+  const extras = embaralhar(saber.filter(x => !novos.includes(x)), rng);
+  const sinais = embaralhar([...novos, ...extras].slice(0, Math.max(4, novos.length)), rng);
+  return { tipo: "parear", sinais, nomes: embaralhar(sinais, rng) };
+};
 const ensinados = (trilha, ate) => trilha.licoes.slice(0, ate).flatMap(l => l.sinaisNovos);
 
 // rampa fácil → difícil: um terço lendo, depois montando, o resto escrevendo (tela e papel se alternam)
@@ -77,8 +83,13 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     const ordem = [];
     while (ordem.length < por) ordem.push(...embaralhar(prontos, rng));
     const doze = ordem.slice(0, por).sort((a, b) => tracar(trilha.id, a).rotulos.length - tracar(trilha.id, b).rotulos.length);
-    const sinais = novos.filter(x => tracarSinal(trilha.id, x).montado && saber.length > 1)
-      .map((x, i) => perguntaSinal(x, i % 2 ? "desenho" : "nome", saber, rng));
+    // cada etapa apresenta os sinais novos: reconhecer o 1º, parear todos (se 2+) e contornar o último
+    const nv = novos.filter(x => tracarSinal(trilha.id, x).montado && saber.length > 1);
+    const sinais = !nv.length ? [] : [
+      perguntaSinal(nv[0], "nome", saber, rng),
+      ...(nv.length > 1 ? [perguntaParear(nv, saber, rng)] : []),
+      { ...perguntaSinal(nv.at(-1), "nome", saber, rng), tipo: "contornar" },
+    ];
     // lição de regra (quase sem sinal novo): até 2 questões de ler pedem a forma que segue a regra do capítulo
     const regras = (trilha.id === "gregg" && novos.length < 2 ? embaralhar(prontos.filter(it => mudaComARegra(trilha, it)), rng) : []).slice(0, 2);
     const tipos = rampa(por);

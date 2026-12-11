@@ -7,6 +7,8 @@ import Tela from "../exercicios/Tela.jsx";
 import Montar from "../exercicios/Montar.jsx";
 import Reconhecer from "../exercicios/Reconhecer.jsx";
 import Regra from "../exercicios/Regra.jsx";
+import Parear from "../exercicios/Parear.jsx";
+import Contornar from "../exercicios/Contornar.jsx";
 import { usePref } from "../prefs.js";
 import CartaoSinal from "../CartaoSinal.jsx";
 
@@ -64,8 +66,9 @@ export default function Sessao({ trilha, licao, indice, criar, progresso, atuali
   }
 
   // em movimento não dá para desenhar: tela e papel viram montar
-  const tipo = q.tipo === "sinal" || q.tipo === "regra" ? q.tipo : movimento && q.pecas ? "montar" : q.tipo === "montar" && !q.pecas ? "papel" : q.tipo;
-  const Exercicio = { ler: Ler, tela: Tela, papel: Papel, montar: Montar, sinal: Reconhecer, regra: Regra }[tipo];
+  // contornar também precisa desenhar: em movimento vira "qual sinal é este?"
+  const tipo = q.tipo === "contornar" ? (movimento ? "sinal" : "contornar") : q.tipo === "sinal" || q.tipo === "regra" || q.tipo === "parear" ? q.tipo : movimento && q.pecas ? "montar" : q.tipo === "montar" && !q.pecas ? "papel" : q.tipo;
+  const Exercicio = { ler: Ler, tela: Tela, papel: Papel, montar: Montar, sinal: Reconhecer, regra: Regra, parear: Parear, contornar: Contornar }[tipo];
   return (
     <main className="sessao">
       <header className="topo">

@@ -5,7 +5,7 @@ export const L = 320, A = 200;
 
 // área de desenho com dedo ou mouse. Controlado: quem usa guarda os traços (lista de listas de pontos).
 // ajustado = { montado, transform }: mostra o traçado limpo no lugar do rabisco
-export default function Quadro({ tracos, aoMudar, ajustado, travado, guia, aoComecar, aoSoltar }) {
+export default function Quadro({ tracos, aoMudar, ajustado, travado, guia, modelo, aoComecar, aoSoltar }) {
   const ref = useRef(null), desenhando = useRef(false);
   const ponto = e => {
     const r = ref.current.getBoundingClientRect();
@@ -32,6 +32,7 @@ export default function Quadro({ tracos, aoMudar, ajustado, travado, guia, aoCom
     <svg ref={ref} className="quadro" viewBox={`0 0 ${L} ${A}`} role="img" aria-label="Área para desenhar o sinal com o dedo ou o mouse"
       onPointerDown={comecar} onPointerMove={mover} onPointerUp={parar} onPointerCancel={parar}>
       {guia && <line className="guia" x1="12" x2={L - 12} y1={A / 2} y2={A / 2} />}
+      {modelo && <g className="modelo" transform={modelo.transform}><Tracos montado={modelo.montado} /></g>}
       {ajustado
         ? <g className="limpo" transform={ajustado.transform}><Tracos montado={ajustado.montado} /></g>
         : tracos.map((t, i) => <polyline key={i} points={t.map(p => p.join(",")).join(" ")} />)}
