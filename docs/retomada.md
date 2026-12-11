@@ -49,7 +49,7 @@ fontes: []
 - Plano de implementação do subprojeto 1: [2026-12-10-app-trilhas.md](superpowers/plans/2026-12-10-app-trilhas.md) (7 tarefas).
 - **Subprojeto 1 pronto (2026-12-10)** em `app/`: 41 testes Vitest, build ok, lições Maron e Gregg testadas no navegador em tamanho de celular.
   - Rodar: `cd app`, `npm install`, `npm run dev` (abre em http://localhost:5173). Testes: `npm test`.
-  - Revisão por encontros: `docs/ferramentas/sinais.html` tem o catálogo "Gregg: encontros" (918 cartões, 803 com figura da apostila). A revisão do dono fica no `localStorage` do navegador; exportar o JSON/lista e colar na conversa para corrigir o motor. Regenerar: ver `docs/ferramentas/index.md`.
+  - Revisão por encontros: `docs/ferramentas/sinais.html` tem, na aba Gregg / Encontros, o catálogo de encontros (918 cartões, 803 com figura da apostila). A revisão do dono fica no `localStorage` do navegador; exportar o JSON/lista e colar na conversa para corrigir o motor. Regenerar: ver `docs/ferramentas/index.md`.
   - O motor em `app/src/motor/` é cópia de `sinais.html`. Se mudar um, mudar o outro.
 - **Subprojeto 2 pronto (2026-12-10)**: [spec](superpowers/specs/2026-12-10-sinais-revisados-design.md), [plano](superpowers/plans/2026-12-10-sinais-revisados.md). 52 testes, build ok.
   - Sinais conferidos com as fontes: [revisão dos sinais](ferramentas/revisao-sinais.md). A ficha de cada sinal fica em `app/src/motor/fichas.json`.

@@ -3,60 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sinais de taquigrafia</title>
+<title>Taquigrafia: sinais, motores e estúdio</title>
 <style>
-  body{margin:0 auto;max-width:760px;padding:0 12px 40vh;font:16px/1.45 system-ui,sans-serif;background:#faf8f4;color:#1f1d1a}
-  h1{font-size:20px;margin:12px 0 4px}
-  h2{font-size:18px;margin:32px 0 4px;padding-top:12px;border-top:2px solid #d8d1c4;scroll-margin-top:60px}
-  h3{font-size:15px;margin:18px 0 6px}
-  p,li{margin:4px 0;color:#6b655c;font-size:14px}
-  a{color:#8a3b12}
-  nav{position:sticky;top:0;background:#faf8f4;display:flex;gap:6px;overflow-x:auto;padding:8px 0}
-  nav a{flex:none;padding:6px 12px;border:1px solid #d8d1c4;border-radius:99px;text-decoration:none;font-size:14px}
-  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-  button{font:inherit;color:inherit;text-align:left;padding:8px;background:#fff;border:1px solid #d8d1c4;border-radius:10px;cursor:pointer}
+  :root{--borda:#d8d1c4;--fundo:#faf8f4;--tinta:#1f1d1a;--suave:#6b655c;--acento:#8a3b12}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.45 system-ui,sans-serif;background:var(--fundo);color:var(--tinta)}
+  h1{font-size:18px;margin:0}
+  p,li{margin:4px 0;color:var(--suave);font-size:14px}
+  a{color:var(--acento)}
+  b{display:block}
+  small{color:var(--suave);display:block;font-size:12px}
   svg{display:block;width:100%}
+  button{font:inherit;color:inherit;text-align:left;padding:8px;background:#fff;border:1px solid var(--borda);border-radius:10px;cursor:pointer}
+  input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--borda);border-radius:10px;background:#fff;color:inherit}
+
+  /* cabeçalho: título, abas e sub-abas, sempre visíveis */
+  #topo{position:sticky;top:0;z-index:5;background:var(--fundo);border-bottom:1px solid var(--borda);padding:8px 16px 0}
+  #topo h1{margin-bottom:6px}
+  .abas{display:flex;gap:4px;overflow-x:auto}
+  .abas .aba{flex:none;text-align:center;padding:8px 18px;border-bottom:none;border-radius:10px 10px 0 0}
+  .abas .aba[aria-selected=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  .subabas{display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -16px;padding-inline:16px;background:#f1ece2;border-top:1px solid var(--borda)}
+  .subabas[hidden]{display:none}
+  .subabas .aba{flex:none;border-radius:99px;padding:5px 14px;font-size:14px}
+  .subabas .aba[aria-selected=true]{background:var(--acento);border-color:var(--acento);color:#fff}
+  #painel{padding:16px;width:100%}
+  .nota{margin:0 0 10px}
+
+  /* seções colapsáveis (só uma aberta por vez) */
+  .sec{background:#fff;border:1px solid var(--borda);border-radius:12px;margin:0 0 8px}
+  .sec>summary{display:flex;gap:12px;align-items:baseline;padding:12px 14px;cursor:pointer;list-style:none}
+  .sec>summary::-webkit-details-marker{display:none}
+  .sec>summary::before{content:"▸";color:var(--suave)}
+  .sec[open]>summary::before{content:"▾"}
+  .sec>summary b{display:inline;font-size:16px}
+  .sec[open]>summary{border-bottom:1px solid var(--borda)}
+  .corpo{padding:12px}
+
+  /* sinais */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
   .pauta{stroke:#cdd8e4;stroke-width:1}
-  path{fill:none;stroke:#1f1d1a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  path{fill:none;stroke:var(--tinta);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
   .grosso path{stroke-width:9}
   .inicio{fill:#c2551c}
-  b{display:block}
-  .linha{display:flex;gap:8px;margin:6px 0}
-  input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid #d8d1c4;border-radius:10px;background:#fff;color:inherit}
+
+  /* escrever */
+  .linha{display:flex;gap:8px;margin:6px 0;max-width:640px}
+  .linha input{flex:1;min-width:0}
   .escrito{display:block;width:100%;margin:8px 0}
   .escrito .palavras{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end}
   .escrito svg{width:auto;max-width:100%}
-  details{margin:-4px 0 10px;font-size:13px;color:#6b655c}
-  small{color:#6b655c;display:block;font-size:12px}
+
+  /* encontros */
   .barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-  .barra select{font:inherit;padding:6px;border:1px solid #d8d1c4;border-radius:8px;background:#fff}
-  .botao{font-size:14px;padding:8px;background:#fff;border:1px solid #d8d1c4;border-radius:10px;cursor:pointer}
-  .enc{background:#fff;border:1px solid #d8d1c4;border-radius:12px;padding:10px;margin:10px 0}
+  .botao{font-size:14px;padding:8px;background:#fff;border:1px solid var(--borda);border-radius:10px;cursor:pointer}
+  .lista-enc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,560px),1fr));gap:12px}
+  .enc{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:10px}
   .enc[data-status=ok]{border-color:#5a9a5a}.enc[data-status=corrigir]{border-color:#c2551c;border-width:2px}.enc[data-status=duvida]{border-color:#c9a227}
-  .enc header{font-size:14px;color:#6b655c}.enc header b{display:inline;font-size:18px;color:#1f1d1a}.enc em{color:#a0522d;font-size:12px}
+  .enc header{font-size:14px;color:var(--suave)}.enc header b{display:inline;font-size:18px;color:var(--tinta)}.enc em{color:#a0522d;font-size:12px}
   .exs{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
-  .exs figure{margin:0;flex:1 1 200px;max-width:260px}
+  .exs figure{margin:0;flex:1 1 160px;max-width:260px}
   .exs figcaption b{display:inline;margin-right:6px}.exs figcaption{font-size:13px}
   .exs img{width:100%;border:1px solid #e5dfd3;border-radius:6px;margin-top:4px}
   .exs .sem{color:#a0522d}
-  .ex{width:100%;background:#faf8f4}
+  .ex{width:100%;background:var(--fundo)}
   .acoes{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
-  .acoes button{padding:6px 10px}.acoes button.on{background:#1f1d1a;color:#fff}
-  .acoes textarea,#lista-correcoes{flex:1 1 220px;font:inherit;font-size:14px;padding:6px;border:1px solid #d8d1c4;border-radius:8px;width:100%;box-sizing:border-box}
+  .acoes button{padding:6px 10px}.acoes button.on{background:var(--tinta);color:#fff}
+  .acoes textarea,.copia{flex:1 1 220px;font-size:14px;padding:6px;border-radius:8px;width:100%}
+
+  /* estúdio */
+  .estudio{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:20px;align-items:start}
+  @media(max-width:800px){.estudio{grid-template-columns:1fr}}
+  #e-folha{background:#fff;border:1px solid var(--borda);border-radius:10px;touch-action:none;cursor:crosshair;max-height:70vh}
+  #e-tinta path{stroke-width:4}
+  .estudio .barra input{flex:1;min-width:140px}
+  .estudio li button{padding:3px 10px;margin:2px 4px 2px 0}
 </style>
 </head>
 <body>
-<h1>Sinais de taquigrafia</h1>
-<p>Toque num sinal para ver o traçado. O ponto laranja marca onde começa.</p>
-<p>Todos são <strong>rascunhos desenhados por nós</strong>: confira na fonte antes de estudar por eles.</p>
-<form id="escrever">
-<label for="texto"><b>Escrever em taquigrafia</b></label>
-<div class="linha"><input id="texto" value="pato" autocomplete="off" autocapitalize="off" maxlength="80"><button>Escrever</button></div>
-<small>Maron, Leite Alves, Martí e Taylor. Toque no resultado para ver o traçado. Nome próprio com inicial maiúscula.</small>
-</form>
-<div id="resultado" aria-live="polite"></div>
-<nav></nav>
-<main></main>
+<header id="topo">
+<h1>Taquigrafia: sinais, motores e estúdio</h1>
+<nav class="abas" id="abas" aria-label="Abas"></nav>
+<nav class="subabas" id="subabas" aria-label="Sub-abas"></nav>
+</header>
+<main id="painel"></main>
+<template id="t-estudio">
+<p class="nota">Desenhe o sinal na pauta, com dedo, caneta ou mouse. A ordem e o sentido dos traços viram a animação. Os sinais salvos ficam neste navegador.</p>
+<div class="estudio">
+<div>
+<svg id="e-folha" viewBox="0 0 400 240" aria-label="Área de desenho">
+  <line class="pauta" x1="0" y1="80" x2="400" y2="80"/>
+  <line class="pauta" x1="0" y1="160" x2="400" y2="160"/>
+  <g id="e-tinta"></g>
+</svg>
+<div class="barra">
+  <button id="e-animar">▶ Animar</button>
+  <button id="e-desfazer">Desfazer</button>
+  <button id="e-limpar">Limpar</button>
+</div>
+</div>
+<div>
+<div class="barra">
+  <input id="e-nome" placeholder="Nome do sinal (ex.: maron-ba)" aria-label="Nome do sinal">
+  <button id="e-salvar">Salvar</button>
+</div>
+<ul id="e-lista"></ul>
+<div class="barra">
+  <button id="e-baixarSvg">Baixar SVG animado</button>
+  <button id="e-baixarJson">Baixar todos (JSON)</button>
+</div>
+</div>
+</div>
+</template>
 <script src="encontros-data.js"></script>
 <script src="../material/gregg/refs.js" onerror="void 0"></script>
 <script>
@@ -664,20 +722,7 @@ function cartao([nome, dica, tracos, classe = ""]) {
   b.onclick = () => animar(b);
   return b;
 }
-const main = document.querySelector("main"), nav = document.querySelector("nav");
-for (const [nome, nota, fonte, grupos] of sistemas) {
-  nav.insertAdjacentHTML("beforeend", `<a href="#${nome}">${nome}</a>`);
-  main.insertAdjacentHTML("beforeend", `<h2 id="${nome}">${nome}</h2><p>${nota} <a href="${fonte}">Fonte</a></p>`);
-  for (const [titulo, sub, sinais] of grupos) {
-    main.insertAdjacentHTML("beforeend", `<h3>${titulo}</h3><p>${sub}</p>`);
-    const grade = document.createElement("div");
-    grade.className = "grade";
-    grade.append(...sinais.map(cartao));
-    main.append(grade);
-  }
-}
-nav.insertAdjacentHTML("beforeend", `<a href="#outros">Outros</a>`);
-main.insertAdjacentHTML("beforeend", `<h2 id="outros">Sem desenho</h2><ul>${semDesenho.map(t => `<li>${t}</li>`).join("")}</ul>`);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
 function desenhar(m) {
   const [x0, y0, x1, y1] = m.caixa, w = x1 - x0 + 24, h = y1 - y0 + 24;
@@ -687,40 +732,77 @@ function desenhar(m) {
     m.extras.map(d => `<path d="${d}" pathLength="1"/>`).join("") +
     `<circle class="inicio" cx="${ix}" cy="${iy}" r="4"/></svg>`;
 }
-function escreverTexto() {
-  const palavras = document.getElementById("texto").value.trim().split(/\s+/).filter(w => /\p{L}/u.test(w));
-  const saida = document.getElementById("resultado");
-  saida.innerHTML = "";
-  if (!palavras.length) return;
-  for (const [nome, motor] of motores) {
-    const feitas = palavras.map(w => [w, motor(w)]);
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "escrito";
-    b.innerHTML = `<b>${nome}</b><span class="palavras">${feitas.map(([, e]) => { const m = montar(e); return m ? desenhar(m) : "<small>sem desenho</small>"; }).join("")}</span>`;
-    b.onclick = () => animar(b);
-    // palavras e regras vêm só de letras filtradas pelo motor; o texto digitado entra como textContent
-    const d = document.createElement("details");
-    d.innerHTML = "<summary>Regras usadas</summary>";
-    for (const [w, e] of feitas) {
-      const t = document.createElement("p");
-      const regras = [...e.itens.map(i => `${i.rotulo}: ${i.regra}`), ...e.marcas.map(m => m.regra), ...(e.sublinha ? [e.sublinha] : []), ...[...e.avisos].map(a => "⚠️ " + a)];
-      t.textContent = `${w} → ${regras.join(" · ")}`;
-      d.append(t);
-    }
-    saida.append(b, d);
-  }
-}
-document.getElementById("escrever").onsubmit = ev => { ev.preventDefault(); escreverTexto(); };
-escreverTexto();
 
-// ---------- Gregg: catálogo de encontros (revisão) ----------
-// dados: encontros-data.js (nossos desenhos, vai ao git) e ../material/gregg/refs.js (recortes da apostila, interno)
-const ENC = window.ENCONTROS ?? [], REFS = window.REFS ?? {}, CHAVE = "encontros-gregg";
-const notas = JSON.parse(localStorage.getItem(CHAVE) || "{}");
-const gravar = () => localStorage.setItem(CHAVE, JSON.stringify(notas));
+// ---------- seções colapsáveis: só uma aberta por vez ----------
+// lista: [{titulo, nota?, nota2?(), corpo(div), chave?(), fechada?}]; o corpo só é montado ao abrir
+function secoes(lista) {
+  const box = el("div", "secoes");
+  lista.forEach((s, i) => {
+    const d = el("details", "sec", "<summary><b></b><small></small></summary>"), corpo = el("div", "corpo"), nota = d.querySelector("small");
+    d.querySelector("b").textContent = s.titulo;
+    d.append(corpo);
+    d.atualizar = () => {
+      nota.textContent = s.nota2 ? s.nota2() : s.nota ?? "";
+      if (!d.open) { corpo.replaceChildren(); corpo.dataset.k = ""; return; }
+      const k = String(s.chave?.() ?? 1);
+      if (corpo.dataset.k !== k) { corpo.dataset.k = k; corpo.replaceChildren(); s.corpo(corpo); }
+    };
+    d.ontoggle = () => { if (d.open) box.querySelectorAll("details.sec[open]").forEach(o => o !== d && (o.open = false)); d.atualizar(); };
+    d.open = i === 0 && !s.fechada;
+    box.append(d);
+  });
+  box.atualizar = () => box.querySelectorAll("details.sec").forEach(d => d.atualizar());
+  return box;
+}
+
+// ---------- painéis ----------
+function painelSistema([, nota, fonte, grupos]) {
+  const p = el("div");
+  p.append(el("p", "nota", `${nota} <a href="${fonte}" target="_blank" rel="noopener">Fonte</a>. Toque num sinal para ver o traçado; o ponto laranja marca onde começa. Rascunhos desenhados por nós: confira na fonte antes de estudar por eles.`));
+  p.append(secoes(grupos.map(([titulo, sub, sinais]) => ({
+    titulo, nota: sub,
+    corpo: c => { const g = el("div", "grade"); g.append(...sinais.map(cartao)); c.append(g); },
+  }))));
+  return p;
+}
+
+let textoEscrever = "pato";
+function painelEscrever([nome, motor]) {
+  const p = el("div"), f = el("form", "linha", `<input autocomplete="off" autocapitalize="off" maxlength="80" aria-label="Texto"><button>Escrever</button>`), saida = el("div");
+  const campo = f.querySelector("input");
+  campo.value = textoEscrever;
+  p.append(el("p", "nota", `Escreve o texto digitado com o motor do método ${nome}. Toque no resultado para ver o traçado. Nome próprio com inicial maiúscula.`), f, saida);
+  const ir = () => {
+    textoEscrever = campo.value;
+    const palavras = campo.value.trim().split(/\s+/).filter(w => /\p{L}/u.test(w));
+    saida.replaceChildren();
+    if (!palavras.length) return;
+    const feitas = palavras.map(w => [w, motor(w)]);
+    const b = el("button", "escrito", `<b>${nome}</b><span class="palavras">${feitas.map(([, e]) => { const m = montar(e); return m ? desenhar(m) : "<small>sem desenho</small>"; }).join("")}</span>`);
+    b.type = "button";
+    b.onclick = () => animar(b);
+    saida.append(b, secoes([{
+      titulo: "Regras usadas", fechada: true,
+      corpo: c => feitas.forEach(([w, e]) => {
+        const t = el("p");
+        const regras = [...e.itens.map(i => `${i.rotulo}: ${i.regra}`), ...e.marcas.map(m => m.regra), ...(e.sublinha ? [e.sublinha] : []), ...[...e.avisos].map(a => "⚠️ " + a)];
+        t.textContent = `${w} → ${regras.join(" · ")}`; // texto digitado entra como textContent
+        c.append(t);
+      }),
+    }]));
+  };
+  f.onsubmit = ev => { ev.preventDefault(); ir(); };
+  ir();
+  return p;
+}
+
+// catálogo de encontros: nossos desenhos (encontros-data.js, no git) e recortes da apostila (../material/gregg/refs.js, interno)
+const ENC = window.ENCONTROS ?? [], REFS = window.REFS ?? {}, CHAVE_ENC = "encontros-gregg";
+let notas = {};
+try { notas = JSON.parse(localStorage.getItem(CHAVE_ENC) || "{}"); } catch {}
+const gravar = () => { try { localStorage.setItem(CHAVE_ENC, JSON.stringify(notas)); } catch {} };
 const ROTULO = { ok: "✔ ok", corrigir: "✖ corrigir", duvida: "? dúvida" };
-const GRUPOS = { padrao: "formas da palavra", cc: "C–C", cv: "C–V", vc: "V–C", vv: "V–V", cvc: "C–V–C", vcv: "V–C–V", cvv: "C–V–V", vvc: "V–V–C", ccv: "C–C–V", vcc: "V–C–C" };
+const GRUPOS = { padrao: "Formas da palavra", cc: "C–C", cv: "C–V", vc: "V–C", vv: "V–V", cvc: "C–V–C", vcv: "V–C–V", cvv: "C–V–V", vvc: "V–V–C", ccv: "C–C–V", vcc: "V–C–C" };
 
 function svgEnc(d) {
   const [x0, y0, x1, y1] = d.c, w = x1 - x0 + 24, h = y1 - y0 + 24;
@@ -730,8 +812,7 @@ function svgEnc(d) {
     `<circle class="inicio" cx="${d.i[0]}" cy="${d.i[1]}" r="4"/></svg>`;
 }
 function cartaoEnc(c) {
-  const el = document.createElement("article");
-  el.className = "enc";
+  const e = el("article", "enc");
   const exs = c.exemplos.map((x, i) => {
     const ref = REFS[c.id]?.[i];
     return `<figure><button type="button" class="ex" title="tocar para animar">${x.desenho ? svgEnc(x.desenho) : "<small>sem desenho</small>"}</button>` +
@@ -739,54 +820,223 @@ function cartaoEnc(c) {
       (ref ? `<img loading="lazy" src="../material/gregg/ref/${ref.arquivo}" alt="figura da apostila" onerror="this.replaceWith(Object.assign(document.createElement('small'),{textContent:'recorte não encontrado'}))"><small>apostila, p. ${ref.pagina}: ${ref.palavra}</small>` : "<small class='sem'>sem referência no material</small>") +
       `</figure>`;
   }).join("");
-  el.innerHTML = `<header><b>${c.padrao}</b> ${c.descricao}${c.sintetico ? " <em>sintético: o livro não mostra</em>" : ""}</header><div class="exs">${exs}</div>` +
+  e.innerHTML = `<header><b>${c.padrao}</b> ${c.descricao}${c.sintetico ? " <em>sintético: o livro não mostra</em>" : ""}</header><div class="exs">${exs}</div>` +
     `<div class="acoes">${Object.entries(ROTULO).map(([k, t]) => `<button type="button" data-s="${k}">${t}</button>`).join("")}<textarea rows="2" placeholder="comentário: o que precisa corrigir?"></textarea></div>`;
-  el.querySelectorAll(".ex").forEach(b => b.onclick = () => animar(b));
-  const area = el.querySelector("textarea"), botoes = [...el.querySelectorAll("[data-s]")];
-  const pintar = () => { const n = notas[c.id] ?? {}; botoes.forEach(b => b.classList.toggle("on", n.s === b.dataset.s)); el.dataset.status = n.s ?? ""; };
+  e.querySelectorAll(".ex").forEach(b => b.onclick = () => animar(b));
+  const area = e.querySelector("textarea"), botoes = [...e.querySelectorAll("[data-s]")];
+  const pintar = () => { const n = notas[c.id] ?? {}; botoes.forEach(b => b.classList.toggle("on", n.s === b.dataset.s)); e.dataset.status = n.s ?? ""; };
   area.value = notas[c.id]?.c ?? "";
   botoes.forEach(b => b.onclick = () => { const n = notas[c.id] ??= {}; n.s = n.s === b.dataset.s ? "" : b.dataset.s; gravar(); pintar(); });
   area.oninput = () => { (notas[c.id] ??= {}).c = area.value; gravar(); };
   pintar();
-  return el;
+  return e;
 }
-const sec = document.createElement("section");
-sec.innerHTML = `<h2 id="encontros">Gregg: encontros de sinais</h2>
-<p>Cada cartão é um encontro (vogal V, consoante C). À esquerda, o desenho do nosso motor; abaixo, a figura da apostila, quando existe. Marque, comente e exporte a lista para eu corrigir.</p>
-<div class="barra"><select id="f-grupo"><option value="">todos os grupos</option>${Object.entries(GRUPOS).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
-<select id="f-status"><option value="">todos</option><option value="vazio">sem marca</option><option value="ok">ok</option><option value="corrigir">corrigir</option><option value="duvida">dúvida</option><option value="comentado">com comentário</option><option value="livro">com figura da apostila</option><option value="semref">sem figura da apostila</option></select>
-<input id="f-busca" placeholder="buscar palavra ou sinal" autocomplete="off"></div>
-<div class="barra"><span id="f-conta"></span><button type="button" id="b-copiar">Copiar lista de correções</button><button type="button" id="b-baixar">Baixar JSON</button><label class="botao">Importar JSON<input type="file" id="b-importar" accept=".json" hidden></label></div>
-<textarea id="lista-correcoes" readonly rows="4" hidden></textarea><div id="lista-enc"></div>`;
-main.prepend(sec);
-nav.insertAdjacentHTML("afterbegin", `<a href="#encontros">Gregg: encontros</a>`);
-const vistos = () => {
-  const g = sec.querySelector("#f-grupo").value, s = sec.querySelector("#f-status").value, q = sec.querySelector("#f-busca").value.trim().toLowerCase();
-  return ENC.filter(c => {
-    const n = notas[c.id] ?? {}, tem = c.exemplos.some((_, i) => REFS[c.id]?.[i]);
-    if (g && c.grupo !== g) return false;
-    if (s === "vazio" ? n.s : s === "comentado" ? !n.c : s === "livro" ? !tem : s === "semref" ? tem : s && n.s !== s) return false;
-    return !q || (c.padrao + c.descricao + c.exemplos.map(x => (x.palavra ?? "") + x.sinais.join(" ")).join(" ")).toLowerCase().includes(q);
-  });
-};
-function listar() {
-  const v = vistos(), alvo = sec.querySelector("#lista-enc");
-  alvo.replaceChildren(...v.map(cartaoEnc));
-  sec.querySelector("#f-conta").textContent = `${v.length} de ${ENC.length} encontros · ${Object.values(notas).filter(n => n.s === "corrigir").length} para corrigir`;
+function painelEncontros() {
+  const p = el("div");
+  p.innerHTML = `<p class="nota">Cada cartão é um encontro (vogal V, consoante C): à esquerda o desenho do nosso motor, abaixo a figura da apostila, quando existe. Marque, comente e copie a lista para pedir a correção.</p>
+<div class="barra"><select id="f-status" aria-label="Filtrar por status"><option value="">todos</option><option value="vazio">sem marca</option><option value="ok">ok</option><option value="corrigir">corrigir</option><option value="duvida">dúvida</option><option value="comentado">com comentário</option><option value="livro">com figura da apostila</option><option value="semref">sem figura da apostila</option></select>
+<input id="f-busca" placeholder="buscar palavra ou sinal" autocomplete="off" aria-label="Buscar">
+<span id="f-conta"></span><button type="button" id="b-copiar">Copiar lista de correções</button><button type="button" id="b-baixar">Baixar JSON</button><label class="botao">Importar JSON<input type="file" id="b-importar" accept=".json" hidden></label></div>
+<textarea class="copia" readonly rows="4" hidden></textarea>`;
+  const q = s => p.querySelector(s);
+  const vistos = g => {
+    const s = q("#f-status").value, t = q("#f-busca").value.trim().toLowerCase();
+    return ENC.filter(c => {
+      if (c.grupo !== g) return false;
+      const n = notas[c.id] ?? {}, tem = c.exemplos.some((_, i) => REFS[c.id]?.[i]);
+      if (s === "vazio" ? n.s : s === "comentado" ? !n.c : s === "livro" ? !tem : s === "semref" ? tem : s && n.s !== s) return false;
+      return !t || (c.padrao + c.descricao + c.exemplos.map(x => (x.palavra ?? "") + x.sinais.join(" ")).join(" ")).toLowerCase().includes(t);
+    });
+  };
+  let versao = 0;
+  const caixa = secoes(Object.entries(GRUPOS).filter(([g]) => ENC.some(c => c.grupo === g)).map(([g, titulo]) => ({
+    titulo, nota2: () => `${vistos(g).length} de ${ENC.filter(c => c.grupo === g).length} encontros`,
+    chave: () => versao,
+    corpo: c => { const l = el("div", "lista-enc"); l.append(...vistos(g).map(cartaoEnc)); c.append(l); },
+  })));
+  const refrescar = () => {
+    versao++;
+    caixa.atualizar();
+    q("#f-conta").textContent = `${Object.values(notas).filter(n => n.s === "corrigir").length} para corrigir`;
+  };
+  q("#f-status").oninput = q("#f-busca").oninput = refrescar;
+  const texto = () => ENC.filter(c => notas[c.id]?.s === "corrigir" || notas[c.id]?.c).map(c => `[${notas[c.id].s || "comentário"}] ${c.id} (${c.padrao}; ${c.exemplos.map(x => x.palavra ?? x.sinais.join("+")).join(", ")}): ${notas[c.id].c ?? ""}`).join("\n");
+  q("#b-copiar").onclick = async () => {
+    const t = texto(), ta = q(".copia");
+    ta.hidden = false; ta.value = t || "(nada marcado)";
+    try { await navigator.clipboard.writeText(t); } catch { ta.select(); }
+  };
+  q("#b-baixar").onclick = () => {
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([JSON.stringify(notas, null, 1)], { type: "application/json" })), download: "encontros-gregg-revisao.json" });
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  q("#b-importar").onchange = async ev => { Object.assign(notas, JSON.parse(await ev.target.files[0].text())); gravar(); refrescar(); };
+  p.append(caixa);
+  q("#f-conta").textContent = `${Object.values(notas).filter(n => n.s === "corrigir").length} para corrigir`;
+  return p;
 }
-sec.querySelectorAll("select,#f-busca").forEach(e => e.oninput = listar);
-const textoCorrecoes = () => ENC.filter(c => notas[c.id]?.s === "corrigir" || notas[c.id]?.c).map(c => `[${notas[c.id].s || "comentário"}] ${c.id} (${c.padrao}; ${c.exemplos.map(x => x.palavra ?? x.sinais.join("+")).join(", ")}): ${notas[c.id].c ?? ""}`).join("\n");
-sec.querySelector("#b-copiar").onclick = async () => {
-  const t = textoCorrecoes(), ta = sec.querySelector("#lista-correcoes");
-  ta.hidden = false; ta.value = t || "(nada marcado)";
-  try { await navigator.clipboard.writeText(t); } catch { ta.select(); }
-};
-sec.querySelector("#b-baixar").onclick = () => {
-  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([JSON.stringify(notas, null, 1)], { type: "application/json" })), download: "encontros-gregg-revisao.json" });
-  a.click(); URL.revokeObjectURL(a.href);
-};
-sec.querySelector("#b-importar").onchange = async ev => { Object.assign(notas, JSON.parse(await ev.target.files[0].text())); gravar(); listar(); };
-listar();
+
+function painelEstudio() {
+  const p = el("div");
+  p.append(document.getElementById("t-estudio").content.cloneNode(true));
+  queueMicrotask(iniciarEstudio); // o painel precisa estar na página
+  return p;
+}
+function iniciarEstudio() {
+  const $ = id => document.getElementById("e-" + id);
+  const folha = $("folha"), tinta = $("tinta");
+  const CHAVE = "sinais";
+  let tracos = [], pontos = null;
+  let salvos = {};
+  try { salvos = JSON.parse(localStorage.getItem(CHAVE) || "{}"); } catch {} // prévias sem armazenamento
+  
+  // curva suave: quadráticas passando pelos pontos médios
+  function caminho(p) {
+    let d = `M${p[0][0]} ${p[0][1]}`;
+    for (let i = 1; i < p.length - 1; i++)
+      d += ` Q${p[i][0]} ${p[i][1]} ${(p[i][0] + p[i+1][0]) / 2} ${(p[i][1] + p[i+1][1]) / 2}`;
+    const f = p[p.length - 1];
+    return d + ` L${f[0]} ${f[1]}`;
+  }
+  function novoPath(d) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    el.setAttribute("d", d);
+    el.setAttribute("pathLength", "1");
+    tinta.append(el);
+    return el;
+  }
+  function redesenhar() { tinta.replaceChildren(); tracos.forEach(novoPath); }
+  function posicao(e) {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(folha.getScreenCTM().inverse());
+    return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10];
+  }
+  
+  folha.onpointerdown = e => {
+    redesenhar();
+    folha.setPointerCapture(e.pointerId);
+    pontos = [posicao(e)];
+    novoPath(caminho(pontos));
+  };
+  folha.onpointermove = e => {
+    if (!pontos) return;
+    const p = posicao(e), u = pontos[pontos.length - 1];
+    if (Math.hypot(p[0] - u[0], p[1] - u[1]) < 3) return; // filtra tremor
+    pontos.push(p);
+    tinta.lastChild.setAttribute("d", caminho(pontos));
+  };
+  folha.onpointerup = folha.onpointercancel = () => {
+    if (!pontos) return;
+    tracos.push(caminho(pontos));
+    pontos = null;
+  };
+  
+  // duração proporcional ao comprimento de cada traço
+  function tempos() {
+    let inicio = 0;
+    return [...tinta.children].map(el => {
+      const dur = Math.max(150, el.getTotalLength() * 5);
+      const t = { inicio, dur };
+      inicio += dur + 200;
+      return t;
+    });
+  }
+  $("animar").onclick = () => {
+    redesenhar();
+    tempos().forEach(({ inicio, dur }, i) => tinta.children[i].animate(
+      [{ strokeDasharray: "1 2", strokeDashoffset: 1 }, { strokeDasharray: "1 2", strokeDashoffset: 0 }],
+      { duration: dur, delay: inicio, fill: "backwards" }));
+  };
+  $("desfazer").onclick = () => { tracos.pop(); redesenhar(); };
+  $("limpar").onclick = () => { tracos = []; redesenhar(); };
+  
+  function listar() {
+    $("lista").replaceChildren(...Object.keys(salvos).sort().map(n => {
+      const li = document.createElement("li");
+      const abrir = document.createElement("button"), apagar = document.createElement("button");
+      abrir.textContent = n;
+      abrir.onclick = () => { tracos = [...salvos[n]]; $("nome").value = n; redesenhar(); $("animar").onclick(); };
+      apagar.textContent = "×";
+      apagar.setAttribute("aria-label", "Apagar " + n);
+      apagar.onclick = () => { if (confirm(`Apagar o sinal "${n}"?`)) { delete salvos[n]; guardar(); } };
+      li.append(abrir, apagar);
+      return li;
+    }));
+  }
+  function guardar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(salvos)); }
+    catch { alert("Este navegador não deixa salvar aqui. Baixe o JSON antes de fechar."); }
+    listar();
+  }
+  $("salvar").onclick = () => {
+    const n = $("nome").value.trim();
+    if (!n || !tracos.length) return alert("Desenhe o sinal e dê um nome.");
+    salvos[n] = [...tracos];
+    guardar();
+  };
+  
+  function baixar(arquivo, texto, tipo) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([texto], { type: tipo }));
+    a.download = arquivo;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+  function svgAnimado() {
+    redesenhar();
+    const paths = tempos().map(({ inicio, dur }, i) =>
+      `<path d="${tracos[i]}" pathLength="1" style="animation:t ${Math.round(dur)}ms ${Math.round(inicio)}ms linear forwards"/>`);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">` +
+      `<style>path{fill:none;stroke:#1f1d1a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1;visibility:hidden}` +
+      `@keyframes t{from{stroke-dashoffset:1;visibility:visible}to{stroke-dashoffset:0;visibility:visible}}</style>${paths.join("")}</svg>`;
+  }
+  $("baixarSvg").onclick = () => {
+    if (!tracos.length) return alert("Desenhe um sinal primeiro.");
+    baixar(($("nome").value.trim() || "sinal") + ".svg", svgAnimado(), "image/svg+xml");
+  };
+  $("baixarJson").onclick = () => baixar("sinais.json", JSON.stringify(salvos, null, 2), "application/json");
+  listar();
+}
+
+
+// ---------- abas e sub-abas ----------
+const ABAS = [
+  { id: "gregg", nome: "Gregg", subs: [
+    { id: "sinais", nome: "Sinais", render: () => painelSistema(sistemas[0]) },
+    { id: "encontros", nome: "Encontros", render: painelEncontros },
+  ] },
+  { id: "escrever", nome: "Escrever", subs: motores.map(m => ({ id: m[0].toLowerCase().replace(/\s+/g, "-"), nome: m[0], render: () => painelEscrever(m) })) },
+  { id: "outros", nome: "Outros sistemas", subs: [
+    ...sistemas.slice(1).map(s => ({ id: s[0].toLowerCase().replace(/[^a-z]/g, ""), nome: s[0], render: () => painelSistema(s) })),
+    { id: "sem", nome: "Sem desenho", render: () => el("ul", "", semDesenho.map(t => `<li>${t}</li>`).join("")) },
+  ] },
+  { id: "estudio", nome: "Estúdio", subs: [{ id: "desenhar", nome: "Desenhar", render: painelEstudio }] },
+];
+const barraAbas = document.getElementById("abas"), barraSub = document.getElementById("subabas"), painel = document.getElementById("painel");
+function botoesAba(alvo, itens, atual, escolher) {
+  alvo.replaceChildren(...itens.map(i => {
+    const b = el("button", "aba");
+    b.type = "button"; b.textContent = i.nome; b.setAttribute("aria-selected", i.id === atual);
+    b.onclick = () => escolher(i.id);
+    return b;
+  }));
+}
+function mostrar(abaId, subId) {
+  const aba = ABAS.find(a => a.id === abaId) ?? ABAS[0], sub = aba.subs.find(s => s.id === subId) ?? aba.subs[0], chave = `${aba.id}/${sub.id}`;
+  botoesAba(barraAbas, ABAS, aba.id, id => mostrar(id));
+  botoesAba(barraSub, aba.subs, sub.id, id => mostrar(aba.id, id));
+  barraSub.hidden = aba.subs.length < 2;
+  let p;
+  for (const x of painel.children) { x.hidden = x.dataset.k !== chave; if (!x.hidden) p = x; }
+  if (!p) {
+    p = el("section"); p.dataset.k = chave; painel.append(p);
+    p.append(sub.render());
+    p.querySelectorAll(".secoes").forEach(b => b.atualizar());
+  }
+  try { history.replaceState(null, "", "#" + chave); } catch {}
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", () => mostrar(...location.hash.slice(1).split("/")));
+mostrar(...location.hash.slice(1).split("/"));
 </script>
 </body>
 </html>

@@ -9,9 +9,9 @@ fontes: [GitHub API (licença e atividade dos repositórios), READMEs dos projet
 > Como produzir os sinais com arte própria (sem copiar PDFs ou scans) e animar o caminho da escrita.
 
 ## Recomendação
-Desenhar cada sinal no **[Estúdio de sinais](estudio-de-sinais.html)** (arquivo desta pasta). Não usa biblioteca nem internet.
+Desenhar cada sinal no **[Estúdio de sinais](sinais.html#estudio/desenhar)** (aba Estúdio de `sinais.html`). Não usa biblioteca nem internet.
 
-1. Abra `docs/ferramentas/estudio-de-sinais.html` no navegador.
+1. Abra `docs/ferramentas/sinais.html` e vá à aba Estúdio no navegador.
 2. Desenhe com dedo, caneta ou mouse. A ordem e o sentido dos traços são gravados.
 3. Toque em **Animar** para conferir.
 4. **Salvar** guarda no navegador; **Baixar todos (JSON)** é a cópia de segurança.
