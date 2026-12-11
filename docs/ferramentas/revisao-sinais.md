@@ -23,7 +23,7 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
 | Sistema | Sinais | Revisados | Corrigidos | Rascunho |
 |---|---|---|---|---|
 | Maron | 30 | 30 | 3 (Ç, CH, I) | 0 |
-| Gregg | 33 | 30 | 12 (Ó, Ô, U; 2ª rodada: P, B, F, V, os dois S, O, círculos) | 3 (EA, IA, AIA, do cap. V) |
+| Gregg | 41 | 41 (EA e IA divergentes do texto, ver abaixo) | 12 (Ó, Ô, U; 2ª rodada: P, B, F, V, os dois S, O, círculos) | 0 |
 
 ## Correções
 
@@ -57,13 +57,20 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - Limite: em "mapa" o P ainda fica espremido entre as duas ovais.
 
 - **Gregg, cap. V (vogais combinadas):**
-  - Sinais novos: AI (o traço entra no círculo grande, §55), EA (risco dentro, §56), IA (ponto dentro, §56), AIA (círculo pequeno dentro do grande, §57) e ÃO (ganchinho com arremate para cima, o mesmo sinal de *um*, §59).
-  - AI e ÃO foram comparados com as figuras de "pai", "mãe", "pão", "mão" e "cão". EA, IA e AIA seguem só o texto da regra.
+  - Sinais novos: AI (o traço entra no círculo grande, §55), EA (ponto dentro, §56), IA (risquinho dentro, §56), AIA (círculo pequeno dentro do grande, §57) e ÃO (ganchinho com arremate para cima, o mesmo sinal de *um*, §59).
+  - Todos foram comparados com as figuras: "pai", "mãe", "pão", "mão", "cão", "Dea", "Maria", "Tiago", "saias" e "baías".
+  - **Divergência no §56:** o texto diz "risco" para E antes de A e "ponto" para I antes de A. As figuras mostram o contrário: ponto em "Dea" e risquinho em "Maria" e "Tiago". Esse é o mesmo padrão do É (ponto) e do I (risco). Seguimos as figuras e marcamos EA e IA como `divergente` nas fichas.
   - Fora por enquanto: AÉ e AÍ com marca embaixo (§55), o ponto ou risco no lugar do E/I (§58), o U átono com reta embaixo (nota do §54) e o ÃO escrito para a esquerda depois de L ou R (§59).
+
+- **Gregg, cap. VI (consoantes combinadas):**
+  - Sinais novos: TEN (ten, den) e TEM (tem, dem), §65; ENT (ent, end), §65; DEF (def, dev, tiv) e JENT (jent, pent), §66; MEN (men, mem), TED (ted, ded, det) e SES, §67.
+  - Comparados com as figuras dos §65–68 ("tenor", "temer", "tempo", "dente", "manda", "mundo", "menino", "dedal", "dever", "motivo", "gente", "pentear", "tosses").
+  - Nas figuras de "ente", "dente" e "gente", o -e final depois de -nte não se escreve. O motor faz o mesmo.
+  - O motor só omite o E entre as consoantes. A nota do §65 diz que às vezes some outra vogal; isso fica de fora.
 
 ## Pendências
 
-- Conferir EA, IA e AIA com as figuras do cap. V (Dea, Maria, Tiago, aia, saias, baías).
+- Nenhuma.
 
 ## Fontes
 

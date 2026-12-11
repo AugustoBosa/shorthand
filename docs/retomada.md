@@ -80,8 +80,12 @@ fontes: []
 - **Gregg cap. V (2026-12-11)**: lições 7 (vogais combinadas) e 8 (-ão). São 107 testes.
   - Sinais novos: AI, EA, IA, AIA e ÃO. O motor junta *ai/ãe*, *ea*, *ia* e *aia* nesses sinais. O -ão tônico usa o ÃO, o -am átono vira N e no plural só se acrescenta S.
   - Em "caixas" o motor agora usa o AI, que só é ensinado na lição 7. Por isso, na lição 6, "caixas" virou "chás".
+  - No §56 o texto e as figuras discordam: seguimos as figuras (EA = ponto dentro, IA = risquinho dentro).
   - Fora por enquanto: §58 e o ÃO para a esquerda depois de L/R. Detalhes em [revisão dos sinais](ferramentas/revisao-sinais.md).
+- **Gregg cap. VI (2026-12-11)**: lições 9 e 10 (consoantes combinadas). São 110 testes.
+  - Sinais novos: TEN, TEM, ENT, MEN, TED, DEF, JENT e SES. O E do meio não se escreve, e o -e final depois de -nte/-nde cai.
+  - Na lição 5, "canta" virou "banco", porque "canta" agora usa o ENT, ensinado só na lição 9.
 - Próximos passos possíveis:
   - Maron lições 8–13 (encontros consonantais) e taquigramas;
-  - Gregg cap. VI em diante (consoantes combinadas);
+  - Gregg cap. VII em diante (regras para o R);
   - regra §39 do S.

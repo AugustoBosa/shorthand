@@ -97,8 +97,10 @@ export function amostrar(d) {
 function marca(id, [cx, cy], r) {
   const f = n => n.toFixed(1);
   if (id === "AI") return [`M${f(100 + (cx - 100) * 0.15)} ${f(70 + (cy - 70) * 0.15)} L${f(100 + (cx - 100) * 0.75)} ${f(70 + (cy - 70) * 0.75)}`]; // o traço entra no círculo (§55)
-  if (id === "EA") return [`M${f(cx - 4)} ${f(cy)} L${f(cx + 4)} ${f(cy)}`]; // risco dentro (§56)
-  if (id === "IA") return [`M${f(cx)} ${f(cy)}h0.1`]; // ponto dentro (§56)
+  // §56: o texto diz risco para E e ponto para I, mas as figuras (Dea, Maria, Tiago) mostram o contrário,
+  // como no É (ponto) e no I (risco); seguimos as figuras
+  if (id === "EA") return [`M${f(cx)} ${f(cy)}h0.1`]; // ponto dentro
+  if (id === "IA") return [`M${f(cx - 4)} ${f(cy + 2)} L${f(cx + 3)} ${f(cy - 2)}`]; // risco dentro
   if (id === "AIA") return [`M${f(cx - 1.8)} ${f(cy - 3.6)} a6 4 -26.6 0 1 3.6 7.2 a6 4 -26.6 0 1 -3.6 -7.2`]; // círculo pequeno dentro (§57)
   if (id === "É") return [`M${cx.toFixed(1)} ${(cy + r + 12).toFixed(1)}h0.1`];
   if (id === "I") return [`M${(cx - 5).toFixed(1)} ${(cy + r + 14).toFixed(1)} L${(cx + 2).toFixed(1)} ${(cy + r + 3).toFixed(1)}`];
@@ -125,6 +127,19 @@ function qualidades(palavra) {
   return q;
 }
 
+// cap. VI: duas consoantes num só traço; o E do meio some (§65–67). Devolve [sinal, fonemas consumidos]
+// ponytail: só o E some; o Harter às vezes omite outra vogal (nota do §65)
+const td = x => x === "t" || x === "d";
+function combinada(c, a, b, d) {
+  if ((c === "j" || c === "p") && a === "e" && b === "n" && td(d)) return ["JENT", 4]; // §66
+  if (td(c) && (a === "e" || a === "i") && (b === "f" || b === "v")) return ["DEF", 3]; // §66: def, dev, tiv
+  if (td(c) && a === "e" && td(b)) return ["TED", 3]; // §67
+  if (td(c) && a === "e" && (b === "n" || b === "m")) return [b === "n" ? "TEN" : "TEM", 3]; // §65
+  if (c === "m" && a === "e" && (b === "n" || b === "m")) return ["MEN", 3]; // §67
+  if ((c === "s" || c === "z") && a === "e" && (b === "s" || b === "z")) return ["SES", 3]; // §67
+  return null;
+}
+
 export function sinaisGregg(palavra) {
   const q = qualidades(palavra), avisos = [];
   let f = fonemas(palavra);
@@ -145,8 +160,17 @@ export function sinaisGregg(palavra) {
   for (let i = 0; i < f.length; i++) {
     const c = f[i], n1 = f[i + 1], n2 = f[i + 2];
     if (c === "N") { out.push("N"); continue; } // -ão átono
+    const comb = !ehVogal(c) && combinada(c, n1, n2, f[i + 3]);
+    if (comb) {
+      out.push(comb[0]);
+      for (let j = 1; j < comb[1]; j++) if (ehVogal(f[i + j])) v++;
+      i += comb[1] - 1;
+      continue;
+    }
     if (ehVogal(c)) {
       const acento = q[v++], fim = i === f.length - 1 && !cao, base = c.toLowerCase();
+      if (c === "e" && n1 === "n" && td(n2)) continue; // §65: ent, end (o E some)
+      if (fim && !acento && c === "e" && td(f[i - 1]) && f[i - 2] === "n") continue; // -nte, -nde: o -e final cai (ente, dente, gente)
       if (fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1])) continue; // §30: -o final cai
       if (c === "a" || c === "ã") {
         if (c === "ã" && n1 === "o") { out.push("ÃO"); i++; v++; continue; } // §59
@@ -164,6 +188,7 @@ export function sinaisGregg(palavra) {
       continue;
     }
     const nasal = "mn".includes(c) && i > 0 && ehVogal(f[i - 1]) && !(n1 && ehVogal(n1));
+    if (nasal && c === "n" && td(n1)) { out.push("ENT"); i++; continue; } // §65: ent, end
     if (nasal) { out.push("pb".includes(n1 ?? "") ? "M" : "N"); continue; }
     out.push(CONS[c] ?? (avisos.push(`Sem sinal para ${c}.`), null));
   }

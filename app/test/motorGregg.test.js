@@ -27,7 +27,7 @@ describe("motor Gregg", () => {
   it("nasal com N, e M antes de P e B", () => {
     expect(ids("lã")).toEqual(["L", "A", "N"]);
     expect(ids("tampa")).toEqual(["T", "A", "M", "P", "A"]);
-    expect(ids("canta")).toEqual(["K", "A", "N", "T", "A"]);
+    expect(ids("banco")).toEqual(["B", "A", "N", "K"]);
   });
 
   it("dígrafos e S", () => {
@@ -77,6 +77,27 @@ describe("motor Gregg", () => {
     expect(ids("cães")[2]).toMatch(/^S /);
     expect(ids("leões").slice(0, 3)).toEqual(["L", "Ê", "ÃO"]);
     expect(ids("nações")).toEqual(["N", "A", "ÇÃO", "S (vírgula)"]);
+  });
+
+  it("consoantes combinadas: o E do meio some e o ângulo vira curva (§65)", () => {
+    expect(ids("tenor")).toEqual(["TEN", "O", "R"]);
+    expect(ids("temer")).toEqual(["TEM", "Ê", "R"]);
+    expect(ids("vento")).toEqual(["V", "ENT"]);
+    expect(ids("canta")).toEqual(["K", "A", "ENT", "A"]);
+    expect(ids("manda")).toEqual(["M", "A", "ENT", "A"]);
+  });
+
+  it("D com F ou V, e J ou P com ent, num só movimento (§66)", () => {
+    expect(ids("dever")).toEqual(["DEF", "Ê", "R"]);
+    expect(ids("motivo")).toEqual(["M", "O", "DEF"]);
+    expect(ids("gente")).toEqual(["JENT"]); // -nte: o -e final cai, como nas figuras de ente, dente e gente
+    expect(ids("pentear")).toEqual(["JENT", "EA", "R"]);
+  });
+
+  it("men/mem, ted/ded/det e ses (§67)", () => {
+    expect(ids("menino")).toEqual(["MEN", "I", "N"]);
+    expect(ids("dedal")).toEqual(["TED", "A", "L"]);
+    expect(ids("meses")).toEqual(["M", "Ê", "SES"]);
   });
 
   it("regras do S vírgula (§40–42)", () => {

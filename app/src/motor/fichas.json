@@ -298,24 +298,64 @@
    "nota": "No ai e no ãe o círculo pequeno não se traça: o traço entra no círculo grande e forma ângulo dentro dele (§55). Desenho próprio."
   },
   "EA": {
-   "status": "rascunho",
+   "status": "divergente",
    "fonte": "Harter (1942), cap. V",
-   "nota": "E antes de A: um risco dentro do círculo grande (§56). Desenho próprio, feito só a partir do texto da regra; falta conferir com as figuras."
+   "nota": "E antes de A: um ponto dentro do círculo grande. O texto do §56 diz risco, mas a figura de Dea mostra ponto, como no É; seguimos a figura. Desenho próprio."
   },
   "IA": {
-   "status": "rascunho",
+   "status": "divergente",
    "fonte": "Harter (1942), cap. V",
-   "nota": "I antes de A: um ponto dentro do círculo grande (§56). Desenho próprio, feito só a partir do texto da regra; falta conferir com as figuras."
+   "nota": "I antes de A: um risquinho dentro do círculo grande. O texto do §56 diz ponto, mas as figuras de Maria e Tiago mostram risco, como no I; seguimos as figuras. Desenho próprio."
   },
   "AIA": {
-   "status": "rascunho",
+   "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "AIA: o círculo pequeno dentro do grande (§57). Desenho próprio, feito só a partir do texto da regra; falta conferir com as figuras."
+   "nota": "AIA: o círculo pequeno dentro do grande (§57), conferido em saias e baías. Desenho próprio."
   },
   "ÃO": {
    "status": "revisado",
    "fonte": "Harter (1942), cap. V",
    "nota": "O -ão tônico usa o mesmo sinal de um (§59). O -am átono dos verbos é só N, e no plural (ões, ães) só se acrescenta S (§60). Depois de L ou R o Harter escreve o sinal para a esquerda; aqui ainda não. Desenho próprio."
+  },
+  "TEN": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. VI",
+   "nota": "T ou D com N: o ângulo obtuso vira curva, e o E do meio não se escreve (§65). Desenho próprio."
+  },
+  "TEM": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. VI",
+   "nota": "T ou D com M: como o TEN, mais longo (§65). Desenho próprio."
+  },
+  "ENT": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. VI",
+   "nota": "N com T ou D: vai para a direita e curva para cima; o E antes dele não se escreve (§65). Desenho próprio."
+  },
+  "MEN": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. VI",
+   "nota": "M com N: uma reta mais longa que o M (§67). Desenho próprio."
+  },
+  "TED": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. VI",
+   "nota": "T e D seguidos: um traço de baixo para cima, mais longo que o D (§67). Desenho próprio."
+  },
+  "DEF": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. VI",
+   "nota": "D ou T com F ou V: um só movimento, sem ângulo (§66). Desenho próprio."
+  },
+  "JENT": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. VI",
+   "nota": "J ou P com ent, end: um só movimento (§66). Depois de -nte ou -nde o -e final não se escreve, como nas figuras de ente, dente e gente. Desenho próprio."
+  },
+  "SES": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. VI",
+   "nota": "Os dois sinais do S ligados (§67). Desenho próprio."
   }
  }
 }

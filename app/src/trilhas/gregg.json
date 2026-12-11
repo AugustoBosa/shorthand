@@ -298,7 +298,7 @@
         "filha",
         "lã",
         "tampa",
-        "canta",
+        "banco",
         "manha"
       ]
     },
@@ -325,7 +325,7 @@
     {
       "id": "gregg-7",
       "titulo": "Vogais combinadas",
-      "regra": "Duas vogais seguidas se escrevem na ordem em que se ouvem: mau é A e depois U. Alguns pares usam o círculo grande com uma marca: no ai, o traço entra no círculo; E antes de A é um risco dentro dele; I antes de A, um ponto dentro; e aia é o círculo pequeno dentro do grande.",
+      "regra": "Duas vogais seguidas se escrevem na ordem em que se ouvem: mau é A e depois U. Alguns pares usam o círculo grande com uma marca: no ai, o traço entra no círculo; E antes de A é um ponto dentro dele; I antes de A, um risquinho dentro; e aia é o círculo pequeno dentro do grande.",
       "sinaisNovos": [
         "AI",
         "EA",
@@ -363,6 +363,52 @@
         "pães",
         "mãos",
         "leões"
+      ]
+    },
+    {
+      "id": "gregg-9",
+      "titulo": "Consoantes combinadas: ten, ent, men, ted",
+      "regra": "Quando dois traços se juntam num ângulo aberto, a mão não marca o ângulo e faz uma curva. O E do meio não se escreve. T ou D com N é o TEN, que sobe e curva para a direita; com M é o TEM, mais longo. N com T ou D é o ENT, que vai para a direita e curva para cima. M com N é uma reta mais longa que o M, e T com D é uma subida mais longa que o D.",
+      "sinaisNovos": [
+        "TEN",
+        "TEM",
+        "ENT",
+        "MEN",
+        "TED"
+      ],
+      "palavras": [
+        "tenor",
+        "temer",
+        "tempo",
+        "vento",
+        "venda",
+        "dente",
+        "manda",
+        "mundo",
+        "menino",
+        "dedal"
+      ]
+    },
+    {
+      "id": "gregg-10",
+      "titulo": "Consoantes combinadas: def, jent, ses",
+      "regra": "D ou T com F ou V (def, dev, tiv) se escreve num só movimento: sobe, faz a volta e desce. J ou P com ent ou end (gente, pente) também: desce, faz a curva e sobe. E dois S seguidos, com um E no meio, se ligam num sinal só.",
+      "sinaisNovos": [
+        "DEF",
+        "JENT",
+        "SES"
+      ],
+      "palavras": [
+        "dever",
+        "defesa",
+        "motivo",
+        "devoto",
+        "difícil",
+        "gente",
+        "pentear",
+        "gentil",
+        "meses",
+        "tosses"
       ]
     }
   ]
