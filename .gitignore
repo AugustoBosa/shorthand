@@ -6,3 +6,6 @@ app/dist/
 # local do Claude Code
 .claude/settings.local.json
 .claude/worktrees/
+
+# material interno (apostilas e recortes), não commitar
+docs/material/

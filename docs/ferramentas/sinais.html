@@ -28,6 +28,21 @@
   .escrito svg{width:auto;max-width:100%}
   details{margin:-4px 0 10px;font-size:13px;color:#6b655c}
   small{color:#6b655c;display:block;font-size:12px}
+  .barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+  .barra select{font:inherit;padding:6px;border:1px solid #d8d1c4;border-radius:8px;background:#fff}
+  .botao{font-size:14px;padding:8px;background:#fff;border:1px solid #d8d1c4;border-radius:10px;cursor:pointer}
+  .enc{background:#fff;border:1px solid #d8d1c4;border-radius:12px;padding:10px;margin:10px 0}
+  .enc[data-status=ok]{border-color:#5a9a5a}.enc[data-status=corrigir]{border-color:#c2551c;border-width:2px}.enc[data-status=duvida]{border-color:#c9a227}
+  .enc header{font-size:14px;color:#6b655c}.enc header b{display:inline;font-size:18px;color:#1f1d1a}.enc em{color:#a0522d;font-size:12px}
+  .exs{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+  .exs figure{margin:0;flex:1 1 200px;max-width:260px}
+  .exs figcaption b{display:inline;margin-right:6px}.exs figcaption{font-size:13px}
+  .exs img{width:100%;border:1px solid #e5dfd3;border-radius:6px;margin-top:4px}
+  .exs .sem{color:#a0522d}
+  .ex{width:100%;background:#faf8f4}
+  .acoes{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+  .acoes button{padding:6px 10px}.acoes button.on{background:#1f1d1a;color:#fff}
+  .acoes textarea,#lista-correcoes{flex:1 1 220px;font:inherit;font-size:14px;padding:6px;border:1px solid #d8d1c4;border-radius:8px;width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -42,6 +57,8 @@
 <div id="resultado" aria-live="polite"></div>
 <nav></nav>
 <main></main>
+<script src="encontros-data.js"></script>
+<script src="../material/gregg/refs.js" onerror="void 0"></script>
 <script>
 // cada sinal: [nome, dica, traços na ordem de escrita, "grosso"?]; pauta em y=90
 const circulo = (r, y = 70) => `M100 ${y - r} a${r} ${r} 0 1 1 -0.1 0`; // sentido horário
@@ -696,6 +713,80 @@ function escreverTexto() {
 }
 document.getElementById("escrever").onsubmit = ev => { ev.preventDefault(); escreverTexto(); };
 escreverTexto();
+
+// ---------- Gregg: catálogo de encontros (revisão) ----------
+// dados: encontros-data.js (nossos desenhos, vai ao git) e ../material/gregg/refs.js (recortes da apostila, interno)
+const ENC = window.ENCONTROS ?? [], REFS = window.REFS ?? {}, CHAVE = "encontros-gregg";
+const notas = JSON.parse(localStorage.getItem(CHAVE) || "{}");
+const gravar = () => localStorage.setItem(CHAVE, JSON.stringify(notas));
+const ROTULO = { ok: "✔ ok", corrigir: "✖ corrigir", duvida: "? dúvida" };
+const GRUPOS = { padrao: "formas da palavra", cc: "C–C", cv: "C–V", vc: "V–C", vv: "V–V", cvc: "C–V–C", vcv: "V–C–V", cvv: "C–V–V", vvc: "V–V–C", ccv: "C–C–V", vcc: "V–C–C" };
+
+function svgEnc(d) {
+  const [x0, y0, x1, y1] = d.c, w = x1 - x0 + 24, h = y1 - y0 + 24;
+  return `<svg viewBox="${x0 - 12} ${y0 - 12} ${w} ${h}" style="width:${Math.min(w, 200)}px" aria-hidden="true">` +
+    d.p.map(p => `<g transform="translate(${p.x} ${p.y}) scale(${p.s})">${p.t.map(t => `<path d="${t}" pathLength="1"${p.s !== 1 ? ` style="stroke-width:${4 / p.s}"` : ""}/>`).join("")}</g>`).join("") +
+    d.e.map(t => `<path d="${t}" pathLength="1"/>`).join("") +
+    `<circle class="inicio" cx="${d.i[0]}" cy="${d.i[1]}" r="4"/></svg>`;
+}
+function cartaoEnc(c) {
+  const el = document.createElement("article");
+  el.className = "enc";
+  const exs = c.exemplos.map((x, i) => {
+    const ref = REFS[c.id]?.[i];
+    return `<figure><button type="button" class="ex" title="tocar para animar">${x.desenho ? svgEnc(x.desenho) : "<small>sem desenho</small>"}</button>` +
+      `<figcaption><b>${x.palavra ?? "(sinais soltos)"}</b>${x.sinais.join(" · ")}</figcaption>` +
+      (ref ? `<img loading="lazy" src="../material/gregg/ref/${ref.arquivo}" alt="figura da apostila" onerror="this.replaceWith(Object.assign(document.createElement('small'),{textContent:'recorte não encontrado'}))"><small>apostila, p. ${ref.pagina}: ${ref.palavra}</small>` : "<small class='sem'>sem referência no material</small>") +
+      `</figure>`;
+  }).join("");
+  el.innerHTML = `<header><b>${c.padrao}</b> ${c.descricao}${c.sintetico ? " <em>sintético: o livro não mostra</em>" : ""}</header><div class="exs">${exs}</div>` +
+    `<div class="acoes">${Object.entries(ROTULO).map(([k, t]) => `<button type="button" data-s="${k}">${t}</button>`).join("")}<textarea rows="2" placeholder="comentário: o que precisa corrigir?"></textarea></div>`;
+  el.querySelectorAll(".ex").forEach(b => b.onclick = () => animar(b));
+  const area = el.querySelector("textarea"), botoes = [...el.querySelectorAll("[data-s]")];
+  const pintar = () => { const n = notas[c.id] ?? {}; botoes.forEach(b => b.classList.toggle("on", n.s === b.dataset.s)); el.dataset.status = n.s ?? ""; };
+  area.value = notas[c.id]?.c ?? "";
+  botoes.forEach(b => b.onclick = () => { const n = notas[c.id] ??= {}; n.s = n.s === b.dataset.s ? "" : b.dataset.s; gravar(); pintar(); });
+  area.oninput = () => { (notas[c.id] ??= {}).c = area.value; gravar(); };
+  pintar();
+  return el;
+}
+const sec = document.createElement("section");
+sec.innerHTML = `<h2 id="encontros">Gregg: encontros de sinais</h2>
+<p>Cada cartão é um encontro (vogal V, consoante C). À esquerda, o desenho do nosso motor; abaixo, a figura da apostila, quando existe. Marque, comente e exporte a lista para eu corrigir.</p>
+<div class="barra"><select id="f-grupo"><option value="">todos os grupos</option>${Object.entries(GRUPOS).map(([k, t]) => `<option value="${k}">${t}</option>`).join("")}</select>
+<select id="f-status"><option value="">todos</option><option value="vazio">sem marca</option><option value="ok">ok</option><option value="corrigir">corrigir</option><option value="duvida">dúvida</option><option value="comentado">com comentário</option><option value="livro">com figura da apostila</option><option value="semref">sem figura da apostila</option></select>
+<input id="f-busca" placeholder="buscar palavra ou sinal" autocomplete="off"></div>
+<div class="barra"><span id="f-conta"></span><button type="button" id="b-copiar">Copiar lista de correções</button><button type="button" id="b-baixar">Baixar JSON</button><label class="botao">Importar JSON<input type="file" id="b-importar" accept=".json" hidden></label></div>
+<textarea id="lista-correcoes" readonly rows="4" hidden></textarea><div id="lista-enc"></div>`;
+main.prepend(sec);
+nav.insertAdjacentHTML("afterbegin", `<a href="#encontros">Gregg: encontros</a>`);
+const vistos = () => {
+  const g = sec.querySelector("#f-grupo").value, s = sec.querySelector("#f-status").value, q = sec.querySelector("#f-busca").value.trim().toLowerCase();
+  return ENC.filter(c => {
+    const n = notas[c.id] ?? {}, tem = c.exemplos.some((_, i) => REFS[c.id]?.[i]);
+    if (g && c.grupo !== g) return false;
+    if (s === "vazio" ? n.s : s === "comentado" ? !n.c : s === "livro" ? !tem : s === "semref" ? tem : s && n.s !== s) return false;
+    return !q || (c.padrao + c.descricao + c.exemplos.map(x => (x.palavra ?? "") + x.sinais.join(" ")).join(" ")).toLowerCase().includes(q);
+  });
+};
+function listar() {
+  const v = vistos(), alvo = sec.querySelector("#lista-enc");
+  alvo.replaceChildren(...v.map(cartaoEnc));
+  sec.querySelector("#f-conta").textContent = `${v.length} de ${ENC.length} encontros · ${Object.values(notas).filter(n => n.s === "corrigir").length} para corrigir`;
+}
+sec.querySelectorAll("select,#f-busca").forEach(e => e.oninput = listar);
+const textoCorrecoes = () => ENC.filter(c => notas[c.id]?.s === "corrigir" || notas[c.id]?.c).map(c => `[${notas[c.id].s || "comentário"}] ${c.id} (${c.padrao}; ${c.exemplos.map(x => x.palavra ?? x.sinais.join("+")).join(", ")}): ${notas[c.id].c ?? ""}`).join("\n");
+sec.querySelector("#b-copiar").onclick = async () => {
+  const t = textoCorrecoes(), ta = sec.querySelector("#lista-correcoes");
+  ta.hidden = false; ta.value = t || "(nada marcado)";
+  try { await navigator.clipboard.writeText(t); } catch { ta.select(); }
+};
+sec.querySelector("#b-baixar").onclick = () => {
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([JSON.stringify(notas, null, 1)], { type: "application/json" })), download: "encontros-gregg-revisao.json" });
+  a.click(); URL.revokeObjectURL(a.href);
+};
+sec.querySelector("#b-importar").onchange = async ev => { Object.assign(notas, JSON.parse(await ev.target.files[0].text())); gravar(); listar(); };
+listar();
 </script>
 </body>
 </html>
