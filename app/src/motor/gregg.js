@@ -121,7 +121,7 @@ function marca(id, [cx, cy], r) {
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
-const VOGAIS = new Set(["U (átono)", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
+const VOGAIS = new Set(["U (átono)", "R (círculo)", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
 // §30: o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
 // ponytail: lista curta de palavras comuns, sem dicionário; aumentar quando aparecer outro par
@@ -201,6 +201,22 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   for (let i = 0; i < f.length; i++) {
     const c = f[i], n1 = f[i + 1], n2 = f[i + 2];
     if (c === "N") { out.push("N"); continue; } // -ão átono
+    // §72: sar, ser, sir antes de reta = o S escrito ao contrário (a vogal e o R somem)
+    if (ate >= 7 && "sz".includes(c) && "aei".includes(n1 ?? "-") && n2 === "r" && RETA[CONS[f[i + 3]]]) { out.push("S (ser)"); i += 2; v++; continue; }
+    if (ate >= 7 && c === "r") {
+      const vog = out.at(-1), ant = out.at(-2), prox = n1 && !ehVogal(n1) ? CONS[n1] : null;
+      // §73b: R depois de O ou U, antes de consoante, não se escreve
+      if (/^[OÓÔU]/.test(vog ?? "") && prox) continue;
+      if (CIRCULO_R.has(vog) && (prox || !n1)) {
+        const [da, dp] = [RETA[ant], RETA[prox]];
+        // §71: círculo ao contrário = vogal + R. (a) antes ou depois de reta, ou entre retas no mesmo sentido;
+        // (b) entre horizontal e traço que sobe; (c) entre traço que desce e T, D, N ou M
+        const r71 = (!ant && dp) || (da && !n1) || (da && da === dp) || (HORIZ.test(ant ?? "") && dp === "sobe")
+          || (DESCE.has(ant) && /^(T|D|N|M)$/.test(prox ?? ""));
+        if (r71) { out.push("R (círculo)"); continue; }
+        if (ant && prox) continue; // §73a: no meio da palavra, depois do círculo, o R some
+      }
+    }
     // §48: con-, com- = K antes de consoante
     if (ate >= 4 && i === 0 && c === "k" && n1 === "o" && "mn".includes(n2 ?? "-") && f[3] && !ehVogal(f[3])) { out.push("K"); i = 2; v++; continue; }
     const comb = !ehVogal(c) && combinada(c, n1, n2, f[i + 3]);
@@ -258,8 +274,11 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   if (plural) out.push("S");
   // escolha do S: §42 (começa com so), §41 (só S e vogais), §40 (junto de X ou J), §39 (ângulo agudo com reta)
   // e §38 (gira com a curva vizinha)
-  const ids = deitar(out.filter(Boolean), ate).map((id, k, l) => {
-    if (id !== "S") return id;
+  const oposto = { "S (esquerdo)": "S (vírgula)", "S (vírgula)": "S (esquerdo)" };
+  const ids = deitar(out.filter(Boolean), ate).map((id, k, l) => id === "S (ser)" ? oposto[escolheS(k, l)] : id === "S" ? escolheS(k, l) : id);
+  return { ids, avisos };
+
+  function escolheS(k, l) {
     const perto = passo => { let j = k + passo; while (VOGAIS.has(l[j])) j += passo; return l[j]; }; // pula círculos e ganchos
     const viz = [perto(-1), perto(1)];
     if (k === 0 && /^[OÓÔ]( \(deitado\))?$/.test(l[1] ?? "")) return "S (vírgula)";
@@ -277,13 +296,16 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
     }
     const curva = viz.map(x => SINAL[x]).find(t => t && ehCurva(t));
     return curva && giro(curva) < 0 ? "S (esquerdo)" : "S (vírgula)";
-  });
-  return { ids, avisos };
+  }
 }
 
 // cap. III: ganchos deitados. §26: O antes de N, M, R, L, menos depois de traço que desce (fome, somo);
 // §27: nem antes de R ou L depois de um círculo (teor). §31: U depois de N ou M, e entre K/G e R/L
-const DESCE = new Set(["P", "B", "F", "V", "X (som de ch)", "J", "S", "JENT", "DEF"]);
+// cap. VII: direção das retas, para o círculo ao contrário (§71)
+const RETA = { T: "sobe", D: "sobe", TED: "sobe", ENT: "sobe", N: "horiz", M: "horiz", NH: "horiz", MEN: "horiz", NG: "horiz", NK: "horiz", "X (som de ch)": "desce", J: "desce" };
+const HORIZ = /^(K|G|R|L|N|M|RR|LH|NH)$/;
+const CIRCULO_R = new Set(["A", "Ê", "É", "I"]);
+const DESCE = new Set(["P", "B", "F", "V", "X (som de ch)", "J", "S", "S (ser)", "JENT", "DEF"]);
 const RL = /^(R|L|RR|LH|LD)$/;
 function deitar(l, ate) {
   if (ate < 3) return l;
@@ -307,8 +329,14 @@ export function motorGregg(palavra, opcoes) {
 // olhando adiante: para cada candidato, escreve o resto da palavra e fica com o menor custo total
 export function escreverGregg(todos) {
   // nota do §54: "U (átono)" não é um traço; vira um risco embaixo da vogal seguinte
-  const sob = new Set(), ids = todos.filter((id, k) => id === "U (átono)" ? (sob.add(k - sob.size), false) : true);
-  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob);
+  // §71: "R (círculo)" também não é traço: o círculo anterior gira ao contrário
+  const sob = new Set(), inv = new Set(), ids = [];
+  for (const id of todos) {
+    if (id === "U (átono)") sob.add(ids.length);
+    else if (id === "R (círculo)") inv.add(ids.length - 1);
+    else ids.push(id);
+  }
+  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv);
   let e = escrever(ids, {});
   if (!e.colisao) return e;
   const fixos = {};
@@ -325,7 +353,7 @@ export function escreverGregg(todos) {
 }
 
 // fixos: índice da vogal -> [troca de lado?, quina na entrada, quina na saída] já decididos
-function escreverUm(ids, fixos, sob = new Set()) {
+function escreverUm(ids, fixos, sob = new Set(), inv = new Set()) {
   const e = escrita(gregg);
   e.custo = 0; e.colisao = 0;
   // a pena anda como em montar(): cada sinal começa onde o anterior terminou; guarda onde ficaram os círculos
@@ -359,6 +387,7 @@ function escreverUm(ids, fixos, sob = new Set()) {
     else if (ca) [lado, regra] = [giro(ant), "círculo dentro da curva anterior (§7)"];
     else if (cp) [lado, regra] = [giro(prox), "círculo dentro da curva seguinte (§7)"];
     else [lado, regra] = [1, "círculo em sentido horário (retas, §8)"];
+    if (inv.has(i)) [lado, regra] = [-lado, "círculo ao contrário = vogal + R (§71)"];
     const entrada = a || b || [2, -1], saida = b || null; // sozinha: inclinada como a letra cursiva
     const [ea, eb] = OVAL[id];
     // candidatos: lado da regra ou o oposto, entrada e saída tangentes ou com quina. Custo = pontos de tinta
@@ -382,7 +411,7 @@ function escreverUm(ids, fixos, sob = new Set()) {
       return cobre(antes, v) + cobre(seg, v) + rente + some * 20 + colide(v.centro, r) * 3 + (l !== lado ? 2 : 0) + (Math.abs(gi) + Math.abs(gs)) / 30;
     };
     let o, melhor = Infinity, quina = false, trocou = false;
-    const lados = fixos[i] ? [fixos[i][0] ? -lado : lado] : [lado, -lado];
+    const lados = inv.has(i) ? [lado] : fixos[i] ? [fixos[i][0] ? -lado : lado] : [lado, -lado];
     for (const l of lados) for (const gi of fixos[i] ? [fixos[i][1]] : QUINAS) for (const gs of !saida ? [0] : fixos[i] ? [fixos[i][2]] : QUINAS) {
       const v = ovalLigado(ea, eb, girar(entrada, gi), saida && girar(saida, gs), l), c = custo(v, l, gi, gs);
       if (c < melhor - 1e-9) [o, melhor, quina, trocou] = [v, c, gi !== 0 || gs !== 0, l !== lado];

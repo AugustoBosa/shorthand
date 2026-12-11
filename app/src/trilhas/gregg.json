@@ -523,6 +523,26 @@
         "meses",
         "tosses"
       ]
+    },
+    {
+      "id": "gregg-11",
+      "cap": 7,
+      "titulo": "O R no círculo",
+      "regra": "Girar o círculo no sentido contrário ao de sempre acrescenta um R depois da vogal. Vale antes ou depois de uma reta, entre duas retas no mesmo sentido, entre um traço horizontal e outro que sobe, e entre um traço que desce e T, D, N ou M. Sar, ser e sir antes de reta: basta escrever o S do lado contrário. Nos outros casos, no meio da palavra, o R depois do círculo, do O ou do U simplesmente não se escreve.",
+      "sinaisNovos": [
+        "R (círculo)"
+      ],
+      "palavras": [
+        "carta",
+        "parte",
+        "verde",
+        "nadar",
+        "cantar",
+        "dormir",
+        "forte",
+        "sertão",
+        "barco"
+      ]
     }
   ]
 }

@@ -28,6 +28,21 @@ describe("motor Gregg", () => {
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
+  it("cap. VII: círculo ao contrário = R, S contrário = ser, R omitido", () => {
+    const sg = w => sinaisGregg(w).ids;
+    expect(sg("arte")).toEqual(["A", "R (círculo)", "T", "I"]); // §71a antes da reta
+    expect(sg("mar")).toEqual(["M", "A", "R (círculo)"]); // §71a depois
+    expect(sg("tarde").slice(0, 4)).toEqual(["T", "A", "R (círculo)", "D"]); // entre retas no mesmo sentido
+    expect(sg("mártir")[2]).toBe("R (círculo)"); // §71b
+    expect(sg("perdão")[2]).toBe("R (círculo)"); // §71c
+    expect(sg("sermão")).toEqual(["S (esquerdo)", "M", "ÃO"]); // §72
+    expect(sg("termo")).toEqual(["T", "Ê", "M"]); // §73a: retas em sentidos diferentes
+    expect(sg("porta")).toEqual(["P", "O", "T", "A"]); // §73b
+    expect(sg("lar")).toEqual(["L", "A", "R"]); // sem reta: R escrito
+    expect(sinaisGregg("mar", { ate: 6 }).ids).toEqual(["M", "A", "R"]); // lições antigas: sem a regra
+    expect(motorGregg("mar").itens[1].regra).toMatch(/§71/);
+  });
+
   it("cap. IV: S junto de reta, US, um, NG/NK, começo e fim da palavra", () => {
     expect(ids("seta")[0]).toBe("S (vírgula)"); // §39: volta fechada com o T
     expect(ids("das").at(-1)).toBe("S (esquerdo)");

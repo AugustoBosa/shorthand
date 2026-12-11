@@ -89,6 +89,11 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **§55 aí, aé:** no hiato com acento, o círculo do AI leva embaixo a marca da vogal tônica (risco do I, ponto do É). Sinais AÍ e AÉ.
   - **Nota do §54:** o U átono antes de outra vogal, no meio da palavra, não se escreve; um risco curto vai embaixo da vogal seguinte (possuir, Guarani). O motor acha a tônica (acento ou regra da oxítona/paroxítona; hiato em -uir, -air é tônico no i) e só aplica a regra fora dela ("lua", "rua" ficam com o U).
 
+- **Gregg, 9ª rodada (cap. VII, 2026-12-11):** figuras das p. 41–42 do scan.
+  - **§71:** o círculo girado ao contrário vale vogal + R. O motor aplica nos três casos do livro, pela direção das retas (T, D, ENT sobem; N, M horizontais; X, J descem): antes ou depois de reta, entre retas no mesmo sentido, horizontal + traço que sobe, traço que desce + T/D/N/M.
+  - **§72:** sar, ser, sir antes de reta = o S do lado oposto ao da regra (sermão, sardinha). O livro diz "pode"; o motor aplica sempre. Diverge em "certo", que o livro põe no §73.
+  - **§73:** fora desses casos, no meio da palavra, o R depois do círculo não se escreve (margem, termo); depois de O ou U, antes de consoante, também não (porta, surdo). O livro diz "em muitas palavras"; o motor aplica sempre.
+
 ## Pendências
 
 - Nenhuma.
