@@ -30,7 +30,7 @@ describe("sessão", () => {
       // a revisão nunca é a 1ª nem a última questão, e vale 1 por sessão
       expect(revisoes).toHaveLength(antiga && !daLicao.includes(antiga.palavra) ? 1 : 0);
       revisoes.forEach(r => { const k = q.indexOf(r); expect(k).toBeGreaterThan(1); expect(k).toBeLessThan(q.length - 2); });
-      q.filter(x => !x.revisao).forEach(x => {
+      q.filter(x => !x.revisao && x.tipo !== "sinal").forEach(x => {
         expect(daLicao).toContain(x.item.palavra);
         if (x.tipo === "ler") {
           expect(new Set(x.opcoes).size).toBe(4);
@@ -46,8 +46,16 @@ describe("sessão", () => {
     const sabidos = new Set();
     q.forEach(x => {
       (x.novos ?? []).forEach(n => sabidos.add(n));
+      if (x.tipo === "sinal") return;
       tracar("gregg", x.item).rotulos.forEach(r => expect(sabidos.has(r), `${x.item.palavra}: ${r}`).toBe(true));
     });
+  });
+
+  it("cada sinal novo ganha uma questão de reconhecer, com 4 opções e a certa entre elas", () => {
+    const q = montarSessao(trilhas.gregg, 0, rng());
+    const sinais = q.filter(x => x.tipo === "sinal");
+    expect(sinais.map(x => x.sinal).sort()).toEqual([...trilhas.gregg.licoes[0].sinaisNovos].sort());
+    sinais.forEach(x => { expect(x.opcoes).toContain(x.sinal); expect(new Set(x.opcoes).size).toBe(x.opcoes.length); expect(x.opcoes.length).toBeGreaterThanOrEqual(2); });
   });
 
   it("pecasDe traz os sinais certos, distratores parecidos primeiro e sem repetir o certo", () => {

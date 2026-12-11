@@ -1,5 +1,5 @@
 import { liberada } from "./progresso.js";
-import { tracar } from "./motor/index.js";
+import { tracar, tracarSinal } from "./motor/index.js";
 
 // cap: capítulo do Harter da lição; o motor Gregg só aplica as regras até ele
 export const itensDa = licao => licao.palavras.map(p => ({ ...(typeof p === "string" ? { palavra: p } : p), ...(licao.cap && { cap: licao.cap }) }));
@@ -30,6 +30,13 @@ const pergunta = (trilha, item, tipo, pool, aprendidos, rng) => {
   if (tipo === "ler") return { tipo, item, opcoes: embaralhar([item.palavra, ...embaralhar(pool.filter(w => w !== item.palavra), rng).slice(0, 3)], rng) };
   const rotulos = tracar(trilha.id, item).rotulos;
   return { tipo, item, pecas: rotulos.length ? pecasDe(rotulos, aprendidos, rng) : null };
+};
+// sinal isolado: reconhecer o nome pelo desenho ou o desenho pelo nome; distratores parecidos primeiro
+const perguntaSinal = (sinal, modo, saber, rng) => {
+  const parecidos = PARES.filter(p => p.includes(sinal)).map(p => p.find(x => x !== sinal));
+  const outros = saber.filter(x => x !== sinal && !parecidos.includes(x));
+  const dis = [...embaralhar(parecidos.filter(x => saber.includes(x)), rng), ...embaralhar(outros, rng)].slice(0, 3);
+  return { tipo: "sinal", sinal, modo, opcoes: embaralhar([sinal, ...dis], rng) };
 };
 const ensinados = (trilha, ate) => trilha.licoes.slice(0, ate).flatMap(l => l.sinaisNovos);
 
@@ -68,7 +75,10 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     const ordem = [];
     while (ordem.length < por) ordem.push(...embaralhar(prontos, rng));
     const doze = ordem.slice(0, por).sort((a, b) => tracar(trilha.id, a).rotulos.length - tracar(trilha.id, b).rotulos.length);
-    return rampa(por).map((tipo, k) => ({ ...pergunta(trilha, doze[k], tipo, pool, saber, rng), ...(k === 0 && novos.length && { novos }) }));
+    const sinais = novos.filter(x => tracarSinal(trilha.id, x).montado && saber.length > 1)
+      .map((x, i) => perguntaSinal(x, i % 2 ? "desenho" : "nome", saber, rng));
+    const qs = [...sinais, ...rampa(por).map((tipo, k) => pergunta(trilha, doze[k], tipo, pool, saber, rng))];
+    return qs.map((x, k) => (k === 0 && novos.length ? { ...x, novos } : x)); // os cartões abrem a etapa
   });
   const velha = antigas.find(i => !itens.some(x => x.palavra === i.palavra));
   if (velha && fila.length >= 5) fila.splice(2 + Math.floor(rng() * (fila.length - 3)), 0, { ...pergunta(trilha, velha, "ler", pool, aprendidos, rng), revisao: true });

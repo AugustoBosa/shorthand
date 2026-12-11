@@ -109,6 +109,7 @@ A fase 1 resolve a maior parte da diferença. Progresso salvo no navegador preci
 - `sessao.js`: a lição vira **etapas de até 3 sinais novos**; cada etapa mostra os cartões na hora e só cobra palavras com o que já foi ensinado (a última cobra a lição toda). 12 questões, com **rampa** ler → montar → escrever. Uma questão de **revisão** de lição anterior entra no meio (nunca nas 2 primeiras nem nas 2 últimas).
 - `Sessao.jsx`: o erro **volta no fim**; só a 1ª tentativa conta para acertos e revisão.
 - `gregg.json`: lição 1 reordenada (A, K, M, N, T, L, D, R, G, Ê, É, I), para a 1ª etapa já ter palavra.
+- **Fase 2, parte 1 (2026-12-11):** exercícios de sinal isolado, "sinal → nome" e "nome → sinal" (`exercicios/Reconhecer.jsx`), uma questão por sinal novo logo depois dos cartões, com distratores parecidos primeiro. Faltam parear, contornar, completar e os exercícios das unidades de regra.
 - Limites: lições com poucas palavras repetem a mesma palavra na etapa (falta conteúdo, ver [cobertura](cobertura-do-conteudo.md)); alternativas do "ler" ainda vêm de toda a lição, inclusive palavras de sinais ainda não vistos; lições de regras (sem sinais novos) ficam numa etapa só.
 
 ## Fora do escopo por enquanto

@@ -5,6 +5,7 @@ import Ler from "../exercicios/Ler.jsx";
 import Papel from "../exercicios/Papel.jsx";
 import Tela from "../exercicios/Tela.jsx";
 import Montar from "../exercicios/Montar.jsx";
+import Reconhecer from "../exercicios/Reconhecer.jsx";
 import { usePref } from "../prefs.js";
 import CartaoSinal from "../CartaoSinal.jsx";
 
@@ -21,7 +22,7 @@ export default function Sessao({ trilha, licao, indice, criar, progresso, atuali
   // a 1ª tentativa vale para o progresso; o erro volta no fim da lição, sem contar de novo
   function responder(acertou) {
     const primeira = !q.repeticao;
-    const p = primeira ? registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou }) : progresso;
+    const p = primeira && q.item ? registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou }) : progresso;
     const n = acertos + (primeira && acertou ? 1 : 0);
     const fila = !acertou && primeira ? [...questoes, { ...q, repeticao: true, novos: undefined }] : questoes;
     if (k + 1 < fila.length) {
@@ -62,8 +63,8 @@ export default function Sessao({ trilha, licao, indice, criar, progresso, atuali
   }
 
   // em movimento não dá para desenhar: tela e papel viram montar
-  const tipo = movimento && q.pecas ? "montar" : q.tipo === "montar" && !q.pecas ? "papel" : q.tipo;
-  const Exercicio = { ler: Ler, tela: Tela, papel: Papel, montar: Montar }[tipo];
+  const tipo = q.tipo === "sinal" ? "sinal" : movimento && q.pecas ? "montar" : q.tipo === "montar" && !q.pecas ? "papel" : q.tipo;
+  const Exercicio = { ler: Ler, tela: Tela, papel: Papel, montar: Montar, sinal: Reconhecer }[tipo];
   return (
     <main className="sessao">
       <header className="topo">
@@ -77,7 +78,7 @@ export default function Sessao({ trilha, licao, indice, criar, progresso, atuali
         <p>{licao.regra}</p>
       </details>
       <label className="marcar"><input type="checkbox" checked={movimento} onChange={e => setMovimento(e.target.checked)} /> Estou em movimento (sem desenhar)</label>
-      <Exercicio key={`${k}-${tipo}`} questao={q} sistema={trilha.id} aoResponder={responder} palavras={questoes.map(x => x.item)} />
+      <Exercicio key={`${k}-${tipo}`} questao={q} sistema={trilha.id} aoResponder={responder} palavras={questoes.map(x => x.item).filter(Boolean)} />
     </main>
   );
 }
