@@ -110,6 +110,12 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - "ant", "para", "pos" só contam com resto de 3+ letras ("antes", "parar" ficam inteiras). Sem dicionário, "antigo" também vira prefixo.
   - Fora: os compostos do §99 e do §104 (concentrar, desinclinar), que juntam prefixos unidos e desunidos.
 
+- **Gregg, 13ª rodada (cap. XIII, 2026-12-11):** p. 80–83.
+  - **§109:** per, pro, por no começo = P R. Só em palavras de 7+ sons, então "porta", "perto" e o par "porvir/provir" (que o livro manda distinguir pela vogal) ficam inteiros.
+  - **§110:** consoante de som leve some: D antes de M, V, J; G antes de N; P antes de T (os pares das figuras).
+  - Fora: §108 (qualquer vogal que atrase) e §111 (hábito de abreviar), que dependem do julgamento de quem escreve.
+  - Corrigido: o R no fim do radical, antes de um sufixo verbal (admir-ar), contava como fim de palavra.
+
 ## Pendências
 
 - Nenhuma.

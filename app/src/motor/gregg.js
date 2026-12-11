@@ -230,17 +230,23 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
       if (c === "s" && n1 === "u" && n2 === "b") { out.push(..."aeiI".includes(f3) ? ["S", "SEPARA"] : ["S (sub)"]); i = 2; v++; continue; }
       if (c === "d" && "ei".includes(n1 ?? "-") && n2 === "s" && !ehVogal(f3)) { out.push("D", "S"); i = 2; v++; continue; } // §94: des, dis
     }
+    // §109: per, pro, por no começo = PR (só com resto de 4+ sons: "porta", "perto" ficam)
+    if (ate >= 13 && i === 0 && c === "p" && ((/^[eo]$/.test(n1 ?? "") && n2 === "r") || (n1 === "r" && n2 === "o"))
+      && f[3] && !ehVogal(f[3]) && f.length >= 7) { out.push("P", "R"); i = 2; v++; continue; }
+    // §110: consoante de som leve some (admirar, advogado, adjetivo, digno, capturar)
+    if (ate >= 13 && i > 0 && ((c === "d" && /^[mvj]$/.test(n1 ?? "")) || (c === "g" && n1 === "n") || (c === "p" && n1 === "t"))) continue;
     // §72: sar, ser, sir antes de reta = o S escrito ao contrário (a vogal e o R somem)
     if (ate >= 7 && "sz".includes(c) && "aei".includes(n1 ?? "-") && n2 === "r" && RETA[CONS[f[i + 3]]]) { out.push("S (ser)"); i += 2; v++; continue; }
     if (ate >= 7 && c === "r") {
-      const vog = out.at(-1), ant = out.at(-2), prox = n1 && !ehVogal(n1) ? CONS[n1] : null;
+      // depois do radical pode vir o sufixo (admir-ar): ele é o próximo traço
+      const vog = out.at(-1), ant = out.at(-2), prox = n1 && !ehVogal(n1) ? CONS[n1] : !n1 && sufixo ? [].concat(sufixo)[0] : null;
       // §73b: R depois de O ou U, antes de consoante, não se escreve
       if (/^[OÓÔU]/.test(vog ?? "") && prox) continue;
       if (CIRCULO_R.has(vog) && (prox || !n1)) {
         const [da, dp] = [RETA[ant], RETA[prox]];
         // §71: círculo ao contrário = vogal + R. (a) antes ou depois de reta, ou entre retas no mesmo sentido;
         // (b) entre horizontal e traço que sobe; (c) entre traço que desce e T, D, N ou M
-        const r71 = (!ant && dp) || (da && !n1) || (da && da === dp) || (HORIZ.test(ant ?? "") && dp === "sobe")
+        const r71 = (!ant && dp) || (da && !prox && !n1) || (da && da === dp) || (HORIZ.test(ant ?? "") && dp === "sobe")
           || (DESCE.has(ant) && /^(T|D|N|M)$/.test(prox ?? ""));
         if (r71) { out.push("R (círculo)"); continue; }
         if (ant && prox) continue; // §73a: no meio da palavra, depois do círculo, o R some

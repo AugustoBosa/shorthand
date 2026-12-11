@@ -613,6 +613,23 @@
         "suspirar",
         "transporte"
       ]
+    },
+    {
+      "id": "gregg-16",
+      "cap": 13,
+      "titulo": "Per, pro, por e consoantes leves",
+      "regra": "Per, pro e por no começo de palavra longa viram só P e R, sem a vogal. Consoantes de som fraco não se escrevem: o D antes de M, V ou J (admirar, advogado), o G antes de N (ignorar) e o P antes de T (adaptar). Em geral, toda vogal ou consoante que só atrasa a escrita pode sair, se a palavra continuar fácil de ler.",
+      "sinaisNovos": [],
+      "palavras": [
+        "processo",
+        "programa",
+        "perguntar",
+        "portanto",
+        "admirar",
+        "advogado",
+        "ignorar",
+        "adaptar"
+      ]
     }
   ]
 }

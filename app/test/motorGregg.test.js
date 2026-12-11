@@ -28,6 +28,15 @@ describe("motor Gregg", () => {
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
+  it("cap. XIII: per/pro/por = PR (§109) e consoantes leves (§110)", () => {
+    const sg = w => sinaisGregg(w).ids;
+    expect(sg("perseguir").slice(0, 2)).toEqual(["P", "R"]);
+    expect(sg("porta")).toEqual(["P", "O", "T", "A"]); // palavra curta: não é prefixo
+    expect(sg("advogado").slice(0, 2)).toEqual(["A", "V"]); // D leve
+    expect(sg("digno")).toEqual(["D", "I", "N"]); // G leve
+    expect(sg("admirar")).toEqual(["A", "M", "I", "R"]); // R do radical antes do -ar (§73a)
+  });
+
   it("caps. XI e XII: prefixos desunidos acima da linha (§98, §103)", () => {
     const sg = w => sinaisGregg(w).ids;
     expect(sg("contrato")).toEqual(["K", "DESUNE", "T"]); // contr + a
