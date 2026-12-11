@@ -108,7 +108,9 @@ fontes: []
   - Cap. VII completo (lição 11: o R no círculo). O cap. VI já existia.
   - Cap. V completo (lição 8b: aí, aé, u átono).
   - Caps. III e IV completos: lições 3b (ganchos deitados, LD), 6b (S junto de reta, US, um), 6c (NG, NK, prefixos) e 6d (sufixos). Detalhes na 7ª rodada de [revisão dos sinais](ferramentas/revisao-sinais.md).
-- Próximos passos possíveis:
+- Próximos passos possíveis (2026-12-11, depois de fechar o Gregg):
+  - revisar as 41 páginas de `docs/` (todas `rascunho`) — o dono pediu "depois de pronto": agora é a hora;
+  - abrir no navegador os links 🔒 (plover.wiki, Open Library, doaj, core.ac.uk) — o dono deixou para depois;
   - Maron lições 8–13 (encontros consonantais) e taquigramas;
-  - Gregg cap. VII em diante (regras para o R);
-  - regra §39 do S.
+  - limites conhecidos do motor Gregg (sem dicionário): não sabe o que é verbo nem prefixo de verdade ("lugar" perde o A, "antigo" vira prefixo ant-); iniciais C, Q, W, Y, Z aproximadas. Lista completa em [revisão dos sinais](ferramentas/revisao-sinais.md).
+- Decisões do dono que valem daqui em diante: UNATAQ descartada (não contatar); nada do Harter/Taquigrafia em Foco é copiado ou licenciado ("se inspire mas não copie"); listas do Harter ficam fora; push só quando o dono mandar.
