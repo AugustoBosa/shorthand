@@ -1,8 +1,10 @@
+import Fon from "../Fon.jsx";
+
 export default function Retorno({ certo, resposta, motivo, aoContinuar }) {
   return (
     <footer className={`retorno ${certo ? "ok" : "erro"}`} role="status">
-      <strong>{certo ? "Correto!" : `Resposta: ${resposta}`}</strong>
-      {!certo && motivo && <p className="motivo">{motivo}</p>}
+      <strong>{certo ? "Correto!" : <>Resposta: <Fon>{resposta}</Fon></>}</strong>
+      {!certo && motivo && <p className="motivo"><Fon>{motivo}</Fon></p>}
       <button className="principal" onClick={aoContinuar} autoFocus>Continuar</button>
     </footer>
   );

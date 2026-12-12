@@ -33,7 +33,7 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
     <section className="exercicio">
       <h2>Escreva na tela</h2>
       <p className="palavra">{questao.item.palavra}</p>
-      <Quadro tracos={tracos} aoMudar={setTracos} ajustado={ajustado} travado={!!resultado} />
+      <Quadro tracos={tracos} aoMudar={setTracos} ajustado={ajustado} travado={!!resultado} guia />
       {resultado ? (
         <>
           <p>Modelo:</p>

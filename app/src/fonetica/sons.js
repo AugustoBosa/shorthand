@@ -73,5 +73,7 @@ export const SINAL_SEQ = {
 // o sinal que escreve um único som sem ambiguidade (usado em "que sinal escreve este som?")
 export const sinalDoSom = (id, saber) => saber.filter(s => SINAL_SOM[s]?.length === 1 && SINAL_SOM[s][0] === id);
 
-export const simbolo = id => SONS[id]?.simbolo ?? id.toUpperCase();
-export const rotulo = id => SONS[id] ? `${SONS[id].simbolo} /${SONS[id].ipa}/` : id.toUpperCase();
+// letra-nome do som (K, Ê…): só para comparar com letras; o que o aluno vê é o IPA entre barras
+export const letra = id => SONS[id]?.simbolo ?? id.toUpperCase();
+export const simbolo = id => SONS[id] ? `/${SONS[id].ipa}/` : id.toUpperCase();
+export const rotulo = simbolo;

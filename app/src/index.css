@@ -1,4 +1,4 @@
-:root { --fundo: #faf8f4; --tinta: #1f1d1a; --suave: #6b655c; --borda: #d8d1c4; --destaque: #c2551c; --ok: #2f7d32; --erro: #b3261e; }
+:root { --fonetica: #1d6a8a; --fundo: #faf8f4; --tinta: #1f1d1a; --suave: #6b655c; --borda: #d8d1c4; --destaque: #c2551c; --ok: #2f7d32; --erro: #b3261e; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fundo); color: var(--tinta); font: 17px/1.45 system-ui, sans-serif; }
 main { max-width: 560px; margin: 0 auto; padding: 12px 16px 96px; }
@@ -84,7 +84,7 @@ button:disabled { cursor: default; }
 .quadro .modelo path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--borda); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
 .parear { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .parear .coluna { display: grid; gap: 10px; align-content: start; }
-.parear button { min-height: 72px; display: flex; align-items: center; justify-content: center; }
+.parear button { height: 84px; min-height: 72px; display: flex; align-items: center; justify-content: center; }
 .parear path { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .parear .inicio { display: none; }
 /* completar e digitar */
@@ -122,7 +122,7 @@ button:disabled { cursor: default; }
 /* sons */
 .sons { display: grid; gap: 8px; margin-bottom: 10px; }
 .cartao-som { display: flex; align-items: center; gap: 14px; margin: 0; padding: 10px 14px; border: 2px solid var(--borda); border-radius: 14px; }
-.cartao-som .simbolo { font-size: 2rem; min-width: 56px; text-align: center; color: var(--destaque); }
+.cartao-som .simbolo { font-size: 2rem; min-width: 64px; text-align: center; }
 .cartao-som figcaption { display: grid; gap: 4px; }
 .cartao-som small, .som-seq { color: var(--suave); }
 .palavra mark { background: #ffe3b3; color: inherit; border-radius: 6px; padding: 0 2px; }
@@ -133,3 +133,7 @@ button:disabled { cursor: default; }
 .pauta .vizinha { stroke-dasharray: 3 4; }
 svg path.ponto { stroke-width: calc(var(--fio, 4) * 2.2); }
 .quadro .guia.vizinha { opacity: .6; stroke-dasharray: 2 5; }
+
+/* sons em IPA: serifada e azul, para não parecer letra comum */
+.ipa { font-family: "Charis SIL", "Gentium Plus", "Doulos SIL", "Noto Serif", Cambria, "Times New Roman", serif; font-style: normal; font-weight: 400; color: var(--fonetica); letter-spacing: .02em; }
+.palavra .ipa { font-size: 1.15em; }

@@ -8,7 +8,7 @@ function Peca({ nome, usada, onClick }) {
   const { montado } = useMemo(() => tracarSinal("gregg", nome), [nome]);
   return (
     <button type="button" className="peca" disabled={usada} onClick={onClick} aria-label={nome}>
-      {montado && <Desenho montado={montado} k={0.45} />}
+      {montado && <Desenho montado={montado} k={0.55} />}
       <span>{nome}</span>
     </button>
   );

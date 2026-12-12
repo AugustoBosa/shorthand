@@ -10,6 +10,7 @@ import Reconhecer from "../exercicios/Reconhecer.jsx";
 import Regra from "../exercicios/Regra.jsx";
 import Parear from "../exercicios/Parear.jsx";
 import Contornar from "../exercicios/Contornar.jsx";
+import Fon from "../Fon.jsx";
 import Completar from "../exercicios/Completar.jsx";
 import Digitar from "../exercicios/Digitar.jsx";
 import { usePref } from "../prefs.js";
@@ -67,7 +68,7 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
       <header className="topo"><a href={`#/trilha/${trilha.id}`} aria-label="Sair da lição">✕</a><span>Pense em sons · {aquec + 1} de {licao.aquecimento.length}</span></header>
       <h2>{intro.titulo}</h2>
       <p className="aquecimento">{intro.texto}</p>
-      {intro.palavra && <p className="palavra">{intro.palavra} <small>→ {intro.sons}</small></p>}
+      {intro.palavra && <p className="palavra">{intro.palavra} <small>→ <Fon>{intro.sons}</Fon></small></p>}
       {intro.palavra && <button onClick={() => dizer(intro.palavra)}>🔊 Ouvir</button>}
       <footer className="retorno"><button className="principal" onClick={() => setAquec(aquec + 1)}>{aquec === licao.aquecimento.length - 1 ? "Continuar" : "Próximo"}</button></footer>
     </main>

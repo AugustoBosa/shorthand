@@ -59,8 +59,8 @@ describe("questões de som", () => {
   });
   it("qSons: chave soa diferente de como se escreve; mala não gera pergunta", () => {
     const q = qSons("chave", rng());
-    expect(q.resposta.startsWith("X")).toBe(true);
-    expect(q.opcoes).toContain("C · H · A · V · E");
+    expect(q.resposta.startsWith("/ʃ/")).toBe(true);
+    expect(q.opcoes).toContain("/k/ /a/ /v/ /e/"); // lido letra a letra: c = k, h mudo
     expect(qSons("mala", rng())).toBeNull();
   });
   it("etapa: o sinal novo vira uma questão de som e a lição pede formas de escrever", () => {

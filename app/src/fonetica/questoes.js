@@ -1,4 +1,8 @@
 import { SONS, ARMADILHAS, SINAL_SOM, sinalDoSom, simbolo } from "./sons.js";
+
+// quem lê letra a letra: o som "óbvio" de cada letra (h não tem som)
+const NAIVO = { c: "k", q: "k", ç: "s", w: "v", y: "i", e: "ê", o: "ô", h: null };
+const ingenuo = c => (c in NAIVO ? NAIVO[c] : SONS[c] ? c : undefined);
 import { fonemas } from "../motor/fala.js";
 import { embaralhar } from "../util.js";
 
@@ -57,12 +61,13 @@ export function qArmadilha(letra, rng) {
 // palavra → sequência de sons, contra a leitura letra a letra. null se a palavra é sem graça (som = letra)
 export function qSons(palavra, rng) {
   const ids = fonemas(palavra);
-  const certa = ids.map(simbolo).join(" · ");
-  const letras = [...palavra.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase()].join(" · ");
-  if (certa.replace(/[ ·]/g, "") === letras.replace(/[ ·]/g, "")) return null;
+  const certa = ids.map(simbolo).join(" ");
+  const lidas = [...palavra.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()].map(ingenuo).filter(Boolean);
+  if (lidas.join() === ids.join()) return null;
+  const letras = lidas.map(simbolo).join(" ");
   const k = ids.findIndex(x => SONS[x]?.par);
-  const trocada = ids.map((x, i) => (i === k ? SONS[x].par : x)).map(simbolo).join(" · ");
-  const sem = ids.filter((_, i) => i !== ids.length - 1).map(simbolo).join(" · ");
+  const trocada = ids.map((x, i) => (i === k ? SONS[x].par : x)).map(simbolo).join(" ");
+  const sem = ids.filter((_, i) => i !== ids.length - 1).map(simbolo).join(" ");
   const opcoes = [...new Set([certa, letras, k >= 0 ? trocada : sem])];
   return opcoes.length < 3 ? null : { tipo: "som", modo: "sons", sons: [], bonus: ids.filter(x => SONS[x]), palavra, resposta: certa, opcoes: embaralhar(opcoes, rng) };
 }

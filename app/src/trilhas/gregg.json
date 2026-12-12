@@ -157,19 +157,19 @@
           "titulo": "Letra não é som",
           "texto": "A taquigrafia escreve o que você ouve, não o que está escrito. Antes de escrever, diga a palavra em voz alta e escute os sons, um por um.",
           "palavra": "casa",
-          "sons": "K · A · Z · A"
+          "sons": "/k/ /a/ /z/ /a/"
         },
         {
           "titulo": "Duas letras, um som só",
           "texto": "Às vezes duas letras fazem um som só: o ch de “chá” é um único som, o X. E o h sozinho não faz som nenhum.",
           "palavra": "chá",
-          "sons": "X · A"
+          "sons": "/ʃ/ /a/"
         },
         {
           "titulo": "Uma letra, vários sons",
           "texto": "A mesma letra pode soar de jeitos diferentes, e sons iguais vêm de letras diferentes: o c de “cera” soa como o s de “sapo”. Vale o som, nunca a letra.",
           "palavra": "cera",
-          "sons": "S · Ê · R · A"
+          "sons": "/s/ /e/ /r/ /a/"
         }
       ],
       "sons": [
