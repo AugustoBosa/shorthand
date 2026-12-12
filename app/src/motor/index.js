@@ -7,9 +7,15 @@ import fichas from "./fichas.json";
 
 export const tabelas = { maron, gregg };
 
+// o motor é determinístico e caro; a sessão traça a mesma palavra várias vezes. Resultado é só leitura.
+const tracados = new Map();
 export function tracar(sistema, item) {
+  const chave = JSON.stringify([sistema, item.palavra, item.cap, item.sinais]);
+  if (tracados.has(chave)) return tracados.get(chave);
   const e = sistema === "maron" ? motorMaron(item.palavra) : item.sinais ? escreverGregg(item.sinais) : motorGregg(item.palavra, { ate: item.cap });
-  return { montado: montar(e), avisos: [...e.avisos], rotulos: e.itens.map(i => i.rotulo) };
+  const r = { montado: montar(e), avisos: [...e.avisos], rotulos: e.itens.map(i => i.rotulo) };
+  tracados.set(chave, r);
+  return r;
 }
 
 // sinais soltos (nomes da tabela) ligados na ordem dada, como numa palavra
