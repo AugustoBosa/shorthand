@@ -82,6 +82,9 @@ export const gregg = [
     ["IEI", "círculo pequeno com risco e ponto: iei", ["M98 77 a11 8 -26.6 0 1 7.16 14.31 a11 8 -26.6 0 1 -7.16 -14.31", "M90 74 L95 65", ponto(106, 66)]],
     ["ÃO", "meio U, como o um: sobe e vira para a direita (-ão tônico)", ["M92 86 C92 73 98 66 112 66"]],
     ["ÃO (esquerda)", "meio U girado para a esquerda: segue para a direita e sobe (-ão depois de L ou R)", ["M88 86 C100 87 108 80 112 66"]],
+    ["EI (oval)", "atalho opcional: ei no começo ou no fim da palavra numa oval estreita, sem o ponto", ["M95.67 73.5 a14 5 -60 0 1 8.66 5 a14 5 -60 0 1 -8.66 -5"]],
+    ["IA (ângulo)", "atalho opcional nos verbos: o I vira um ângulo que entra no círculo grande", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M74 88 L80 70 L85.5 80"]],
+    ["AU (gancho)", "atalho opcional: au escrito só com o gancho do U, quando não confundir", ["M100 86 C105 76 111 66 118 66 C126 66 122 78 114 86"]],
   ]],
   ["Consoantes combinadas", "Cap. VI: duas consoantes num só traço; o E do meio não se escreve.", [
     ["TEN", "ten, den: sobe e curva para a direita", ["M84 90 C92 72 104 63 128 62"]],

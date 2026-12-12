@@ -25,7 +25,8 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
 - **Medidas (§144), feito:** "reais" e "real" usam o R embaixo, como o livro faz com réis (adaptação nossa); singulares (hora, litro, metro, quilo, centavo); horas com o R um pouco afastado, como na figura. Lição 20 ganhou 20 reais, 5 litros, 2 metros, 16 horas e 50 centavos (só algarismos 0–6, os ensinados). Contos e escudos ficam no motor, fora da lição.
 - **Maiúscula inicial (§13), feito:** palavra com maiúscula ganha os dois risquinhos (sinal INICIAL) embaixo e não entra em frase; lição 20 ganhou "Dina" e "Lena". A pontuação do mesmo §13 segue fora.
 - **Intersecção (§135), feito:** posição CRUZA no motor e 4 locuções nossas na lição 19 (nota fiscal, custo de vida, mercado de trabalho, taxa de juros).
-- **Esperando decisão do dono:** (5) variantes opcionais do cap. V (oval do ei, I em ângulo nos verbos, AU com gancho).
+- **Atalhos opcionais do cap. V, feito (só como dica, decisão do dono):** sinais EI (oval), IA (ângulo) e AU (gancho) no catálogo e texto na regra da lição 8b; o motor não muda.
+- **Rodada no scan fechada:** os 6 blocos estão feitos. Visto e não feito: pontuação do §13.
 
 ## O que existe
 - **Wiki** em `docs/` (41 páginas, todas `rascunho`, sem revisão humana). Índice: [index.md](index.md).

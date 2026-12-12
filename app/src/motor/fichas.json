@@ -332,6 +332,21 @@
    "fonte": "Harter (1942), cap. V",
    "nota": "§58: em iei um círculo pequeno, com o risco do I antes e o ponto do E em cima (crieis). Conferido no scan em 2026-12-12. Desenho próprio."
   },
+  "EI (oval)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. V",
+   "nota": "Nota do §58: o ei inicial ou final pode ser uma oval (atalho opcional). Só no catálogo e na regra da lição; o motor escreve o EI completo. Conferido no scan em 2026-12-12. Desenho próprio."
+  },
+  "IA (ângulo)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. V",
+   "nota": "Nota do §56: na conjugação dos verbos o I pode ser um ângulo antes do círculo grande (atalho opcional). Só no catálogo e na regra da lição; o motor escreve o IA completo. Conferido no scan em 2026-12-12. Desenho próprio."
+  },
+  "AU (gancho)": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. V",
+   "nota": "Nota do §60: como o O fica entre A e U, o au pode ser só o gancho do U quando não houver confusão (atalho opcional). Só no catálogo e na regra da lição; o motor escreve A e U. Conferido no scan em 2026-12-12. Desenho próprio."
+  },
   "ÃO (esquerda)": {
    "status": "revisado",
    "fonte": "Harter (1942), cap. V",

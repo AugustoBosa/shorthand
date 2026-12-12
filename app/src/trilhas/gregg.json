@@ -594,7 +594,7 @@
       "id": "gregg-8b",
       "cap": 5,
       "titulo": "Aí, aé e o u átono",
-      "regra": "Quando o i ou o e do hiato é tônico (aí, aé), escreva o círculo grande do AI e ponha embaixo a marca da vogal: risco para o í, ponto para o é. O u átono antes de outra vogal, no meio da palavra, não se escreve: um risco curto embaixo da vogal seguinte mostra que ele existe.",
+      "regra": "Quando o i ou o e do hiato é tônico (aí, aé), escreva o círculo grande do AI e ponha embaixo a marca da vogal: risco para o í, ponto para o é. O u átono antes de outra vogal, no meio da palavra, não se escreve: um risco curto embaixo da vogal seguinte mostra que ele existe. Atalhos opcionais do livro (o app escreve sempre a forma completa): ei no começo ou no fim pode virar uma oval estreita (lei, rei); nos verbos, o I antes do círculo grande pode virar um ângulo (criam); e au pode ser só o gancho do U, quando não confundir (pausa).",
       "sinaisNovos": [
         "AÍ",
         "AÉ",

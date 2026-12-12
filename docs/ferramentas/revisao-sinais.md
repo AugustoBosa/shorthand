@@ -153,7 +153,8 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **Medidas (§144, pp. 117–118 do PDF):** "reais" usa o R embaixo do algarismo, como réis no livro (adaptação nossa); o R de horas fica um pouco afastado do número ("22 horas" na figura).
   - **Maiúscula inicial (§13, cap. I, p. 7 do livro):** "um sinal igual ao hífen em baixo da palavra", como em Dea, Maria e Tiago (§56). O motor põe o sinal INICIAL sob o último sinal de toda palavra que começa com maiúscula; essa palavra não entra em frase. Limite: em palavras que terminam com reta curta depois de I ("Gil") a marca fica perto do risco do I.
   - **Intersecção (§135, p. 109 do PDF):** o livro só dá locuções fixas (lista, fora por decisão do dono). O motor ganhou a posição CRUZA (o sinal fica centrado no fim do anterior, como no Maron) e uma lista curta de locuções nossas: nota fiscal (N/F), custo de vida (K/V), mercado de trabalho (M/T), taxa de juros (T/J). Só a partir do cap. XVI; na tela Escrever a locução não é quebrada por outra ligação. Limite: em "taxa de juros" o T curto fica pouco visível dentro do cruzamento.
-  - **Visto e não feito:** a pontuação do §13 (ponto final, fim de parágrafo, travessão, hífen, interrogação); a nota do §56 (I num ângulo antes do círculo grande nos verbos: riam, lia) e a oval do ei inicial ou final (nota do §58) seguem fora.
+  - **Visto e não feito:** a pontuação do §13 (ponto final, fim de parágrafo, travessão, hífen, interrogação).
+  - **Atalhos opcionais do cap. V (decisão do dono: só como dica):** oval do ei inicial ou final (nota do §58), I em ângulo antes do círculo grande nos verbos (nota do §56) e AU só com o gancho do U (nota do §60, p. 39 do PDF). Entraram como sinais de catálogo (EI (oval), IA (ângulo), AU (gancho)) e como texto na regra da lição 8b, com exemplos nossos. O motor continua com a forma completa.
 
 ## Pendências
 
