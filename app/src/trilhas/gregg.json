@@ -2,6 +2,44 @@
   "id": "gregg",
   "nome": "Gregg",
   "descricao": "Sistema de curvas e círculos, na adaptação de Harter ao português.",
+  "secoes": [
+    {
+      "nome": "Primeiras palavras",
+      "de": "gregg-1"
+    },
+    {
+      "nome": "Ganchos",
+      "de": "gregg-3"
+    },
+    {
+      "nome": "O S e os finais",
+      "de": "gregg-4"
+    },
+    {
+      "nome": "Combinações",
+      "de": "gregg-7"
+    },
+    {
+      "nome": "O R",
+      "de": "gregg-11"
+    },
+    {
+      "nome": "Abreviar: verbos e prefixos",
+      "de": "gregg-12"
+    },
+    {
+      "nome": "Omitir e terminar",
+      "de": "gregg-16"
+    },
+    {
+      "nome": "Frases e números",
+      "de": "gregg-19"
+    },
+    {
+      "nome": "Revisão final",
+      "de": "gregg-21"
+    }
+  ],
   "licoes": [
     {
       "id": "gregg-1",

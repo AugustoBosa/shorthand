@@ -67,11 +67,43 @@ const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) =
 // A lição vira etapas de até 3 sinais novos. Cada etapa mostra os cartões na hora e só cobra palavras
 // escritas com o que já foi ensinado; a última etapa cobra a lição toda. Etapa sem palavra possível
 // passa os cartões para a seguinte. `antigas`: itens de lições anteriores; 1 entra no meio da sessão.
-export function montarSessao(trilha, indice, rng = Math.random, total = 12, antigas = []) {
+// níveis 2 e 3 da lição: sem cartões, só prática. 2 = montar e traçar; 3 = de memória (digitar e escrever)
+const NIVEIS = {
+  2: ["montar", "completar", "montar", "regra", "completar", "montar", "regra", "tela", "montar", "tela"],
+  3: ["digitar", "tela", "digitar", "papel", "regra", "tela", "digitar", "papel", "ler", "tela"],
+};
+function filaDoNivel(trilha, indice, nivel, itens, pool, saber, rng) {
+  const regras = trilha.id === "gregg" ? embaralhar(itens.filter(it => mudaComARegra(trilha, it)), rng) : [];
+  let r = 0, ordem = [];
+  const proximo = () => { if (!ordem.length) ordem = embaralhar(itens, rng); return ordem.pop(); };
+  return NIVEIS[nivel].map(tipo => {
+    if (tipo === "regra") {
+      if (!regras.length) return pergunta(trilha, proximo(), "montar", pool, saber, rng);
+      return { tipo, item: regras[r++ % regras.length], ordem: embaralhar([0, 1], rng) };
+    }
+    const item = proximo();
+    if (tipo === "digitar") return { tipo, item };
+    if (tipo === "completar") {
+      const rotulos = tracar(trilha.id, item).rotulos;
+      if (rotulos.length < 3) return pergunta(trilha, item, "montar", pool, saber, rng);
+      const falta = Math.floor(rng() * rotulos.length);
+      return { tipo, item, falta, opcoes: perguntaSinal(rotulos[falta], "desenho", saber, rng).opcoes };
+    }
+    return pergunta(trilha, item, tipo, pool, saber, rng);
+  });
+}
+
+export function montarSessao(trilha, indice, rng = Math.random, total = 12, antigas = [], nivel = 1) {
   const licao = trilha.licoes[indice];
   const itens = itensDa(licao);
   const pool = trilha.licoes.slice(0, indice + 1).flatMap(itensDa).map(i => i.palavra);
   const aprendidos = ensinados(trilha, indice + 1);
+  const velha = antigas.find(i => !itens.some(x => x.palavra === i.palavra));
+  const comRevisao = fila => {
+    if (velha && fila.length >= 5) fila.splice(2 + Math.floor(rng() * (fila.length - 3)), 0, { ...pergunta(trilha, velha, "ler", pool, aprendidos, rng), revisao: true });
+    return fila;
+  };
+  if (nivel > 1) return comRevisao(filaDoNivel(trilha, indice, nivel, itens, pool, aprendidos, rng));
   const grupos = chunk(licao.sinaisNovos, POR_ETAPA);
   const etapas = [];
   let pendentes = [], sabidos = new Set(ensinados(trilha, indice));
@@ -127,9 +159,7 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     }
     return qs.map((x, k) => (k === 0 && novos.length ? { ...x, novos } : x)); // os cartões abrem a etapa
   });
-  const velha = antigas.find(i => !itens.some(x => x.palavra === i.palavra));
-  if (velha && fila.length >= 5) fila.splice(2 + Math.floor(rng() * (fila.length - 3)), 0, { ...pergunta(trilha, velha, "ler", pool, aprendidos, rng), revisao: true });
-  return fila;
+  return comRevisao(fila);
 }
 
 const ESCRITA = ["tela", "montar", "papel"];

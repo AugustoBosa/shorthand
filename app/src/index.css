@@ -97,3 +97,9 @@ button:disabled { cursor: default; }
 .peca-fileira path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .peca-fileira .inicio { display: none; }
 .digitar { width: 100%; font-size: 1.3rem; padding: 12px; border: 2px solid var(--borda); border-radius: 12px; text-align: center; box-sizing: border-box; }
+/* seções e níveis do mapa */
+.secao h2 { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); text-align: center; margin: 28px 0 6px; }
+.mapa li > .niveis { flex-direction: row; gap: 6px; }
+.mapa li > .niveis > a, .mapa li > .niveis > span { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--borda); font-size: 13px; font-weight: 700; max-width: none; color: var(--borda); background: #fff; }
+.mapa li > .niveis > a { color: var(--destaque); border-color: var(--destaque); }
+.mapa li > .niveis > a.feito { background: var(--ok); border-color: var(--ok); color: #fff; }

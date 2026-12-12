@@ -14,9 +14,9 @@ import Digitar from "../exercicios/Digitar.jsx";
 import { usePref } from "../prefs.js";
 import CartaoSinal from "../CartaoSinal.jsx";
 
-export default function Sessao({ trilha, licao, indice, criar, progresso, atualizar, aoTerminar }) {
+export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progresso, atualizar, aoTerminar }) {
   // antigas: palavras de lições anteriores que já pedem revisão; uma entra no meio da lição
-  const [questoes, setQuestoes] = useState(() => (criar ? criar() : montarSessao(trilha, indice, Math.random, 12, revisaveis(trilha, pendentes(progresso, trilha.id)))));
+  const [questoes, setQuestoes] = useState(() => (criar ? criar() : montarSessao(trilha, indice, Math.random, 12, revisaveis(trilha, pendentes(progresso, trilha.id)), nivel)));
   const [total] = useState(questoes.length); // sem as repetições dos erros
   const [k, setK] = useState(0);
   const [acertos, setAcertos] = useState(0);
@@ -38,7 +38,7 @@ export default function Sessao({ trilha, licao, indice, criar, progresso, atuali
       setK(k + 1);
       return;
     }
-    const { progresso: final, xpGanho } = concluirLicao(p, licao.id, n);
+    const { progresso: final, xpGanho } = concluirLicao(p, licao.id, n, undefined, nivel);
     atualizar(final);
     aoTerminar({ trilhaId: trilha.id, titulo: licao.titulo, acertos: n, total, xpGanho });
   }
@@ -80,7 +80,7 @@ export default function Sessao({ trilha, licao, indice, criar, progresso, atuali
         {q.repeticao && <span>Tente de novo</span>}
       </header>
       <details className="regra" open={k === 0}>
-        <summary>{licao.titulo}</summary>
+        <summary>{licao.titulo}{nivel > 1 ? ` · nível ${nivel}` : ""}</summary>
         <p>{licao.regra}</p>
       </details>
       <label className="marcar"><input type="checkbox" checked={movimento} onChange={e => setMovimento(e.target.checked)} /> Estou em movimento (sem desenhar)</label>

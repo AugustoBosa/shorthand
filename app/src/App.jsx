@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { trilhas, acharLicao } from "./trilhas/index.js";
-import { carregar, salvar, liberada, pendentes } from "./progresso.js";
+import { carregar, salvar, liberada, pendentes, nivelLiberado } from "./progresso.js";
 import { montarRevisao } from "./sessao.js";
 import Inicio from "./telas/Inicio.jsx";
 import Mapa from "./telas/Mapa.jsx";
@@ -15,7 +15,7 @@ import Ditado from "./telas/Ditado.jsx";
 const rota = () => location.hash.replace(/^#\/?/, "").split("/");
 
 export default function App() {
-  const [[tela, id], setRota] = useState(rota);
+  const [[tela, id, nv], setRota] = useState(rota);
   const [progresso, setProgresso] = useState(() => carregar());
   const [resultado, setResultado] = useState(null);
 
@@ -30,8 +30,9 @@ export default function App() {
   if (tela === "trilha" && trilhas[id]) return <Mapa trilha={trilhas[id]} progresso={progresso} />;
   if (tela === "licao") {
     const achado = acharLicao(id);
-    if (achado && liberada(achado.trilha, progresso, achado.indice)) {
-      return <Sessao key={id} {...achado} progresso={progresso} atualizar={atualizar}
+    const nivel = Math.min(3, Math.max(1, Number(nv) || 1));
+    if (achado && liberada(achado.trilha, progresso, achado.indice) && nivel <= nivelLiberado(progresso, id)) {
+      return <Sessao key={`${id}-${nivel}`} {...achado} nivel={nivel} progresso={progresso} atualizar={atualizar}
         aoTerminar={r => { setResultado(r); location.hash = "#/fim"; }} />;
     }
   }

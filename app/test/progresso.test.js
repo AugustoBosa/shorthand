@@ -24,7 +24,7 @@ describe("progresso", () => {
     expect(xpGanho).toBe(18);
     expect(progresso.xp).toBe(18);
     ({ progresso } = concluirLicao(progresso, "maron-1", 5, "2026-12-10"));
-    expect(progresso.licoes["maron-1"]).toEqual({ concluida: true, melhor: 8 });
+    expect(progresso.licoes["maron-1"]).toEqual({ concluida: true, melhor: 8, nivel: 1 });
   });
 
   it("sequência: mesmo dia mantém, dia seguinte soma, dia pulado volta a 1", () => {

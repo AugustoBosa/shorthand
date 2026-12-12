@@ -51,7 +51,11 @@ export function registrarResposta(p, { palavra, sistema, acertou }, dia = hoje()
     revisao: revisar(p.revisao, `${sistema}:${palavra}`, acertou, dia) };
 }
 
-export function concluirLicao(p, licaoId, acertos, dia = hoje()) {
+// níveis da lição: 1 reconhecer, 2 montar e traçar, 3 de memória. Entradas antigas (só `concluida`) valem nível 1.
+export const NIVEIS_PARA_LIBERAR = 1; // quantos níveis liberam a próxima lição (sugestão do plano: 2; 1 não trava quem já tinha progresso)
+export const nivelDe = p => p?.nivel ?? (p?.concluida ? 1 : 0);
+
+export function concluirLicao(p, licaoId, acertos, dia = hoje(), nivel = 1) {
   const xpGanho = 10 + acertos;
   const { dias, ultimoDia } = p.sequencia;
   const novosDias = ultimoDia === dia ? dias : ultimoDia === ontemDe(dia) ? dias + 1 : 1;
@@ -62,7 +66,7 @@ export function concluirLicao(p, licaoId, acertos, dia = hoje()) {
       ...p,
       xp: p.xp + xpGanho,
       sequencia: { dias: novosDias, ultimoDia: dia },
-      licoes: licaoId ? { ...p.licoes, [licaoId]: { concluida: true, melhor } } : p.licoes, // null = revisão
+      licoes: licaoId ? { ...p.licoes, [licaoId]: { concluida: true, melhor, nivel: Math.max(nivel, nivelDe(p.licoes[licaoId])) } } : p.licoes, // null = revisão
     },
   };
 }
@@ -72,7 +76,9 @@ export function sequenciaAtual(p, dia = hoje()) {
   return ultimoDia === dia || ultimoDia === ontemDe(dia) ? dias : 0;
 }
 
-export const liberada = (trilha, p, indice) => indice === 0 || !!p.licoes[trilha.licoes[indice - 1].id]?.concluida;
+export const liberada = (trilha, p, indice) => indice === 0 || nivelDe(p.licoes[trilha.licoes[indice - 1].id]) >= NIVEIS_PARA_LIBERAR;
+// o nível que a lição pode abrir agora: no máximo o seguinte ao feito, até 3
+export const nivelLiberado = (p, licaoId) => Math.min(3, nivelDe(p.licoes[licaoId]) + 1);
 
 export const exportar = p => JSON.stringify(p, null, 2);
 export function importar(texto) {
