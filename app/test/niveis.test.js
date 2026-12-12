@@ -3,6 +3,7 @@ import { concluirLicao, liberada, nivelDe, nivelLiberado, vazio } from "../src/p
 import { montarSessao, montarRevisao } from "../src/sessao.js";
 import { secoesDe } from "../src/telas/Mapa.jsx";
 import { trilhas } from "../src/trilhas/index.js";
+import { tracar } from "../src/motor/index.js";
 
 const rng = (s = 3) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 
@@ -78,4 +79,12 @@ describe("desafio da seção", () => {
     expect(q).toHaveLength(12);
     q.forEach(x => { expect(x.novos).toBeUndefined(); expect(doDesafio).toContain(x.item.palavra); });
   });
+});
+
+it("a questão de regra só usa palavras com as duas formas desenháveis", () => {
+  const t = trilhas.gregg;
+  t.licoes.forEach((l, i) => [1, 2, 3].forEach(n => montarSessao(t, i, rng(i + n), 12, [], n).filter(x => x.tipo === "regra").forEach(x => {
+    expect(tracar("gregg", x.item).montado, `${l.id} ${x.item.palavra}`).not.toBeNull();
+    expect(tracar("gregg", { ...x.item, cap: x.item.cap - 1 }).montado, `${l.id} ${x.item.palavra} sem regra`).not.toBeNull();
+  })));
 });

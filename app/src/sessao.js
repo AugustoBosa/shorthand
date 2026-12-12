@@ -46,7 +46,11 @@ const perguntaSinal = (sinal, modo, saber, rng) => {
   return { tipo: "sinal", sinal, modo, opcoes: embaralhar([sinal, ...dis], rng) };
 };
 // a palavra muda com a regra do capítulo? (só então vale perguntar "qual segue a regra?")
-const mudaComARegra = (trilha, item) => item.cap > 1 && JSON.stringify(tracar(trilha.id, item).montado) !== JSON.stringify(tracar(trilha.id, { ...item, cap: item.cap - 1 }).montado);
+const mudaComARegra = (trilha, item) => {
+  if (!(item.cap > 1)) return false;
+  const [a, b] = [tracar(trilha.id, item).montado, tracar(trilha.id, { ...item, cap: item.cap - 1 }).montado];
+  return !!a && !!b && JSON.stringify(a) !== JSON.stringify(b); // as duas formas precisam existir para aparecer na tela
+};
 // parear: os sinais novos da etapa + parecidos/conhecidos até 4, nomes em outra ordem
 const perguntaParear = (novos, saber, rng) => {
   const extras = embaralhar(saber.filter(x => !novos.includes(x)), rng);

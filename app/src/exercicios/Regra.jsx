@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { tracar } from "../motor/index.js";
-import Sinal from "../Sinal.jsx";
+import { Desenho } from "../Sinal.jsx";
 import Retorno from "./Retorno.jsx";
 
 // a mesma palavra escrita sem e com a regra do capítulo: o aluno escolhe a que segue a regra
@@ -19,7 +19,7 @@ export default function Regra({ questao, sistema, aoResponder }) {
       <div className="opcoes formas">
         {ordem.map((i, pos) => (
           <button key={i} className={classe(i)} disabled={verificado} aria-pressed={i === escolha} aria-label={`Forma ${pos + 1}`} onClick={() => setEscolha(i)}>
-            <Sinal montado={formas[i]} />
+            {formas[i] ? <span className="sinal"><Desenho montado={formas[i]} /></span> : <span>sem desenho</span>}
           </button>
         ))}
       </div>
