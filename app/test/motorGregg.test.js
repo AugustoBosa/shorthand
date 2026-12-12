@@ -32,7 +32,7 @@ describe("motor Gregg", () => {
 
   it("cap. XVII: iniciais e números (§138, §143–144)", () => {
     const rot = t => motorGregg(t).itens.map(i => i.rotulo);
-    expect(frasesGregg("A. F. Torres")).toEqual(["A.", "F.", "torres"]);
+    expect(frasesGregg("A. F. Torres")).toEqual(["A.", "F.", "Torres"]);
     expect(rot("A.")).toEqual(["A", "INICIAL"]);
     expect(rot("400")).toEqual(["4", "N"]); // cento embaixo
     expect(rot("700.000")).toEqual(["7", "N", "I"]); // cento e mil
@@ -58,6 +58,13 @@ describe("motor Gregg", () => {
     const it = motorGregg("36 kg").itens;
     expect(it.filter(x => /^\d$/.test(x.rotulo)).every(x => x.s === 1)).toBe(true);
     expect(it.filter(x => !/^\d$/.test(x.rotulo)).every(x => x.s < 1)).toBe(true);
+  });
+
+  it("§13: maiúscula inicial ganha os dois risquinhos embaixo; a palavra não entra em frase", () => {
+    const rot = t => motorGregg(t).itens.map(i => i.rotulo);
+    expect(rot("Dina")).toEqual([...rot("dina"), "INICIAL"]);
+    expect(rot("dina")).not.toContain("INICIAL");
+    expect(frasesGregg("casa de Dina")).toContain("Dina");
   });
 
   it("inicial Y = círculo com risco dentro (IA, §138)", () => {
@@ -260,7 +267,7 @@ describe("motor Gregg", () => {
     expect(ids("pai")).toEqual(["P", "AI"]);
     expect(ids("baile")).toEqual(["B", "AI", "L", "I"]);
     expect(ids("mãe")).toEqual(["M", "AI", "N"]); // figura do §55: a nasal fica
-    expect(ids("Maria")).toEqual(["M", "A", "R", "IA"]); // sem acento não é o sufixo -ária (§117)
+    expect(ids("Maria")).toEqual(["M", "A", "R", "IA", "INICIAL"]); // §13: maiúscula inicial // sem acento não é o sufixo -ária (§117)
     expect(ids("pó")).toEqual(["P", "Ó"]);
     expect(ids("país", 4).slice(0, 3)).toEqual(["P", "A", "I"]);
     expect(ids("país")).toEqual(["P", "AÍ", "S (esquerdo)"]); // §55: aí com a marca do I embaixo

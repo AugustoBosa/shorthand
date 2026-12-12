@@ -434,12 +434,13 @@ const LIGA = new Set(["o", "a", "os", "as", "um", "uma", "este", "esta", "esse",
 const AUX = /^(deve|devo|devemos|pode|posso|podemos|vou|vai|vamos|quer|quero|queremos)$/;
 const INFINITIVO = /[aeiô]r$/;
 export function frasesGregg(texto) {
-  // iniciais (A.) e números ficam como vieram; o resto em minúsculas
-  const ws = (texto.match(/\p{Lu}\.|\d[\d.,]*%?|\p{L}+(?:-se(?!\p{L}))?/gu) ?? []).map(w => /^\p{Lu}\.$/u.test(w) ? w : w.toLowerCase()), out = [];
+  // iniciais (A.), maiúscula inicial (Maria) e números ficam como vieram; o resto em minúsculas
+  const ws = (texto.match(/\p{Lu}\.|\d[\d.,]*%?|\p{L}+(?:-se(?!\p{L}))?/gu) ?? []).map(w => /^\p{Lu}(\.|\p{Ll}*)$/u.test(w) ? w : w.toLowerCase()), out = [];
   for (let i = 0; i < ws.length; i++) {
     const u = [ws[i]];
     if (/^\d/.test(ws[i]) && UNIDADE[ws[i + 1]]) u.push(ws[++i]); // §144: a unidade vai junto do número
-    while (!/^\d/.test(u[0]) && i + 1 < ws.length && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
+    // palavra com maiúscula fica sozinha: a marca do §13 vai embaixo dela
+    while (!/^\d/.test(u[0]) && i + 1 < ws.length && !/^\p{Lu}/u.test(ws[i + 1]) && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
     out.push(u.join(" "));
   }
   return out;
@@ -484,6 +485,8 @@ export function motorGregg(palavra, opcoes) {
   const { ids, avisos } = ate >= 17 && /^\p{Lu}\.$/u.test(p) ? { ids: [...INICIAIS[p[0]] ?? [], "DESUNE", "INICIAL"], avisos: [] }
     : ate >= 17 && /^\d/.test(p) ? sinaisNumero(p)
     : frase ? sinaisFrase(p.toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);
+  // §13: maiúscula inicial = sinal igual ao hífen (os dois risquinhos da inicial) embaixo da palavra
+  if (/^\p{Lu}\p{Ll}/u.test(p)) ids.push("DESUNE", "INICIAL");
   const e = escreverGregg(ids);
   // §143–144: junto dos algarismos, N, I, M, K, R… são escritos pequenos (no livro, o M mede ~3 algarismos)
   if (ate >= 17 && /^\d/.test(p)) e.itens.forEach(it => { if (!/^\d$/.test(it.rotulo)) it.s = ESCALA_NUMERO; });
