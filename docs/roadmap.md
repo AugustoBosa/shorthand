@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-11
 ---
 
@@ -20,7 +20,7 @@ atualizado: 2026-12-11
 - [x] Ferramentas para sinais pesquisadas e [estúdio próprio](ferramentas/criar-sinais.md) criado.
 
 ## Pendente: só você consegue
-- [ ] Revisar as páginas e promover `rascunho` → `revisado` (depois que o site estiver pronto).
+- [x] Páginas promovidas a `revisado` (2026-12-12, decisão do dono: são a documentação que guia o projeto e a pesquisa sobre o tema).
 - [ ] Abrir 🔒 que exigem verificação humana: plover.wiki, Open Library, doaj, core.ac.uk. Três cópias no Scribd não foram reabertas (depois).
 - ~~Contatar a UNATAQ~~: descartado pelo dono (2026-12-11).
 - ~~Pedir licença do Taquigrafia em Foco e do Harter~~: não vamos usar material deles. As fontes servem só de inspiração; tudo é feito do zero (decisão de 2026-12-11).

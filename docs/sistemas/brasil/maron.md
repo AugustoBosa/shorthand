@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [Taquigrafia em Foco — Método Maron, Taquigrafia em Foco — Curso online (Maron), Taquigrafia em Foco — Didática, Viva — O que faz um taquígrafo, Gregg Group — curso online no Brasil (Cury)]
 ---

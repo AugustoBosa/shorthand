@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [Gregg Shorthand (greggshorthand.github.io) — sobre o Gregg]
 ---

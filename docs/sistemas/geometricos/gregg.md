@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [Internet Archive — Estenografia Gregg (Harter), Internet Archive — Estenografia Gregg: Livro do Mestre, Acervo Norma Vigio — livros Gregg doados (PDF), Gregg Group — tag portuguese, Gregg Shorthand (greggshorthand.github.io) — sobre o Gregg, Wikipedia (en) — Gregg shorthand, Wikipedia (es) — Taquigrafía Gregg, GitHub — Facofra/taquigrafia-gregg, Taquigrafia em Foco — Métodos e sistemas (PDF)]
 ---

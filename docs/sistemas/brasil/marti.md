@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-10
 fontes: [YouTube — Sibelli D'Agostini, Aula 1 Alfabeto taquigráfico]
 ---

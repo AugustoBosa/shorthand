@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [GitHub API (licença e atividade dos repositórios), READMEs dos projetos]
 ---

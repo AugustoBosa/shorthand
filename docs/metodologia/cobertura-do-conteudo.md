@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-12
 fontes: [docs/sistemas/geometricos/gregg-harter-licoes.md, docs/sistemas/brasil/maron-licoes.md, app/src/trilhas/gregg.json, app/src/trilhas/maron.json, docs/trilhas/velocidade.md]
 ---
@@ -60,11 +60,11 @@ Ainda fora, **sem decisão registrada** (conferir antes de incluir):
 
 | Item | Onde no livro | Situação no app | Sugestão |
 |---|---|---|---|
-| Indicações ao estudante (papel pautado, mão solta, analisar sons, decorar antes de avançar) | antes do cap. I | Não achei no app | Unidade 0 de introdução, 3 cartões curtos |
-| Cap. VIII: abreviaturas mantêm a forma em palavras maiores; plural com S ligado; omitir plural quando o sentido indica | §78–85 | Sem lição própria | Unidade de regra na seção F |
+| Indicações ao estudante (papel pautado, mão solta, analisar sons, decorar antes de avançar) | antes do cap. I | Feito: cartão "Como estudar" no topo do mapa (`introducao` da trilha) | — |
+| Cap. VIII: abreviaturas mantêm a forma em palavras maiores; plural com S ligado; omitir plural quando o sentido indica | §78–85 | §83 feito (2026-12-12): em frase, depois de os/as, o S final cai (as casa); lição 19 com "as casas" e "os gatos". §81–82 dependem da lista de abreviaturas (fora por decisão do dono) | — |
 | Intersecção (um sinal cortando outro, "lista de preços") | §135 (o §136 é exercício de leitura) | Feito (2026-12-12): 4 locuções nossas na lição 19, com a 2ª palavra cortando a 1ª | — |
 | Horas, medidas, moedas | §144 (os §145–146 são exercícios) | Feito (2026-12-12): o motor faz litros, metros, horas, centavos, %, kg, reais (R embaixo, como réis), escudos e contos; a lição 20 cobra kg, reais, %, litros, metros, horas e centavos | — |
-| Exercícios do livro ("leitura e ditado", "exercício para escrever") | fim de cada cap. | O app tem ditado em tela separada | Cada unidade termina com ditado curto |
+| Exercícios do livro ("leitura e ditado", "exercício para escrever") | fim de cada cap. | Feito: cada seção do mapa termina com desafio e ditado | — |
 | Chave do Livro do Mestre | à parte | Palavras e textos são nossos | Sem mudança |
 
 ## 4. Maron: 19 lições, 9 no app

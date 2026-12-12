@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [UNATAQ — Perguntas frequentes, Taquigrafia em Foco — Métodos e sistemas (PDF)]
 ---

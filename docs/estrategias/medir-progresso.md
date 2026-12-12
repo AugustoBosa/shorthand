@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [Taquigrafia em Foco — Perguntas frequentes, Nova Concursos — prova do Senado, Gregg blog — critérios de contagem]
 ---

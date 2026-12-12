@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-11
 fontes: [derekwyatt/shorthand (clone de 2026-12-11), docs/ARCHITECTURE.md, reference/stroke-geometry.md]
 ---

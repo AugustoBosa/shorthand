@@ -445,6 +445,8 @@ export function frasesGregg(texto) {
   // iniciais (A.), maiúscula inicial (Maria) e números ficam como vieram; o resto em minúsculas
   const ws = (texto.match(TOKEN) ?? []).map(w => /^\n/.test(w) ? "¶" : /^(–|--|\s-\s)$/.test(w) ? "—"
     : /^\p{Lu}(\.|\p{Ll}*)$/u.test(w) ? w : w.toLowerCase()), out = [];
+  // §13: a marca é da maiúscula de nome; a do começo da frase não se marca
+  ws.forEach((w, k) => { if ((!k || /^[.?¶]$/.test(ws[k - 1])) && /^\p{Lu}\p{Ll}*$/u.test(w)) ws[k] = w.toLowerCase(); });
   const locucao = i => [3, 2].map(n => ws.slice(i, i + n).join(" ")).find(s => INTERSECCAO[s]);
   for (let i = 0; i < ws.length; i++) {
     const loc = locucao(i);
@@ -463,6 +465,8 @@ function sinaisFrase(texto, opcoes) {
   ws.forEach((w, k) => {
     let palavra = w, depois = [];
     if (w.endsWith("-se")) { palavra = w.slice(0, -3); const s = sinaisGregg(palavra + "s", opcoes).ids.at(-1); depois = [OPOSTO[s] ?? s]; }
+    // §83: o plural já dito pelo artigo dispensa o S (as escova). ponytail: só os/as + palavra em -as/-os
+    if (k > 0 && /^(os|as)$/.test(ws[k - 1]) && /[^ãõ][ao]s$/.test(palavra)) palavra = palavra.slice(0, -1);
     if (k > 0 && (/^(a|de|para|por)$/.test(ws[k - 1]) || AUX.test(ws[k - 1])) && INFINITIVO.test(palavra) && palavra.length > 4) palavra = palavra.slice(0, -2);
     const r = w === "se" ? { ids: ["S (vírgula)"], avisos: [] } : sinaisGregg(palavra, opcoes);
     ids.push(...r.ids, ...depois); avisos.push(...r.avisos);

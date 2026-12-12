@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [Taquigrafia em Foco — Curso online (Maron), Gregg Shorthand (greggshorthand.github.io) — sobre o Gregg, Taquigrafia em Foco — Didática]
 ---

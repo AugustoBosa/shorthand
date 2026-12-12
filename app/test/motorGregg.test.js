@@ -32,7 +32,8 @@ describe("motor Gregg", () => {
 
   it("§13: pontuação", () => {
     expect(frasesGregg("Vi o guarda-chuva, a casa -- e você? Sim.\nFim (20.)"))
-      .toEqual(["Vi", "o guarda", "-", "chuva", ",", "a casa", "—", "e", "você", "?", "Sim", ".", "¶", "Fim", "(", "20", ".", ")"]);
+      .toEqual(["vi", "o guarda", "-", "chuva", ",", "a casa", "—", "e", "você", "?", "sim", ".", "¶", "fim", "(", "20", ".", ")"]);
+    expect(frasesGregg("A casa de Ana.")).toEqual(["a casa", "de", "Ana", "."]); // começo de frase sem a marca
     const rot = t => motorGregg(t).itens.map(i => i.rotulo);
     expect([".", "?", "¶", "—", "-", ","].map(t => rot(t)[0])).toEqual(["PONTO", "INTERROGAÇÃO", "PARÁGRAFO", "TRAVESSÃO", "HÍFEN", "VÍRGULA"]);
   });
@@ -87,6 +88,9 @@ describe("motor Gregg", () => {
   });
 
   it("cap. XVI: frases num traço só", () => {
+    const r = t => motorGregg(t).itens.map(i => i.rotulo);
+    expect(r("as casas")).toEqual(r("as casa")); // §83: o artigo já diz o plural
+    expect(r("as nações")).not.toEqual(r("as naçõe"));
     expect(frasesGregg("casa de pedra, eu moro")).toEqual(["casa", "de pedra", ",", "eu moro"]);
     expect(frasesGregg("pode pagar hoje")).toEqual(["pode pagar", "hoje"]); // auxiliar + infinitivo
     expect(frasesGregg("planta-se")).toEqual(["planta-se"]);

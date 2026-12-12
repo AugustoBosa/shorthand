@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-12
 fontes: []
 ---
@@ -30,15 +30,13 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
 - **Intersecção (§135), feito:** posição CRUZA no motor e 4 locuções nossas na lição 19 (nota fiscal, custo de vida, mercado de trabalho, taxa de juros).
 - **Atalhos opcionais do cap. V, feito (só como dica, decisão do dono):** sinais EI (oval), IA (ângulo) e AU (gancho) no catálogo e texto na regra da lição 8b; o motor não muda.
 - **Rodada no scan fechada:** os 6 blocos estão feitos.
-- **Pontuação (§13), feito:** novo grupo "Pontuação" no catálogo (ponto, parágrafo, travessão, hífen, interrogação, vírgula, parênteses com dois risquinhos). A tela Escrever aceita os sinais em cartões próprios: Enter = fim de parágrafo, "--" ou " - " = travessão, hífen só entre letras. Regra resumida na lição 1. Limite: a maiúscula em começo de frase também ganha a marca do §13.
-
-### Em andamento em outras sessões (2026-12-12, fim da tarde; nada disso foi publicado)
-- **Sessão SHORTHAND:** banco de palavras por lição (até 300 por lição): `app/src/trilhas/gregg-banco.json`, scripts em `app/tools/`, rascunhos em `.scratch/`. Pelo último relato, ainda não terminou: lição 1 com ~134 palavras e lições 17, 18 e 21 curtas. Faltam testes e conferência no navegador.
-- **Sessão PHONETIC:** fonética e sons no Gregg. A 1ª parte já foi publicada (`b5c19ac`: cartão de som, exercício "som", aquecimento); ainda há edições sem commit em `sessao.js`, `Sinal.jsx`, `motor/montar.js`, exercícios, `index.css`, `trilhas/index.js` e `test/motor.test.js`.
-- As duas mexem na mesma pasta e em arquivos comuns (`sessao.js`, `trilhas/`). Antes de publicar, cada uma deve fechar o próprio trabalho, rodar `npm test` e commitar só os seus arquivos.
+- **Pontuação (§13), feito:** novo grupo "Pontuação" no catálogo (ponto, parágrafo, travessão, hífen, interrogação, vírgula, parênteses com dois risquinhos). A tela Escrever aceita os sinais em cartões próprios: Enter = fim de parágrafo, "--" ou " - " = travessão, hífen só entre letras. Regra resumida na lição 1. No começo da frase (início do texto ou depois de . ? ¶) a maiúscula não leva a marca, como no exercício do §14; limite: nome próprio no começo da frase também fica sem ela.
+- **Cap. VIII (§83), feito:** em frase, depois de os/as, a palavra em -as/-os perde o S (as casa); lição 19 ganhou "as casas" e "os gatos". Os §81–82 dependem da lista de abreviaturas (fora).
+- **Conferido:** indicações ao estudante (cartão "Como estudar") e ditado por seção já existiam; a tabela de cobertura estava desatualizada.
+- **Decisões do dono (2026-12-12):** wiki toda `revisado`; descrição do GitHub só com Gregg (Maron desativado por enquanto).
 
 ## O que existe
-- **Wiki** em `docs/` (41 páginas, todas `rascunho`, sem revisão humana). Índice: [index.md](index.md).
+- **Wiki** em `docs/` (páginas `revisado` desde 2026-12-12, por decisão do dono: guiam o projeto e a pesquisa). Índice: [index.md](index.md).
 - **Referências:** 120 fontes verificadas (✅/🔒/❌/⚠️/❓) em [referencias/index.md](referencias/index.md). Editar as tabelas diretamente (o script gerador era temporário e não está no repo).
 - **Sistemas documentados:** Brasil (Leite Alves, Maron, Taylor, Nelson de Oliveira), Gregg, Pitman, Teeline, Forkner, Speedwriting, Dutton Speedwords, Plover, teoria BR.
 - **Material estudado a fundo:**
@@ -62,7 +60,7 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
 - Extração de texto: `pypdf`; renderização de página: `pymupdf` (`fitz`).
 
 ## Pendências humanas
-- Revisar páginas (`rascunho` → `revisado`): só **depois que o site estiver pronto**.
+- Páginas da wiki: `revisado` (2026-12-12).
 - Abrir os 🔒 no navegador: depois.
 - Contatar a UNATAQ: **descartado** pelo dono (2026-12-11).
 
@@ -139,9 +137,9 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
   - Cap. V completo (lição 8b: aí, aé, u átono).
   - Caps. III e IV completos: lições 3b (ganchos deitados, LD), 6b (S junto de reta, US, um), 6c (NG, NK, prefixos) e 6d (sufixos). Detalhes na 7ª rodada de [revisão dos sinais](ferramentas/revisao-sinais.md).
 - Próximos passos possíveis (2026-12-11, depois de fechar o Gregg):
-  - revisar as 41 páginas de `docs/` (todas `rascunho`) — o dono pediu "depois de pronto": agora é a hora;
+  - ~~revisar as páginas de `docs/`~~ feito: `revisado` em 2026-12-12;
   - abrir no navegador os links 🔒 (plover.wiki, Open Library, doaj, core.ac.uk) — o dono deixou para depois;
-  - Maron lições 8–13 (encontros consonantais) e taquigramas;
+  - Maron lições 8–13 (encontros consonantais) e taquigramas — Maron desativado, por enquanto só Gregg (decisão do dono, 2026-12-12);
   - limites conhecidos do motor Gregg (sem dicionário): não sabe o que é verbo nem prefixo de verdade ("lugar" perde o A, "antigo" vira prefixo ant-); iniciais C, Q, W, Y, Z aproximadas. Lista completa em [revisão dos sinais](ferramentas/revisao-sinais.md).
 - Decisões do dono que valem daqui em diante: UNATAQ descartada (não contatar); nada do Harter/Taquigrafia em Foco é copiado ou licenciado ("se inspire mas não copie"); listas do Harter ficam fora; push só quando o dono mandar.
 - Pauta e traço fino (2026-12-12): `Desenho` (`app/src/Sinal.jsx`) usa escala fixa `k` (px por unidade; 0,6 grande, 0,3 miniatura) e desenha a pauta atrás (`LINHA`=60, base = início do 1º sinal, `montar().base`). Espessura `--fio` ≈ 1,8 px, pontos 2,2×. `Quadro` com guia de 3 linhas. A distância da pauta e o `k` ainda precisam de calibração a olho; `base` não distingue vogal inicial.

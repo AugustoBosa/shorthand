@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [INESP/ALCE — A taquigrafia e seus fundamentos (2012), Taquigrafia em Foco — Métodos e sistemas (PDF)]
 ---

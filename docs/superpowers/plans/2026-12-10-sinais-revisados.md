@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-10
 fontes: [docs/superpowers/specs/2026-12-10-sinais-revisados-design.md]
 ---

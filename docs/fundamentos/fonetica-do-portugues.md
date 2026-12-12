@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-12
 fontes: []   # descrição própria dos sons do pt-BR; sem fonte citada ainda (ver "Pendências")
 ---

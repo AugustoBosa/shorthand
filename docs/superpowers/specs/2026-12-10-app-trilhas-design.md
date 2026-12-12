@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-10
 fontes: [brainstorm com o dono em 2026-12-10]
 ---

@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-11
 fontes: [whitepaper Duolingo 2023, Weinstein 2018, Zemlock 2018, Mogavi 2022, Settles & Meeder 2016]
 ---

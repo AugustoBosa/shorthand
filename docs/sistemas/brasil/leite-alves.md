@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [UNATAQ — Perguntas frequentes, CEST — Ensino pelo método Oscar Leite Alves, CEST — Aulas online, Taquigrafia em Foco — Métodos e sistemas (PDF)]
 ---

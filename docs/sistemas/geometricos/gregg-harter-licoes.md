@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-11
 fontes: [Internet Archive — Estenografia Gregg (Harter), Internet Archive — Livro do Mestre]
 ---

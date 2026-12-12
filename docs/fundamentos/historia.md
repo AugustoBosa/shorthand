@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: revisado
 atualizado: 2026-12-09
 fontes: [INESP/ALCE — A taquigrafia e seus fundamentos (2012), UNATAQ — Perguntas frequentes, Taquigrafia em Foco — Métodos e sistemas (PDF), Correio Braziliense — concurso Câmara 2026, Gazeta do Povo — IA e taquígrafos]
 ---
