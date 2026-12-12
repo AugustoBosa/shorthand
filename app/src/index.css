@@ -122,3 +122,11 @@ button:disabled { cursor: default; }
 .semanas { width: 100%; border-collapse: collapse; font-size: 14px; }
 .semanas caption { text-align: left; color: var(--suave); padding-bottom: 4px; }
 .semanas th, .semanas td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--borda, #ddd); }
+/* sons */
+.sons { display: grid; gap: 8px; margin-bottom: 10px; }
+.cartao-som { display: flex; align-items: center; gap: 14px; margin: 0; padding: 10px 14px; border: 2px solid var(--borda); border-radius: 14px; }
+.cartao-som .simbolo { font-size: 2rem; min-width: 56px; text-align: center; color: var(--destaque); }
+.cartao-som figcaption { display: grid; gap: 4px; }
+.cartao-som small, .som-seq { color: var(--suave); }
+.palavra mark { background: #ffe3b3; color: inherit; border-radius: 6px; padding: 0 2px; }
+.aquecimento { font-size: 1.1rem; }

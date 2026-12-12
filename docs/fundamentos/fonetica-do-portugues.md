@@ -1,0 +1,73 @@
+---
+status: rascunho
+atualizado: 2026-12-12
+fontes: []   # descrição própria dos sons do pt-BR; sem fonte citada ainda (ver "Pendências")
+---
+
+# Sons do português (fonética para taquigrafia)
+
+> A taquigrafia escreve o **som**, não a letra. Esta página lista os sons do português do Brasil e as letras que os escrevem. Vale para qualquer sistema; no app, cada sinal novo mostra o som que ele escreve.
+
+## Por que pensar em som
+
+- Uma letra pode ter vários sons (o *x* de *peixe*, *táxi*, *exame*, *texto*) e um som pode vir de várias letras (o som S vem de *s, ss, ç, c, sc, xc*).
+- Duas letras podem fazer um som só (*ch*, *lh*, *nh*, *rr*) e uma letra pode não fazer som nenhum (*h*).
+- O método de estudo: dizer a palavra em voz alta, ouvir os sons um por um, e só então escrever os sinais.
+
+## Notação usada no app
+
+Símbolo próprio (o mesmo nome do sinal, em maiúsculas) e, ao lado, o símbolo do alfabeto fonético internacional (IPA) entre barras. O IPA é só referência, não precisa ser decorado.
+
+| Símbolo | IPA | Exemplo | Letras que escrevem o som |
+|---|---|---|---|
+| P · B | /p/ · /b/ | *pato* · *bola* | p · b |
+| T · D | /t/ · /d/ | *tela* · *dado* | t · d |
+| K | /k/ | *casa*, *queijo* | c (antes de a, o, u ou consoante), qu (antes de e, i), k |
+| G | /g/ | *gato*, *guerra* | g (antes de a, o, u ou consoante), gu (antes de e, i) |
+| F · V | /f/ · /v/ | *faca* · *vaca* | f · v |
+| S | /s/ | *sapo*, *passo*, *cabeça*, *cera*, *nascer*, *exceto* | s, ss, ç, c (antes de e, i), sc, xc |
+| Z | /z/ | *zebra*, *casa*, *exame* | z, s entre vogais, x em *ex-* antes de vogal |
+| X (som de ch) | /ʃ/ | *chave*, *xícara*, *peixe* | ch, x |
+| J | /ʒ/ | *jato*, *gelo* | j, g (antes de e, i) |
+| M · N | /m/ · /n/ | *mala* · *nata* | m · n |
+| NH · LH | /ɲ/ · /ʎ/ | *ninho* · *filho* | nh · lh |
+| L | /l/ | *lata* | l |
+| R | /ɾ/ | *cara*, *prato* | r entre vogais, depois de consoante, no fim da sílaba |
+| RR | /ʁ/ | *carro*, *rato*, *honra* | rr, r no começo da palavra, r depois de n, l, s (o som varia conforme a região) |
+| KS | /ks/ | *táxi* | x (dois sons juntos) |
+| A | /a/ | *casa* | a |
+| Ê · É | /e/ · /ɛ/ | *mesa* · *pé* | e (fechado) · e/é (aberto) |
+| I | /i/ | *vida* | i |
+| Ô · Ó | /o/ · /ɔ/ | *avô* · *avó* | o/ô (fechado) · o/ó (aberto) |
+| U | /u/ | *uva* | u |
+| Ã · Õ | /ã/ · /õ/ | *lã* · *limões* | vogal nasal (ã, õ, ou vogal + m/n) |
+
+## As letras que mais enganam
+
+| Letra | Sons possíveis |
+|---|---|
+| c | K (*casa*) · S (*cidade*) |
+| g | G (*gato*) · J (*gelo*) |
+| s | S (*sapo*) · Z (*casa*) |
+| r | R (*cara*) · RR (*rato*) |
+| x | X (*peixe*) · KS (*táxi*) · Z (*exame*) · S (*texto*) |
+| e | Ê (*mesa*) · É (*festa*) |
+| o | Ô (*avô*) · Ó (*avó*) |
+| h | nenhum (*hora*) |
+
+## Pares que se confundem
+
+Pares de som parecido, que o app usa como distratores: P/B, T/D, K/G, F/V, S/Z, X/J (surdo e sonoro: a garganta vibra no segundo), R/RR, N/NH, L/LH, Ê/É, Ô/Ó.
+
+## Onde isto aparece no app
+
+- Lição 1 do Gregg: três cartões "Pense em sons" antes dos sinais.
+- Cada sinal novo: cartão com o som, a palavra-exemplo (botão de ouvir) e as letras que o escrevem, antes do desenho.
+- Questões de som: ouvir e dar o som, ouvir e escolher o sinal, "como esta palavra soa?", marcar as letras de um som, e uma letra com vários sons.
+- A tabela de sons mora em `app/src/fonetica/sons.js` e é independente do sistema; o Maron usa a mesma quando for reativado.
+
+## Pendências
+
+- O inventário é nosso, feito a partir do motor do app e do conhecimento do português; falta cruzar com uma fonte (gramática ou dicionário fonético) e registrá-la na [tabela mestra](../referencias/index.md).
+- O /ʁ/ e o s/z no fim de sílaba mudam com a região; o app usa a pronúncia mais neutra.
+- A voz do navegador lê palavras, não sons isolados: o som é ouvido pela palavra-exemplo.

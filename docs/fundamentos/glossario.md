@@ -23,3 +23,5 @@ fontes: [Taquigrafia em Foco — curso online (PDF), Internet Archive — Esteno
 | Ênclise | Pronome depois do verbo (diga-se); tem regra própria no Maron |
 | Pauta | Linha-guia do papel; no Maron, a posição dos sinais carrega informação |
 | ppm | Palavras por minuto |
+| Fonema / som | Unidade de som que o sinal escreve; não é o mesmo que a letra (ver [sons do português](fonetica-do-portugues.md)) |
+| Grafema | Letra ou grupo de letras que escreve um som (ch, nh, ss…) |

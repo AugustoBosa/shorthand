@@ -31,7 +31,7 @@ describe("níveis da lição", () => {
     t.licoes.forEach((l, i) => [2, 3].forEach(n => {
       const q = montarSessao(t, i, rng(), 12, [], n);
       expect(q).toHaveLength(10);
-      q.forEach(x => { expect(x.novos).toBeUndefined(); expect(l.palavras.map(w => w.palavra ?? w)).toContain(x.item.palavra); });
+      q.forEach(x => { expect(x.novos).toBeUndefined(); expect(l.palavras.map(w => w.palavra ?? w)).toContain(x.tipo === "som" ? x.palavra : x.item.palavra); });
     }));
   });
 
@@ -77,7 +77,7 @@ describe("desafio da seção", () => {
     const q = montarDesafio(t, de, ate, rng());
     const doDesafio = t.licoes.slice(de, ate + 1).flatMap(l => l.palavras.map(w => w.palavra ?? w));
     expect(q).toHaveLength(12);
-    q.forEach(x => { expect(x.novos).toBeUndefined(); expect(doDesafio).toContain(x.item.palavra); });
+    q.forEach(x => { expect(x.novos).toBeUndefined(); expect(doDesafio).toContain(x.tipo === "som" ? x.palavra : x.item.palavra); });
   });
 });
 

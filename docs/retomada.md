@@ -14,6 +14,10 @@ fontes: []
 ### Estado em 2026-12-12 (fim da sessão)
 Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e desafio da seção; todas as 26 lições x 3 níveis percorridas por robô no navegador sem erro (149 testes, deploy ok). **Fechado depois:** guia da unidade, "Como estudar", palavras nas lições 7/8b/15/21, registro semanal de velocidade, ditado da seção, revisão visual (151 testes). **Em aberto:** só o que exige regra nova no motor e consulta ao livro: abreviaturas do cap. VIII e intersecção (§135); ver [cobertura-do-conteudo](metodologia/cobertura-do-conteudo.md). Gregg, em aberto: as duas regras acima; limites: distratores do "ler", penalidade do "parear", limiares de domínio arbitrários, fichas conferidas por amostra no scan. Parados por decisão do dono: Maron inativo; sem vidas e sem ligas. Limites conhecidos: distratores do "ler" vêm da lição inteira; erro no "parear" penaliza todos os sinais do par.
 
+### Fonética e sons (2026-12-12)
+- **Feito (não commitado):** tabela de sons em `app/src/fonetica/sons.js` (símbolo próprio + IPA, grafias, armadilhas, sinal→som), questões em `fonetica/questoes.js`, exercício `Som` (ouvir→som, ouvir→sinal, palavra→sons, marcar letras, letra com vários sons), `CartaoSom` antes de cada sinal novo, 3 cartões "Pense em sons" na lição 1 do Gregg, campo `sons` por lição e revisão de sons (`progresso.sinais` com a chave `som:<id>`). Página [sons do português](fundamentos/fonetica-do-portugues.md). 163 testes.
+- **Em aberto:** cruzar a tabela com uma fonte; voz do navegador só lê palavras; ligar à fonética do Maron quando for reativado; revisão visual por quem estuda.
+
 ### Rodada no scan (2026-12-12)
 O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem camada de texto: ler como imagem; página do PDF = página do livro + 6). Conferidos os §56, §58, §59, §135 e §143–144.
 - **Feito:** fichas EA, IA, EI, IE, IEI e ÃO (esquerda) conferidas e `revisado`; ÃO (esquerda) redesenhado pela figura de calarão. Detalhes na 19ª rodada de [revisão dos sinais](ferramentas/revisao-sinais.md).

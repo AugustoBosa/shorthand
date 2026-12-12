@@ -11,4 +11,5 @@ fontes: []
 - [O que é taquigrafia](o-que-e-taquigrafia.md)
 - [História](historia.md)
 - [Como estudar](como-estudar.md)
+- [Sons do português](fonetica-do-portugues.md)
 - [Glossário](glossario.md)

@@ -13,7 +13,10 @@ import Contornar from "../exercicios/Contornar.jsx";
 import Completar from "../exercicios/Completar.jsx";
 import Digitar from "../exercicios/Digitar.jsx";
 import { usePref } from "../prefs.js";
+import { dizer } from "../dizer.js";
 import CartaoSinal from "../CartaoSinal.jsx";
+import CartaoSom from "../CartaoSom.jsx";
+import Som from "../exercicios/Som.jsx";
 
 export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progresso, atualizar, aoTerminar }) {
   // antigas: palavras de lições anteriores que já pedem revisão; uma entra no meio da lição
@@ -22,6 +25,7 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
   const [k, setK] = useState(0);
   const [acertos, setAcertos] = useState(0);
   const [cartao, setCartao] = useState(0);
+  const [aquec, setAquec] = useState(nivel === 1 && !criar ? 0 : 99); // texto de abertura da lição (só no nível 1)
   const [movimento, setMovimento] = usePref("movimento", false);
   const q = questoes[k];
 
@@ -29,8 +33,10 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
   function responder(acertou) {
     const primeira = !q.repeticao;
     let p = primeira && q.item ? registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou }) : progresso;
+    // sons: errar culpa só o som da questão; acertar soma também os sons da palavra (modo "sons")
+    if (primeira && q.tipo === "som") p = registrarSinais(p, acertou ? [...q.sons, ...(q.bonus ?? [])] : q.sons, "som", acertou);
     // sinais: a questão de sinal conta nos dois sentidos; acertar uma palavra só soma (errar não culpa cada sinal)
-    const sinais = q.sinais ?? (q.sinal ? [q.sinal] : []);
+    const sinais = q.tipo === "som" ? [] : q.sinais ?? (q.sinal ? [q.sinal] : []);
     if (primeira && sinais.length) p = registrarSinais(p, sinais, trilha.id, acertou);
     else if (primeira && q.item && acertou) p = registrarSinais(p, tracar(trilha.id, q.item).rotulos, trilha.id, true);
     const n = acertos + (primeira && acertou ? 1 : 0);
@@ -55,6 +61,17 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
     </main>
   );
   const novos = q.novos ?? [];
+  const intro = licao.aquecimento?.[aquec];
+  if (k === 0 && intro) return (
+    <main className="sessao">
+      <header className="topo"><a href={`#/trilha/${trilha.id}`} aria-label="Sair da lição">✕</a><span>Pense em sons · {aquec + 1} de {licao.aquecimento.length}</span></header>
+      <h2>{intro.titulo}</h2>
+      <p className="aquecimento">{intro.texto}</p>
+      {intro.palavra && <p className="palavra">{intro.palavra} <small>→ {intro.sons}</small></p>}
+      {intro.palavra && <button onClick={() => dizer(intro.palavra)}>🔊 Ouvir</button>}
+      <footer className="retorno"><button className="principal" onClick={() => setAquec(aquec + 1)}>{aquec === licao.aquecimento.length - 1 ? "Continuar" : "Próximo"}</button></footer>
+    </main>
+  );
   if (cartao < novos.length) {
     const ultimo = cartao === novos.length - 1;
     return (
@@ -64,6 +81,7 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
           <span>{q.etapas > 1 && `Etapa ${q.etapa} de ${q.etapas} · `}Sinal novo {cartao + 1} de {novos.length}</span>
         </header>
         <p>{licao.regra}</p>
+        {trilha.id === "gregg" && <CartaoSom sinal={novos[cartao]} />}
         <CartaoSinal key={novos[cartao]} sistema={trilha.id} nome={novos[cartao]} />
         <footer className="retorno">
           <button className="principal" onClick={() => setCartao(cartao + 1)}>{ultimo ? "Começar" : "Próximo"}</button>
@@ -74,8 +92,8 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
 
   // em movimento não dá para desenhar: tela e papel viram montar
   // contornar também precisa desenhar: em movimento vira "qual sinal é este?"
-  const tipo = q.tipo === "contornar" ? (movimento ? "sinal" : "contornar") : ["sinal", "regra", "parear", "completar", "digitar"].includes(q.tipo) ? q.tipo : movimento && q.pecas ? "montar" : q.tipo === "montar" && !q.pecas ? "papel" : q.tipo;
-  const Exercicio = { ler: Ler, tela: Tela, papel: Papel, montar: Montar, sinal: Reconhecer, regra: Regra, parear: Parear, contornar: Contornar, completar: Completar, digitar: Digitar }[tipo];
+  const tipo = q.tipo === "contornar" ? (movimento ? "sinal" : "contornar") : ["sinal", "regra", "parear", "completar", "digitar", "som"].includes(q.tipo) ? q.tipo : movimento && q.pecas ? "montar" : q.tipo === "montar" && !q.pecas ? "papel" : q.tipo;
+  const Exercicio = { ler: Ler, tela: Tela, papel: Papel, montar: Montar, sinal: Reconhecer, regra: Regra, parear: Parear, contornar: Contornar, completar: Completar, digitar: Digitar, som: Som }[tipo];
   return (
     <main className="sessao">
       <header className="topo">

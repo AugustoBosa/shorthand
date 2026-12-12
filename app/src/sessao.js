@@ -1,17 +1,13 @@
 import { liberada } from "./progresso.js";
 import { tracar, tracarSinal } from "./motor/index.js";
+import { embaralhar } from "./util.js";
+import { questoesDeSom, qSons, qOuvir } from "./fonetica/questoes.js";
+import { SONS } from "./fonetica/sons.js";
 
 // cap: capítulo do Harter da lição; o motor Gregg só aplica as regras até ele
 export const itensDa = licao => licao.palavras.map(p => ({ ...(typeof p === "string" ? { palavra: p } : p), ...(licao.cap && { cap: licao.cap }) }));
 
-export function embaralhar(lista, rng = Math.random) {
-  const a = [...lista];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+export { embaralhar };
 
 // pares que se confundem: o distrator preferido de cada sinal
 const PARES = [["K", "G"], ["R", "L"], ["N", "M"], ["T", "D"], ["P", "B"], ["F", "V"], ["X (som de ch)", "J"], ["S (esquerdo)", "S (vírgula)"], ["A", "Ê"], ["Ê", "É"], ["O", "U"]];
@@ -81,7 +77,12 @@ function filaDoNivel(trilha, indice, nivel, itens, pool, saber, rng) {
   const regras = trilha.id === "gregg" ? embaralhar(itens.filter(it => mudaComARegra(trilha, it)), rng) : [];
   let r = 0, ordem = [];
   const proximo = () => { if (!ordem.length) ordem = embaralhar(itens, rng); return ordem.pop(); };
-  return NIVEIS[nivel].map(tipo => {
+  const trocarPor = nivel > 1 ? NIVEIS[nivel].indexOf(nivel === 3 ? "ler" : "montar") : -1; // 1 slot vira "como esta palavra soa?"
+  return NIVEIS[nivel].map((tipo, k) => {
+    if (k === trocarPor && trilha.id === "gregg") {
+      const q = embaralhar(itens, rng).map(it => qSons(it.palavra, rng)).find(Boolean);
+      if (q) return q;
+    }
     if (tipo === "regra") {
       if (!regras.length) return pergunta(trilha, proximo(), "montar", pool, saber, rng);
       return { tipo, item: regras[r++ % regras.length], ordem: embaralhar([0, 1], rng) };
@@ -150,7 +151,8 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     const digitar = sobra.length >= 2 ? sobra.at(-1) : -1;
     const completar = por >= 6 ? tipos.indexOf("montar") : -1;
     const ultima = ei === etapas.length - 1;
-    const qs = [...sinais, ...tipos.map((tipo, k) => {
+    const sons = questoesDeSom({ novos, saber, sons: licao.sons, etapa: ei, rng });
+    const qs = [...sinais, ...sons, ...tipos.map((tipo, k) => {
       if (slots.includes(k) && regras.length) return { tipo: "regra", item: regras[slots.indexOf(k)], ordem: embaralhar([0, 1], rng) };
       if (k === digitar) return { tipo: "digitar", item: doze[k] };
       const rotulos = k === completar ? tracar(trilha.id, doze[k]).rotulos : [];
@@ -183,12 +185,13 @@ export const palavrasDoDitado = (trilha, progresso, n = 10, rng = Math.random, f
 
 export const revisaveis = (trilha, palavras) => palavras.map(w => trilha.licoes.flatMap(itensDa).find(i => i.palavra === w)).filter(Boolean);
 
-export function montarRevisao(trilha, palavras, rng = Math.random, total = 10, sinais = []) {
+export function montarRevisao(trilha, palavras, rng = Math.random, total = 10, sinais = [], sons = []) {
   const todos = trilha.licoes.flatMap(itensDa);
   const itens = revisaveis(trilha, palavras).slice(0, total);
   const pool = todos.map(i => i.palavra), aprendidos = ensinados(trilha);
   const doSinal = sinais.filter(x => tracarSinal(trilha.id, x).montado && aprendidos.includes(x)).slice(0, 4)
     .map((x, i) => perguntaSinal(x, i % 2 ? "desenho" : "nome", aprendidos, rng));
   const doItem = itens.map((item, k) => pergunta(trilha, item, k % 2 === 0 ? "ler" : ESCRITA[((k - 1) / 2) % 3], pool, aprendidos, rng));
-  return [...doSinal, ...doItem]; // os sinais fracos vêm antes: são a base das palavras
+  const doSom = sons.filter(x => SONS[x]).slice(0, 2).map(x => qOuvir(x, rng)); // sons a rever: ouvir e dizer o som
+  return [...doSom, ...doSinal, ...doItem]; // os sons e sinais fracos vêm antes: são a base das palavras
 }

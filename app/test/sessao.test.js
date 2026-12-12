@@ -30,7 +30,8 @@ describe("sessão", () => {
       // a revisão nunca é a 1ª nem a última questão, e vale 1 por sessão
       expect(revisoes).toHaveLength(antiga && !daLicao.includes(antiga.palavra) ? 1 : 0);
       revisoes.forEach(r => { const k = q.indexOf(r); expect(k).toBeGreaterThan(1); expect(k).toBeLessThan(q.length - 2); });
-      q.filter(x => !x.revisao && !["sinal", "parear", "contornar"].includes(x.tipo)).forEach(x => {
+      q.filter(x => x.tipo === "som" && x.modo === "sons").forEach(x => expect(daLicao).toContain(x.palavra));
+      q.filter(x => !x.revisao && !["sinal", "parear", "contornar", "som"].includes(x.tipo)).forEach(x => {
         expect(daLicao).toContain(x.item.palavra);
         if (x.tipo === "ler") {
           expect(new Set(x.opcoes).size).toBe(4);
@@ -46,7 +47,7 @@ describe("sessão", () => {
     const sabidos = new Set();
     q.forEach(x => {
       (x.novos ?? []).forEach(n => sabidos.add(n));
-      if (["sinal", "parear", "contornar"].includes(x.tipo)) return;
+      if (["sinal", "parear", "contornar", "som"].includes(x.tipo)) return;
       tracar("gregg", x.item).rotulos.forEach(r => expect(sabidos.has(r), `${x.item.palavra}: ${r}`).toBe(true));
     });
   });

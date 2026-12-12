@@ -42,7 +42,7 @@ export default function App() {
     const trilha = trilhas[id];
     return <Sessao key={`revisao-${id}`} trilha={trilha} progresso={progresso} atualizar={atualizar}
       licao={{ id: null, titulo: `Revisão: ${trilha.nome}`, regra: "Palavras que estão na hora de rever.", sinaisNovos: [] }}
-      criar={() => montarRevisao(trilha, pendentes(progresso, id), Math.random, 10, pendentesSinais(progresso, id))}
+      criar={() => montarRevisao(trilha, pendentes(progresso, id), Math.random, 10, pendentesSinais(progresso, id), pendentesSinais(progresso, "som"))}
       aoTerminar={r => { setResultado({ ...r, cabecalho: "Revisão concluída!" }); location.hash = "#/fim"; }} />;
   }
   if (tela === "desafio" && trilhas[id]) {

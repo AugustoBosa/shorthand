@@ -3,17 +3,9 @@ import { palavrasDoDitado } from "../sessao.js";
 import { registrarResposta, registrarDitado, concluirLicao } from "../progresso.js";
 import { tracar } from "../motor/index.js";
 import Sinal from "../Sinal.jsx";
+import { dizer, fala } from "../dizer.js";
 
 const VELOCIDADES = [10, 20, 30, 40]; // palavras por minuto
-const fala = typeof speechSynthesis !== "undefined";
-
-function dizer(palavra) {
-  if (!fala) return;
-  const u = new SpeechSynthesisUtterance(palavra);
-  u.lang = "pt-BR";
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-}
 
 function Conferir({ sistema, item, marcado, aoMarcar }) {
   const montado = useMemo(() => tracar(sistema, item).montado, [sistema, item]);

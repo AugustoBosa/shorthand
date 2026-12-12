@@ -21,7 +21,7 @@ export default function Inicio({ progresso }) {
       <label className="marcar"><input type="checkbox" checked={movimento} onChange={e => setMovimento(e.target.checked)} /> Estou em movimento: exercícios sem desenhar</label>
       {Object.values(trilhas).map(t => {
         const feitas = t.licoes.filter(l => progresso.licoes[l.id]?.concluida).length;
-        const palavras = revisaveis(t, pendentes(progresso, t.id)).length, nSinais = pendentesSinais(progresso, t.id).length, rever = palavras + nSinais;
+        const palavras = revisaveis(t, pendentes(progresso, t.id)).length, nSinais = pendentesSinais(progresso, t.id).length + pendentesSinais(progresso, "som").length, rever = palavras + nSinais;
         return (
           <div key={t.id}>
             <a className="cartao" href={`#/trilha/${t.id}`}>

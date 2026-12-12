@@ -151,6 +151,31 @@
         "gata",
         "data",
         "gama"
+      ],
+      "aquecimento": [
+        {
+          "titulo": "Letra não é som",
+          "texto": "A taquigrafia escreve o que você ouve, não o que está escrito. Antes de escrever, diga a palavra em voz alta e escute os sons, um por um.",
+          "palavra": "casa",
+          "sons": "K · A · Z · A"
+        },
+        {
+          "titulo": "Duas letras, um som só",
+          "texto": "Às vezes duas letras fazem um som só: o ch de “chá” é um único som, o X. E o h sozinho não faz som nenhum.",
+          "palavra": "chá",
+          "sons": "X · A"
+        },
+        {
+          "titulo": "Uma letra, vários sons",
+          "texto": "A mesma letra pode soar de jeitos diferentes, e sons iguais vêm de letras diferentes: o c de “cera” soa como o s de “sapo”. Vale o som, nunca a letra.",
+          "palavra": "cera",
+          "sons": "S · Ê · R · A"
+        }
+      ],
+      "sons": [
+        "k",
+        "g",
+        "ê"
       ]
     },
     {
@@ -241,6 +266,10 @@
         "vida",
         "fava",
         "vela"
+      ],
+      "sons": [
+        "x",
+        "j"
       ]
     },
     {
@@ -327,6 +356,9 @@
         "muito",
         "pouco",
         "bruto"
+      ],
+      "sons": [
+        "ô"
       ]
     },
     {
@@ -376,6 +408,10 @@
         "sete",
         "sino",
         "sol"
+      ],
+      "sons": [
+        "s",
+        "z"
       ]
     },
     {
@@ -401,6 +437,10 @@
         "minha",
         "linha",
         "unha"
+      ],
+      "sons": [
+        "rr",
+        "r"
       ]
     },
     {
@@ -424,6 +464,9 @@
         "chás",
         "canção",
         "emoção"
+      ],
+      "sons": [
+        "s"
       ]
     },
     {
@@ -644,6 +687,10 @@
         "porta",
         "corpo",
         "perto"
+      ],
+      "sons": [
+        "r",
+        "rr"
       ]
     },
     {
@@ -880,7 +927,7 @@
   ],
   "introducao": [
     "Use papel pautado e escreva com a mão solta, sem apertar. A caneta desliza em vez de desenhar.",
-    "Escreva o que se ouve: analise os sons da palavra, não as letras. Por isso 'casa' é K-A-S-A e 'chá' começa com o som de X.",
+    "Escreva o que se ouve: analise os sons da palavra, não as letras. Por isso 'casa' é K-A-Z-A e 'chá' começa com o som de X. Cada sinal novo vem com o som que ele escreve, para você ouvir antes de desenhar.",
     "Decore os sinais de cada lição antes de avançar. Poucos sinais bem fixados valem mais do que muitos mal sabidos.",
     "Estude pouco por dia, todo dia. O app marca a meta diária e traz de volta os sinais que você esquece."
   ]
