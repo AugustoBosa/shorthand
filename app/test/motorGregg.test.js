@@ -40,6 +40,11 @@ describe("motor Gregg", () => {
     expect(rot("6%")).toEqual(["6", "S (vírgula)"]);
     expect(frasesGregg("36 kg")).toEqual(["36 kg"]);
     expect(motorGregg("400").itens[1].pos).toBe("abaixo");
+    // §144: reais (adaptação de réis) = R embaixo; horas = R depois; centavos = S no alto
+    expect(rot("20 reais")).toEqual(rot("20 réis"));
+    expect(rot("16 horas")).toEqual(["1", "6", "R"]);
+    expect(rot("50 centavos")).toEqual(["5", "0", "S (vírgula)"]);
+    expect(rot("1 litro")).toEqual(rot("1 litros"));
   });
 
   it("ganchos O/U: raso e inclinado; depois de P ou B só a ponta que sobe; marca longe da tinta", () => {

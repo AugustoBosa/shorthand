@@ -150,6 +150,7 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **EA e IA (§56):** a figura de Dea tem ponto dentro; as de Maria e Tiago, risco. O §58 confirma E = ponto e I = risco: o texto do §56 é que troca os dois. As fichas passam de `divergente` para `revisado`, sem mudar o desenho.
   - **EI, IE e IEI (§58):** círculo pequeno, ponto do E em cima, risco do I antes e inclinado; os desenhos já batiam com as figuras (leis, fiel, crieis). Passam para `revisado`.
   - **ÃO (esquerda) (§59):** era o espelho do ÃO e, depois do R, fazia um cachinho para trás. Na figura de calarão o -ão segue a direção do R e sobe para a direita. Redesenhado assim.
+  - **Medidas (§144, pp. 117–118 do PDF):** "reais" usa o R embaixo do algarismo, como réis no livro (adaptação nossa); o R de horas fica um pouco afastado do número ("22 horas" na figura).
   - **Visto e não feito:** as três figuras do §56 têm "=" embaixo, marca de nome próprio (o motor ignora a maiúscula); a nota do §56 (I num ângulo antes do círculo grande nos verbos: riam, lia) e a oval do ei inicial ou final (nota do §58) seguem fora.
 
 ## Pendências

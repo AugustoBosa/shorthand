@@ -819,7 +819,7 @@
       "id": "gregg-20",
       "cap": 17,
       "titulo": "Iniciais e números",
-      "regra": "Uma inicial (A., F.) é o sinal da própria letra com dois risquinhos embaixo. Números se escrevem com algarismos. Em números redondos, os zeros viram letras: N embaixo do último algarismo vale cento, I embaixo vale mil, e M ao lado vale milhão. O sinal de por cento é um S ao lado; quilos (K e I), litros, metros e réis vão junto do número.",
+      "regra": "Uma inicial (A., F.) é o sinal da própria letra com dois risquinhos embaixo. Números se escrevem com algarismos. Em números redondos, os zeros viram letras: N embaixo do último algarismo vale cento, I embaixo vale mil, e M ao lado vale milhão. O sinal de por cento é um S ao lado. Quilos (K e I), litros (L e I) e metros (M e E) vão ao lado do número; horas é um R logo depois dele, reais é um R embaixo e centavos é um S no alto.",
       "sinaisNovos": [
         "INICIAL",
         "0",
@@ -838,11 +838,15 @@
         "5.000.000",
         "6%",
         "36 kg",
-        "20 réis",
+        "20 reais",
         "B.",
         "C.",
         "3.000",
-        "2.000.000"
+        "2.000.000",
+        "5 litros",
+        "2 metros",
+        "16 horas",
+        "50 centavos"
       ]
     },
     {

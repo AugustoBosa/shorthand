@@ -18,7 +18,8 @@ Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e 
 O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem camada de texto: ler como imagem; página do PDF = página do livro + 6). Conferidos os §56, §58, §59, §135 e §143–144.
 - **Feito:** fichas EA, IA, EI, IE, IEI e ÃO (esquerda) conferidas e `revisado`; ÃO (esquerda) redesenhado pela figura de calarão. Detalhes na 19ª rodada de [revisão dos sinais](ferramentas/revisao-sinais.md).
 - **Correções:** a intersecção é o §135 (o §136 é exercício); horas e medidas (§144) já estão no motor, os §145–146 são exercícios.
-- **Esperando decisão do dono:** (2) marca "=" de nome próprio, vista nas figuras do §56; (3) palavras de medidas na lição 20 e como tratar "reais", contos e escudos; (4) intersecção fora ou mini-lição com locuções próprias; (5) variantes opcionais do cap. V (oval do ei, I em ângulo nos verbos, AU com gancho).
+- **Medidas (§144), feito:** "reais" e "real" usam o R embaixo, como o livro faz com réis (adaptação nossa); singulares (hora, litro, metro, quilo, centavo); horas com o R um pouco afastado, como na figura. Lição 20 ganhou 20 reais, 5 litros, 2 metros, 16 horas e 50 centavos (só algarismos 0–6, os ensinados). Contos e escudos ficam no motor, fora da lição.
+- **Esperando decisão do dono:** (2) marca "=" de nome próprio, vista nas figuras do §56; (4) intersecção fora ou mini-lição com locuções próprias; (5) variantes opcionais do cap. V (oval do ei, I em ângulo nos verbos, AU com gancho).
 
 ## O que existe
 - **Wiki** em `docs/` (41 páginas, todas `rascunho`, sem revisão humana). Índice: [index.md](index.md).

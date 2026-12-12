@@ -462,8 +462,10 @@ function sinaisFrase(texto, opcoes) {
 const INICIAIS = { A: ["A"], B: ["B"], C: ["S (vírgula)", "Ê"], D: ["D"], E: ["Ê"], F: ["F"], G: ["G"], H: ["H (ponto)"], I: ["I"],
   J: ["J"], K: ["K"], L: ["L"], M: ["M"], N: ["N"], O: ["O"], P: ["P"], Q: ["K", "Ê"], R: ["R"], S: ["S (vírgula)"], T: ["T"],
   U: ["U"], V: ["V"], W: ["U", "U"], X: ["X (som de ch)"], Y: ["IA"], Z: ["S (esquerdo)", "Ê"] };
-const UNIDADE = { "réis": ["DESUNE", "R"], horas: ["R"], kg: ["SEPARA", "K", "I"], quilos: ["SEPARA", "K", "I"], litros: ["SEPARA", "L", "I"], metros: ["SEPARA", "M", "Ê"],
-  escudos: ["SEPARA", "U"], contos: ["SEPARA", "K"], centavos: ["SOBE", "S (vírgula)"] };
+// reais/real: adaptação nossa; o livro usa o R embaixo do algarismo para réis
+const UNIDADE = { "réis": ["DESUNE", "R"], reais: ["DESUNE", "R"], real: ["DESUNE", "R"], horas: ["SEPARA", "R"], hora: ["SEPARA", "R"], kg: ["SEPARA", "K", "I"],
+  quilos: ["SEPARA", "K", "I"], quilo: ["SEPARA", "K", "I"], litros: ["SEPARA", "L", "I"], litro: ["SEPARA", "L", "I"], metros: ["SEPARA", "M", "Ê"],
+  metro: ["SEPARA", "M", "Ê"], escudos: ["SEPARA", "U"], contos: ["SEPARA", "K"], centavos: ["SOBE", "S (vírgula)"], centavo: ["SOBE", "S (vírgula)"] };
 const ESCALA_NUMERO = 0.4;
 function sinaisNumero(texto) {
   const [num, unidade] = texto.split(" ");

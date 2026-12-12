@@ -63,7 +63,7 @@ Ainda fora, **sem decisão registrada** (conferir antes de incluir):
 | Indicações ao estudante (papel pautado, mão solta, analisar sons, decorar antes de avançar) | antes do cap. I | Não achei no app | Unidade 0 de introdução, 3 cartões curtos |
 | Cap. VIII: abreviaturas mantêm a forma em palavras maiores; plural com S ligado; omitir plural quando o sentido indica | §78–85 | Sem lição própria | Unidade de regra na seção F |
 | Intersecção (um sinal cortando outro, "lista de preços") | §135 (o §136 é exercício de leitura) | Sem lição própria. No livro só há locuções fixas e a regra vale "às vezes" | Decidir: fica fora ou vira mini-lição com locuções próprias |
-| Horas, medidas, moedas | §144 (os §145–146 são exercícios) | O motor já faz litros, metros, horas, centavos, %, kg, réis, escudos e contos; a lição 20 só cobra kg, réis e % | Pôr as outras unidades nas palavras da lição 20; decidir "reais" |
+| Horas, medidas, moedas | §144 (os §145–146 são exercícios) | Feito (2026-12-12): o motor faz litros, metros, horas, centavos, %, kg, reais (R embaixo, como réis), escudos e contos; a lição 20 cobra kg, reais, %, litros, metros, horas e centavos | — |
 | Exercícios do livro ("leitura e ditado", "exercício para escrever") | fim de cada cap. | O app tem ditado em tela separada | Cada unidade termina com ditado curto |
 | Chave do Livro do Mestre | à parte | Palavras e textos são nossos | Sem mudança |
 
