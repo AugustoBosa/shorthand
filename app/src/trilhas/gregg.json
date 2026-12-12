@@ -798,7 +798,7 @@
       "id": "gregg-19",
       "cap": 16,
       "titulo": "Frases",
-      "regra": "Palavras que andam juntas podem ser escritas num traço só, sem tirar a caneta. O, um, este, aquele e os pronomes (eu, ele, nós…) ligam-se à palavra seguinte. A, de, para, por e verbos auxiliares (pode, deve, vou) ligam-se ao infinitivo, que perde a terminação. Se antes do verbo é o S vírgula; depois do verbo (lava-se), use o S do lado contrário, para não confundir com -sse.",
+      "regra": "Palavras que andam juntas podem ser escritas num traço só, sem tirar a caneta. O, um, este, aquele e os pronomes (eu, ele, nós…) ligam-se à palavra seguinte. A, de, para, por e verbos auxiliares (pode, deve, vou) ligam-se ao infinitivo, que perde a terminação. Se antes do verbo é o S vírgula; depois do verbo (lava-se), use o S do lado contrário, para não confundir com -sse. Em algumas locuções fixas, a primeira letra da segunda palavra corta o fim da primeira (intersecção): nota fiscal é um N cortado por um F.",
       "sinaisNovos": [],
       "palavras": [
         "eu canto",
@@ -812,7 +812,11 @@
         "pode pagar",
         "ele come",
         "um livro",
-        "de ler"
+        "de ler",
+        "nota fiscal",
+        "custo de vida",
+        "mercado de trabalho",
+        "taxa de juros"
       ]
     },
     {

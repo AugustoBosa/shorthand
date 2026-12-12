@@ -71,6 +71,14 @@ describe("motor Gregg", () => {
     expect(motorGregg("Y.").itens.map(i => i.rotulo)).toEqual(["IA", "INICIAL"]);
   });
 
+  it("§135: intersecção, a 2ª palavra corta a 1ª (locuções nossas)", () => {
+    expect(frasesGregg("o custo de vida subiu")).toContain("custo de vida");
+    const e = motorGregg("nota fiscal");
+    expect(e.itens.map(i => i.rotulo)).toEqual(["N", "F"]);
+    expect(e.itens[1].pos).toBe("cruza");
+    expect(motorGregg("nota fiscal", { ate: 15 }).itens.map(i => i.rotulo)).not.toEqual(["N", "F"]); // só a partir do cap. XVI
+  });
+
   it("cap. XVI: frases num traço só", () => {
     expect(frasesGregg("casa de pedra, eu moro")).toEqual(["casa", "de pedra", "eu moro"]);
     expect(frasesGregg("pode pagar hoje")).toEqual(["pode pagar", "hoje"]); // auxiliar + infinitivo

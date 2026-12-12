@@ -433,14 +433,21 @@ const LIGA = new Set(["o", "a", "os", "as", "um", "uma", "este", "esta", "esse",
   "eu", "tu", "nós", "vós", "ele", "eles", "ela", "elas", "se", "de", "para", "por"]);
 const AUX = /^(deve|devo|devemos|pode|posso|podemos|vou|vai|vamos|quer|quero|queremos)$/;
 const INFINITIVO = /[aeiô]r$/;
+// §135: intersecção. O livro só dá locuções fixas (lista, fora por decisão do dono); estas são nossas.
+// A 1ª letra da 2ª palavra corta o fim da 1ª. ponytail: lista curta; aumentar só com locução de uso real
+const INTERSECCAO = { "custo de vida": ["K", "CRUZA", "V"], "nota fiscal": ["N", "CRUZA", "F"],
+  "mercado de trabalho": ["M", "CRUZA", "T"], "taxa de juros": ["T", "CRUZA", "J"] };
 export function frasesGregg(texto) {
   // iniciais (A.), maiúscula inicial (Maria) e números ficam como vieram; o resto em minúsculas
   const ws = (texto.match(/\p{Lu}\.|\d[\d.,]*%?|\p{L}+(?:-se(?!\p{L}))?/gu) ?? []).map(w => /^\p{Lu}(\.|\p{Ll}*)$/u.test(w) ? w : w.toLowerCase()), out = [];
+  const locucao = i => [3, 2].map(n => ws.slice(i, i + n).join(" ")).find(s => INTERSECCAO[s]);
   for (let i = 0; i < ws.length; i++) {
+    const loc = locucao(i);
+    if (loc) { out.push(loc); i += loc.split(" ").length - 1; continue; }
     const u = [ws[i]];
     if (/^\d/.test(ws[i]) && UNIDADE[ws[i + 1]]) u.push(ws[++i]); // §144: a unidade vai junto do número
     // palavra com maiúscula fica sozinha: a marca do §13 vai embaixo dela
-    while (!/^\d/.test(u[0]) && i + 1 < ws.length && !/^\p{Lu}/u.test(ws[i + 1]) && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
+    while (!/^\d/.test(u[0]) && i + 1 < ws.length && !/^\p{Lu}/u.test(ws[i + 1]) && !locucao(i + 1) && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
     out.push(u.join(" "));
   }
   return out;
@@ -484,6 +491,7 @@ export function motorGregg(palavra, opcoes) {
   const frase = /[\s-]/.test(p) && ate >= 16;
   const { ids, avisos } = ate >= 17 && /^\p{Lu}\.$/u.test(p) ? { ids: [...INICIAIS[p[0]] ?? [], "DESUNE", "INICIAL"], avisos: [] }
     : ate >= 17 && /^\d/.test(p) ? sinaisNumero(p)
+    : frase && INTERSECCAO[p.toLowerCase()] ? { ids: [...INTERSECCAO[p.toLowerCase()]], avisos: [] }
     : frase ? sinaisFrase(p.toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);
   // §13: maiúscula inicial = sinal igual ao hífen (os dois risquinhos da inicial) embaixo da palavra
   if (/^\p{Lu}\p{Ll}/u.test(p)) ids.push("DESUNE", "INICIAL");
@@ -500,17 +508,18 @@ export function motorGregg(palavra, opcoes) {
 export function escreverGregg(todos) {
   // nota do §54: "U (átono)" não é um traço; vira um risco embaixo da vogal seguinte
   // §71: "R (círculo)" também não é traço: o círculo anterior gira ao contrário
-  const sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set(), ids = [];
+  const sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set(), cruza = new Set(), ids = [];
   for (const id of todos) {
     if (id === "SOBE") acima.add(ids.length);
     else if (id === "ALINHA") linha.add(ids.length);
     else if (id === "U (átono)") sob.add(ids.length);
     else if (id === "DESUNE") baixo.add(ids.length);
     else if (id === "SEPARA") solto.add(ids.length);
+    else if (id === "CRUZA") cruza.add(ids.length);
     else if (id === "R (círculo)") inv.add(ids.length - 1);
     else ids.push(id);
   }
-  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto, baixo, acima, linha);
+  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto, baixo, acima, linha, cruza);
   let e = escrever(ids, {});
   if (!e.colisao) return e;
   const fixos = {};
@@ -527,8 +536,8 @@ export function escreverGregg(todos) {
 }
 
 // fixos: índice da vogal -> [troca de lado?, quina na entrada, quina na saída] já decididos
-function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set()) {
-  const pos = i => solto.has(i) ? { pos: "lado" } : baixo.has(i) ? { pos: "abaixo" } : acima.has(i) ? { pos: "acima" } : linha.has(i) ? { pos: "linha" } : {};
+function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set(), cruza = new Set()) {
+  const pos = i => cruza.has(i) ? { pos: "cruza" } : solto.has(i) ? { pos: "lado" } : baixo.has(i) ? { pos: "abaixo" } : acima.has(i) ? { pos: "acima" } : linha.has(i) ? { pos: "linha" } : {};
   const e = escrita(gregg);
   e.custo = 0; e.colisao = 0;
   // a pena anda como em montar(): cada sinal começa onde o anterior terminou; guarda onde ficaram os círculos
