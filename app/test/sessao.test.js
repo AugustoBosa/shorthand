@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { montarSessao, itensDa, pecasDe, rampa } from "../src/sessao.js";
+import { montarSessao, itensDa, itensSessao, pecasDe, rampa } from "../src/sessao.js";
 import { tracar, tracarSinal } from "../src/motor/index.js";
 import { trilhas } from "../src/trilhas/index.js";
 
@@ -21,8 +21,8 @@ describe("sessão", () => {
     trilha.licoes.forEach((licao, indice) => {
       const antiga = indice > 0 ? itensDa(trilha.licoes[0])[0] : null;
       const q = montarSessao(trilha, indice, rng(), 12, antiga ? [antiga] : []);
-      const daLicao = itensDa(licao).map(i => i.palavra);
-      const ate = trilha.licoes.slice(0, indice + 1).flatMap(itensDa).map(i => i.palavra);
+      const daLicao = itensSessao(licao).map(i => i.palavra);
+      const ate = trilha.licoes.slice(0, indice + 1).flatMap(itensSessao).map(i => i.palavra);
       const revisoes = q.filter(x => x.revisao);
       expect(q.length).toBeGreaterThanOrEqual(12);
       // os cartões somam os sinais novos da lição, cada um uma vez

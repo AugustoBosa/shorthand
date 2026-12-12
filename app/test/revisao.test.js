@@ -45,7 +45,7 @@ describe("revisão espaçada", () => {
   });
 
   it("montarRevisao usa os itens da trilha (com sinais) e alterna ler/tela", () => {
-    const q = montarRevisao(trilhas.gregg, ["cama", "sala", "sumiu"], () => 0.3);
+    const q = montarRevisao(trilhas.gregg, ["cama", "sala", "xyzzy"], () => 0.3);
     expect(q.map(x => x.item.palavra)).toEqual(["cama", "sala"]); // palavra fora da trilha é ignorada
     expect(q[0].item.sinais).toEqual(["K", "A", "M", "A"]);
     expect(q.map(x => x.tipo)).toEqual(["ler", "tela"]);

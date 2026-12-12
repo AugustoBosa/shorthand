@@ -21,7 +21,7 @@ describe("ditado", () => {
   });
 
   it("mantém os sinais escolhidos à mão do Gregg", () => {
-    const l = palavrasDoDitado(trilhas.gregg, vazio(), 8, () => 0.1);
+    const l = palavrasDoDitado(trilhas.gregg, vazio(), 400, () => 0.1);
     const original = trilhas.gregg.licoes[0].palavras.filter(w => typeof w !== "string");
     expect(l.some(i => i.sinais)).toBe(true);
     l.forEach(i => { const o = original.find(x => x.palavra === i.palavra); if (o) expect(i.sinais).toEqual(o.sinais); });
@@ -30,7 +30,7 @@ describe("ditado", () => {
 
 it("o ditado de uma seção só usa palavras das lições dela", () => {
   const t = trilhas.gregg, p = { ...vazio(), licoes: Object.fromEntries(t.licoes.map(l => [l.id, { concluida: true, melhor: 9, nivel: 1 }])) };
-  const dela = new Set(t.licoes.slice(0, 2).flatMap(l => l.palavras.map(w => w.palavra ?? w)));
+  const dela = new Set(t.licoes.slice(0, 2).flatMap(l => [...l.palavras, ...l.banco].map(w => w.palavra ?? w)));
   const l = palavrasDoDitado(t, p, 10, () => 0.3, [0, 1]);
   expect(l.length).toBeGreaterThan(0);
   l.forEach(i => expect(dela.has(i.palavra)).toBe(true));

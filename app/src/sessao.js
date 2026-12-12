@@ -7,6 +7,11 @@ import { SONS } from "./fonetica/sons.js";
 // cap: capítulo do Harter da lição; o motor Gregg só aplica as regras até ele
 export const itensDa = licao => licao.palavras.map(p => ({ ...(typeof p === "string" ? { palavra: p } : p), ...(licao.cap && { cap: licao.cap }) }));
 
+// banco: palavras a mais de cada lição, com os sinais já conferidos fora do app (tools/gregg-banco); a sessão só traça as que sorteia
+export const itensBanco = licao => (licao.banco ?? []).map(b => ({ ...b, ...(licao.cap && { cap: licao.cap }) }));
+export const itensSessao = licao => [...itensDa(licao), ...itensBanco(licao)];
+const rotulosDe = (trilha, item) => item.rotulos ?? tracar(trilha.id, item).rotulos;
+
 export { embaralhar };
 
 // pares que se confundem: o distrator preferido de cada sinal
@@ -43,6 +48,7 @@ const perguntaSinal = (sinal, modo, saber, rng) => {
 };
 // a palavra muda com a regra do capítulo? (só então vale perguntar "qual segue a regra?")
 const mudaComARegra = (trilha, item) => {
+  if (item.regra !== undefined) return item.regra;
   if (!(item.cap > 1)) return false;
   const [a, b] = [tracar(trilha.id, item).montado, tracar(trilha.id, { ...item, cap: item.cap - 1 }).montado];
   return !!a && !!b && JSON.stringify(a) !== JSON.stringify(b); // as duas formas precisam existir para aparecer na tela
@@ -101,15 +107,15 @@ function filaDoNivel(trilha, indice, nivel, itens, pool, saber, rng) {
 
 // desafio da seção: mistura as palavras de todas as lições dela (índices de..ate), sem cartões
 export function montarDesafio(trilha, de, ate, rng = Math.random) {
-  const itens = trilha.licoes.slice(de, ate + 1).flatMap(itensDa);
-  const pool = trilha.licoes.slice(0, ate + 1).flatMap(itensDa).map(i => i.palavra);
+  const itens = trilha.licoes.slice(de, ate + 1).flatMap(itensSessao);
+  const pool = trilha.licoes.slice(0, ate + 1).flatMap(itensSessao).map(i => i.palavra);
   return filaDoNivel(trilha, ate, 4, itens, pool, ensinados(trilha, ate + 1), rng);
 }
 
 export function montarSessao(trilha, indice, rng = Math.random, total = 12, antigas = [], nivel = 1) {
   const licao = trilha.licoes[indice];
-  const itens = itensDa(licao);
-  const pool = trilha.licoes.slice(0, indice + 1).flatMap(itensDa).map(i => i.palavra);
+  const itens = itensSessao(licao);
+  const pool = trilha.licoes.slice(0, indice + 1).flatMap(itensSessao).map(i => i.palavra);
   const aprendidos = ensinados(trilha, indice + 1);
   const velha = antigas.find(i => !itens.some(x => x.palavra === i.palavra));
   const comRevisao = fila => {
@@ -124,7 +130,7 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     pendentes = [...pendentes, ...g];
     g.forEach(x => sabidos.add(x));
     const ultima = i === grupos.length - 1;
-    const prontos = ultima ? itens : itens.filter(it => tracar(trilha.id, it).rotulos.every(r => sabidos.has(r)) && tracar(trilha.id, it).rotulos.some(r => pendentes.includes(r)));
+    const prontos = ultima ? itens : itens.filter(it => rotulosDe(trilha, it).every(r => sabidos.has(r)) && rotulosDe(trilha, it).some(r => pendentes.includes(r)));
     if (!prontos.length) return;
     etapas.push({ novos: pendentes, itens: prontos, saber: [...sabidos] });
     pendentes = [];
@@ -181,12 +187,12 @@ const ESCRITA = ["tela", "montar", "papel"];
 // ditado: palavras das lições já liberadas, sem repetir (pode vir menos que n)
 // faixa = [de, ate] limita o ditado às lições de uma seção
 export const palavrasDoDitado = (trilha, progresso, n = 10, rng = Math.random, faixa = null) =>
-  embaralhar(trilha.licoes.filter((_, i) => liberada(trilha, progresso, i) && (!faixa || (i >= faixa[0] && i <= faixa[1]))).flatMap(itensDa), rng).slice(0, n);
+  embaralhar(trilha.licoes.filter((_, i) => liberada(trilha, progresso, i) && (!faixa || (i >= faixa[0] && i <= faixa[1]))).flatMap(itensSessao), rng).slice(0, n);
 
-export const revisaveis = (trilha, palavras) => palavras.map(w => trilha.licoes.flatMap(itensDa).find(i => i.palavra === w)).filter(Boolean);
+export const revisaveis = (trilha, palavras) => palavras.map(w => trilha.licoes.flatMap(itensSessao).find(i => i.palavra === w)).filter(Boolean);
 
 export function montarRevisao(trilha, palavras, rng = Math.random, total = 10, sinais = [], sons = []) {
-  const todos = trilha.licoes.flatMap(itensDa);
+  const todos = trilha.licoes.flatMap(itensSessao);
   const itens = revisaveis(trilha, palavras).slice(0, total);
   const pool = todos.map(i => i.palavra), aprendidos = ensinados(trilha);
   const doSinal = sinais.filter(x => tracarSinal(trilha.id, x).montado && aprendidos.includes(x)).slice(0, 4)
