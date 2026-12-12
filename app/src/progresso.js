@@ -32,6 +32,10 @@ export function valido(p) {
     && (p.sequencia.ultimoDia === null || /^\d{4}-\d{2}-\d{2}$/.test(p.sequencia.ultimoDia))
     && !!p.licoes && typeof p.licoes === "object" && !Array.isArray(p.licoes)
     && Array.isArray(p.respostas)
+    && (p.meta === undefined || (Number.isInteger(p.meta) && p.meta > 0))
+    && (p.protecoes === undefined || (Number.isInteger(p.protecoes) && p.protecoes >= 0 && p.protecoes <= MAX_PROTECOES))
+    && (p.ditados === undefined || (Array.isArray(p.ditados) && p.ditados.every(d => Number.isFinite(d?.ppm) && Number.isFinite(d?.acertos) && d?.total > 0)))
+    && (p.hoje === undefined || (!!p.hoje && Number.isFinite(p.hoje.xp) && /^\d{4}-\d{2}-\d{2}$/.test(p.hoje.dia)))
     && (p.sinais === undefined || (!!p.sinais && typeof p.sinais === "object" && !Array.isArray(p.sinais) && Object.values(p.sinais).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))))
     && (p.revisao === undefined || (!!p.revisao && typeof p.revisao === "object" && !Array.isArray(p.revisao)
       && Object.values(p.revisao).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))));
@@ -78,7 +82,11 @@ export const nivelDe = p => p?.nivel ?? (p?.concluida ? 1 : 0);
 export function concluirLicao(p, licaoId, acertos, dia = hoje(), nivel = 1) {
   const xpGanho = 10 + acertos;
   const { dias, ultimoDia } = p.sequencia;
-  const novosDias = ultimoDia === dia ? dias : ultimoDia === ontemDe(dia) ? dias + 1 : 1;
+  // um dia perdido não quebra a sequência se houver proteção (ganha-se 1 a cada 7 dias seguidos, até 2)
+  const perdoado = ultimoDia === somaDias(dia, -2) && (p.protecoes ?? 0) > 0;
+  const novosDias = ultimoDia === dia ? dias : ultimoDia === ontemDe(dia) || perdoado ? dias + 1 : 1;
+  const ganhou = novosDias > dias && novosDias % 7 === 0;
+  const protecoes = Math.min(MAX_PROTECOES, (p.protecoes ?? 0) - (perdoado ? 1 : 0) + (ganhou ? 1 : 0));
   const melhor = Math.max(acertos, p.licoes[licaoId]?.melhor ?? 0);
   return {
     xpGanho,
@@ -86,6 +94,8 @@ export function concluirLicao(p, licaoId, acertos, dia = hoje(), nivel = 1) {
       ...p,
       xp: p.xp + xpGanho,
       sequencia: { dias: novosDias, ultimoDia: dia },
+      protecoes,
+      hoje: { dia, xp: xpHoje(p, dia) + xpGanho },
       licoes: licaoId ? { ...p.licoes, [licaoId]: { concluida: true, melhor, nivel: Math.max(nivel, nivelDe(p.licoes[licaoId])) } } : p.licoes, // null = revisão
     },
   };
@@ -93,8 +103,18 @@ export function concluirLicao(p, licaoId, acertos, dia = hoje(), nivel = 1) {
 
 export function sequenciaAtual(p, dia = hoje()) {
   const { dias, ultimoDia } = p.sequencia;
-  return ultimoDia === dia || ultimoDia === ontemDe(dia) ? dias : 0;
+  return ultimoDia === dia || ultimoDia === ontemDe(dia) || (ultimoDia === somaDias(dia, -2) && (p.protecoes ?? 0) > 0) ? dias : 0;
 }
+
+// hábito: meta de XP por dia, proteção da sequência e velocidade do ditado
+export const MAX_PROTECOES = 2;
+export const METAS = [10, 20, 30, 50];
+export const metaDe = p => p.meta ?? 20;
+export const xpHoje = (p, dia = hoje()) => (p.hoje?.dia === dia ? p.hoje.xp : 0);
+export const definirMeta = (p, meta) => ({ ...p, meta });
+export const registrarDitado = (p, { sistema, ppm, acertos, total }, dia = hoje()) => ({ ...p, ditados: [...(p.ditados ?? []), { sistema, ppm, acertos, total, data: dia }].slice(-30) });
+// a maior velocidade em que acertou pelo menos 80%
+export const melhorVelocidade = (p, sistema) => Math.max(0, ...(p.ditados ?? []).filter(d => d.sistema === sistema && d.acertos / d.total >= 0.8).map(d => d.ppm));
 
 export const liberada = (trilha, p, indice) => indice === 0 || nivelDe(p.licoes[trilha.licoes[indice - 1].id]) >= NIVEIS_PARA_LIBERAR;
 // o nível que a lição pode abrir agora: no máximo o seguinte ao feito, até 3

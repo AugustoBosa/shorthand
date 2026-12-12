@@ -1,5 +1,5 @@
 import { trilhas } from "../trilhas/index.js";
-import { sequenciaAtual, pendentes, pendentesSinais } from "../progresso.js";
+import { sequenciaAtual, pendentes, pendentesSinais, metaDe, xpHoje } from "../progresso.js";
 import { revisaveis } from "../sessao.js";
 import { usePref } from "../prefs.js";
 
@@ -11,6 +11,11 @@ export default function Inicio({ progresso }) {
         <h1>Taquigrafia</h1>
         <a href="#/perfil" aria-label="Perfil">🔥 {sequenciaAtual(progresso)} · ⭐ {progresso.xp} XP</a>
       </header>
+      <p className="meta" role="status">
+        <progress value={Math.min(xpHoje(progresso), metaDe(progresso))} max={metaDe(progresso)} aria-label="Meta de hoje" />
+        {xpHoje(progresso) >= metaDe(progresso) ? "Meta de hoje batida!" : `Meta de hoje: ${xpHoje(progresso)} de ${metaDe(progresso)} XP`}
+        {(progresso.protecoes ?? 0) > 0 && <span title="Protege a sequência se você faltar um dia"> · 🛡 {progresso.protecoes}</span>}
+      </p>
       <p>Escolha uma trilha.</p>
       <p className="aviso">Outros métodos em breve.</p>
       <label className="marcar"><input type="checkbox" checked={movimento} onChange={e => setMovimento(e.target.checked)} /> Estou em movimento: exercícios sem desenhar</label>

@@ -111,3 +111,7 @@ button:disabled { cursor: default; }
 .dominio.aprendendo { outline: 3px solid #e0a82e; }
 .dominio.dominado { outline: 3px solid var(--ok); }
 .retorno .motivo { margin: 0; font-size: 14px; color: var(--suave); }
+/* hábito */
+.meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
+.meta progress { width: 100%; }
+.historico { padding-left: 18px; color: var(--suave); font-size: 14px; }

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { palavrasDoDitado } from "../sessao.js";
-import { registrarResposta, concluirLicao } from "../progresso.js";
+import { registrarResposta, registrarDitado, concluirLicao } from "../progresso.js";
 import { tracar } from "../motor/index.js";
 import Sinal from "../Sinal.jsx";
 
-const VELOCIDADES = [10, 20, 30]; // palavras por minuto
+const VELOCIDADES = [10, 20, 30, 40]; // palavras por minuto
 const fala = typeof speechSynthesis !== "undefined";
 
 function dizer(palavra) {
@@ -48,6 +48,7 @@ export default function Ditado({ trilha, progresso, atualizar, aoTerminar }) {
     let p = progresso;
     for (const it of itens) p = registrarResposta(p, { palavra: it.palavra, sistema: trilha.id, acertou: !!certos[it.palavra] });
     const n = itens.filter(it => certos[it.palavra]).length;
+    p = registrarDitado(p, { sistema: trilha.id, ppm, acertos: n, total: itens.length });
     const { progresso: final, xpGanho } = concluirLicao(p, null, n);
     atualizar(final);
     aoTerminar({ trilhaId: trilha.id, titulo: `Ditado: ${trilha.nome}, ${ppm} palavras por minuto`, cabecalho: "Ditado concluído!", acertos: n, total: itens.length, xpGanho });

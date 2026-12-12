@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { exportar, importar, vazio, hoje, sequenciaAtual } from "../progresso.js";
+import { exportar, importar, vazio, hoje, sequenciaAtual, METAS, metaDe, definirMeta, melhorVelocidade } from "../progresso.js";
 
 export default function Perfil({ progresso, atualizar }) {
   const [msg, setMsg] = useState("");
@@ -33,6 +33,18 @@ export default function Perfil({ progresso, atualizar }) {
         <li><strong>{progresso.xp}</strong> XP</li>
         <li><strong>{sequenciaAtual(progresso)}</strong> dias seguidos</li>
       </ul>
+      <h2>Meta diária</h2>
+      <div className="duplo tres" role="group" aria-label="Meta diária de XP">
+        {METAS.map(m => <button key={m} aria-pressed={m === metaDe(progresso)} className={m === metaDe(progresso) ? "escolhida" : ""} onClick={() => atualizar(definirMeta(progresso, m))}>{m} XP</button>)}
+      </div>
+      <p className="aviso">Proteção da sequência: {progresso.protecoes ?? 0} (você ganha uma a cada 7 dias seguidos, até 2). Ela cobre um dia sem estudar.</p>
+      <h2>Velocidade no ditado</h2>
+      {(progresso.ditados ?? []).length === 0
+        ? <p className="aviso">Faça um ditado (no mapa da trilha) para medir.</p>
+        : <>
+            <p>Melhor ritmo com 80% ou mais de acertos: <strong>{melhorVelocidade(progresso, "gregg") || "ainda nenhum"}</strong>{melhorVelocidade(progresso, "gregg") ? " palavras por minuto" : ""}.</p>
+            <ul className="historico">{[...progresso.ditados].reverse().slice(0, 5).map((d, i) => <li key={i}>{d.data}: {d.ppm} por minuto, {d.acertos}/{d.total} acertos</li>)}</ul>
+          </>}
       <p>O progresso fica só neste navegador. Para usar em outro aparelho, exporte aqui e importe lá.</p>
       <div className="pilha">
         <button onClick={baixar}>Exportar progresso</button>
