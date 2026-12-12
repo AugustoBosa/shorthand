@@ -6,7 +6,7 @@ import Retorno from "./Retorno.jsx";
 // liga cada desenho ao seu nome: toca num desenho e depois no nome
 function Lado({ nome, sistema }) {
   const { montado } = useMemo(() => tracarSinal(sistema, nome), [sistema, nome]);
-  return montado ? <Desenho montado={montado} k={0.3} /> : nome;
+  return montado ? <Desenho montado={montado} k={0.45} /> : nome;
 }
 
 export default function Parear({ questao, sistema, aoResponder }) {

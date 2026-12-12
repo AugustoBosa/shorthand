@@ -5,7 +5,7 @@ import Retorno from "./Retorno.jsx";
 
 function Peca({ nome, sistema }) {
   const { montado } = useMemo(() => tracarSinal(sistema, nome), [sistema, nome]);
-  return montado ? <Desenho montado={montado} k={0.3} /> : <span>{nome}</span>;
+  return montado ? <Desenho montado={montado} k={0.45} /> : <span>{nome}</span>;
 }
 
 // a palavra em sinais, com um buraco: o aluno escolhe o sinal que falta

@@ -7,7 +7,7 @@ import Retorno from "./Retorno.jsx";
 function Opcao({ nome, modo, ...resto }) {
   const { montado } = useMemo(() => tracarSinal(resto.sistema, nome), [resto.sistema, nome]);
   const { sistema, ...btn } = resto; // eslint-disable-line no-unused-vars
-  return <button {...btn} aria-label={nome}>{modo === "desenho" && montado ? <Desenho montado={montado} k={0.3} /> : nome}</button>;
+  return <button {...btn} aria-label={nome}>{modo === "desenho" && montado ? <Desenho montado={montado} k={0.45} /> : nome}</button>;
 }
 
 export default function Reconhecer({ questao, sistema, aoResponder }) {

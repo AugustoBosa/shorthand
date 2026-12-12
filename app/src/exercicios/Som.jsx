@@ -63,5 +63,5 @@ export default function Som({ questao, sistema, aoResponder }) {
 
 function Miniatura({ sistema, nome }) {
   const { montado } = useMemo(() => tracarSinal(sistema, nome), [sistema, nome]);
-  return montado ? <Desenho montado={montado} k={0.3} /> : nome;
+  return montado ? <Desenho montado={montado} k={0.45} /> : nome;
 }

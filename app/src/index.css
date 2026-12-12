@@ -129,7 +129,7 @@ button:disabled { cursor: default; }
 .aquecimento { font-size: 1.1rem; }
 
 /* pauta atrás dos sinais (régua de tamanho) e pontos (marcas) um pouco mais grossos que o fio */
-.pauta line { stroke: var(--borda); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pauta line { stroke: #c4bba9; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .pauta .vizinha { stroke-dasharray: 3 4; }
 svg path.ponto { stroke-width: calc(var(--fio, 4) * 2.2); }
 .quadro .guia.vizinha { opacity: .6; stroke-dasharray: 2 5; }

@@ -33,7 +33,7 @@ export function Tracos({ montado: m }) {
 
 // só o desenho, parado (peças, miniaturas). k = px por unidade: mesmo k = mesmo tamanho, então dá para comparar sinais.
 // A pauta (linha de base e as vizinhas) fica atrás para servir de régua.
-export function Desenho({ montado: m, svgRef, k = 0.6, pauta = true }) {
+export function Desenho({ montado: m, svgRef, k = 0.9, pauta = true }) {
   const [x0, y0, x1, y1] = m.caixa, base = m.base ?? m.postos[0].inicio[1];
   const topo = Math.min(y0 - 12, pauta ? base - LINHA : Infinity), fundo = Math.max(y1 + 12, pauta ? base + LINHA : -Infinity);
   const w = x1 - x0 + 24, h = fundo - topo, fio = FIO / k;
