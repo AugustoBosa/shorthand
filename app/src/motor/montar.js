@@ -74,5 +74,6 @@ export function montar({ itens, marcas, sublinha }) {
   }
   if (sublinha) extras.push(`M${tudo[0]} ${tudo[3] + 12} L${Math.max(tudo[2], tudo[0] + 20)} ${tudo[3] + 12}`);
   const todos = caixa([[tudo[0], tudo[1]], [tudo[2], tudo[3]], ...extras.flatMap(pontos)]);
-  return { postos, extras, caixa: todos };
+  // base = altura onde o 1º sinal começa: a pauta do desenho passa por ela (ponytail: não distingue vogal inicial)
+  return { postos, extras, caixa: todos, base: postos[0].inicio[1] };
 }

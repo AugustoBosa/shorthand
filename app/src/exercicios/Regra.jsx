@@ -19,7 +19,7 @@ export default function Regra({ questao, sistema, aoResponder }) {
       <div className="opcoes formas">
         {ordem.map((i, pos) => (
           <button key={i} className={classe(i)} disabled={verificado} aria-pressed={i === escolha} aria-label={`Forma ${pos + 1}`} onClick={() => setEscolha(i)}>
-            {formas[i] ? <span className="sinal"><Desenho montado={formas[i]} /></span> : <span>sem desenho</span>}
+            {formas[i] ? <span className="sinal"><Desenho montado={formas[i]} k={0.4} /></span> : <span>sem desenho</span>}
           </button>
         ))}
       </div>

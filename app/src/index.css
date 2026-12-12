@@ -31,8 +31,8 @@ button:disabled { cursor: default; }
 .regra summary { font-weight: 600; cursor: pointer; min-height: 32px; }
 .exercicio h2 { margin: 8px 0 12px; }
 .sinal { padding: 16px; margin: 0 0 16px; }
-.sinal svg { display: block; margin: 0 auto; width: 100%; max-height: 180px; }
-.sinal path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.sinal svg { display: block; margin: 0 auto; }
+.sinal path { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .sinal .inicio { fill: var(--destaque); }
 .palavra { font-size: 34px; font-weight: 700; color: var(--tinta); text-align: center; margin: 24px 0; }
 .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -58,27 +58,26 @@ button:disabled { cursor: default; }
 .campo input { font: inherit; font-weight: 400; min-height: 48px; padding: 10px 14px; border: 2px solid var(--borda); border-radius: 14px; background: #fff; }
 .revisar { margin: -4px 0 16px; text-decoration: none; }
 .quadro { display: block; width: 100%; aspect-ratio: 8 / 5; background: #fff; border: 2px dashed var(--borda); border-radius: 14px; touch-action: none; cursor: crosshair; }
-.quadro polyline { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.quadro { --fio: 2.5; }
+.quadro polyline { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .duplo.tres { grid-template-columns: 1fr 1fr 1fr; }
 .marcar { display: flex; gap: 8px; align-items: center; min-height: 40px; }
 .marcar input { width: 22px; height: 22px; }
 .pecas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
 .peca { display: grid; gap: 4px; padding: 8px; min-height: 88px; justify-items: center; }
-.peca svg { width: 100%; height: 48px; }
-.peca path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.peca path { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .peca .inicio { display: none; }
 .peca span { font-size: 13px; color: var(--suave); }
 .peca:disabled { opacity: .35; }
 .escolhidas { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; margin: 8px 0; }
 .escolhidas button { width: auto; min-height: 40px; padding: 6px 12px; }
 .quadro .guia { stroke: var(--borda); stroke-width: 1; stroke-dasharray: 4 4; }
-.quadro .limpo path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--destaque); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.quadro .limpo path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--destaque); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .resultado-livre { min-height: 32px; margin: 8px 0; text-align: center; }
 
 /* reconhecer sinal: opções com o desenho */
 .opcoes.desenhos button { display: flex; align-items: center; justify-content: center; min-height: 84px; }
-.opcoes.desenhos button svg { max-width: 100%; height: 64px; }
-.opcoes.desenhos path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.opcoes.desenhos path { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .opcoes.desenhos .inicio { display: none; }
 .opcoes.formas button { padding: 12px; min-height: 96px; }
 /* contornar e parear */
@@ -86,15 +85,13 @@ button:disabled { cursor: default; }
 .parear { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .parear .coluna { display: grid; gap: 10px; align-content: start; }
 .parear button { min-height: 72px; display: flex; align-items: center; justify-content: center; }
-.parear svg { max-width: 100%; height: 56px; }
-.parear path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.parear path { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .parear .inicio { display: none; }
 /* completar e digitar */
 .fileira { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .peca-fileira { min-width: 56px; min-height: 64px; display: flex; align-items: center; justify-content: center; padding: 6px; background: #fff; border: 2px solid var(--borda); border-radius: 12px; }
 .peca-fileira.vazio { border-style: dashed; font-weight: 700; }
-.peca-fileira svg { height: 48px; max-width: 72px; }
-.peca-fileira path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.peca-fileira path { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .peca-fileira .inicio { display: none; }
 .digitar { width: 100%; font-size: 1.3rem; padding: 12px; border: 2px solid var(--borda); border-radius: 12px; text-align: center; box-sizing: border-box; }
 /* seções e níveis do mapa */
@@ -130,3 +127,9 @@ button:disabled { cursor: default; }
 .cartao-som small, .som-seq { color: var(--suave); }
 .palavra mark { background: #ffe3b3; color: inherit; border-radius: 6px; padding: 0 2px; }
 .aquecimento { font-size: 1.1rem; }
+
+/* pauta atrás dos sinais (régua de tamanho) e pontos (marcas) um pouco mais grossos que o fio */
+.pauta line { stroke: var(--borda); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.pauta .vizinha { stroke-dasharray: 3 4; }
+svg path.ponto { stroke-width: calc(var(--fio, 4) * 2.2); }
+.quadro .guia.vizinha { opacity: .6; stroke-dasharray: 2 5; }

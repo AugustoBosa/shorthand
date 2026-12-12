@@ -15,6 +15,17 @@ describe("tracarSinal", () => {
   });
 });
 
+describe("base da pauta", () => {
+  it.each([["gregg", "K"], ["gregg", "G"]])("%s: sinal solto %s tem base numérica", (sistema, nome) => {
+    const { base, postos } = tracarSinal(sistema, nome).montado;
+    expect(Number.isFinite(base)).toBe(true);
+    expect(base).toBe(postos[0].inicio[1]);
+  });
+  it("palavra montada também traz base", () => {
+    expect(Number.isFinite(tracar("gregg", { palavra: "casa" }).montado.base)).toBe(true);
+  });
+});
+
 const sil = w => silabas(w).map(s => s.on.join("") + s.v + (s.nas ? "~" : "") + s.coda).join("-");
 const rotulos = w => motorMaron(w).itens.map(i => i.rotulo).join(" ");
 

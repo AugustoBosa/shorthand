@@ -18,6 +18,9 @@ Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e 
 - **Feito (não commitado):** tabela de sons em `app/src/fonetica/sons.js` (símbolo próprio + IPA, grafias, armadilhas, sinal→som), questões em `fonetica/questoes.js`, exercício `Som` (ouvir→som, ouvir→sinal, palavra→sons, marcar letras, letra com vários sons), `CartaoSom` antes de cada sinal novo, 3 cartões "Pense em sons" na lição 1 do Gregg, campo `sons` por lição e revisão de sons (`progresso.sinais` com a chave `som:<id>`). Página [sons do português](fundamentos/fonetica-do-portugues.md). 163 testes.
 - **Em aberto:** cruzar a tabela com uma fonte; voz do navegador só lê palavras; ligar à fonética do Maron quando for reativado; revisão visual por quem estuda.
 
+### Banco de palavras (2026-12-12)
+Cada lição Gregg ganhou um `banco` de até 300 palavras extras (`app/src/trilhas/gregg-banco.json`, 7.707 no total, sem repetição), só com sinais e regras já vistos; a lição 1 tem ~200 (poucos sinais). As sessões, desafios, ditado e revisão sorteiam de `palavras` + banco; o treino de escrita livre e a tela de reconhecimento usam só `palavras`. Como refazer: `app/tools/gregg-banco/README.md`. Limites: palavras escolhidas por dicionário + minhas listas, sem revisão humana; verbos irregulares só no infinitivo; palavras com ei/ie ficam de fora (sinais não ensinados).
+
 ### Rodada no scan (2026-12-12)
 O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem camada de texto: ler como imagem; página do PDF = página do livro + 6). Conferidos os §56, §58, §59, §135 e §143–144.
 - **Feito:** fichas EA, IA, EI, IE, IEI e ÃO (esquerda) conferidas e `revisado`; ÃO (esquerda) redesenhado pela figura de calarão. Detalhes na 19ª rodada de [revisão dos sinais](ferramentas/revisao-sinais.md).
@@ -140,3 +143,4 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
   - Maron lições 8–13 (encontros consonantais) e taquigramas;
   - limites conhecidos do motor Gregg (sem dicionário): não sabe o que é verbo nem prefixo de verdade ("lugar" perde o A, "antigo" vira prefixo ant-); iniciais C, Q, W, Y, Z aproximadas. Lista completa em [revisão dos sinais](ferramentas/revisao-sinais.md).
 - Decisões do dono que valem daqui em diante: UNATAQ descartada (não contatar); nada do Harter/Taquigrafia em Foco é copiado ou licenciado ("se inspire mas não copie"); listas do Harter ficam fora; push só quando o dono mandar.
+- Pauta e traço fino (2026-12-12): `Desenho` (`app/src/Sinal.jsx`) usa escala fixa `k` (px por unidade; 0,6 grande, 0,3 miniatura) e desenha a pauta atrás (`LINHA`=60, base = início do 1º sinal, `montar().base`). Espessura `--fio` ≈ 1,8 px, pontos 2,2×. `Quadro` com guia de 3 linhas. A distância da pauta e o `k` ainda precisam de calibração a olho; `base` não distingue vogal inicial.

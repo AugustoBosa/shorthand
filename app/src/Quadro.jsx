@@ -31,7 +31,7 @@ export default function Quadro({ tracos, aoMudar, ajustado, travado, guia, model
   return (
     <svg ref={ref} className="quadro" viewBox={`0 0 ${L} ${A}`} role="img" aria-label="Área para desenhar o sinal com o dedo ou o mouse"
       onPointerDown={comecar} onPointerMove={mover} onPointerUp={parar} onPointerCancel={parar}>
-      {guia && <line className="guia" x1="12" x2={L - 12} y1={A / 2} y2={A / 2} />}
+      {guia && [-1, 0, 1].map(n => <line key={n} className={n ? "guia vizinha" : "guia"} x1="12" x2={L - 12} y1={A / 2 + n * 64} y2={A / 2 + n * 64} />)}
       {modelo && <g className="modelo" transform={modelo.transform}><Tracos montado={modelo.montado} /></g>}
       {ajustado
         ? <g className="limpo" transform={ajustado.transform}><Tracos montado={ajustado.montado} /></g>
