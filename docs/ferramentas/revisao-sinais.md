@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 fontes: [Maron (curso de Waldir Cury), Harter (1942)]
 ---
 
@@ -146,6 +146,11 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - **Números (§143–144):** N, I, M, K, R… saem pequenos (0,4) junto dos algarismos, como nas figuras (o M mede ~3 algarismos); as unidades kg, litros, metros, escudos e contos ficam ao lado.
   - **Capítulos comparados nesta rodada:** I a XVII, por figura (alfabeto, palavras dos exercícios gerais, prefixos, sufixos, iniciais e números). Regras e formas batem, salvo o que está abaixo.
   - **Limites que continuam (sem dicionário):** o motor não sabe se e/o sem acento é aberto ou fechado; o R de "orbe", "mármore" e outros some por regra, onde o livro às vezes o escreve (§73); os prefixos desunidos ficam um pouco mais afastados do resto do que no livro; as listas de conjugação (cap. IX) e de frases ficam fora por decisão do dono. A comparação foi feita a olho, palavra por palavra, não por medição.
+- **Gregg, 19ª rodada (2026-12-12, fichas do cap. V no scan, pp. 37–38 do PDF):**
+  - **EA e IA (§56):** a figura de Dea tem ponto dentro; as de Maria e Tiago, risco. O §58 confirma E = ponto e I = risco: o texto do §56 é que troca os dois. As fichas passam de `divergente` para `revisado`, sem mudar o desenho.
+  - **EI, IE e IEI (§58):** círculo pequeno, ponto do E em cima, risco do I antes e inclinado; os desenhos já batiam com as figuras (leis, fiel, crieis). Passam para `revisado`.
+  - **ÃO (esquerda) (§59):** era o espelho do ÃO e, depois do R, fazia um cachinho para trás. Na figura de calarão o -ão segue a direção do R e sobe para a direita. Redesenhado assim.
+  - **Visto e não feito:** as três figuras do §56 têm "=" embaixo, marca de nome próprio (o motor ignora a maiúscula); a nota do §56 (I num ângulo antes do círculo grande nos verbos: riam, lia) e a oval do ei inicial ou final (nota do §58) seguem fora.
 
 ## Pendências
 

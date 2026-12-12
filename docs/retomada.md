@@ -1,6 +1,6 @@
 ---
 status: rascunho
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 fontes: []
 ---
 
@@ -12,7 +12,13 @@ fontes: []
 - Pesquisa pronta em [metodologia](metodologia/index.md). O [plano para o app](metodologia/plano-para-o-app.md) foi aprovado pelo dono e a **fase 1 e boa parte da fase 2 estão no ar** (ver "Fase 1: o que foi feito" no plano). Também prontos: [o que aproveitar do derekwyatt (MIT)](metodologia/derekwyatt-aproveitamento.md) e [artigos citados pelo Duolingo](metodologia/artigos-citados.md) (vários só em resumo). Decisão do dono: vidas/ligas não são descartadas por motivo comercial; ligas ficam fora (sociais, exigem servidor); vidas também ficam fora (decidido em 2026-12-11). **Feito e publicado em 2026-12-11 (137 testes):** etapas de 3 sinais, rampa ler→montar→escrever, revisão no meio, erro volta no fim; exercícios sinal→nome, nome→sinal, parear, contornar e "qual forma segue a regra?". **Fase 2 completa** e **fase 3 feita** (mapa em 9 seções, 3 níveis por lição, 141 testes). **Desafio da seção, "Etapa X de Y" e +76 palavras feitos (148 testes).** **Fase 5 feita** (meta diária, proteção da sequência, histórico de ditado; 147 testes). **Fase 4 feita** (domínio por sinal, revisão de sinais, cores na tela de sinais, motivo do erro; 143 testes). **Maron fica inativo até segunda ordem do dono.** **Próximo:** (desafio de unidade, guia da unidade, quebrar lições em unidades menores), fase 5 (meta diária, ppm). [Cobertura do conteúdo](metodologia/cobertura-do-conteudo.md): 9 das 26 lições Gregg não têm sinais novos (regras) e pedem unidade de regra; Maron tem lições 7–13 fora do app; lacunas sem decisão listadas lá.
 
 ### Estado em 2026-12-12 (fim da sessão)
-Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e desafio da seção; todas as 26 lições x 3 níveis percorridas por robô no navegador sem erro (149 testes, deploy ok). **Fechado depois:** guia da unidade, "Como estudar", palavras nas lições 7/8b/15/21, registro semanal de velocidade, ditado da seção, revisão visual (151 testes). **Em aberto:** só o que exige regra nova no motor e consulta ao livro: abreviaturas do cap. VIII, intersecção (§136), horas e medidas (§144–146); ver [cobertura-do-conteudo](metodologia/cobertura-do-conteudo.md). Gregg, em aberto: as três regras acima (peço o trecho do livro, começando pela intersecção §136); limites: distratores do "ler", penalidade do "parear", limiares de domínio arbitrários, fichas conferidas por amostra no scan. Parados por decisão do dono: Maron inativo; sem vidas e sem ligas. Limites conhecidos: distratores do "ler" vêm da lição inteira; erro no "parear" penaliza todos os sinais do par.
+Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e desafio da seção; todas as 26 lições x 3 níveis percorridas por robô no navegador sem erro (149 testes, deploy ok). **Fechado depois:** guia da unidade, "Como estudar", palavras nas lições 7/8b/15/21, registro semanal de velocidade, ditado da seção, revisão visual (151 testes). **Em aberto:** só o que exige regra nova no motor e consulta ao livro: abreviaturas do cap. VIII e intersecção (§135); ver [cobertura-do-conteudo](metodologia/cobertura-do-conteudo.md). Gregg, em aberto: as duas regras acima; limites: distratores do "ler", penalidade do "parear", limiares de domínio arbitrários, fichas conferidas por amostra no scan. Parados por decisão do dono: Maron inativo; sem vidas e sem ligas. Limites conhecidos: distratores do "ler" vêm da lição inteira; erro no "parear" penaliza todos os sinais do par.
+
+### Rodada no scan (2026-12-12)
+O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem camada de texto: ler como imagem; página do PDF = página do livro + 6). Conferidos os §56, §58, §59, §135 e §143–144.
+- **Feito:** fichas EA, IA, EI, IE, IEI e ÃO (esquerda) conferidas e `revisado`; ÃO (esquerda) redesenhado pela figura de calarão. Detalhes na 19ª rodada de [revisão dos sinais](ferramentas/revisao-sinais.md).
+- **Correções:** a intersecção é o §135 (o §136 é exercício); horas e medidas (§144) já estão no motor, os §145–146 são exercícios.
+- **Esperando decisão do dono:** (2) marca "=" de nome próprio, vista nas figuras do §56; (3) palavras de medidas na lição 20 e como tratar "reais", contos e escudos; (4) intersecção fora ou mini-lição com locuções próprias; (5) variantes opcionais do cap. V (oval do ei, I em ângulo nos verbos, AU com gancho).
 
 ## O que existe
 - **Wiki** em `docs/` (41 páginas, todas `rascunho`, sem revisão humana). Índice: [index.md](index.md).

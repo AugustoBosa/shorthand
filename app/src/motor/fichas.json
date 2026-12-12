@@ -298,14 +298,14 @@
    "nota": "No ai e no ãe o círculo pequeno não se traça: o traço entra no círculo grande e forma ângulo dentro dele (§55). Desenho próprio."
   },
   "EA": {
-   "status": "divergente",
+   "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "E antes de A: um ponto dentro do círculo grande. O texto do §56 diz risco, mas a figura de Dea mostra ponto, como no É; seguimos a figura. Desenho próprio."
+   "nota": "E antes de A: um ponto dentro do círculo grande. O texto do §56 diz risco, mas a figura de Dea mostra ponto, e o §58 confirma E = ponto; o texto troca os dois. Conferido no scan em 2026-12-12. Desenho próprio."
   },
   "IA": {
-   "status": "divergente",
+   "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "I antes de A: um risquinho dentro do círculo grande. O texto do §56 diz ponto, mas as figuras de Maria e Tiago mostram risco, como no I; seguimos as figuras. Desenho próprio."
+   "nota": "I antes de A: um risquinho dentro do círculo grande. O texto do §56 diz ponto, mas as figuras de Maria e Tiago mostram risco, e o §58 confirma I = risco; o texto troca os dois. Conferido no scan em 2026-12-12. Desenho próprio."
   },
   "AIA": {
    "status": "revisado",
@@ -318,24 +318,24 @@
    "nota": "O -ão tônico usa o mesmo sinal de um (§59, §46): meio U, que sobe e vira para a direita (pão, mão). Redesenhado em 2026-12-11: antes descia primeiro. O -am átono dos verbos é só N, e no plural (ões, ães) só se acrescenta S (§60). Desenho próprio."
   },
   "EI": {
-   "status": "rascunho",
+   "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "§58: em ei, éi um círculo só; o E vira um ponto (leis). A nota do §58 permite uma oval no ei inicial ou final; aqui não. Desenho próprio."
+   "nota": "§58: em ei, éi um círculo pequeno com o ponto do E em cima (leis). A nota do §58 permite uma oval no ei inicial ou final (dei, hei); aqui não. Conferido no scan em 2026-12-12. Desenho próprio."
   },
   "IE": {
-   "status": "rascunho",
+   "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "§58: em ie um círculo só; o I vira um risco antes dele (fiel). Desenho próprio."
+   "nota": "§58: em ie um círculo pequeno com o risco do I antes, inclinado (fiel). Conferido no scan em 2026-12-12. Desenho próprio."
   },
   "IEI": {
-   "status": "rascunho",
+   "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "§58: em iei um círculo só, com o risco do I e o ponto do E (crieis). Desenho próprio."
+   "nota": "§58: em iei um círculo pequeno, com o risco do I antes e o ponto do E em cima (crieis). Conferido no scan em 2026-12-12. Desenho próprio."
   },
   "ÃO (esquerda)": {
-   "status": "rascunho",
+   "status": "revisado",
    "fonte": "Harter (1942), cap. V",
-   "nota": "Depois de L ou R o meio U do -ão vira para a esquerda (§59, calarão). Desenho próprio, espelho do ÃO."
+   "nota": "Depois de L ou R o meio U do -ão gira para a esquerda (§59): segue a direção do R e sobe para a direita, sem a volta do ÃO (figura de calarão). Redesenhado em 2026-12-12; antes era o espelho do ÃO e fazia um cachinho para trás. Desenho próprio."
   },
   "TEN": {
    "status": "revisado",
