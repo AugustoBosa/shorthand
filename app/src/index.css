@@ -116,3 +116,9 @@ button:disabled { cursor: default; }
 .meta progress { width: 100%; }
 .historico { padding-left: 18px; color: var(--suave); font-size: 14px; }
 .botao.desafio { display: block; text-align: center; margin: 14px auto 0; max-width: 320px; border-color: var(--destaque); color: var(--destaque); }
+.guia { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--borda, #ddd); border-radius: 12px; }
+.guia summary { cursor: pointer; font-weight: 600; }
+.guia-secao { margin: 0 0 10px; color: var(--suave); font-size: 15px; }
+.semanas { width: 100%; border-collapse: collapse; font-size: 14px; }
+.semanas caption { text-align: left; color: var(--suave); padding-bottom: 4px; }
+.semanas th, .semanas td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--borda, #ddd); }

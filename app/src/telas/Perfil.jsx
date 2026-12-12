@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { exportar, importar, vazio, hoje, sequenciaAtual, METAS, metaDe, definirMeta, melhorVelocidade } from "../progresso.js";
+import { exportar, importar, vazio, hoje, sequenciaAtual, METAS, metaDe, definirMeta, melhorVelocidade, semanasDeDitado } from "../progresso.js";
 
 export default function Perfil({ progresso, atualizar }) {
   const [msg, setMsg] = useState("");
@@ -43,7 +43,11 @@ export default function Perfil({ progresso, atualizar }) {
         ? <p className="aviso">Faça um ditado (no mapa da trilha) para medir.</p>
         : <>
             <p>Melhor ritmo com 80% ou mais de acertos: <strong>{melhorVelocidade(progresso, "gregg") || "ainda nenhum"}</strong>{melhorVelocidade(progresso, "gregg") ? " palavras por minuto" : ""}.</p>
-            <ul className="historico">{[...progresso.ditados].reverse().slice(0, 5).map((d, i) => <li key={i}>{d.data}: {d.ppm} por minuto, {d.acertos}/{d.total} acertos</li>)}</ul>
+            <table className="semanas">
+              <caption>Por semana (a semana começa na segunda)</caption>
+              <thead><tr><th>Semana de</th><th>Ditados</th><th>Melhor ritmo</th></tr></thead>
+              <tbody>{semanasDeDitado(progresso, "gregg").slice(0, 8).map(w => <tr key={w.semana}><td>{w.semana}</td><td>{w.ditados}</td><td>{w.melhor ? `${w.melhor} por minuto` : "abaixo de 80%"}</td></tr>)}</tbody>
+            </table>
           </>}
       <p>O progresso fica só neste navegador. Para usar em outro aparelho, exporte aqui e importe lá.</p>
       <div className="pilha">

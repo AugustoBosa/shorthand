@@ -5,39 +5,48 @@
   "secoes": [
     {
       "nome": "Primeiras palavras",
-      "de": "gregg-1"
+      "de": "gregg-1",
+      "guia": "Aqui você aprende o alfabeto de traços: consoantes que correm na horizontal ou descem, e as vogais em círculo. Escreve-se pelo som, não pela letra. Ao fim, já escreve palavras curtas como cama e tela."
     },
     {
       "nome": "Ganchos",
-      "de": "gregg-3"
+      "de": "gregg-3",
+      "guia": "O O e o U são ganchos, e ficam deitados antes de N, M, R e L. Com isso você escreve boa parte das palavras comuns."
     },
     {
       "nome": "O S e os finais",
-      "de": "gregg-4"
+      "de": "gregg-4",
+      "guia": "O S tem duas formas e gira junto da curva vizinha. Entram também RR, LH, NH, a nasal e o final -ção."
     },
     {
       "nome": "Combinações",
-      "de": "gregg-7"
+      "de": "gregg-7",
+      "guia": "Vogais que se juntam (ditongos e hiatos) e consoantes que se fundem num só movimento (ten, ent, men, def)."
     },
     {
       "nome": "O R",
-      "de": "gregg-11"
+      "de": "gregg-11",
+      "guia": "O R dentro do círculo: girar a vogal ao contrário já traz o R."
     },
     {
       "nome": "Abreviar: verbos e prefixos",
-      "de": "gregg-12"
+      "de": "gregg-12",
+      "guia": "Começa a abreviar de verdade: terminações de verbos caem, e começos de palavra (com, con, tr, agr, ant...) viram um sinal só."
     },
     {
       "nome": "Omitir e terminar",
-      "de": "gregg-16"
+      "de": "gregg-16",
+      "guia": "Prefixos e sufixos longos (per, pro, -ador, -bilidade) e consoantes leves que se omitem. É aqui que a velocidade começa a aparecer."
     },
     {
       "nome": "Frases e números",
-      "de": "gregg-19"
+      "de": "gregg-19",
+      "guia": "Palavras que andam juntas num traço só, mais iniciais e números. Boa hora de fazer o ditado."
     },
     {
       "nome": "Revisão final",
-      "de": "gregg-21"
+      "de": "gregg-21",
+      "guia": "Tudo misturado, sem sinal novo. Se errar algo, o app leva o sinal para a revisão espaçada."
     }
   ],
   "licoes": [
@@ -508,7 +517,11 @@
         "real",
         "teatro",
         "praia",
-        "saia"
+        "saia",
+        "leal",
+        "joia",
+        "boia",
+        "vaia"
       ]
     },
     {
@@ -552,7 +565,10 @@
         "aéreo",
         "água",
         "suar",
-        "atuar"
+        "atuar",
+        "caíram",
+        "saíram",
+        "aí"
       ]
     },
     {
@@ -708,7 +724,11 @@
         "sobremesa",
         "supremo",
         "suspirar",
-        "transporte"
+        "transporte",
+        "agravar",
+        "antes",
+        "incluir",
+        "multidão"
       ]
     },
     {
@@ -840,8 +860,18 @@
         "o vendedor",
         "verificação",
         "porcentagem",
-        "contramão"
+        "contramão",
+        "carta",
+        "lição",
+        "trabalho",
+        "comprar"
       ]
     }
+  ],
+  "introducao": [
+    "Use papel pautado e escreva com a mão solta, sem apertar. A caneta desliza em vez de desenhar.",
+    "Escreva o que se ouve: analise os sons da palavra, não as letras. Por isso 'casa' é K-A-S-A e 'chá' começa com o som de X.",
+    "Decore os sinais de cada lição antes de avançar. Poucos sinais bem fixados valem mais do que muitos mal sabidos.",
+    "Estude pouco por dia, todo dia. O app marca a meta diária e traz de volta os sinais que você esquece."
   ]
 }

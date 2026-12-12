@@ -28,8 +28,8 @@ function Conferir({ sistema, item, marcado, aoMarcar }) {
   );
 }
 
-export default function Ditado({ trilha, progresso, atualizar, aoTerminar }) {
-  const [itens] = useState(() => palavrasDoDitado(trilha, progresso, 10));
+export default function Ditado({ trilha, progresso, atualizar, aoTerminar, faixa = null }) {
+  const [itens] = useState(() => palavrasDoDitado(trilha, progresso, 10, Math.random, faixa));
   const [ppm, setPpm] = useState(10);
   const [fase, setFase] = useState("config"); // config → ditando → conferir
   const [i, setI] = useState(0);

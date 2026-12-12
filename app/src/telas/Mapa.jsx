@@ -7,7 +7,7 @@ export const secoesDe = trilha => {
   const grupos = [];
   trilha.licoes.forEach((l, i) => {
     const s = trilha.secoes?.find(x => x.de === l.id);
-    if (s || !grupos.length) grupos.push({ nome: s?.nome ?? trilha.nome, licoes: [] });
+    if (s || !grupos.length) grupos.push({ nome: s?.nome ?? trilha.nome, guia: s?.guia, licoes: [] });
     grupos.at(-1).licoes.push([l, i]);
   });
   return grupos;
@@ -17,9 +17,16 @@ export default function Mapa({ trilha, progresso }) {
   return (
     <main>
       <header className="topo"><a href="#/" aria-label="Voltar">←</a><h1>{trilha.nome}</h1><a href={`#/sinais/${trilha.id}`}>Sinais</a><a href={`#/ditado/${trilha.id}`}>Ditado</a></header>
+      {trilha.introducao && (
+        <details className="guia">
+          <summary>Como estudar</summary>
+          <ul>{trilha.introducao.map(t => <li key={t}>{t}</li>)}</ul>
+        </details>
+      )}
       {secoesDe(trilha).map((sec, n) => (
         <section key={sec.nome} className="secao">
           <h2>{sec.nome}</h2>
+          {sec.guia && <p className="guia-secao">{sec.guia}</p>}
           <ol className="mapa">
             {sec.licoes.map(([l, i]) => {
               const nivel = nivelDe(progresso.licoes[l.id]);
@@ -42,7 +49,10 @@ export default function Mapa({ trilha, progresso }) {
             })}
           </ol>
           {sec.licoes.length > 1 && sec.licoes.every(([l]) => nivelDe(progresso.licoes[l.id]) >= 1)
-            && <a className="botao desafio" href={`#/desafio/${trilha.id}/${n}`}>Desafio: {sec.nome}</a>}
+            && <>
+              <a className="botao desafio" href={`#/desafio/${trilha.id}/${n}`}>Desafio: {sec.nome}</a>
+              <a className="botao desafio" href={`#/ditado/${trilha.id}/${n}`}>Ditado: {sec.nome}</a>
+            </>}
         </section>
       ))}
     </main>

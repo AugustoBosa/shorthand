@@ -113,6 +113,18 @@ export const metaDe = p => p.meta ?? 20;
 export const xpHoje = (p, dia = hoje()) => (p.hoje?.dia === dia ? p.hoje.xp : 0);
 export const definirMeta = (p, meta) => ({ ...p, meta });
 export const registrarDitado = (p, { sistema, ppm, acertos, total }, dia = hoje()) => ({ ...p, ditados: [...(p.ditados ?? []), { sistema, ppm, acertos, total, data: dia }].slice(-30) });
+// registro semanal: por semana (começa na segunda), quantos ditados e o melhor ritmo com 80% ou mais
+export const segundaDe = dia => { const d = new Date(`${dia}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+export function semanasDeDitado(p, sistema) {
+  const m = new Map();
+  for (const d of (p.ditados ?? []).filter(x => x.sistema === sistema)) {
+    const k = segundaDe(d.data), s = m.get(k) ?? { semana: k, ditados: 0, melhor: 0 };
+    s.ditados++;
+    if (d.acertos / d.total >= 0.8) s.melhor = Math.max(s.melhor, d.ppm);
+    m.set(k, s);
+  }
+  return [...m.values()].sort((a, b) => b.semana.localeCompare(a.semana));
+}
 // a maior velocidade em que acertou pelo menos 80%
 export const melhorVelocidade = (p, sistema) => Math.max(0, ...(p.ditados ?? []).filter(d => d.sistema === sistema && d.acertos / d.total >= 0.8).map(d => d.ppm));
 

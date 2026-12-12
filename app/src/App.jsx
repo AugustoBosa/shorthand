@@ -3,6 +3,7 @@ import { trilhas, acharLicao } from "./trilhas/index.js";
 import { carregar, salvar, liberada, pendentes, pendentesSinais, nivelLiberado, nivelDe } from "./progresso.js";
 import { montarRevisao, montarDesafio } from "./sessao.js";
 import { secoesDe } from "./telas/Mapa.jsx";
+const faixaDaSecao = (trilha, n) => { const sec = n === undefined ? null : secoesDe(trilha)[Number(n)]; return sec ? [sec.licoes[0][1], sec.licoes.at(-1)[1]] : null; };
 import Inicio from "./telas/Inicio.jsx";
 import Mapa from "./telas/Mapa.jsx";
 import Sessao from "./telas/Sessao.jsx";
@@ -54,7 +55,7 @@ export default function App() {
         aoTerminar={r => { setResultado({ ...r, cabecalho: "Desafio concluído!" }); location.hash = "#/fim"; }} />;
     }
   }
-  if (tela === "ditado" && trilhas[id]) return <Ditado key={`ditado-${id}`} trilha={trilhas[id]} progresso={progresso} atualizar={atualizar}
+  if (tela === "ditado" && trilhas[id]) return <Ditado key={`ditado-${id}-${nv ?? ""}`} faixa={faixaDaSecao(trilhas[id], nv)} trilha={trilhas[id]} progresso={progresso} atualizar={atualizar}
     aoTerminar={r => { setResultado(r); location.hash = "#/fim"; }} />;
   if (tela === "fim" && resultado) return <Fim resultado={resultado} progresso={progresso} />;
   if (tela === "perfil") return <Perfil progresso={progresso} atualizar={atualizar} />;

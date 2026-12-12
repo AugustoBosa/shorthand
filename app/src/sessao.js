@@ -177,8 +177,9 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
 const ESCRITA = ["tela", "montar", "papel"];
 // revisão: as palavras pendentes, na ordem dada; distratores vêm da trilha toda
 // ditado: palavras das lições já liberadas, sem repetir (pode vir menos que n)
-export const palavrasDoDitado = (trilha, progresso, n = 10, rng = Math.random) =>
-  embaralhar(trilha.licoes.filter((_, i) => liberada(trilha, progresso, i)).flatMap(itensDa), rng).slice(0, n);
+// faixa = [de, ate] limita o ditado às lições de uma seção
+export const palavrasDoDitado = (trilha, progresso, n = 10, rng = Math.random, faixa = null) =>
+  embaralhar(trilha.licoes.filter((_, i) => liberada(trilha, progresso, i) && (!faixa || (i >= faixa[0] && i <= faixa[1]))).flatMap(itensDa), rng).slice(0, n);
 
 export const revisaveis = (trilha, palavras) => palavras.map(w => trilha.licoes.flatMap(itensDa).find(i => i.palavra === w)).filter(Boolean);
 

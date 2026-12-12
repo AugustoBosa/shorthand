@@ -43,3 +43,14 @@ describe("hábito", () => {
     expect(valido({ ...p, meta: -1 })).toBe(false);
   });
 });
+
+import { semanasDeDitado, segundaDe } from "../src/progresso.js";
+it("registro semanal agrupa por semana (segunda a domingo)", () => {
+  expect(segundaDe("2026-12-12")).toBe("2026-12-07"); // sábado
+  expect(segundaDe("2026-12-07")).toBe("2026-12-07");
+  let p = vazio();
+  p = registrarDitado(p, { sistema: "gregg", ppm: 20, acertos: 9, total: 10 }, "2026-12-07");
+  p = registrarDitado(p, { sistema: "gregg", ppm: 30, acertos: 9, total: 10 }, "2026-12-13");
+  p = registrarDitado(p, { sistema: "gregg", ppm: 40, acertos: 3, total: 10 }, "2026-12-14");
+  expect(semanasDeDitado(p, "gregg")).toEqual([{ semana: "2026-12-14", ditados: 1, melhor: 0 }, { semana: "2026-12-07", ditados: 2, melhor: 30 }]);
+});
