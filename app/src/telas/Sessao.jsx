@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { montarSessao, revisaveis } from "../sessao.js";
-import { registrarResposta, concluirLicao, pendentes } from "../progresso.js";
+import { registrarResposta, registrarSinais, concluirLicao, pendentes } from "../progresso.js";
+import { tracar } from "../motor/index.js";
 import Ler from "../exercicios/Ler.jsx";
 import Papel from "../exercicios/Papel.jsx";
 import Tela from "../exercicios/Tela.jsx";
@@ -27,7 +28,11 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
   // a 1ª tentativa vale para o progresso; o erro volta no fim da lição, sem contar de novo
   function responder(acertou) {
     const primeira = !q.repeticao;
-    const p = primeira && q.item ? registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou }) : progresso;
+    let p = primeira && q.item ? registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou }) : progresso;
+    // sinais: a questão de sinal conta nos dois sentidos; acertar uma palavra só soma (errar não culpa cada sinal)
+    const sinais = q.sinais ?? (q.sinal ? [q.sinal] : []);
+    if (primeira && sinais.length) p = registrarSinais(p, sinais, trilha.id, acertou);
+    else if (primeira && q.item && acertou) p = registrarSinais(p, tracar(trilha.id, q.item).rotulos, trilha.id, true);
     const n = acertos + (primeira && acertou ? 1 : 0);
     const fila = !acertou && primeira ? [...questoes, { ...q, repeticao: true, novos: undefined }] : questoes;
     if (k + 1 < fila.length) {

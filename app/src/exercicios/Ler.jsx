@@ -9,6 +9,7 @@ export default function Ler({ questao, sistema, aoResponder }) {
   const { item, opcoes } = questao;
   const montado = useMemo(() => tracar(sistema, item).montado, [sistema, item]);
   const certo = escolha === item.palavra;
+  const motivo = !certo && escolha ? `“${item.palavra}”: ${tracar(sistema, item).rotulos.join(" · ")}. “${escolha}”: ${tracar(sistema, { ...item, palavra: escolha }).rotulos.join(" · ")}.` : "";
   const classe = o => !verificado ? (o === escolha ? "escolhida" : "") : o === item.palavra ? "certa" : o === escolha ? "errada" : "";
 
   return (
@@ -21,7 +22,7 @@ export default function Ler({ questao, sistema, aoResponder }) {
         ))}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta={item.palavra} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} resposta={item.palavra} motivo={motivo} aoContinuar={() => aoResponder(certo)} />
         : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

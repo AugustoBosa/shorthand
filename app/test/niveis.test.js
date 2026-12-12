@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { concluirLicao, liberada, nivelDe, nivelLiberado, vazio } from "../src/progresso.js";
-import { montarSessao } from "../src/sessao.js";
+import { montarSessao, montarRevisao } from "../src/sessao.js";
 import { secoesDe } from "../src/telas/Mapa.jsx";
 import { trilhas } from "../src/trilhas/index.js";
 
@@ -39,5 +39,31 @@ describe("níveis da lição", () => {
     expect(t.secoes[0].de).toBe(t.licoes[0].id);
     expect(secoesDe(t).flatMap(s => s.licoes.map(([l]) => l.id))).toEqual(t.licoes.map(l => l.id));
     expect(secoesDe(t)).toHaveLength(t.secoes.length);
+  });
+});
+
+describe("domínio por sinal", () => {
+  it("acerto sobe a caixa, erro volta e conta; estados novo → aprendendo → dominado", async () => {
+    const { registrarSinais, pendentesSinais, dominio, valido } = await import("../src/progresso.js");
+    let p = vazio();
+    expect(dominio(p, "gregg", "K")).toBe("novo");
+    p = registrarSinais(p, ["K", "K", "A"], "gregg", true, "2026-01-01");
+    expect(p.sinais["gregg:K"]).toEqual({ caixa: 1, proxima: "2026-01-02", acertos: 1, erros: 0 });
+    expect(dominio(p, "gregg", "K")).toBe("aprendendo");
+    for (const d of ["2026-01-02", "2026-01-04", "2026-01-08"]) p = registrarSinais(p, ["K"], "gregg", true, d);
+    expect(dominio(p, "gregg", "K")).toBe("dominado");
+    p = registrarSinais(p, ["K"], "gregg", false, "2026-01-09");
+    expect(p.sinais["gregg:K"]).toMatchObject({ caixa: 0, erros: 1 });
+    expect(dominio(p, "gregg", "K")).toBe("fraco");
+    expect(pendentesSinais(p, "gregg", "2026-01-09")).toEqual(["A", "K"]);
+    expect(valido(p)).toBe(true);
+    expect(valido({ ...p, sinais: { K: { caixa: "x" } } })).toBe(false);
+  });
+
+  it("a revisão traz os sinais pendentes primeiro", () => {
+    const t = trilhas.gregg;
+    const q = montarRevisao(t, ["cama"], rng(), 10, ["K", "A"]);
+    expect(q.slice(0, 2).map(x => x.tipo)).toEqual(["sinal", "sinal"]);
+    expect(q.at(-1).item.palavra).toBe("cama");
   });
 });

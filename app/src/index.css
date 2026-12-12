@@ -103,3 +103,11 @@ button:disabled { cursor: default; }
 .mapa li > .niveis > a, .mapa li > .niveis > span { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--borda); font-size: 13px; font-weight: 700; max-width: none; color: var(--borda); background: #fff; }
 .mapa li > .niveis > a { color: var(--destaque); border-color: var(--destaque); }
 .mapa li > .niveis > a.feito { background: var(--ok); border-color: var(--ok); color: #fff; }
+/* domínio por sinal e motivo do erro */
+.dominio { display: grid; gap: 4px; border-radius: 14px; }
+.dominio small { text-align: center; color: var(--suave); }
+.dominio.novo { opacity: .55; }
+.dominio.fraco { outline: 3px solid #d0473a; }
+.dominio.aprendendo { outline: 3px solid #e0a82e; }
+.dominio.dominado { outline: 3px solid var(--ok); }
+.retorno .motivo { margin: 0; font-size: 14px; color: var(--suave); }

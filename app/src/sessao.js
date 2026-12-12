@@ -170,9 +170,12 @@ export const palavrasDoDitado = (trilha, progresso, n = 10, rng = Math.random) =
 
 export const revisaveis = (trilha, palavras) => palavras.map(w => trilha.licoes.flatMap(itensDa).find(i => i.palavra === w)).filter(Boolean);
 
-export function montarRevisao(trilha, palavras, rng = Math.random, total = 10) {
+export function montarRevisao(trilha, palavras, rng = Math.random, total = 10, sinais = []) {
   const todos = trilha.licoes.flatMap(itensDa);
   const itens = revisaveis(trilha, palavras).slice(0, total);
   const pool = todos.map(i => i.palavra), aprendidos = ensinados(trilha);
-  return itens.map((item, k) => pergunta(trilha, item, k % 2 === 0 ? "ler" : ESCRITA[((k - 1) / 2) % 3], pool, aprendidos, rng));
+  const doSinal = sinais.filter(x => tracarSinal(trilha.id, x).montado && aprendidos.includes(x)).slice(0, 4)
+    .map((x, i) => perguntaSinal(x, i % 2 ? "desenho" : "nome", aprendidos, rng));
+  const doItem = itens.map((item, k) => pergunta(trilha, item, k % 2 === 0 ? "ler" : ESCRITA[((k - 1) / 2) % 3], pool, aprendidos, rng));
+  return [...doSinal, ...doItem]; // os sinais fracos vêm antes: são a base das palavras
 }

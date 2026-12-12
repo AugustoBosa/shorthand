@@ -34,7 +34,7 @@ export default function Completar({ questao, sistema, aoResponder }) {
         ))}
       </div>
       {verificado
-        ? <Retorno certo={escolha === certo0} resposta={certo0} aoContinuar={() => aoResponder(escolha === certo0)} />
+        ? <Retorno certo={escolha === certo0} resposta={certo0} motivo={`${certo0}: ${tracarSinal(sistema, certo0).dica}.`} aoContinuar={() => aoResponder(escolha === certo0)} />
         : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

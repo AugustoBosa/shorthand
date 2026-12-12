@@ -14,7 +14,9 @@ export default function Reconhecer({ questao, sistema, aoResponder }) {
   const { sinal, opcoes, modo } = questao;
   const [escolha, setEscolha] = useState(null);
   const [verificado, setVerificado] = useState(false);
-  const { montado } = useMemo(() => tracarSinal(sistema, sinal), [sistema, sinal]);
+  const { montado, dica } = useMemo(() => tracarSinal(sistema, sinal), [sistema, sinal]);
+  const dicaEscolha = escolha && escolha !== sinal ? tracarSinal(sistema, escolha).dica : "";
+  const motivo = [dica && `${sinal}: ${dica}.`, dicaEscolha && `${escolha}: ${dicaEscolha}.`].filter(Boolean).join(" ");
   const certo = escolha === sinal;
   const classe = o => !verificado ? (o === escolha ? "escolhida" : "") : o === sinal ? "certa" : o === escolha ? "errada" : "";
 
@@ -28,7 +30,7 @@ export default function Reconhecer({ questao, sistema, aoResponder }) {
         ))}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta={sinal} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} resposta={sinal} motivo={motivo} aoContinuar={() => aoResponder(certo)} />
         : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

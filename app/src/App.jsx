@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { trilhas, acharLicao } from "./trilhas/index.js";
-import { carregar, salvar, liberada, pendentes, nivelLiberado } from "./progresso.js";
+import { carregar, salvar, liberada, pendentes, pendentesSinais, nivelLiberado } from "./progresso.js";
 import { montarRevisao } from "./sessao.js";
 import Inicio from "./telas/Inicio.jsx";
 import Mapa from "./telas/Mapa.jsx";
@@ -40,14 +40,14 @@ export default function App() {
     const trilha = trilhas[id];
     return <Sessao key={`revisao-${id}`} trilha={trilha} progresso={progresso} atualizar={atualizar}
       licao={{ id: null, titulo: `Revisão: ${trilha.nome}`, regra: "Palavras que estão na hora de rever.", sinaisNovos: [] }}
-      criar={() => montarRevisao(trilha, pendentes(progresso, id))}
+      criar={() => montarRevisao(trilha, pendentes(progresso, id), Math.random, 10, pendentesSinais(progresso, id))}
       aoTerminar={r => { setResultado({ ...r, cabecalho: "Revisão concluída!" }); location.hash = "#/fim"; }} />;
   }
   if (tela === "ditado" && trilhas[id]) return <Ditado key={`ditado-${id}`} trilha={trilhas[id]} progresso={progresso} atualizar={atualizar}
     aoTerminar={r => { setResultado(r); location.hash = "#/fim"; }} />;
   if (tela === "fim" && resultado) return <Fim resultado={resultado} progresso={progresso} />;
   if (tela === "perfil") return <Perfil progresso={progresso} atualizar={atualizar} />;
-  if (tela === "sinais" && trilhas[id]) return <Sinais sistema={id} />;
+  if (tela === "sinais" && trilhas[id]) return <Sinais sistema={id} progresso={progresso} />;
   if (tela === "escrever") return <Escrever />;
   if (tela === "treino") return <Treino progresso={progresso} />;
   return <Inicio progresso={progresso} />;

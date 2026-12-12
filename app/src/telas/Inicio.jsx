@@ -1,5 +1,5 @@
 import { trilhas } from "../trilhas/index.js";
-import { sequenciaAtual, pendentes } from "../progresso.js";
+import { sequenciaAtual, pendentes, pendentesSinais } from "../progresso.js";
 import { revisaveis } from "../sessao.js";
 import { usePref } from "../prefs.js";
 
@@ -16,7 +16,7 @@ export default function Inicio({ progresso }) {
       <label className="marcar"><input type="checkbox" checked={movimento} onChange={e => setMovimento(e.target.checked)} /> Estou em movimento: exercícios sem desenhar</label>
       {Object.values(trilhas).map(t => {
         const feitas = t.licoes.filter(l => progresso.licoes[l.id]?.concluida).length;
-        const rever = revisaveis(t, pendentes(progresso, t.id)).length;
+        const palavras = revisaveis(t, pendentes(progresso, t.id)).length, nSinais = pendentesSinais(progresso, t.id).length, rever = palavras + nSinais;
         return (
           <div key={t.id}>
             <a className="cartao" href={`#/trilha/${t.id}`}>
@@ -24,7 +24,7 @@ export default function Inicio({ progresso }) {
               <p>{t.descricao}</p>
               <small>{feitas} de {t.licoes.length} lições</small>
             </a>
-            {rever > 0 && <a className="botao principal revisar" href={`#/revisao/${t.id}`}>Revisar {t.nome}: {rever} {rever === 1 ? "palavra" : "palavras"}</a>}
+            {rever > 0 && <a className="botao principal revisar" href={`#/revisao/${t.id}`}>Revisar {t.nome}: {[palavras && `${palavras} ${palavras === 1 ? "palavra" : "palavras"}`, nSinais && `${nSinais} ${nSinais === 1 ? "sinal" : "sinais"}`].filter(Boolean).join(" e ")}</a>}
           </div>
         );
       })}

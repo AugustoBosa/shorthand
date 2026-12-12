@@ -32,6 +32,7 @@ export function valido(p) {
     && (p.sequencia.ultimoDia === null || /^\d{4}-\d{2}-\d{2}$/.test(p.sequencia.ultimoDia))
     && !!p.licoes && typeof p.licoes === "object" && !Array.isArray(p.licoes)
     && Array.isArray(p.respostas)
+    && (p.sinais === undefined || (!!p.sinais && typeof p.sinais === "object" && !Array.isArray(p.sinais) && Object.values(p.sinais).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))))
     && (p.revisao === undefined || (!!p.revisao && typeof p.revisao === "object" && !Array.isArray(p.revisao)
       && Object.values(p.revisao).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))));
 }
@@ -45,6 +46,25 @@ export function carregar(armazem = localStorage) {
   }
 }
 export const salvar = (p, armazem = localStorage) => armazem.setItem(CHAVE, JSON.stringify(p));
+
+// domínio por sinal: mesma caixa de Leitner das palavras, mais a contagem de acertos e erros
+export function registrarSinais(p, nomes, sistema, acertou, dia = hoje()) {
+  const sinais = { ...p.sinais };
+  for (const nome of new Set(nomes)) {
+    const k = `${sistema}:${nome}`, ant = sinais[k] ?? { acertos: 0, erros: 0 };
+    sinais[k] = { ...revisar({ [k]: ant }, k, acertou, dia)[k], acertos: ant.acertos + (acertou ? 1 : 0), erros: ant.erros + (acertou ? 0 : 1) };
+  }
+  return { ...p, sinais };
+}
+export const pendentesSinais = (p, sistema, dia = hoje()) => Object.entries(p.sinais ?? {})
+  .filter(([k, r]) => k.startsWith(sistema + ":") && r.proxima <= dia)
+  .sort((a, b) => a[1].proxima.localeCompare(b[1].proxima))
+  .map(([k]) => k.slice(sistema.length + 1));
+// novo (nunca visto) | fraco (errou por último) | aprendendo | dominado
+export const dominio = (p, sistema, nome) => {
+  const r = p.sinais?.[`${sistema}:${nome}`];
+  return !r ? "novo" : r.caixa === 0 ? "fraco" : r.caixa < 3 ? "aprendendo" : "dominado";
+};
 
 export function registrarResposta(p, { palavra, sistema, acertou }, dia = hoje()) {
   return { ...p, respostas: [...p.respostas, { palavra, sistema, acertou, data: dia }].slice(-LIMITE),
