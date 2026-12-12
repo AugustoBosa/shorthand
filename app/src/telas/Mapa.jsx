@@ -17,7 +17,7 @@ export default function Mapa({ trilha, progresso }) {
   return (
     <main>
       <header className="topo"><a href="#/" aria-label="Voltar">←</a><h1>{trilha.nome}</h1><a href={`#/sinais/${trilha.id}`}>Sinais</a><a href={`#/ditado/${trilha.id}`}>Ditado</a></header>
-      {secoesDe(trilha).map(sec => (
+      {secoesDe(trilha).map((sec, n) => (
         <section key={sec.nome} className="secao">
           <h2>{sec.nome}</h2>
           <ol className="mapa">
@@ -41,6 +41,8 @@ export default function Mapa({ trilha, progresso }) {
               );
             })}
           </ol>
+          {sec.licoes.length > 1 && sec.licoes.every(([l]) => nivelDe(progresso.licoes[l.id]) >= 1)
+            && <a className="botao desafio" href={`#/desafio/${trilha.id}/${n}`}>Desafio: {sec.nome}</a>}
         </section>
       ))}
     </main>

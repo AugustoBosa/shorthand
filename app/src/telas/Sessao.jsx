@@ -61,7 +61,7 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
       <main className="sessao">
         <header className="topo">
           <a href={`#/trilha/${trilha.id}`} aria-label="Sair da lição">✕</a>
-          <span>Sinal novo {cartao + 1} de {novos.length}</span>
+          <span>{q.etapas > 1 && `Etapa ${q.etapa} de ${q.etapas} · `}Sinal novo {cartao + 1} de {novos.length}</span>
         </header>
         <p>{licao.regra}</p>
         <CartaoSinal key={novos[cartao]} sistema={trilha.id} nome={novos[cartao]} />

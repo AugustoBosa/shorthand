@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { trilhas, acharLicao } from "./trilhas/index.js";
-import { carregar, salvar, liberada, pendentes, pendentesSinais, nivelLiberado } from "./progresso.js";
-import { montarRevisao } from "./sessao.js";
+import { carregar, salvar, liberada, pendentes, pendentesSinais, nivelLiberado, nivelDe } from "./progresso.js";
+import { montarRevisao, montarDesafio } from "./sessao.js";
+import { secoesDe } from "./telas/Mapa.jsx";
 import Inicio from "./telas/Inicio.jsx";
 import Mapa from "./telas/Mapa.jsx";
 import Sessao from "./telas/Sessao.jsx";
@@ -42,6 +43,16 @@ export default function App() {
       licao={{ id: null, titulo: `Revisão: ${trilha.nome}`, regra: "Palavras que estão na hora de rever.", sinaisNovos: [] }}
       criar={() => montarRevisao(trilha, pendentes(progresso, id), Math.random, 10, pendentesSinais(progresso, id))}
       aoTerminar={r => { setResultado({ ...r, cabecalho: "Revisão concluída!" }); location.hash = "#/fim"; }} />;
+  }
+  if (tela === "desafio" && trilhas[id]) {
+    const trilha = trilhas[id], sec = secoesDe(trilha)[Number(nv)];
+    if (sec && sec.licoes.every(([l]) => nivelDe(progresso.licoes[l.id]) >= 1)) {
+      const [de, ate] = [sec.licoes[0][1], sec.licoes.at(-1)[1]];
+      return <Sessao key={`desafio-${id}-${nv}`} trilha={trilha} progresso={progresso} atualizar={atualizar}
+        licao={{ id: null, titulo: `Desafio: ${sec.nome}`, regra: "Palavras de toda a seção, misturadas.", sinaisNovos: [] }}
+        criar={() => montarDesafio(trilha, de, ate)}
+        aoTerminar={r => { setResultado({ ...r, cabecalho: "Desafio concluído!" }); location.hash = "#/fim"; }} />;
+    }
   }
   if (tela === "ditado" && trilhas[id]) return <Ditado key={`ditado-${id}`} trilha={trilhas[id]} progresso={progresso} atualizar={atualizar}
     aoTerminar={r => { setResultado(r); location.hash = "#/fim"; }} />;

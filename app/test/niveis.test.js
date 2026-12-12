@@ -67,3 +67,15 @@ describe("domínio por sinal", () => {
     expect(q.at(-1).item.palavra).toBe("cama");
   });
 });
+
+describe("desafio da seção", () => {
+  it("mistura as palavras das lições da seção, sem cartões, e traz 12 questões", async () => {
+    const { montarDesafio } = await import("../src/sessao.js");
+    const t = trilhas.gregg, sec = secoesDe(t)[0];
+    const [de, ate] = [sec.licoes[0][1], sec.licoes.at(-1)[1]];
+    const q = montarDesafio(t, de, ate, rng());
+    const doDesafio = t.licoes.slice(de, ate + 1).flatMap(l => l.palavras.map(w => w.palavra ?? w));
+    expect(q).toHaveLength(12);
+    q.forEach(x => { expect(x.novos).toBeUndefined(); expect(doDesafio).toContain(x.item.palavra); });
+  });
+});

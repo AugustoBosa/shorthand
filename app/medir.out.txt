@@ -1,0 +1,62 @@
+gregg-1 (8 palavras, 12 sinais novos)
+   [AKM] 1: cama
+   [NTL] 3: nata,lata,mala
+   [DRG] 1: dama
+   [ÊÉI] 8: cama,dama,nata,lata,mala,tela,dica,canela
+gregg-2 (8 palavras, 6 sinais novos)
+   [PBF] 5: pata,faca,bife,fila,beca
+   [VX (som de ch)J] 8: pata,vaca,faca,jaca,chá,bife,fila,beca
+gregg-3 (8 palavras, 5 sinais novos)
+   [OÓÔ] 4: bola,nota,povo,bolo
+   [UU (deitado)] 8: bola,nota,uva,lua,muda,povo,bolo,gato
+gregg-3b (8 palavras, 4 sinais novos)
+   [O (deitado)Ó (deitado)Ô (deitado)] 4: como,tomar,gordo,goma
+   [LD] 8: como,tomar,mula,muro,gordo,calda,toldo,goma
+gregg-4 (8 palavras, 2 sinais novos)
+   [S (esquerdo)S (vírgula)] 8: sala,casa,mesa,sapo,massa,doce,fase,peso
+gregg-5 (8 palavras, 3 sinais novos)
+   [RRLHNH] 8: carro,malha,banha,filha,lã,tampa,campo,manha
+gregg-6 (10 palavras, 1 sinais novos)
+   [ÇÃO] 10: nação,lição,missão,sessão,fusão,ação,sopa,sofá,solo,chás
+gregg-6b (8 palavras, 2 sinais novos)
+   [USUM] 8: susto,busca,fuso,uns,uma,algum,seda,tese
+gregg-6c (8 palavras, 2 sinais novos)
+   [NGNK] 8: manga,longo,tanque,contar,comprar,embora,invadir,escola
+gregg-6d (8 palavras, 1 sinais novos)
+   [-ANDO] 8: falando,partindo,cansado,ligado,somente,calmamente,viagem,garagem
+gregg-7 (10 palavras, 4 sinais novos)
+   [AIEAIA] 5: pai,baile,dia,real,teatro
+   [AIA] 10: mau,deu,lua,pai,baile,dia,real,teatro,praia,saia
+gregg-8 (10 palavras, 1 sinais novos)
+   [ÃO] 10: pão,mão,cão,chão,irmão,limão,falam,pães,mãos,leões
+gregg-8b (8 palavras, 3 sinais novos)
+   [AÍAÉU (átono)] 8: país,saída,baía,faísca,aéreo,água,suar,atuar
+gregg-9 (10 palavras, 5 sinais novos)
+   [TENTEMENT] 8: tenor,temer,tempo,vento,venda,dente,manda,mundo
+   [MENTED] 10: tenor,temer,tempo,vento,venda,dente,manda,mundo,menino,dedal
+gregg-10 (10 palavras, 3 sinais novos)
+   [DEFJENTSES] 10: dever,defesa,motivo,devoto,difícil,gente,pentear,gentil,meses,tosses
+gregg-11 (9 palavras, 1 sinais novos)
+   [R (círculo)] 9: carta,parte,verde,nadar,cantar,dormir,forte,sertão,barco
+gregg-12 (8 palavras, 0 sinais novos)
+   (sem sinais novos)
+gregg-13 (8 palavras, 0 sinais novos)
+   (sem sinais novos)
+gregg-14 (9 palavras, 0 sinais novos)
+   (sem sinais novos)
+gregg-15 (9 palavras, 0 sinais novos)
+   (sem sinais novos)
+gregg-16 (8 palavras, 0 sinais novos)
+   (sem sinais novos)
+gregg-17 (9 palavras, 0 sinais novos)
+   (sem sinais novos)
+gregg-18 (9 palavras, 0 sinais novos)
+   (sem sinais novos)
+gregg-19 (9 palavras, 0 sinais novos)
+   (sem sinais novos)
+gregg-20 (8 palavras, 8 sinais novos)
+   [INICIAL01] 2: A.,F.
+   [234] 2: 400,20 réis
+   [56] 8: A.,F.,400,16.000,5.000.000,6%,36 kg,20 réis
+gregg-21 (9 palavras, 0 sinais novos)
+   (sem sinais novos)

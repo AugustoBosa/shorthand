@@ -22,6 +22,8 @@ describe("ditado", () => {
 
   it("mantém os sinais escolhidos à mão do Gregg", () => {
     const l = palavrasDoDitado(trilhas.gregg, vazio(), 8, () => 0.1);
-    expect(l.every(i => Array.isArray(i.sinais))).toBe(true);
+    const original = trilhas.gregg.licoes[0].palavras.filter(w => typeof w !== "string");
+    expect(l.some(i => i.sinais)).toBe(true);
+    l.forEach(i => { const o = original.find(x => x.palavra === i.palavra); if (o) expect(i.sinais).toEqual(o.sinais); });
   });
 });

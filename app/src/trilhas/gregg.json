@@ -134,7 +134,14 @@
             "L",
             "A"
           ]
-        }
+        },
+        "maca",
+        "mama",
+        "macaca",
+        "lama",
+        "gata",
+        "data",
+        "gama"
       ]
     },
     {
@@ -220,7 +227,11 @@
             "K",
             "A"
           ]
-        }
+        },
+        "vivo",
+        "vida",
+        "fava",
+        "vela"
       ]
     },
     {
@@ -302,7 +313,11 @@
             "A",
             "T"
           ]
-        }
+        },
+        "tudo",
+        "muito",
+        "pouco",
+        "bruto"
       ]
     },
     {
@@ -324,7 +339,10 @@
         "gordo",
         "calda",
         "toldo",
-        "goma"
+        "goma",
+        "molde",
+        "moldar",
+        "falda"
       ]
     },
     {
@@ -344,7 +362,11 @@
         "massa",
         "doce",
         "fase",
-        "peso"
+        "peso",
+        "sede",
+        "sete",
+        "sino",
+        "sol"
       ]
     },
     {
@@ -365,7 +387,11 @@
         "lã",
         "tampa",
         "campo",
-        "manha"
+        "manha",
+        "ninho",
+        "minha",
+        "linha",
+        "unha"
       ]
     },
     {
@@ -386,7 +412,9 @@
         "sopa",
         "sofá",
         "solo",
-        "chás"
+        "chás",
+        "canção",
+        "emoção"
       ]
     },
     {
@@ -406,7 +434,10 @@
         "uma",
         "algum",
         "seda",
-        "tese"
+        "tese",
+        "usar",
+        "usado",
+        "justo"
       ]
     },
     {
@@ -426,7 +457,11 @@
         "comprar",
         "embora",
         "invadir",
-        "escola"
+        "escola",
+        "banco",
+        "branco",
+        "pinga",
+        "ganga"
       ]
     },
     {
@@ -445,7 +480,11 @@
         "somente",
         "calmamente",
         "viagem",
-        "garagem"
+        "garagem",
+        "comendo",
+        "bebendo",
+        "dormindo",
+        "jogando"
       ]
     },
     {
@@ -490,7 +529,9 @@
         "falam",
         "pães",
         "mãos",
-        "leões"
+        "leões",
+        "cidadão",
+        "cristão"
       ]
     },
     {
@@ -536,7 +577,9 @@
         "manda",
         "mundo",
         "menino",
-        "dedal"
+        "dedal",
+        "mentir",
+        "mente"
       ]
     },
     {
@@ -559,7 +602,9 @@
         "pentear",
         "gentil",
         "meses",
-        "tosses"
+        "tosses",
+        "devagar",
+        "deferir"
       ]
     },
     {
@@ -579,7 +624,10 @@
         "dormir",
         "forte",
         "sertão",
-        "barco"
+        "barco",
+        "porta",
+        "corpo",
+        "perto"
       ]
     },
     {
@@ -596,7 +644,11 @@
         "cantava",
         "ficavam",
         "fazer",
-        "dizer"
+        "dizer",
+        "mudar",
+        "falar",
+        "andar",
+        "lavar"
       ]
     },
     {
@@ -613,7 +665,11 @@
         "comandar",
         "conversar",
         "ultrapassar",
-        "comer"
+        "comer",
+        "comigo",
+        "formar",
+        "fornecer",
+        "subir"
       ]
     },
     {
@@ -631,7 +687,10 @@
         "retrato",
         "destruir",
         "alterar",
-        "ultrapassado"
+        "ultrapassado",
+        "contrato",
+        "construir",
+        "extrair"
       ]
     },
     {
@@ -666,7 +725,11 @@
         "admirar",
         "advogado",
         "ignorar",
-        "adaptar"
+        "adaptar",
+        "prometer",
+        "profundo",
+        "produto",
+        "professor"
       ]
     },
     {
@@ -684,7 +747,10 @@
         "final",
         "possível",
         "cultura",
-        "riquíssimo"
+        "riquíssimo",
+        "cantante",
+        "estudante",
+        "trabalhador"
       ]
     },
     {
@@ -702,7 +768,10 @@
         "raridade",
         "velocidade",
         "prático",
-        "biógrafo"
+        "biógrafo",
+        "habilidade",
+        "telegrama",
+        "diagrama"
       ]
     },
     {
@@ -720,7 +789,10 @@
         "lava-se",
         "de comprar",
         "para vender",
-        "pode pagar"
+        "pode pagar",
+        "ele come",
+        "um livro",
+        "de ler"
       ]
     },
     {
@@ -746,7 +818,11 @@
         "5.000.000",
         "6%",
         "36 kg",
-        "20 réis"
+        "20 réis",
+        "B.",
+        "C.",
+        "3.000",
+        "2.000.000"
       ]
     },
     {

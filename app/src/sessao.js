@@ -70,6 +70,7 @@ const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) =
 // níveis 2 e 3 da lição: sem cartões, só prática. 2 = montar e traçar; 3 = de memória (digitar e escrever)
 const NIVEIS = {
   2: ["montar", "completar", "montar", "regra", "completar", "montar", "regra", "tela", "montar", "tela"],
+  4: ["ler", "montar", "completar", "ler", "digitar", "montar", "tela", "regra", "digitar", "papel", "regra", "tela"], // desafio da seção
   3: ["digitar", "tela", "digitar", "papel", "regra", "tela", "digitar", "papel", "ler", "tela"],
 };
 function filaDoNivel(trilha, indice, nivel, itens, pool, saber, rng) {
@@ -91,6 +92,13 @@ function filaDoNivel(trilha, indice, nivel, itens, pool, saber, rng) {
     }
     return pergunta(trilha, item, tipo, pool, saber, rng);
   });
+}
+
+// desafio da seção: mistura as palavras de todas as lições dela (índices de..ate), sem cartões
+export function montarDesafio(trilha, de, ate, rng = Math.random) {
+  const itens = trilha.licoes.slice(de, ate + 1).flatMap(itensDa);
+  const pool = trilha.licoes.slice(0, ate + 1).flatMap(itensDa).map(i => i.palavra);
+  return filaDoNivel(trilha, ate, 4, itens, pool, ensinados(trilha, ate + 1), rng);
 }
 
 export function montarSessao(trilha, indice, rng = Math.random, total = 12, antigas = [], nivel = 1) {
@@ -157,7 +165,7 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
       }
       qs.splice(qs.findIndex(x => x.tipo === "ler") + 1, 0, { tipo: "digitar", item: doze[0] });
     }
-    return qs.map((x, k) => (k === 0 && novos.length ? { ...x, novos } : x)); // os cartões abrem a etapa
+    return qs.map((x, k) => (k === 0 && novos.length ? { ...x, novos, etapa: ei + 1, etapas: etapas.length } : x)); // os cartões abrem a etapa
   });
   return comRevisao(fila);
 }
