@@ -89,3 +89,11 @@ button:disabled { cursor: default; }
 .parear svg { max-width: 100%; height: 56px; }
 .parear path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .parear .inicio { display: none; }
+/* completar e digitar */
+.fileira { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.peca-fileira { min-width: 56px; min-height: 64px; display: flex; align-items: center; justify-content: center; padding: 6px; background: #fff; border: 2px solid var(--borda); border-radius: 12px; }
+.peca-fileira.vazio { border-style: dashed; font-weight: 700; }
+.peca-fileira svg { height: 48px; max-width: 72px; }
+.peca-fileira path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.peca-fileira .inicio { display: none; }
+.digitar { width: 100%; font-size: 1.3rem; padding: 12px; border: 2px solid var(--borda); border-radius: 12px; text-align: center; box-sizing: border-box; }

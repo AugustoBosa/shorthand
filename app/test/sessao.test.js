@@ -60,6 +60,17 @@ describe("sessão", () => {
     expect(por("parear").flatMap(x => x.sinais)).toEqual(expect.arrayContaining(["A", "K", "M"]));
   });
 
+  it("a lição 1 traz completar e digitar, e a 20 troca números por números", () => {
+    const t = trilhas.gregg;
+    const q1 = montarSessao(t, 0, rng());
+    const c = q1.find(x => x.tipo === "completar");
+    expect(c).toBeTruthy();
+    expect(c.opcoes).toContain(tracar("gregg", c.item).rotulos[c.falta]);
+    expect(q1.some(x => x.tipo === "digitar")).toBe(true);
+    const q20 = montarSessao(t, t.licoes.findIndex(l => l.id === "gregg-20"), rng()).filter(x => x.tipo === "ler" && /\d/.test(x.item.palavra));
+    q20.forEach(x => expect(x.opcoes.filter(o => /\d/.test(o)).length).toBeGreaterThan(1));
+  });
+
   it("pecasDe traz os sinais certos, distratores parecidos primeiro e sem repetir o certo", () => {
     const p = pecasDe(["K", "A", "M", "A"], ["K", "G", "R", "L", "N", "M", "A", "Ê"], rng()).map(x => x.nome);
     expect(p.filter(n => n === "A")).toHaveLength(2);

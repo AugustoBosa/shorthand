@@ -26,8 +26,15 @@ export function pecasDe(certos, aprendidos, rng = Math.random, extras = 3) {
 
 // uma questão: ler (sinal → palavra), montar, tela ou papel; distratores vêm desta lição e das anteriores
 // pecas: banco do "montar", presente em toda questão de escrita (o modo "em movimento" troca tela/papel por montar)
+// número, frase, inicial ou palavra
+const forma = w => /\d/.test(w) ? "numero" : /[\s-]/.test(w) ? "frase" : /^\p{L}\.$/u.test(w) ? "inicial" : "palavra";
 const pergunta = (trilha, item, tipo, pool, aprendidos, rng) => {
-  if (tipo === "ler") return { tipo, item, opcoes: embaralhar([item.palavra, ...embaralhar(pool.filter(w => w !== item.palavra), rng).slice(0, 3)], rng) };
+  if (tipo === "ler") {
+    // alternativas da mesma forma (número com número, frase com frase) confundem de verdade
+    const outras = embaralhar(pool.filter(w => w !== item.palavra), rng);
+    const iguais = outras.filter(w => forma(w) === forma(item.palavra));
+    return { tipo, item, opcoes: embaralhar([item.palavra, ...[...iguais, ...outras.filter(w => !iguais.includes(w))].slice(0, 3)], rng) };
+  }
   const rotulos = tracar(trilha.id, item).rotulos;
   return { tipo, item, pecas: rotulos.length ? pecasDe(rotulos, aprendidos, rng) : null };
 };
@@ -79,7 +86,7 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
   });
   if (!etapas.length) etapas.push({ novos: [], itens, saber: aprendidos });
   const por = Math.max(3, Math.round(total / etapas.length));
-  const fila = etapas.flatMap(({ novos, itens: prontos, saber }) => {
+  const fila = etapas.flatMap(({ novos, itens: prontos, saber }, ei) => {
     const ordem = [];
     while (ordem.length < por) ordem.push(...embaralhar(prontos, rng));
     const doze = ordem.slice(0, por).sort((a, b) => tracar(trilha.id, a).rotulos.length - tracar(trilha.id, b).rotulos.length);
@@ -94,9 +101,30 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     const regras = (trilha.id === "gregg" && novos.length < 2 ? embaralhar(prontos.filter(it => mudaComARegra(trilha, it)), rng) : []).slice(0, 2);
     const tipos = rampa(por);
     const slots = tipos.map((t, k) => (t === "ler" ? k : -1)).filter(k => k >= 0).slice(-regras.length || undefined);
-    const qs = [...sinais, ...tipos.map((tipo, k) => slots.includes(k) && regras.length
-      ? { tipo: "regra", item: regras[slots.indexOf(k)], ordem: embaralhar([0, 1], rng) }
-      : pergunta(trilha, doze[k], tipo, pool, saber, rng))];
+    // 1 questão de ler vira "ler e digitar" (a última que sobrar) e 1 de montar vira "qual sinal falta?"
+    const sobra = tipos.map((t, k) => (t === "ler" && !slots.includes(k) ? k : -1)).filter(k => k >= 0);
+    const digitar = sobra.length >= 2 ? sobra.at(-1) : -1;
+    const completar = por >= 6 ? tipos.indexOf("montar") : -1;
+    const ultima = ei === etapas.length - 1;
+    const qs = [...sinais, ...tipos.map((tipo, k) => {
+      if (slots.includes(k) && regras.length) return { tipo: "regra", item: regras[slots.indexOf(k)], ordem: embaralhar([0, 1], rng) };
+      if (k === digitar) return { tipo: "digitar", item: doze[k] };
+      const rotulos = k === completar ? tracar(trilha.id, doze[k]).rotulos : [];
+      if (rotulos.length >= 3) {
+        const falta = Math.floor(rng() * rotulos.length);
+        return { tipo: "completar", item: doze[k], falta, opcoes: perguntaSinal(rotulos[falta], "desenho", saber, rng).opcoes };
+      }
+      return pergunta(trilha, doze[k], tipo, pool, saber, rng);
+    })];
+    // etapas curtas (3 questões) não têm espaço para trocar: a última ganha as duas de lambuja
+    if (por < 6 && ultima) {
+      const it = doze.at(-1), rotulos = tracar(trilha.id, it).rotulos;
+      if (rotulos.length >= 3) {
+        const falta = Math.floor(rng() * rotulos.length);
+        qs.splice(Math.max(0, qs.findIndex(x => x.tipo === "montar")), 0, { tipo: "completar", item: it, falta, opcoes: perguntaSinal(rotulos[falta], "desenho", saber, rng).opcoes });
+      }
+      qs.splice(qs.findIndex(x => x.tipo === "ler") + 1, 0, { tipo: "digitar", item: doze[0] });
+    }
     return qs.map((x, k) => (k === 0 && novos.length ? { ...x, novos } : x)); // os cartões abrem a etapa
   });
   const velha = antigas.find(i => !itens.some(x => x.palavra === i.palavra));

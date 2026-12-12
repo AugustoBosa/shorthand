@@ -14,7 +14,7 @@ export default function Regra({ questao, sistema, aoResponder }) {
 
   return (
     <section className="exercicio">
-      <h2>Qual forma segue a regra da lição?</h2>
+      <h2>{/[\s-]/.test(item.palavra) ? "Qual forma liga as palavras num traço só?" : "Qual forma segue a regra da lição?"}</h2>
       <p className="palavra">{item.palavra}</p>
       <div className="opcoes formas">
         {ordem.map((i, pos) => (
