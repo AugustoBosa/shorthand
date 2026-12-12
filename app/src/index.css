@@ -55,7 +55,7 @@ button:disabled { cursor: default; }
 .selo { justify-self: start; padding: 2px 8px; border-radius: 99px; background: #f3e6d8; color: var(--destaque); font-size: 12px; }
 .link { margin-left: 10px; color: var(--destaque); }
 .campo { display: grid; gap: 6px; margin: 12px 0; font-weight: 600; }
-.campo input { font: inherit; font-weight: 400; min-height: 48px; padding: 10px 14px; border: 2px solid var(--borda); border-radius: 14px; background: #fff; }
+.campo input, .campo textarea { font: inherit; font-weight: 400; min-height: 48px; padding: 10px 14px; border: 2px solid var(--borda); border-radius: 14px; background: #fff; }
 .revisar { margin: -4px 0 16px; text-decoration: none; }
 .quadro { display: block; width: 100%; aspect-ratio: 8 / 5; background: #fff; border: 2px dashed var(--borda); border-radius: 14px; touch-action: none; cursor: crosshair; }
 .quadro { --fio: 2.5; }

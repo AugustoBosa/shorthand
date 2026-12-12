@@ -20,14 +20,14 @@ function Palavra({ palavra }) {
 export default function Escrever() {
   const [texto, setTexto] = useState("casa de pedra");
   // palavras que formam frase (cap. XVI) saem num traço só
-  const palavras = frasesGregg(texto).slice(0, 12);
+  const palavras = frasesGregg(texto).slice(0, 20);
   return (
     <main>
       <header className="topo"><a href="#/" aria-label="Voltar">←</a><h1>Escrever</h1></header>
       <label className="campo">Texto
-        <input value={texto} onChange={e => setTexto(e.target.value)} maxLength={120} autoComplete="off" />
+        <textarea value={texto} onChange={e => setTexto(e.target.value)} maxLength={120} rows={2} autoComplete="off" />
       </label>
-      <p className="aviso">Escrita automática pelo som. Use acento para marcar e/o aberto (é, ó) ou fechado (ê, ô).</p>
+      <p className="aviso">Escrita automática pelo som. Use acento para marcar e/o aberto (é, ó) ou fechado (ê, ô). Pontuação: . ? , ( ) - e travessão (--); Enter fecha o parágrafo.</p>
       <div className="grade">{palavras.map((p, i) => <Palavra key={`${i}-${p}`} palavra={p} />)}</div>
     </main>
   );

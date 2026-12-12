@@ -437,9 +437,14 @@ const INFINITIVO = /[aeiô]r$/;
 // A 1ª letra da 2ª palavra corta o fim da 1ª. ponytail: lista curta; aumentar só com locução de uso real
 const INTERSECCAO = { "custo de vida": ["K", "CRUZA", "V"], "nota fiscal": ["N", "CRUZA", "F"],
   "mercado de trabalho": ["M", "CRUZA", "T"], "taxa de juros": ["T", "CRUZA", "J"] };
+// §13: pontuação. Quebra de linha = fim de parágrafo; " - ", "--" e "–" = travessão; hífen só entre letras
+const PONTUACAO = { ".": "PONTO", "¶": "PARÁGRAFO", "—": "TRAVESSÃO", "-": "HÍFEN", "?": "INTERROGAÇÃO", ",": "VÍRGULA",
+  "(": "ABRE PARÊNTESE", ")": "FECHA PARÊNTESE" };
+const TOKEN = /\p{Lu}\.|\d+(?:[.,]\d+)*%?|\p{L}+(?:-se(?!\p{L}))?|\n+|—|–|--|\s-\s|-(?=\p{L})|[.?,()]/gu;
 export function frasesGregg(texto) {
   // iniciais (A.), maiúscula inicial (Maria) e números ficam como vieram; o resto em minúsculas
-  const ws = (texto.match(/\p{Lu}\.|\d[\d.,]*%?|\p{L}+(?:-se(?!\p{L}))?/gu) ?? []).map(w => /^\p{Lu}(\.|\p{Ll}*)$/u.test(w) ? w : w.toLowerCase()), out = [];
+  const ws = (texto.match(TOKEN) ?? []).map(w => /^\n/.test(w) ? "¶" : /^(–|--|\s-\s)$/.test(w) ? "—"
+    : /^\p{Lu}(\.|\p{Ll}*)$/u.test(w) ? w : w.toLowerCase()), out = [];
   const locucao = i => [3, 2].map(n => ws.slice(i, i + n).join(" ")).find(s => INTERSECCAO[s]);
   for (let i = 0; i < ws.length; i++) {
     const loc = locucao(i);
@@ -447,7 +452,7 @@ export function frasesGregg(texto) {
     const u = [ws[i]];
     if (/^\d/.test(ws[i]) && UNIDADE[ws[i + 1]]) u.push(ws[++i]); // §144: a unidade vai junto do número
     // palavra com maiúscula fica sozinha: a marca do §13 vai embaixo dela
-    while (!/^\d/.test(u[0]) && i + 1 < ws.length && !/^\p{Lu}/u.test(ws[i + 1]) && !locucao(i + 1) && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
+    while (!/^\d/.test(u[0]) && i + 1 < ws.length && !/^\p{Lu}/u.test(ws[i + 1]) && !locucao(i + 1) && !PONTUACAO[ws[i + 1]] && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
     out.push(u.join(" "));
   }
   return out;
@@ -489,7 +494,8 @@ function sinaisNumero(texto) {
 export function motorGregg(palavra, opcoes) {
   const ate = opcoes?.ate ?? 99, p = palavra.trim();
   const frase = /[\s-]/.test(p) && ate >= 16;
-  const { ids, avisos } = ate >= 17 && /^\p{Lu}\.$/u.test(p) ? { ids: [...INICIAIS[p[0]] ?? [], "DESUNE", "INICIAL"], avisos: [] }
+  const { ids, avisos } = PONTUACAO[p] ? { ids: [PONTUACAO[p]], avisos: [] }
+    : ate >= 17 && /^\p{Lu}\.$/u.test(p) ? { ids: [...INICIAIS[p[0]] ?? [], "DESUNE", "INICIAL"], avisos: [] }
     : ate >= 17 && /^\d/.test(p) ? sinaisNumero(p)
     : frase && INTERSECCAO[p.toLowerCase()] ? { ids: [...INTERSECCAO[p.toLowerCase()]], avisos: [] }
     : frase ? sinaisFrase(p.toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);

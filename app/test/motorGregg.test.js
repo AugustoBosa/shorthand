@@ -30,6 +30,13 @@ describe("motor Gregg", () => {
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
+  it("§13: pontuação", () => {
+    expect(frasesGregg("Vi o guarda-chuva, a casa -- e você? Sim.\nFim (20.)"))
+      .toEqual(["Vi", "o guarda", "-", "chuva", ",", "a casa", "—", "e", "você", "?", "Sim", ".", "¶", "Fim", "(", "20", ".", ")"]);
+    const rot = t => motorGregg(t).itens.map(i => i.rotulo);
+    expect([".", "?", "¶", "—", "-", ","].map(t => rot(t)[0])).toEqual(["PONTO", "INTERROGAÇÃO", "PARÁGRAFO", "TRAVESSÃO", "HÍFEN", "VÍRGULA"]);
+  });
+
   it("cap. XVII: iniciais e números (§138, §143–144)", () => {
     const rot = t => motorGregg(t).itens.map(i => i.rotulo);
     expect(frasesGregg("A. F. Torres")).toEqual(["A.", "F.", "Torres"]);
@@ -80,7 +87,7 @@ describe("motor Gregg", () => {
   });
 
   it("cap. XVI: frases num traço só", () => {
-    expect(frasesGregg("casa de pedra, eu moro")).toEqual(["casa", "de pedra", "eu moro"]);
+    expect(frasesGregg("casa de pedra, eu moro")).toEqual(["casa", "de pedra", ",", "eu moro"]);
     expect(frasesGregg("pode pagar hoje")).toEqual(["pode pagar", "hoje"]); // auxiliar + infinitivo
     expect(frasesGregg("planta-se")).toEqual(["planta-se"]);
     expect(ids("de formar")).toEqual(["D", "I", "F", "M"]); // §132: infinitivo sem a terminação

@@ -96,6 +96,16 @@ export const gregg = [
     ["JENT", "jent, pent: desce, faz a curva e sobe", ["M94 44 C70 62 72 96 96 92 C110 88 118 74 124 58"]],
     ["SES", "dois S ligados", ["M98 50 C116 50 112 68 96 72 C114 72 110 90 92 94"]],
   ]],
+  ["Pontuação", "§13: sinais próprios para ponto, parágrafo, travessão, hífen e interrogação; os demais, como na escrita comum.", [
+    ["PONTO", "ponto final: risquinho que desce para a direita", ["M95 64 L105 72"]],
+    ["PARÁGRAFO", "fim de parágrafo: ângulo aberto para a esquerda", ["M92 62 L108 70 L92 78"]],
+    ["TRAVESSÃO", "dois traços longos, quase deitados", ["M78 72 L122 66", "M78 80 L122 74"]],
+    ["HÍFEN", "dois risquinhos de baixo para cima", ["M94 72 L102 67", "M96 79 L104 74"]],
+    ["INTERROGAÇÃO", "ponto de interrogação: um x", ["M94 64 L106 76", "M106 64 L94 76"]],
+    ["VÍRGULA", "vírgula comum", ["M101 74 C103 78 101 82 97 85"]],
+    ["ABRE PARÊNTESE", "parêntese comum cortado por dois risquinhos", ["M106 56 C94 62 94 82 106 88", "M93 70 L104 64", "M93 78 L104 72"]],
+    ["FECHA PARÊNTESE", "parêntese comum cortado por dois risquinhos", ["M94 56 C106 62 106 82 94 88", "M96 70 L107 64", "M96 78 L107 72"]],
+  ]],
 ];
 
 // ---------- Maron (curso de Waldir Cury) ----------

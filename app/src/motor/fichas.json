@@ -521,6 +521,46 @@
    "status": "revisado",
    "fonte": "Harter (1942), cap. XVII",
    "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+  },
+  "PONTO": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "§13: o ponto final é um risquinho inclinado, que desce para a direita. Desenho próprio."
+  },
+  "PARÁGRAFO": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "§13: o fim de parágrafo se marca com >. Desenho próprio."
+  },
+  "TRAVESSÃO": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "§13: o travessão são dois traços longos paralelos (no livro, um sinal de igual comprido e inclinado). Desenho próprio."
+  },
+  "HÍFEN": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "§13: o hífen são dois risquinhos traçados de baixo para cima; é o mesmo sinal da maiúscula inicial. Desenho próprio."
+  },
+  "INTERROGAÇÃO": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "§13: o ponto de interrogação se escreve com ×. Desenho próprio."
+  },
+  "VÍRGULA": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "§13: os demais sinais de pontuação se escrevem do modo usual. Desenho próprio."
+  },
+  "ABRE PARÊNTESE": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "§13: o parêntese usual, cortado por dois risquinhos para não se confundir com o C. Desenho próprio."
+  },
+  "FECHA PARÊNTESE": {
+   "status": "revisado",
+   "fonte": "Harter (1942), cap. I",
+   "nota": "§13: o parêntese usual, cortado por dois risquinhos para não se confundir com o C. Desenho próprio."
   }
  }
 }
