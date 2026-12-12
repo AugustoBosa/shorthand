@@ -28,6 +28,11 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
 - **Atalhos opcionais do cap. V, feito (só como dica, decisão do dono):** sinais EI (oval), IA (ângulo) e AU (gancho) no catálogo e texto na regra da lição 8b; o motor não muda.
 - **Rodada no scan fechada:** os 6 blocos estão feitos. Visto e não feito: pontuação do §13.
 
+### Em andamento em outras sessões (2026-12-12, fim da tarde; nada disso foi publicado)
+- **Sessão SHORTHAND:** banco de palavras por lição (até 300 por lição): `app/src/trilhas/gregg-banco.json`, scripts em `app/tools/`, rascunhos em `.scratch/`. Pelo último relato, ainda não terminou: lição 1 com ~134 palavras e lições 17, 18 e 21 curtas. Faltam testes e conferência no navegador.
+- **Sessão PHONETIC:** fonética e sons no Gregg. A 1ª parte já foi publicada (`b5c19ac`: cartão de som, exercício "som", aquecimento); ainda há edições sem commit em `sessao.js`, `Sinal.jsx`, `motor/montar.js`, exercícios, `index.css`, `trilhas/index.js` e `test/motor.test.js`.
+- As duas mexem na mesma pasta e em arquivos comuns (`sessao.js`, `trilhas/`). Antes de publicar, cada uma deve fechar o próprio trabalho, rodar `npm test` e commitar só os seus arquivos.
+
 ## O que existe
 - **Wiki** em `docs/` (41 páginas, todas `rascunho`, sem revisão humana). Índice: [index.md](index.md).
 - **Referências:** 120 fontes verificadas (✅/🔒/❌/⚠️/❓) em [referencias/index.md](referencias/index.md). Editar as tabelas diretamente (o script gerador era temporário e não está no repo).
