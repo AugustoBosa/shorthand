@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { palavrasDoDitado, itensDa } from "../src/sessao.js";
 import { vazio } from "../src/progresso.js";
-import { trilhas } from "../src/trilhas/index.js";
+import { trilhas as todas } from "../src/trilhas/index.js";
+import { soSinais } from "./soSinais.js";
+const trilhas = Object.fromEntries(Object.entries(todas).map(([k, t]) => [k, soSinais(t)]));
 import maron from "../src/trilhas/maron.json";
 
 describe("ditado", () => {

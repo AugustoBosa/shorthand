@@ -4,6 +4,11 @@
   "descricao": "Sistema de curvas e círculos, na adaptação de Harter ao português.",
   "secoes": [
     {
+      "nome": "Sons: antes dos sinais",
+      "de": "gregg-som-1",
+      "guia": "Antes de qualquer sistema: aprenda a ouvir a palavra e a ler os símbolos dos sons. A taquigrafia escreve o som, então tudo o que vem depois parte daqui."
+    },
+    {
       "nome": "Primeiras palavras",
       "de": "gregg-1",
       "guia": "Aqui você aprende o alfabeto de traços: consoantes que correm na horizontal ou descem, e as vogais em círculo. Escreve-se pelo som, não pela letra. Ao fim, já escreve palavras curtas como cama e tela."
@@ -50,6 +55,167 @@
     }
   ],
   "licoes": [
+    {
+      "id": "gregg-som-1",
+      "fonetica": true,
+      "titulo": "Letra não é som",
+      "sinaisNovos": [],
+      "palavras": [],
+      "regra": "Cada som tem um símbolo próprio, escrito entre barras: /p/ é o som de pato, não a letra p. Aqui os símbolos parecem letras; logo vêm os que não parecem.",
+      "aquecimento": [
+        {
+          "titulo": "Letra não é som",
+          "texto": "A taquigrafia escreve o que você ouve, não o que está escrito. Antes de escrever, diga a palavra em voz alta e escute os sons, um por um.",
+          "palavra": "casa",
+          "sons": "/k/ /a/ /z/ /a/"
+        },
+        {
+          "titulo": "Um símbolo para cada som",
+          "texto": "Para não confundir som com letra, cada som ganha um símbolo entre barras, de um alfabeto fonético usado no mundo todo. Quando vir /…/, leia o som, não a letra. O símbolo vale sempre o mesmo som, em qualquer palavra.",
+          "palavra": "nada",
+          "sons": "/n/ /a/ /d/ /a/"
+        },
+        {
+          "titulo": "Sons parecidos andam em par",
+          "texto": "Diga /p/ e /b/ com a mão na garganta: a boca faz o mesmo movimento, mas no /b/ a garganta vibra. O mesmo vale para /t/ e /d/, /f/ e /v/. Esses pares são os que mais se confundem.",
+          "palavra": "bala",
+          "sons": "/b/ /a/ /l/ /a/"
+        }
+      ],
+      "sons": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "f",
+        "v",
+        "m",
+        "n",
+        "l"
+      ],
+      "exemplos": [
+        "pássaro",
+        "assado",
+        "cidade",
+        "nascer",
+        "cabeça",
+        "caça",
+        "mesa",
+        "cebola",
+        "gesso"
+      ]
+    },
+    {
+      "id": "gregg-som-2",
+      "fonetica": true,
+      "titulo": "Uma letra, vários sons",
+      "sinaisNovos": [],
+      "palavras": [],
+      "regra": "O c pode ser /k/ (casa) ou /s/ (cera); o s pode ser /s/ (sapo) ou /z/ (casa); o g pode ser /g/ (gato) ou /ʒ/ (gelo). E sons iguais vêm de letras diferentes. Vale o som, nunca a letra.",
+      "aquecimento": [
+        {
+          "titulo": "Uma letra, vários sons",
+          "texto": "A mesma letra pode soar de jeitos diferentes, e sons iguais vêm de letras diferentes: o c de “cera” soa como o s de “sapo”. Vale o som, nunca a letra.",
+          "palavra": "cera",
+          "sons": "/s/ /e/ /ɾ/ /a/"
+        }
+      ],
+      "sons": [
+        "k",
+        "g",
+        "s",
+        "z",
+        "ks"
+      ],
+      "exemplos": [
+        "casa",
+        "quilo",
+        "queijo",
+        "cera",
+        "cidade",
+        "caça",
+        "cabeça",
+        "nascer",
+        "exame",
+        "mesa",
+        "rosa",
+        "assado",
+        "guerra"
+      ]
+    },
+    {
+      "id": "gregg-som-3",
+      "fonetica": true,
+      "titulo": "Duas letras, um som",
+      "sinaisNovos": [],
+      "palavras": [],
+      "regra": "ch, lh, nh e rr são duas letras e um som só, e cada um tem seu símbolo: /ʃ/ (chave), /ʎ/ (filho), /ɲ/ (ninho), /ʁ/ (carro). O j e o g de gelo fazem /ʒ/. O r entre vogais é fraco, /ɾ/; no começo da palavra é forte, /ʁ/.",
+      "aquecimento": [
+        {
+          "titulo": "Duas letras, um som só",
+          "texto": "Às vezes duas letras fazem um som só: o ch de “chá” é um único som, o /ʃ/. E o h sozinho não faz som nenhum.",
+          "palavra": "chá",
+          "sons": "/ʃ/ /a/"
+        }
+      ],
+      "sons": [
+        "x",
+        "j",
+        "r",
+        "rr",
+        "lh",
+        "nh"
+      ],
+      "exemplos": [
+        "chave",
+        "gelo",
+        "girafa",
+        "gente",
+        "carro",
+        "rosa",
+        "guerra",
+        "honra",
+        "filho",
+        "ninho",
+        "ilha",
+        "sonho",
+        "queijo",
+        "tchau"
+      ]
+    },
+    {
+      "id": "gregg-som-4",
+      "fonetica": true,
+      "titulo": "Vogais: abertas, fechadas e nasais",
+      "sinaisNovos": [],
+      "palavras": [],
+      "regra": "O e e o o têm dois sons: fechado, /e/ (mesa) e /o/ (avô), e aberto, /ɛ/ (pé) e /ɔ/ (avó). O til marca a vogal nasal, que sai também pelo nariz: /ã/ (lã), /õ/ (limões).",
+      "aquecimento": [
+        {
+          "titulo": "Aberto ou fechado?",
+          "texto": "Compare avô e avó: a única diferença é a boca mais aberta no fim. A escrita comum às vezes nem marca isso (festa tem e aberto, mesa tem e fechado). Escute antes de escrever.",
+          "palavra": "avó",
+          "sons": "/a/ /v/ /ɔ/"
+        }
+      ],
+      "sons": [
+        "a",
+        "ê",
+        "é",
+        "i",
+        "ô",
+        "ó",
+        "u",
+        "ã",
+        "õ"
+      ],
+      "exemplos": [
+        "manhã",
+        "limões",
+        "lã",
+        "mãe"
+      ]
+    },
     {
       "id": "gregg-1",
       "cap": 1,
@@ -151,26 +317,6 @@
         "gata",
         "data",
         "gama"
-      ],
-      "aquecimento": [
-        {
-          "titulo": "Letra não é som",
-          "texto": "A taquigrafia escreve o que você ouve, não o que está escrito. Antes de escrever, diga a palavra em voz alta e escute os sons, um por um.",
-          "palavra": "casa",
-          "sons": "/k/ /a/ /z/ /a/"
-        },
-        {
-          "titulo": "Duas letras, um som só",
-          "texto": "Às vezes duas letras fazem um som só: o ch de “chá” é um único som, o X. E o h sozinho não faz som nenhum.",
-          "palavra": "chá",
-          "sons": "/ʃ/ /a/"
-        },
-        {
-          "titulo": "Uma letra, vários sons",
-          "texto": "A mesma letra pode soar de jeitos diferentes, e sons iguais vêm de letras diferentes: o c de “cera” soa como o s de “sapo”. Vale o som, nunca a letra.",
-          "palavra": "cera",
-          "sons": "/s/ /e/ /r/ /a/"
-        }
       ],
       "sons": [
         "k",

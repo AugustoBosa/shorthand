@@ -128,7 +128,8 @@ export function semanasDeDitado(p, sistema) {
 // a maior velocidade em que acertou pelo menos 80%
 export const melhorVelocidade = (p, sistema) => Math.max(0, ...(p.ditados ?? []).filter(d => d.sistema === sistema && d.acertos / d.total >= 0.8).map(d => d.ppm));
 
-export const liberada = (trilha, p, indice) => indice === 0 || nivelDe(p.licoes[trilha.licoes[indice - 1].id]) >= NIVEIS_PARA_LIBERAR;
+// lição já começada continua livre (quem fez a lição 1 antes do bloco de sons entrar não fica trancado)
+export const liberada = (trilha, p, indice) => indice === 0 || nivelDe(p.licoes[trilha.licoes[indice - 1].id]) >= NIVEIS_PARA_LIBERAR || nivelDe(p.licoes[trilha.licoes[indice].id]) >= 1;
 // o nível que a lição pode abrir agora: no máximo o seguinte ao feito, até 3
 export const nivelLiberado = (p, licaoId) => Math.min(3, nivelDe(p.licoes[licaoId]) + 1);
 

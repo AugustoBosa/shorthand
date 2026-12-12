@@ -18,6 +18,12 @@ Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e 
 - **Feito (não commitado):** tabela de sons em `app/src/fonetica/sons.js` (símbolo próprio + IPA, grafias, armadilhas, sinal→som), questões em `fonetica/questoes.js`, exercício `Som` (ouvir→som, ouvir→sinal, palavra→sons, marcar letras, letra com vários sons), `CartaoSom` antes de cada sinal novo, 3 cartões "Pense em sons" na lição 1 do Gregg, campo `sons` por lição e revisão de sons (`progresso.sinais` com a chave `som:<id>`). Página [sons do português](fundamentos/fonetica-do-portugues.md). 163 testes.
 - **Em aberto:** cruzar a tabela com uma fonte; voz do navegador só lê palavras; ligar à fonética do Maron quando for reativado; revisão visual por quem estuda.
 
+### Bloco de sons antes dos sinais (2026-12-12, pedido do dono)
+- Nova 1ª seção "Sons: antes dos sinais" (lições `gregg-som-1` a `-4`, `fonetica: true`, sem sinais nem palavras): cartões "Pense em sons" (os 3 da lição 1 foram para cá), um cartão por som e só questões de som; níveis 2/3 e desafio sem cartões; sem ditado na seção. Lição já começada continua liberada (`liberada` em `progresso.js`), então quem já fez a lição 1 não fica trancado.
+- Lições de sinais: etapa sem `sons` ganha "como esta palavra soa?" com palavra da etapa. "Monte a palavra" sem letras: alterna só desenho e desenho + som (`comSom`, `somDoSinal`); a resposta sai em IPA.
+- `qSons` trata e/o neutros do `fonemas()` como /e/ /o/ (antes apareciam "E"/"O" em letra e "bola" virava questão falsa). Limite: e/o aberto vira fechado (festa sai /e/), -o final sai /o/; os exemplos do bloco evitam esses casos.
+- Testes de sinais usam a trilha sem o bloco (`test/soSinais.js`); 176 testes.
+
 ### Banco de palavras (2026-12-12)
 Cada lição Gregg ganhou um `banco` de até 300 palavras extras (`app/src/trilhas/gregg-banco.json`, 7.707 no total, sem repetição), só com sinais e regras já vistos; a lição 1 tem ~200 (poucos sinais). As sessões, desafios, ditado e revisão sorteiam de `palavras` + banco; o treino de escrita livre e a tela de reconhecimento usam só `palavras`. Como refazer: `app/tools/gregg-banco/README.md`. Limites: palavras escolhidas por dicionário + minhas listas, sem revisão humana; verbos irregulares só no infinitivo; palavras com ei/ie ficam de fora (sinais não ensinados).
 

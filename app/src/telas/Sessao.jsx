@@ -41,7 +41,7 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
     if (primeira && sinais.length) p = registrarSinais(p, sinais, trilha.id, acertou);
     else if (primeira && q.item && acertou) p = registrarSinais(p, tracar(trilha.id, q.item).rotulos, trilha.id, true);
     const n = acertos + (primeira && acertou ? 1 : 0);
-    const fila = !acertou && primeira ? [...questoes, { ...q, repeticao: true, novos: undefined }] : questoes;
+    const fila = !acertou && primeira ? [...questoes, { ...q, repeticao: true, novos: undefined, novosSons: undefined }] : questoes;
     if (k + 1 < fila.length) {
       atualizar(p);
       setQuestoes(fila);
@@ -71,6 +71,20 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
       {intro.palavra && <p className="palavra">{intro.palavra} <small>→ <Fon>{intro.sons}</Fon></small></p>}
       {intro.palavra && <button onClick={() => dizer(intro.palavra)}>🔊 Ouvir</button>}
       <footer className="retorno"><button className="principal" onClick={() => setAquec(aquec + 1)}>{aquec === licao.aquecimento.length - 1 ? "Continuar" : "Próximo"}</button></footer>
+    </main>
+  );
+  const novosSons = q.novosSons ?? [];
+  if (cartao < novosSons.length) return (
+    <main className="sessao">
+      <header className="topo">
+        <a href={`#/trilha/${trilha.id}`} aria-label="Sair da lição">✕</a>
+        <span>{q.etapas > 1 && `Etapa ${q.etapa} de ${q.etapas} · `}Som novo {cartao + 1} de {novosSons.length}</span>
+      </header>
+      <p><Fon>{licao.regra}</Fon></p>
+      <CartaoSom key={novosSons[cartao]} sons={[novosSons[cartao]]} />
+      <footer className="retorno">
+        <button className="principal" onClick={() => setCartao(cartao + 1)}>{cartao === novosSons.length - 1 ? "Começar" : "Próximo"}</button>
+      </footer>
     </main>
   );
   if (cartao < novos.length) {
@@ -105,9 +119,9 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
       </header>
       <details className="regra" open={k === 0}>
         <summary>{licao.titulo}{nivel > 1 ? ` · nível ${nivel}` : ""}</summary>
-        <p>{licao.regra}</p>
+        <p><Fon>{licao.regra}</Fon></p>
       </details>
-      <label className="marcar"><input type="checkbox" checked={movimento} onChange={e => setMovimento(e.target.checked)} /> Estou em movimento (sem desenhar)</label>
+      {!licao.fonetica && <label className="marcar"><input type="checkbox" checked={movimento} onChange={e => setMovimento(e.target.checked)} /> Estou em movimento (sem desenhar)</label>}
       <Exercicio key={`${k}-${tipo}`} questao={q} sistema={trilha.id} aoResponder={responder} palavras={questoes.map(x => x.item).filter(Boolean)} />
     </main>
   );

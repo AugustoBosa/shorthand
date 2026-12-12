@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { montarSessao, itensDa, itensSessao, pecasDe, rampa } from "../src/sessao.js";
 import { tracar, tracarSinal } from "../src/motor/index.js";
-import { trilhas } from "../src/trilhas/index.js";
+import { trilhas as todas } from "../src/trilhas/index.js";
+import { soSinais } from "./soSinais.js";
+const trilhas = Object.fromEntries(Object.entries(todas).map(([k, t]) => [k, soSinais(t)]));
 
 // gerador fixo para o teste dar sempre o mesmo resultado
 const rng = (s = 1) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;

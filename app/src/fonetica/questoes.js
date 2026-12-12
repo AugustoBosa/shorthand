@@ -2,6 +2,8 @@ import { SONS, ARMADILHAS, SINAL_SOM, sinalDoSom, simbolo } from "./sons.js";
 
 // quem lê letra a letra: o som "óbvio" de cada letra (h não tem som)
 const NAIVO = { c: "k", q: "k", ç: "s", w: "v", y: "i", e: "ê", o: "ô", h: null };
+// fonemas() devolve e/o neutros (sem saber se é aberto) e I tônico: valem como /e/ /o/ /i/
+const NEUTRO = { e: "ê", o: "ô", I: "i" };
 const ingenuo = c => (c in NAIVO ? NAIVO[c] : SONS[c] ? c : undefined);
 import { fonemas } from "../motor/fala.js";
 import { embaralhar } from "../util.js";
@@ -60,7 +62,7 @@ export function qArmadilha(letra, rng) {
 
 // palavra → sequência de sons, contra a leitura letra a letra. null se a palavra é sem graça (som = letra)
 export function qSons(palavra, rng) {
-  const ids = fonemas(palavra);
+  const ids = fonemas(palavra).map(x => NEUTRO[x] ?? x);
   const certa = ids.map(simbolo).join(" ");
   const lidas = [...palavra.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()].map(ingenuo).filter(Boolean);
   if (lidas.join() === ids.join()) return null;
@@ -68,22 +70,25 @@ export function qSons(palavra, rng) {
   const k = ids.findIndex(x => SONS[x]?.par);
   const trocada = ids.map((x, i) => (i === k ? SONS[x].par : x)).map(simbolo).join(" ");
   const sem = ids.filter((_, i) => i !== ids.length - 1).map(simbolo).join(" ");
-  const opcoes = [...new Set([certa, letras, k >= 0 ? trocada : sem])];
+  const terceira = [k >= 0 ? trocada : sem, sem].find(x => x !== certa && x !== letras); // rato: trocar o RR dá a leitura letra a letra
+  const opcoes = [...new Set([certa, letras, terceira].filter(Boolean))];
   return opcoes.length < 3 ? null : { tipo: "som", modo: "sons", sons: [], bonus: ids.filter(x => SONS[x]), palavra, resposta: certa, opcoes: embaralhar(opcoes, rng) };
 }
 
 // a letra-armadilha do som: a própria letra (s para S) antes de qualquer outra que também o faça
-const armadilhaDo = id => {
+export const armadilhaDo = id => {
   const as = ARMADILHAS.filter(a => a.casos.length > 1 && a.casos.some(c => c.sons.includes(id)));
   return (as.find(a => a.letra === SONS[id].simbolo.toLowerCase()) ?? as[0])?.letra;
 };
 
-// o que uma etapa cobra de som: o 1º sinal novo (ouvir → sinal) e, se a lição pede, as formas de escrever um som dela
-export function questoesDeSom({ novos, saber, sons = [], etapa = 0, rng }) {
+// o que uma etapa cobra de som: o 1º sinal novo (ouvir → sinal) e, se a lição pede, as formas de escrever um som dela;
+// sem som pedido, "como esta palavra soa?" com uma palavra da etapa
+export function questoesDeSom({ novos, saber, sons = [], etapa = 0, palavras = [], rng }) {
   const unico = novos.find(n => SINAL_SOM[n]?.length === 1);
   const id = unico && SINAL_SOM[unico][0];
   const primeira = id ? (qSinal(id, saber, rng) ?? qOuvir(id, rng)) : null;
   const alvo = sons.length ? sons[etapa % sons.length] : null;
-  const segunda = alvo ? (rng() < 0.5 ? qLetras(alvo, rng) ?? qArmadilha(armadilhaDo(alvo), rng) : qArmadilha(armadilhaDo(alvo), rng) ?? qLetras(alvo, rng)) : null;
+  const segunda = alvo ? (rng() < 0.5 ? qLetras(alvo, rng) ?? qArmadilha(armadilhaDo(alvo), rng) : qArmadilha(armadilhaDo(alvo), rng) ?? qLetras(alvo, rng))
+    : embaralhar(palavras, rng).slice(0, 8).map(w => qSons(w, rng)).find(Boolean) ?? null;
   return [primeira, segunda].filter(Boolean);
 }

@@ -51,7 +51,7 @@ export default function Mapa({ trilha, progresso }) {
           {sec.licoes.length > 1 && sec.licoes.every(([l]) => nivelDe(progresso.licoes[l.id]) >= 1)
             && <>
               <a className="botao desafio" href={`#/desafio/${trilha.id}/${n}`}>Desafio: {sec.nome}</a>
-              <a className="botao desafio" href={`#/ditado/${trilha.id}/${n}`}>Ditado: {sec.nome}</a>
+              {sec.licoes.some(([l]) => !l.fonetica) && <a className="botao desafio" href={`#/ditado/${trilha.id}/${n}`}>Ditado: {sec.nome}</a>}
             </>}
         </section>
       ))}

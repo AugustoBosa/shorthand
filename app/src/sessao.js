@@ -1,7 +1,7 @@
 import { liberada } from "./progresso.js";
 import { tracar, tracarSinal } from "./motor/index.js";
 import { embaralhar } from "./util.js";
-import { questoesDeSom, qSons, qOuvir } from "./fonetica/questoes.js";
+import { questoesDeSom, qSons, qOuvir, qLetras, qArmadilha, armadilhaDo } from "./fonetica/questoes.js";
 import { SONS } from "./fonetica/sons.js";
 
 // cap: capítulo do Harter da lição; o motor Gregg só aplica as regras até ele
@@ -29,6 +29,7 @@ export function pecasDe(certos, aprendidos, rng = Math.random, extras = 3) {
 // pecas: banco do "montar", presente em toda questão de escrita (o modo "em movimento" troca tela/papel por montar)
 // número, frase, inicial ou palavra
 const forma = w => /\d/.test(w) ? "numero" : /[\s-]/.test(w) ? "frase" : /^\p{L}\.$/u.test(w) ? "inicial" : "palavra";
+let alterna = 0; // montar alterna entre só o desenho e desenho + som
 const pergunta = (trilha, item, tipo, pool, aprendidos, rng) => {
   if (tipo === "ler") {
     // alternativas da mesma forma (número com número, frase com frase) confundem de verdade
@@ -37,7 +38,7 @@ const pergunta = (trilha, item, tipo, pool, aprendidos, rng) => {
     return { tipo, item, opcoes: embaralhar([item.palavra, ...[...iguais, ...outras.filter(w => !iguais.includes(w))].slice(0, 3)], rng) };
   }
   const rotulos = tracar(trilha.id, item).rotulos;
-  return { tipo, item, pecas: rotulos.length ? pecasDe(rotulos, aprendidos, rng) : null };
+  return { tipo, item, pecas: rotulos.length ? pecasDe(rotulos, aprendidos, rng) : null, comSom: alterna++ % 2 === 1 };
 };
 // sinal isolado: reconhecer o nome pelo desenho ou o desenho pelo nome; distratores parecidos primeiro
 const perguntaSinal = (sinal, modo, saber, rng) => {
@@ -107,13 +108,37 @@ function filaDoNivel(trilha, indice, nivel, itens, pool, saber, rng) {
 
 // desafio da seção: mistura as palavras de todas as lições dela (índices de..ate), sem cartões
 export function montarDesafio(trilha, de, ate, rng = Math.random) {
+  if (trilha.licoes.slice(de, ate + 1).every(l => l.fonetica)) return montarFonetica(trilha, ate, rng, 3);
   const itens = trilha.licoes.slice(de, ate + 1).flatMap(itensSessao);
   const pool = trilha.licoes.slice(0, ate + 1).flatMap(itensSessao).map(i => i.palavra);
   return filaDoNivel(trilha, ate, 4, itens, pool, ensinados(trilha, ate + 1), rng);
 }
 
+// lição só de sons (bloco antes dos sinais): nada de sinal nem palavra escrita.
+// nível 1: etapas de 3 sons, cada uma com os cartões dos sons, "que som é?" de cada um, 1 armadilha e 1 "como soa?".
+// níveis 2 e 3: 10 questões sem cartão; o 3 mistura os sons de todas as lições de som até esta.
+export function montarFonetica(trilha, indice, rng = Math.random, nivel = 1) {
+  const licao = trilha.licoes[indice];
+  const ate = trilha.licoes.slice(0, indice + 1).filter(l => l.fonetica);
+  const sons = nivel === 3 ? ate.flatMap(l => l.sons) : licao.sons;
+  const exemplos = nivel === 3 ? ate.flatMap(l => l.exemplos ?? []) : licao.exemplos ?? [];
+  const armadilha = id => qLetras(id, rng) ?? qArmadilha(armadilhaDo(id), rng);
+  const comoSoa = ids => embaralhar(exemplos, rng).map(w => qSons(w, rng)).filter(q => q && (!ids || q.bonus.some(b => ids.includes(b))));
+  if (nivel === 1) {
+    const grupos = chunk(sons, POR_ETAPA);
+    return grupos.flatMap((g, ei) => {
+      const qs = [...g.map(id => qOuvir(id, rng)), g.map(armadilha).find(Boolean), comoSoa(g)[0]].filter(Boolean);
+      return qs.map((x, k) => (k === 0 ? { ...x, novosSons: g, etapa: ei + 1, etapas: grupos.length } : x));
+    });
+  }
+  const mistas = [...embaralhar(sons, rng).map(armadilha).filter(Boolean).slice(0, 4), ...comoSoa().slice(0, 4)];
+  const ouvir = embaralhar(sons, rng).map(id => qOuvir(id, rng));
+  return embaralhar([...mistas, ...ouvir].slice(0, 10), rng);
+}
+
 export function montarSessao(trilha, indice, rng = Math.random, total = 12, antigas = [], nivel = 1) {
   const licao = trilha.licoes[indice];
+  if (licao.fonetica) return montarFonetica(trilha, indice, rng, nivel);
   const itens = itensSessao(licao);
   const pool = trilha.licoes.slice(0, indice + 1).flatMap(itensSessao).map(i => i.palavra);
   const aprendidos = ensinados(trilha, indice + 1);
@@ -157,7 +182,7 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     const digitar = sobra.length >= 2 ? sobra.at(-1) : -1;
     const completar = por >= 6 ? tipos.indexOf("montar") : -1;
     const ultima = ei === etapas.length - 1;
-    const sons = questoesDeSom({ novos, saber, sons: licao.sons, etapa: ei, rng });
+    const sons = questoesDeSom({ novos, saber, sons: licao.sons, etapa: ei, palavras: prontos.map(i => i.palavra), rng });
     const qs = [...sinais, ...sons, ...tipos.map((tipo, k) => {
       if (slots.includes(k) && regras.length) return { tipo: "regra", item: regras[slots.indexOf(k)], ordem: embaralhar([0, 1], rng) };
       if (k === digitar) return { tipo: "digitar", item: doze[k] };

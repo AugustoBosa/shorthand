@@ -68,9 +68,13 @@ button:disabled { cursor: default; }
 .peca path { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .peca .inicio { display: none; }
 .peca span { font-size: 13px; color: var(--suave); }
+.peca .ipa { font-size: 15px; color: var(--fonetica); }
 .peca:disabled { opacity: .35; }
 .escolhidas { display: flex; flex-wrap: wrap; gap: 8px; min-height: 48px; margin: 8px 0; }
 .escolhidas button { width: auto; min-height: 40px; padding: 6px 12px; }
+.escolhidas button { display: inline-flex; align-items: center; gap: 4px; }
+.escolhidas path { fill: none; stroke: var(--tinta); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
+.escolhidas .inicio { display: none; }
 .quadro .guia { stroke: var(--borda); stroke-width: 1; stroke-dasharray: 4 4; }
 .quadro .limpo path { vector-effect: non-scaling-stroke; fill: none; stroke: var(--destaque); stroke-width: var(--fio); stroke-linecap: round; stroke-linejoin: round; }
 .resultado-livre { min-height: 32px; margin: 8px 0; text-align: center; }

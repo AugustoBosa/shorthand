@@ -61,7 +61,8 @@ Pares de som parecido, que o app usa como distratores: P/B, T/D, K/G, F/V, S/Z, 
 
 ## Onde isto aparece no app
 
-- Lição 1 do Gregg: três cartões "Pense em sons" antes dos sinais.
+- Seção "Sons: antes dos sinais", a primeira da trilha: 4 lições só de sons, sem sistema nenhum (letra não é som; uma letra, vários sons; duas letras, um som; vogais). Cada lição abre com cartões "Pense em sons", mostra um cartão por som (símbolo, exemplo para ouvir, letras que o escrevem) e cobra só questões de som. Nível 3 e desafio misturam os sons de todo o bloco. Lições marcadas com `fonetica: true` em `gregg.json`; sessão em `montarFonetica` (`app/src/sessao.js`).
+- Nas lições de sinais: cada etapa traz questões de som (ouvir → sinal; letras ou armadilha quando a lição pede; senão "como esta palavra soa?" com uma palavra da etapa). No "monte a palavra" as peças não têm letra: alternam só o desenho e desenho + som.
 - Cada sinal novo: cartão com o som, a palavra-exemplo (botão de ouvir) e as letras que o escrevem, antes do desenho.
 - Questões de som: ouvir e dar o som, ouvir e escolher o sinal, "como esta palavra soa?", marcar as letras de um som, e uma letra com vários sons.
 - A tabela de sons mora em `app/src/fonetica/sons.js` e é independente do sistema; o Maron usa a mesma quando for reativado.

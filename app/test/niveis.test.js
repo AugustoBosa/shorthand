@@ -2,7 +2,9 @@ import { describe, it, expect } from "vitest";
 import { concluirLicao, liberada, nivelDe, nivelLiberado, vazio } from "../src/progresso.js";
 import { montarSessao, montarRevisao } from "../src/sessao.js";
 import { secoesDe } from "../src/telas/Mapa.jsx";
-import { trilhas } from "../src/trilhas/index.js";
+import { trilhas as todas } from "../src/trilhas/index.js";
+import { soSinais } from "./soSinais.js";
+const trilhas = Object.fromEntries(Object.entries(todas).map(([k, t]) => [k, soSinais(t)]));
 import { tracar } from "../src/motor/index.js";
 
 const rng = (s = 3) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;

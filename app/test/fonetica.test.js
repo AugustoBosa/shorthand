@@ -69,3 +69,61 @@ describe("questões de som", () => {
     q.forEach(x => expect(x.tipo).toBe("som"));
   });
 });
+
+describe("bloco de sons (antes dos sinais)", async () => {
+  const { montarSessao, montarDesafio } = await import("../src/sessao.js");
+  const { secoesDe } = await import("../src/telas/Mapa.jsx");
+  const { liberada, vazio } = await import("../src/progresso.js");
+  const t = trilhas.gregg, gen = (s = 3) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const fon = t.licoes.map((l, i) => [l, i]).filter(([l]) => l.fonetica);
+
+  it("abre a trilha, numa seção só dele, sem sinais nem palavras", () => {
+    expect(fon.length).toBeGreaterThan(0);
+    expect(fon.map(([, i]) => i)).toEqual(fon.map((_, k) => k));
+    expect(secoesDe(t)[0].licoes.map(([l]) => l.id)).toEqual(fon.map(([l]) => l.id));
+    expect(secoesDe(t).flatMap(s => s.licoes.map(([l]) => l.id))).toEqual(t.licoes.map(l => l.id));
+    fon.forEach(([l]) => { expect(l.sinaisNovos).toEqual([]); expect(l.palavras).toEqual([]); l.sons.forEach(id => expect(SONS[id], id).toBeDefined()); });
+  });
+
+  it("nível 1: cartões de cada som uma vez, e só questões de som", () => {
+    fon.forEach(([l, i]) => {
+      const q = montarSessao(t, i, gen());
+      expect(q.flatMap(x => x.novosSons ?? [])).toEqual(l.sons);
+      q.forEach(x => expect(x.tipo).toBe("som"));
+      l.sons.forEach(id => expect(q.some(x => x.modo === "som" && x.resposta === id), `${l.id} ${id}`).toBe(true));
+    });
+  });
+
+  it("níveis 2 e 3 e o desafio: 10 questões de som, sem cartões", () => {
+    fon.forEach(([, i]) => [2, 3].forEach(n => {
+      const q = montarSessao(t, i, gen(), 12, [], n);
+      expect(q).toHaveLength(10);
+      q.forEach(x => { expect(x.tipo).toBe("som"); expect(x.novosSons).toBeUndefined(); });
+    }));
+    const d = montarDesafio(t, 0, fon.length - 1, gen());
+    expect(d).toHaveLength(10);
+    d.forEach(x => expect(x.tipo).toBe("som"));
+  });
+
+  it("quem já fez uma lição continua com ela liberada, mesmo sem o bloco de sons", () => {
+    const i = t.licoes.findIndex(l => l.id === "gregg-1");
+    expect(liberada(t, vazio(), i)).toBe(false);
+    expect(liberada(t, { ...vazio(), licoes: { "gregg-1": { concluida: true, melhor: 9, nivel: 1 } } }, i)).toBe(true);
+  });
+
+  it("nas lições de sinais o som volta: \"como soa?\" mesmo sem som pedido, e o montar alterna desenho e desenho + som", () => {
+    const i = t.licoes.findIndex(l => l.id === "gregg-9");
+    expect(t.licoes[i].sons ?? []).toEqual([]);
+    const q = montarSessao(t, i, gen());
+    expect(q.some(x => x.tipo === "som" && x.modo === "sons")).toBe(true);
+    const m = q.filter(x => x.tipo === "montar");
+    expect(new Set(m.map(x => x.comSom))).toEqual(new Set([true, false]));
+  });
+
+  it("somDoSinal: o som no lugar do nome", async () => {
+    const { somDoSinal } = await import("../src/fonetica/sons.js");
+    expect(somDoSinal("K")).toBe("/k/");
+    expect(somDoSinal("S (esquerdo)")).toBe("/s/ ou /z/");
+    expect(somDoSinal("TEN")).toBe("/ten/");
+  });
+});

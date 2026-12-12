@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-09
+atualizado: 2026-12-12
 fontes: [Internet Archive — Estenografia Gregg (Harter), Internet Archive — Livro do Mestre]
 ---
 
@@ -14,6 +14,7 @@ Princípio do autor: **decorar o capítulo antes do seguinte**.
 
 | Semanas | Capítulos | Foco | Pronto quando |
 |---|---|---|---|
+| 0 (2–3 dias) | — (antes do sistema) | Sons: ouvir a palavra e ler os símbolos de som (ver [sons do português](../fundamentos/fonetica-do-portugues.md)); no app, a seção "Sons: antes dos sinais" | diz os sons de uma palavra sem olhar as letras |
 | 1–2 | Indicações + I | Escrever por som; círculos de vogal e regras de ligação | lê/escreve as palavras do exercício geral sem hesitar |
 | 3 | II | P, B, F, V, X, J, CH; FR/FL | exercício geral conferido |
 | 4 | III | Ganchos O e U; supressão do -o final | idem |

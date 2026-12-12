@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { trilhas } from "../src/trilhas/index.js";
+import { trilhas as todas } from "../src/trilhas/index.js";
+import { soSinais } from "./soSinais.js";
+const trilhas = Object.fromEntries(Object.entries(todas).map(([k, t]) => [k, soSinais(t)]));
 import { tracar } from "../src/motor/index.js";
 import { itensBanco } from "../src/sessao.js";
 

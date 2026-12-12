@@ -77,3 +77,6 @@ export const sinalDoSom = (id, saber) => saber.filter(s => SINAL_SOM[s]?.length 
 export const letra = id => SONS[id]?.simbolo ?? id.toUpperCase();
 export const simbolo = id => SONS[id] ? `/${SONS[id].ipa}/` : id.toUpperCase();
 export const rotulo = simbolo;
+// o som de um sinal, para mostrar no lugar do nome: /k/; /s/ ou /z/; /t e n/ (sinal que junta sons). null se o sinal não é de som
+export const somDoSinal = nome => SINAL_SEQ[nome] ? `/${SINAL_SEQ[nome].map(id => SONS[id].ipa).join("")}/`
+  : SINAL_SOM[nome] ? SINAL_SOM[nome].map(simbolo).join(" ou ") : null;

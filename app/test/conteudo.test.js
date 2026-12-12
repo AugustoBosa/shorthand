@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { trilhas, acharLicao } from "../src/trilhas/index.js";
+import { trilhas as todas, acharLicao } from "../src/trilhas/index.js";
+import { soSinais } from "./soSinais.js";
+const trilhas = Object.fromEntries(Object.entries(todas).map(([k, t]) => [k, soSinais(t)]));
 import { tracar } from "../src/motor/index.js";
 import { itensDa as itens } from "../src/sessao.js";
 
@@ -32,6 +34,6 @@ describe.each(Object.values(trilhas))("trilha $id", trilha => {
 });
 
 it("acharLicao", () => {
-  expect(acharLicao("gregg-2").indice).toBe(1);
+  expect(acharLicao("gregg-2").indice).toBe(todas.gregg.licoes.findIndex(l => l.id === "gregg-2"));
   expect(acharLicao("nada-1")).toBeNull();
 });

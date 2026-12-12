@@ -2,20 +2,25 @@ import { useMemo, useState } from "react";
 import { tracar, tracarSinal, ligar } from "../motor/index.js";
 import Sinal, { Desenho } from "../Sinal.jsx";
 import Retorno from "./Retorno.jsx";
+import Fon from "../Fon.jsx";
+import { somDoSinal } from "../fonetica/sons.js";
 
-// escrever sem desenhar: ordenar sinais já prontos até formar a palavra
-function Peca({ nome, usada, onClick }) {
+// escrever sem desenhar: ordenar sinais já prontos até formar a palavra.
+// sem letras (a palavra já está escrita): só o desenho ou, em `comSom`, desenho + som
+function Peca({ nome, comSom, usada, onClick }) {
   const { montado } = useMemo(() => tracarSinal("gregg", nome), [nome]);
+  const som = comSom && somDoSinal(nome);
   return (
     <button type="button" className="peca" disabled={usada} onClick={onClick} aria-label={nome}>
-      {montado && <Desenho montado={montado} k={0.55} />}
-      <span>{nome}</span>
+      {montado ? <Desenho montado={montado} k={0.55} /> : <span>{nome}</span>}
+      {som && <Fon>{som}</Fon>}
     </button>
   );
 }
+const Mini = ({ nome }) => { const { montado } = useMemo(() => tracarSinal("gregg", nome), [nome]); return montado ? <Desenho montado={montado} k={0.35} /> : nome; };
 
 export default function Montar({ questao, sistema, aoResponder }) {
-  const { item, pecas } = questao;
+  const { item, pecas, comSom } = questao;
   const { montado, rotulos } = useMemo(() => tracar(sistema, item), [sistema, item]);
   const [escolhidas, setEscolhidas] = useState([]); // ids das peças, na ordem
   const [verificado, setVerificado] = useState(false);
@@ -30,16 +35,16 @@ export default function Montar({ questao, sistema, aoResponder }) {
       {verificado ? <Sinal montado={montado} /> : previa ? <Sinal montado={previa} /> : <p className="aviso">Toque nos sinais, na ordem em que se escreve.</p>}
       <div className="escolhidas" aria-label="Sinais escolhidos">
         {escolhidas.map(id => (
-          <button key={id} disabled={verificado} onClick={() => setEscolhidas(e => e.filter(x => x !== id))}>
-            {pecas.find(p => p.id === id).nome} ✕
+          <button key={id} disabled={verificado} aria-label={`Tirar ${pecas.find(p => p.id === id).nome}`} onClick={() => setEscolhidas(e => e.filter(x => x !== id))}>
+            <Mini nome={pecas.find(p => p.id === id).nome} /> ✕
           </button>
         ))}
       </div>
       <div className="pecas">
-        {pecas.map(p => <Peca key={p.id} nome={p.nome} usada={verificado || escolhidas.includes(p.id)} onClick={() => setEscolhidas(e => [...e, p.id])} />)}
+        {pecas.map(p => <Peca key={p.id} nome={p.nome} comSom={comSom} usada={verificado || escolhidas.includes(p.id)} onClick={() => setEscolhidas(e => [...e, p.id])} />)}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta={rotulos.join(" · ")} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} resposta={rotulos.every(somDoSinal) ? rotulos.map(somDoSinal).join(" · ") : "veja o desenho acima"} aoContinuar={() => aoResponder(certo)} />
         : <footer className="retorno"><button className="principal" disabled={!escolhidas.length} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );
