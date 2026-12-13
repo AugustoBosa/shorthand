@@ -32,7 +32,7 @@ atualizado: 2026-12-13
   - [ ] Importação do histórico valida só ts/certo/tentativa.
   - [x] Plural -ão, ditongos e ent/end: resolvido na Fase 3a sem mexer no motor; palavra com sinal ainda não ensinado (ÃO, AI, ENT…) fica fora dos exercícios.
   - [ ] Histórico: filtro por sinal (spec, seção 4).
-- [x] Fase 3a (branch `nova-trilha-fase-3a`, não mesclada nem enviada): módulos do Gregg (sinal, par, regra) e Unidade I (21 módulos). Plano: [2026-12-13-nova-trilha-fase-3a.md](superpowers/plans/2026-12-13-nova-trilha-fase-3a.md).
+- [x] Fase 3a (mesclada na main local em 2026-12-13, não enviada): módulos do Gregg (sinal, par, regra) e Unidade I (21 módulos). Plano: [2026-12-13-nova-trilha-fase-3a.md](superpowers/plans/2026-12-13-nova-trilha-fase-3a.md).
   - [ ] Figura da elipse no I.01 e traço animado na guia.
   - [ ] Dono revisa os textos das guias de I.05, I.16 e I.21 (rascunho nosso).
   - [ ] Exercício "com e sem a regra" (`Regra`) nos módulos de regra; hoje só perguntas de compreensão.

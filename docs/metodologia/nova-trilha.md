@@ -399,7 +399,7 @@ Sem conteúdo novo: desafio por bloco (sinais, regras, prefixos e sufixos, frase
 
 1. **Spec** (esta página). O dono revisa a lista de módulos.
 2. **Feito (2026-12-13, branch `nova-trilha-fase-2`, não mesclada nem enviada).** Motor de módulos, histórico e Fonética: `trilhas/curso.json`, `modulo.js` (`montarPasso`), `historico.js` (IndexedDB + derivados + exportar/importar), callback de resposta com `{dada, opcoes, tempoMs}` nos exercícios, telas Mapa do curso, Módulo, Histórico e Treino, teste de nivelamento, regras do motor travadas por capítulo só em -am e -o final (modo estrito; plural -ão, ditongos e ent/end ficam para antes da 1ª unidade do Gregg). Nos módulos de som, os passos são Ver, Distinguir, Aplicar e Ritmo.
-3. **Gregg, uma unidade por vez.** Unidade I feita na Fase 3a (2026-12-13, branch `nova-trilha-fase-3a`); plural -ão, ditongos e ent/end ficam fora porque a palavra com sinal não ensinado é excluída, e a vogal nasal só entra depois do I.21. Cada unidade tem cartões "Por quê", desafio e testes. Quando a trilha nova cobrir tudo, a antiga sai do mapa.
+3. **Gregg, uma unidade por vez.** Unidade I feita na Fase 3a (2026-12-13, na main local); plural -ão, ditongos e ent/end ficam fora porque a palavra com sinal não ensinado é excluída, e a vogal nasal só entra depois do I.21. Cada unidade tem cartões "Por quê", desafio e testes. Quando a trilha nova cobrir tudo, a antiga sai do mapa.
 
 ## 8. Como verificar
 
