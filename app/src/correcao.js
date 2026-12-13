@@ -1,7 +1,11 @@
 // correção do desenho na tela: compara a linha feita com a do modelo, ponto a ponto, na ordem do traçado
 // ponytail: junta os traços numa linha só e mede a distância média; sem reconhecimento de forma
 const N = 32;
-export const LIMITE = 0.13; // reta × tigela dá 0,17; tremido leve, 0,03
+// reta × tigela dá 0,17; tremido leve, 0,03. 0,15 vem da simulação em tools/calibrar-limite.js (80 sinais Gregg, 2026-12-12):
+// de 0,13 para 0,15 o tremido forte rejeitado cai de 13,8% para 10,5% e o sinal errado aceito sobe de 5,6% para 6,7%.
+// O errado aceito é sobretudo par que só difere em tamanho ou posição (K×G), que a correção ignora de propósito.
+// Simulação, não uso real: se o tremido de verdade for outro, rode de novo.
+export const LIMITE = 0.15;
 
 export function reamostrar(pts, n = N) {
   if (pts.length < 2) return pts.length ? Array(n).fill(pts[0]) : [];

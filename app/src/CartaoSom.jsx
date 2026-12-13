@@ -1,4 +1,4 @@
-import { SONS, SINAL_SOM, SINAL_SEQ, simbolo } from "./fonetica/sons.js";
+import { SONS, SINAL_SOM, SINAL_SEQ, ANCORA, simbolo } from "./fonetica/sons.js";
 import { dizer, fala } from "./dizer.js";
 import Fon from "./Fon.jsx";
 
@@ -18,6 +18,7 @@ export default function CartaoSom({ sinal, sons }) {
             <figcaption>
               <span>{s.nome ?? s.grupo}</span>
               <button onClick={() => dizer(ex)} aria-label={`Ouvir ${ex}`}>{fala ? "🔊" : ""} {ex}</button>
+              {fala && ANCORA[id] && <button onClick={() => dizer(ANCORA[id])} aria-label={`Ouvir o som ${s.ipa}`}>🔊 só o som</button>}
               <small>Escreve-se: {s.grafias.map(g => `${g.letras}${g.quando ? ` (${g.quando})` : ""}`).join("; ")}</small>
             </figcaption>
           </figure>

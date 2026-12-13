@@ -29,12 +29,20 @@ export function pecasDe(certos, aprendidos, rng = Math.random, extras = 3) {
 // pecas: banco do "montar", presente em toda questão de escrita (o modo "em movimento" troca tela/papel por montar)
 // número, frase, inicial ou palavra
 const forma = w => /\d/.test(w) ? "numero" : /[\s-]/.test(w) ? "frase" : /^\p{L}\.$/u.test(w) ? "inicial" : "palavra";
+// quanto duas palavras se parecem: letras iguais no começo e no fim, menos a diferença de tamanho
+export const semelhanca = (a, b) => {
+  let i = 0, j = 0;
+  while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  while (j < a.length - i && j < b.length - i && a.at(-1 - j) === b.at(-1 - j)) j++;
+  return 2 * i + j - Math.abs(a.length - b.length);
+};
 let alterna = 0; // montar alterna entre só o desenho e desenho + som
 const pergunta = (trilha, item, tipo, pool, aprendidos, rng) => {
   if (tipo === "ler") {
     // alternativas da mesma forma (número com número, frase com frase) confundem de verdade
-    const outras = embaralhar(pool.filter(w => w !== item.palavra), rng);
-    const iguais = outras.filter(w => forma(w) === forma(item.palavra));
+    // e, dentro da mesma forma, as mais parecidas (tamanho, começo e fim) primeiro: sorteia, depois ordena sem trocar a ordem dos empates
+    const outras = embaralhar([...new Set(pool.filter(w => w !== item.palavra))], rng);
+    const iguais = outras.filter(w => forma(w) === forma(item.palavra)).sort((a, b) => semelhanca(item.palavra, b) - semelhanca(item.palavra, a));
     return { tipo, item, opcoes: embaralhar([item.palavra, ...[...iguais, ...outras.filter(w => !iguais.includes(w))].slice(0, 3)], rng) };
   }
   const rotulos = tracar(trilha.id, item).rotulos;

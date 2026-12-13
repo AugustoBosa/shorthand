@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Análise dos exercícios — shorthand</title>
+<style>
+:root{--bg:#f4f6f8;--pn:#fff;--tx:#1b1f24;--mu:#5b6570;--bd:#d9dee4;--ac:#2563eb;--hd:#eceff3;--hv:#f0f5ff}
+@media (prefers-color-scheme:dark){:root{--bg:#12151a;--pn:#1a1f26;--tx:#e6e9ee;--mu:#97a1ad;--bd:#2c343e;--ac:#6ea0ff;--hd:#232a33;--hv:#222c3a}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;height:100vh}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:var(--pn);border-bottom:1px solid var(--bd)}
+header h1{font-size:16px;margin:0 8px 0 0}
+header .cnt{color:var(--mu)}
+header .sp{flex:1}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:hover{background:var(--hv)}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=search],input[type=number],select{background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:4px 6px}
+.app{flex:1;min-height:0;display:grid;grid-template-columns:310px minmax(0,1fr)}
+aside{overflow:auto;border-right:1px solid var(--bd);background:var(--pn);padding:10px 12px}
+main{overflow:auto;position:relative}
+aside details{border-bottom:1px solid var(--bd);padding:6px 0}
+aside summary{cursor:pointer;font-weight:600;padding:2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.chip{border:1px solid var(--bd);border-radius:999px;padding:1px 8px;font-size:12px;cursor:pointer;background:var(--pn);user-select:none}
+.chip small{color:var(--mu);margin-left:3px}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.chip.on small{color:#dbe6ff}
+.chip.zero{opacity:.4}
+.rg{display:grid;grid-template-columns:1fr auto auto;gap:4px 6px;align-items:center;margin:6px 0}
+.tri{display:grid;grid-template-columns:1fr auto;gap:4px 6px;align-items:center;margin:6px 0}
+.presets{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px}
+.panels{display:grid;grid-template-columns:minmax(380px,1.1fr) minmax(300px,1fr);gap:10px;padding:10px 12px 0}
+.panel{background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
+.panel h3{margin:0 0 6px;font-size:13px}
+.cards{display:flex;gap:8px;flex-wrap:wrap}
+.card{flex:1 1 110px;background:var(--hd);border-radius:6px;padding:6px 8px}
+.card b{display:block;font-size:20px}
+.card span{color:var(--mu);font-size:11px}
+table.mx{border-collapse:collapse;width:100%}
+table.mx th,table.mx td{padding:3px 6px;text-align:center;border:1px solid var(--bd)}
+table.mx th:first-child,table.mx td:first-child{text-align:left}
+table.mx td.cell{cursor:pointer}
+table.mx td.cell:hover{outline:2px solid var(--ac)}
+table.mx td.sel{outline:2px solid var(--ac)}
+.bar{display:flex;align-items:center;gap:6px;margin:2px 0;cursor:pointer}
+.bar i{display:block;height:10px;background:var(--ac);border-radius:3px;opacity:.75}
+.bar span{min-width:150px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px}
+.tools .sp{flex:1}
+.colmenu{position:absolute;right:12px;top:42px;z-index:30;background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;columns:2;column-gap:18px;box-shadow:0 6px 24px #0003}
+.colmenu label{display:block;white-space:nowrap}
+table.tb{border-collapse:separate;border-spacing:0;width:100%;font-size:12.5px}
+.tb th{position:sticky;top:0;z-index:5;background:var(--hd);text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap;cursor:pointer;user-select:none}
+.tb th.num,.tb td.num{text-align:center}
+.tb td{padding:3px 8px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.tb tr:hover td{background:var(--hv)}
+.tb tr.gh td{background:var(--hd);font-weight:600;position:sticky;left:0}
+.tb .s1{position:sticky;left:0;background:var(--pn);z-index:3;min-width:44px;text-align:center}
+.tb .s2{position:sticky;left:44px;background:var(--pn);z-index:3;min-width:260px;max-width:340px;box-shadow:2px 0 0 var(--bd)}
+.tb th.s1,.tb th.s2{z-index:8;background:var(--hd)}
+.tb tr:hover td.s1,.tb tr:hover td.s2{background:var(--hv)}
+.tb.dens td{padding:1px 6px}
+.bd{display:inline-block;min-width:24px;text-align:center;border-radius:4px;padding:0 4px;font-weight:600}
+.tag{display:inline-block;border-radius:4px;padding:0 6px;background:var(--hd);white-space:nowrap}
+.nota{color:var(--mu);min-width:240px}
+.rowtx{color:var(--mu);font-size:11px}
+.muted{color:var(--mu)}
+details.help{margin:8px 12px;background:var(--pn);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+details.help summary{cursor:pointer;font-weight:600}
+.hg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 18px;margin-top:6px}
+.hg p{margin:2px 0}
+.hide{display:none}
+@media (max-width:900px){body{height:auto}.app{display:block}aside{max-height:50vh}.panels{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Análise dos exercícios</h1>
+  <span class="cnt" id="cnt"></span>
+  <input type="search" id="q" placeholder="Buscar por nome ou nota…" size="30">
+  <span class="sp"></span>
+  <button id="bClear">Limpar filtros</button>
+  <button id="bCols">Colunas ▾</button>
+  <button id="bDens">Compacto</button>
+  <button id="bCsv">Exportar CSV</button>
+</header>
+<div class="app">
+  <aside id="filters"></aside>
+  <main id="main">
+    <details class="help"><summary>Como ler esta análise (escalas e definições)</summary>
+      <div class="hg">
+        <div><p><b>Dificuldade p/ aluno (1–5)</b>: 1 = reconhecer ou escolher, quase sem esforço; 5 = produzir de memória, sob pressão ou com várias regras juntas.</p>
+        <p><b>Momento</b>: <b>I</b> início (lições 1–8, sinais e ligações), <b>M</b> meio (regras e combinações), <b>A</b> avançado (frases, velocidade, uso real), <b>T</b> qualquer momento.</p>
+        <p><b>Eficácia (1–5)</b>: probabilidade de o exercício gerar aprendizado durável na área que treina (julgamento nosso, apoiado na pesquisa de <a href="base-cientifica.md">base científica</a>; não medido).</p></div>
+        <div><p><b>Área</b>: o que o exercício treina. Para cobrir tudo, veja a matriz área × momento.</p>
+        <p><b>Nível cognitivo</b>: reconhecer → recordar → aplicar → analisar → criar. Cursos bons sobem essa escada.</p>
+        <p><b>Interação</b>: o que a pessoa faz (escolhe, digita, desenha, arrasta, ouve, lê, ajusta o sistema).</p></div>
+        <div><p><b>Esforço de código (1–5)</b>: 1 = horas, reaproveitando o que existe; 2 = um dia; 3 = alguns dias, componente novo; 4 = uma semana, dados ou conteúdo novos; 5 = infraestrutura nova ou risco alto.</p>
+        <p><b>Retorno esperado (1–5)</b>: ganho para quem estuda, somando eficácia, lacuna que cobre e motivação.</p>
+        <p><b>Valor</b> = média de eficácia e retorno. <b>ROI</b> = valor ÷ esforço.</p></div>
+        <div><p><b>Classe</b>: <b>P1</b> vitória rápida (esforço ≤ 2 e retorno ≥ 3); <b>P2</b> projeto estratégico (esforço ≥ 3 e retorno ≥ 4); <b>P3</b> preenchimento (esforço ≤ 2, retorno ≤ 2); <b>P4</b> adiar ou rever (esforço ≥ 3, retorno ≤ 3).</p>
+        <p><b>Risco (1–3)</b>: chance de dar errado (técnico ou pedagógico). <b>Conteúdo novo</b>: pede curadoria de texto ou listas. <b>Dados novos</b>: pede novo estado salvo ou migração do progresso. <b>Pressão de tempo</b>: usa cronômetro (só opcional, por decisão do projeto).</p>
+        <p><b>Reuso</b>: peças do app que o exercício aproveita; quanto mais, menor o custo.</p>
+        <p class="muted">Todos os valores são estimativas de primeira passada, a revisar. <b>Minha decisão</b> fica salva só neste navegador.</p></div>
+      </div>
+    </details>
+    <div class="panels">
+      <div class="panel"><h3>Resumo do que está filtrado</h3><div class="cards" id="cards"></div>
+        <h3 style="margin-top:10px">Por classe de prioridade</h3><div id="clsbars"></div></div>
+      <div class="panel"><h3>Cobertura: área × momento <span class="muted">(clique numa célula para filtrar)</span></h3><div id="matrix"></div></div>
+    </div>
+    <div class="tools">
+      <label>Agrupar por <select id="gby"><option value="">— nada —</option></select></label>
+      <span class="muted" id="sortinfo">Clique no título da coluna para ordenar; Shift = segundo critério.</span>
+      <span class="sp"></span>
+    </div>
+    <div id="tbl"></div>
+  </main>
+</div>
+<script>
+// ---------- dados ----------
+// [id, nome, grupo, estado, dificuldade, momento, eficácia, área, cognição, interação, esforço, retorno, conteúdo novo, dados novos, pressão tempo, risco, reuso, nota]
+const RAW=[
+[1,"Ler frase inteira e digitar","A","T",3,"M",4,"LEI","RV","DIG",2,4,0,0,0,1,"motor sessao","Cap. XVI; o Escrever já liga palavras"],
+[2,"Flash: aparece 2 s, some, digita","A","?",4,"M",3,"FLU","RV","DIG",2,3,0,0,1,1,"motor sessao",""],
+[3,"Palavra revelada traço a traço","A","?",3,"M",3,"LEI","RC","OPC",3,3,0,0,0,2,"motor ui","Animação já existe no Contornar"],
+[4,"Ler parágrafo e responder pergunta","A","T",4,"A",3,"LEI","AN","OPC",3,3,1,0,0,2,"motor conteudo ui",""],
+[5,"Ler letra \"de outra pessoa\" (jitter)","A","?",4,"A",4,"LEI","AN","OPC",3,4,0,0,0,2,"motor","Treina generalização do reconhecimento"],
+[6,"Achar o intruso","A","F",2,"I",3,"LEI","RC","OPC",2,3,0,0,0,1,"motor sessao",""],
+[7,"Achar o erro plantado","A","F",3,"M",4,"LEI","AN","OPC",3,4,0,0,0,2,"motor sessao","Motor precisa gerar variante errada controlada"],
+[8,"Versão certa entre 4 variações","A","F",2,"I",4,"LEI","RC","OPC",2,4,0,0,0,1,"motor sessao",""],
+[9,"Pares mínimos (sol/solo)","A","F",3,"M",4,"LEI","AN","OPC",2,3,1,0,0,1,"motor sessao conteudo","Lista curta de pares curada à mão"],
+[10,"Jogo da memória taquigrama×palavra","A","T",1,"I",2,"RET","RC","ARR",2,2,0,0,0,1,"ui","Redundante com Parear; mantido"],
+[11,"Caça-palavras de taquigramas","A","T",3,"M",2,"LEI","RC","ARR",4,2,0,0,0,2,"ui motor","Redundante; mantido"],
+[12,"Ordenar palavras embaralhadas da frase","A","?",3,"M",3,"LEI","AP","ARR",2,3,0,0,0,1,"ui sessao","Montar já existe como base"],
+[13,"Textos práticos (recado, lista, receita)","A","T",4,"A",4,"LEI","AP","LER",3,4,1,0,0,1,"conteudo motor",""],
+[14,"Leitura rápida palavra a palavra (RSVP)","A","?",4,"A",3,"FLU","RV","LER",2,3,0,0,1,1,"motor ui",""],
+[15,"Contos curtos de domínio público","A","?",5,"A",3,"LEI","AP","LER",3,3,1,0,0,2,"conteudo","Curadoria e direitos"],
+[16,"Decifrar mensagem secreta","A","?",3,"M",2,"MOT","AP","DIG",3,2,1,0,0,2,"conteudo motor",""],
+[17,"Escrever de memória, sem modelo","B","?",4,"M",4,"ESR","RV","DES",2,4,0,0,0,1,"tela","Tela já existe; só tira o modelo"],
+[18,"Guia que some aos poucos","B","F",2,"I",5,"ESR","AP","DES",2,5,0,0,0,1,"tela correcao","Andaime gradual; casa com Contornar"],
+[19,"Seu traço sobre o modelo, desvios marcados","B","F",2,"I",5,"ESR","AN","DES",3,5,0,0,0,1,"tela correcao ui","Feedback visual do erro"],
+[20,"Escrever 3 vezes e medir consistência","B","?",4,"A",3,"ESR","AN","DES",3,3,0,0,0,2,"tela correcao",""],
+[21,"Metrônomo: um traço por batida","B","?",4,"A",3,"FLU","AP","DES",3,2,0,0,1,2,"tela",""],
+[22,"Aquecimento (ovais, ondas, retas)","B","T",1,"I",3,"ESR","AP","DES",2,3,0,0,0,1,"tela",""],
+[23,"Proporção (A ≈ 2/3 de K)","B","?",4,"M",4,"ESR","AN","DES",3,3,0,0,0,2,"tela correcao","correcao.js mede só a forma; teria de medir tamanho"],
+[24,"Escolher o laço da vogal","B","?",3,"M",4,"REG","AP","OPC",3,4,0,0,0,1,"motor sessao",""],
+[25,"Ditado de palavra com correção do traço","B","?",4,"M",4,"ESR","AP","DES",3,4,0,0,0,2,"ditado tela correcao fala",""],
+[26,"Ditado de frases com velocidade crescente","B","?",5,"A",4,"FLU","AP","OUV",2,4,0,0,1,1,"ditado fala",""],
+[27,"Ditado de números, horas, medidas","B","?",4,"A",3,"CON","AP","OUV",2,3,0,0,0,1,"ditado motor","Lição 20 já cobre o motor"],
+[28,"Ditado de nomes e endereços","B","?",4,"A",3,"CON","AP","OUV",2,2,1,0,0,1,"ditado conteudo",""],
+[29,"Transcrever texto taquigrafado, cronometrado","B","?",5,"A",4,"FLU","AP","DIG",2,3,0,0,1,1,"motor sessao",""],
+[30,"Escrever no papel e autoavaliar (checklist)","B","?",2,"T",3,"MET","AN","SIS",1,3,0,0,0,1,"papel","Papel já existe; falta o checklist"],
+[31,"Foto do papel comparada ao modelo","B","X",3,"M",4,"ESR","AN","DES",5,3,0,0,0,3,"novo","Fora (dono)"],
+[32,"Qual regra explica este taquigrama?","C","F",3,"M",4,"REG","AN","OPC",2,5,0,0,0,1,"motor sessao","Cobre as 9 lições de regras"],
+[33,"Com ou sem a regra","C","F",3,"M",4,"REG","AN","OPC",2,5,0,0,0,1,"motor sessao","Motor já tem nível por capítulo"],
+[34,"Desfazer: abreviado → palavra","C","F",3,"M",5,"REG","RV","DIG",2,5,0,0,0,1,"motor sessao",""],
+[35,"Aplicar: escrever usando a regra","C","F",4,"M",5,"REG","AP","DES",3,5,0,0,0,1,"motor tela correcao",""],
+[36,"Verdadeiro ou falso sobre a regra","C","?",2,"I",2,"REG","RC","OPC",1,2,1,0,0,1,"sessao",""],
+[37,"Arrastar palavras para o balde da regra","C","?",3,"M",3,"REG","AN","ARR",3,3,0,0,0,1,"ui motor",""],
+[38,"Achar a exceção","C","?",4,"A",3,"REG","AN","OPC",2,3,1,0,0,1,"motor sessao","Lista de exceções curada"],
+[39,"Quantos sinais tem a palavra?","C","?",2,"I",2,"LEI","RC","OPC",1,2,0,0,0,1,"motor sessao",""],
+[40,"Tocar nas letras que não se escrevem","C","?",2,"I",4,"REG","AP","ARR",2,4,0,0,0,1,"motor sessao","Som já tem 'marcar letras'"],
+[41,"Dividir em prefixo, radical, sufixo","C","?",4,"M",4,"REG","AN","ARR",4,3,1,0,0,2,"ui conteudo","Motor não sabe prefixo de verdade"],
+[42,"Radical + sufixo → monta o taquigrama","C","?",3,"M",4,"REG","AP","ARR",3,4,0,0,0,1,"motor ui",""],
+[43,"Família de palavras do mesmo radical","C","?",3,"M",3,"REG","AN","OPC",3,3,1,0,0,1,"conteudo sessao",""],
+[44,"Flashcard de regra com exemplo","C","?",2,"T",3,"RET","RV","OPC",2,3,0,0,0,1,"revisao ui",""],
+[45,"Autoexplicação: escolher o porquê","C","?",3,"M",3,"MET","AN","OPC",2,3,1,0,0,1,"sessao",""],
+[46,"Contrastar regras confundíveis (ten×ent)","C","?",4,"M",4,"REG","AN","OPC",2,4,0,0,0,1,"motor sessao",""],
+[47,"Escrever a própria dica mnemônica","C","T",2,"T",3,"MET","CR","DIG",2,2,0,1,0,1,"ui",""],
+[48,"Revisão intercalada de regras","C","F",3,"T",5,"RET","RV","OPC",3,5,0,1,0,1,"revisao progresso","Mesma chave 'regra:<id>' que já existe para som:"],
+[49,"Quantos sons tem a palavra?","D","?",2,"I",3,"SOM","RV","OPC",1,3,0,0,0,1,"fonetica sessao",""],
+[50,"e/o aberto ou fechado","D","T",4,"M",4,"SOM","RC","OPC",2,3,1,0,0,2,"fonetica fala","Voz do navegador só lê palavras"],
+[51,"Marcar a sílaba tônica","D","T",3,"M",3,"SOM","RC","ARR",2,3,1,0,0,1,"fonetica ui",""],
+[52,"Ouvir pares de som (ʃ/ʒ, s/z)","D","?",3,"I",3,"SOM","RC","OUV",1,3,0,0,0,1,"fonetica fala",""],
+[53,"Ditongo ou hiato","D","?",3,"M",3,"SOM","AN","OPC",2,3,1,0,0,1,"fonetica",""],
+[54,"Mesma letra, sons diferentes","D","?",3,"I",3,"SOM","AN","OPC",1,3,0,0,0,1,"fonetica","Já existe 'letra com vários sons'"],
+[55,"Achar as letras mudas","D","?",2,"I",3,"SOM","AP","ARR",1,3,0,0,0,1,"fonetica",""],
+[56,"Rimas","D","X",2,"I",1,"SOM","RC","OPC",2,1,0,0,0,1,"fonetica","Fora (dono)"],
+[57,"Flash das 100 palavras mais frequentes","E","?",2,"I",4,"CON","RV","OPC",2,4,1,0,0,1,"motor sessao conteudo",""],
+[58,"Abreviaturas frequentes","E","T",4,"A",5,"REG","RV","OPC",4,5,1,0,0,2,"conteudo motor","Capítulo adicional já decidido"],
+[59,"Frases comerciais, estados, dias, meses","E","T",3,"A",4,"CON","RV","DIG",4,4,1,0,0,1,"conteudo motor","Capítulo adicional já decidido"],
+[60,"Datas, telefone, CEP","E","?",3,"A",3,"CON","AP","DIG",2,3,0,0,0,1,"motor",""],
+[61,"Sprint de 60 s","E","T",4,"A",3,"FLU","RV","DIG",2,3,0,0,1,1,"sessao","Só opcional"],
+[62,"Medir ppm de leitura","E","T",4,"A",4,"FLU","RV","DIG",2,4,0,1,1,1,"sessao progresso","Só opcional"],
+[63,"Corrida contra o seu recorde","E","T",4,"A",3,"MOT","RV","DIG",3,3,0,1,1,1,"sessao progresso","Só opcional"],
+[64,"Combo de acertos","E","?",1,"T",2,"MOT","RV","SIS",1,2,0,0,0,1,"sessao ui",""],
+[65,"Pirâmide: palavras que crescem","E","?",3,"M",3,"LEI","AP","OPC",2,3,0,0,0,1,"motor sessao",""],
+[66,"Transcrever áudio em ritmo crescente","E","?",5,"A",3,"FLU","AP","DES",3,3,0,0,1,1,"ditado fala",""],
+[67,"Seu nome em Gregg","F","F",1,"I",3,"MOT","RC","LER",1,5,0,0,0,1,"motor ui","Gancho emocional já na 1ª lição"],
+[68,"Nomes de pessoas queridas","F","?",1,"T",2,"MOT","RC","LER",1,3,0,0,0,1,"motor ui",""],
+[69,"Monograma e assinatura","F","?",3,"A",2,"MOT","CR","DES",3,2,0,0,0,1,"tela",""],
+[70,"Diário: frase do dia relida depois","F","?",4,"A",4,"RET","CR","DES",3,4,0,1,0,1,"tela revisao",""],
+[71,"Colar texto próprio vira cartões de treino","F","F",3,"M",4,"CON","AP","DIG",3,5,0,1,0,1,"motor sessao","Guardar o texto no navegador"],
+[72,"Texto do dia (provérbio, poema)","F","?",3,"A",2,"CON","AP","LER",2,2,1,0,0,1,"conteudo",""],
+[73,"Trava-línguas","F","?",3,"A",2,"MOT","AP","LER",2,1,1,0,0,1,"conteudo",""],
+[74,"Recado em taquigrafia por link","F","T",3,"A",3,"SOC","AP","DIG",3,3,0,0,0,2,"motor ui","Dados na URL; limite de tamanho"],
+[75,"Desafio diário igual para todos","F","T",3,"T",3,"MOT","AP","OPC",3,4,0,1,0,1,"sessao","Semente = data; sem ranking"],
+[76,"Nota de confiança antes de responder","G","T",2,"T",3,"MET","RV","SIS",2,3,0,1,0,2,"sessao ui","Pode criar atrito"],
+[77,"Pré-teste para pular a unidade","G","T",3,"T",4,"MET","RV","OPC",3,4,0,1,0,1,"sessao progresso",""],
+[78,"Teste de nivelamento","G","T",3,"I",3,"MET","RV","OPC",4,3,0,1,0,1,"sessao progresso",""],
+[79,"Prova do capítulo","G","?",4,"T",4,"RET","RV","OPC",2,4,0,0,0,1,"sessao","Desafio da seção já faz parte disso"],
+[80,"Matriz de confusão (P×B, T×D)","G","T",1,"T",4,"MET","AN","LER",4,4,0,1,0,1,"progresso ui","Motivo do erro já é gravado"],
+[81,"Revisão só dos pares que você confunde","G","T",3,"T",5,"RET","RV","OPC",3,5,0,1,0,1,"progresso revisao",""],
+[82,"Diário de prática (humor, tempo)","G","?",1,"T",2,"MOT","—","SIS",2,2,0,1,0,1,"progresso ui",""],
+[83,"\"O que te confundiu?\" ao errar","G","?",2,"T",2,"MET","AN","OPC",1,2,0,1,0,1,"sessao",""],
+[84,"Direção do traço (T/D de baixo para cima)","H","T",2,"I",4,"ESR","RC","OPC",2,4,0,0,0,1,"motor sessao",""],
+[85,"Tocar onde o traço começa","H","T",2,"I",3,"ESR","RC","ARR",2,3,0,0,0,1,"motor ui",""],
+[86,"Onde fica na pauta","H","T",3,"M",4,"REG","RC","OPC",2,4,0,0,0,1,"motor sessao","Prefixos desunidos ficam acima da pauta"],
+[87,"Qual é maior (K/G, P/B)?","H","?",1,"I",3,"ESR","RC","OPC",1,3,0,0,0,1,"motor sessao",""],
+[88,"Ordenar sinais por comprimento","H","?",2,"I",3,"ESR","AP","ARR",2,2,0,0,0,1,"ui motor",""],
+[89,"Classificar pares surdo/sonoro","H","T",3,"I",3,"SOM","AN","ARR",2,2,0,0,0,1,"fonetica ui","Redundante; mantido"],
+[90,"Quebra-cabeça de traços","H","?",3,"M",3,"LEI","AN","ARR",4,2,0,0,0,2,"ui motor",""],
+[91,"Rotular partes (tocar no K, no A)","H","?",2,"I",3,"LEI","RC","ARR",3,3,0,0,0,1,"ui motor",""],
+[92,"Animação do traço com ordem e seta","H","?",1,"I",4,"ESR","RC","LER",2,4,0,0,0,1,"motor ui","Contornar já anima"],
+[93,"Folha pautada imprimível","I","F",1,"T",4,"ESR","AP","SIS",2,4,0,0,0,1,"motor ui","CSS de impressão"],
+[94,"Cartões imprimíveis","I","?",1,"T",2,"RET","RC","SIS",2,2,0,0,0,1,"ui",""],
+[95,"Ditado impresso","I","?",3,"A",3,"FLU","AP","LER",2,2,0,0,0,1,"ui motor",""],
+[96,"Voz para cada palavra","I","?",1,"T",3,"SOM","RC","OUV",1,3,0,0,0,1,"fala","dizer.js já existe"],
+[97,"Reconhecimento de voz","I","X",3,"M",3,"SOM","RV","OUV",5,2,0,0,0,3,"novo","Fora (dono)"],
+[98,"Espessura do traço e daltonismo","I","?",1,"T",2,"UX","—","SIS",2,2,0,0,0,1,"ui",""],
+[99,"Abreviação livre (§108)","I","X",5,"A",4,"REG","CR","DES",5,3,0,0,0,3,"novo","Fora (dono)"],
+[100,"Comparar Gregg com outro sistema","I","X",4,"A",2,"CON","AN","OPC",5,1,1,0,0,2,"conteudo","Fora (dono)"],
+[101,"Quiz de história do Gregg","I","X",1,"T",1,"CON","RC","OPC",2,1,1,0,0,1,"sessao conteudo","Fora (dono)"],
+[102,"Letras de música como texto","I","X",2,"T",1,"MOT","AP","LER",2,1,1,0,0,3,"conteudo","Fora (dono); direitos"],
+[103,"Ouvir e tocar o taquigrama entre 6","J","?",2,"I",4,"LEI","RC","OUV",1,4,0,0,0,1,"motor fala sessao","Som já tem ouvir→sinal"],
+[104,"Frase com palavra faltando","J","?",3,"A",3,"LEI","AP","OPC",2,3,0,0,0,1,"motor sessao",""],
+[105,"Montar frase com blocos de palavras","J","?",3,"A",3,"LEI","AP","ARR",3,3,0,0,0,1,"ui motor",""],
+[106,"Frase com palavra sobrando","J","?",3,"A",2,"LEI","AN","OPC",2,2,0,0,0,1,"motor sessao",""],
+[107,"Histórias curtas com perguntas","J","?",4,"A",3,"LEI","AP","OPC",4,3,1,0,0,2,"conteudo ui",""],
+[108,"Tutor/personagem com dicas","J","?",1,"T",2,"MOT","—","LER",4,2,1,0,0,2,"ui conteudo",""],
+[109,"Explicação curta depois de cada erro","J","?",1,"T",4,"MET","AN","LER",3,4,1,0,0,1,"sessao conteudo","Motivo do erro já existe em parte"],
+[110,"Sessão só com os erros do dia","J","?",2,"T",4,"RET","RV","OPC",2,4,0,1,0,1,"revisao sessao",""],
+[111,"Prática relâmpago de 2 min","J","?",2,"T",3,"MOT","RV","OPC",2,3,0,0,0,1,"sessao",""],
+[112,"Missões diárias","J","?",1,"T",3,"MOT","—","SIS",3,3,0,1,0,1,"progresso ui",""],
+[113,"Missões semanais","J","?",1,"T",2,"MOT","—","SIS",3,2,0,1,0,1,"progresso ui",""],
+[114,"Conquistas e medalhas","J","?",1,"T",2,"MOT","—","SIS",3,3,0,1,0,1,"progresso ui",""],
+[115,"Cartas colecionáveis por sinal dominado","J","?",1,"T",2,"MOT","—","LER",4,2,0,1,0,1,"ui progresso",""],
+[116,"Duelo contra um robô","J","?",3,"A",2,"MOT","RV","OPC",4,2,0,0,1,2,"sessao ui",""],
+[117,"Baú de recompensa ao fim da seção","J","?",1,"T",1,"MOT","—","SIS",2,2,0,1,0,1,"ui",""],
+[118,"Modo foco: treinar um sinal só","J","?",2,"I",3,"RET","RV","OPC",2,3,0,0,0,1,"sessao",""],
+[119,"Pule se já sabe","J","?",3,"T",4,"MET","RV","OPC",3,4,0,1,0,1,"sessao progresso","Quase igual ao 77"],
+[120,"Corrigir a transcrição errada","J","?",4,"A",3,"LEI","AN","OPC",3,3,0,0,0,1,"motor sessao",""],
+[121,"Teste de ppm livre com palavras da lição","K","?",4,"A",3,"FLU","RV","DIG",2,3,0,1,1,1,"sessao",""],
+[122,"Lista com as suas palavras difíceis","K","?",3,"T",5,"RET","RV","OPC",2,5,0,1,0,1,"progresso sessao","Perto do 133"],
+[123,"Tempo de reação por sinal","K","?",1,"T",3,"MET","—","SIS",3,3,0,1,1,1,"progresso",""],
+[124,"Gráfico de latência por sinal","K","?",1,"T",2,"MET","—","LER",4,2,0,1,0,1,"progresso ui",""],
+[125,"Lição de acurácia: sem tempo, 100%","K","?",3,"M",3,"ESR","AP","OPC",1,2,0,0,0,1,"sessao",""],
+[126,"Lição de velocidade: 95% no tempo","K","?",4,"A",3,"FLU","RV","DIG",2,3,0,0,1,1,"sessao",""],
+[127,"Modo zen: sem pontuação nem relógio","K","?",1,"T",2,"MOT","—","SIS",1,2,0,0,0,1,"sessao",""],
+[128,"Cursor fantasma do seu melhor ppm","K","?",4,"A",2,"MOT","RV","DIG",3,2,0,1,1,1,"sessao progresso",""],
+[129,"Ligações mais frequentes (bigramas)","K","?",3,"M",4,"LEI","RV","OPC",3,4,1,0,0,1,"motor conteudo","Precisa tabela de frequência"],
+[130,"Encontros de 3 sinais (trigramas)","K","?",4,"A",3,"LEI","RV","OPC",3,3,1,0,0,1,"motor conteudo",""],
+[131,"Tabela de todas as combinações vogal×consoante","K","?",2,"I",3,"REG","RV","ARR",2,3,0,0,0,1,"motor ui",""],
+[132,"Texto longo contínuo","K","?",5,"A",3,"FLU","AP","LER",2,3,1,0,0,1,"conteudo motor",""],
+[133,"Lição gerada pelas suas palavras mais erradas","K","?",3,"T",5,"RET","RV","OPC",2,5,0,1,0,1,"progresso sessao","Perto do 122"],
+[134,"Metas de ppm por faixa","K","?",3,"A",3,"MOT","—","SIS",2,3,0,1,1,1,"progresso ui",""],
+[135,"Curva de aprendizagem no perfil","K","?",1,"T",2,"MET","—","LER",3,2,0,1,0,1,"progresso ui",""],
+[136,"Mapa de calor dos sinais","K","?",1,"T",3,"MET","—","LER",2,4,0,1,0,1,"progresso ui","Domínio por sinal já existe"],
+[137,"Linha de taquigramas rolando","L","?",4,"A",3,"FLU","RV","LER",2,3,0,0,1,1,"motor ui",""],
+[138,"Leitura com batida","L","?",4,"A",2,"FLU","RV","LER",2,2,0,0,1,1,"ui",""],
+[139,"Frases nunca vistas","L","?",4,"A",4,"LEI","AP","DIG",2,4,0,0,0,1,"motor sessao",""],
+[140,"Karaokê: texto destacado no ritmo da voz","L","?",3,"A",3,"FLU","RC","OUV",3,3,0,0,0,2,"fala motor",""],
+[141,"Ouvir e escrever","L","?",4,"M",4,"ESR","AP","DES",2,4,0,0,0,1,"ditado tela","Perto do 25"],
+[142,"Reescrever com mais ou menos abreviação","L","?",5,"A",3,"REG","CR","DES",4,3,0,0,0,3,"motor tela","Perto do 99 (fora)"],
+[143,"Ler duas vezes: devagar e depressa","L","?",3,"A",2,"FLU","RV","LER",2,2,0,0,1,1,"ui",""],
+[144,"Ler de trás para a frente","L","?",3,"A",2,"LEI","AN","LER",2,2,0,0,0,2,"motor ui",""],
+[145,"Puzzle do dia","M","?",4,"T",3,"MOT","AN","OPC",2,3,0,1,0,1,"motor sessao",""],
+[146,"\"Mate em 1\": a única abreviação válida","M","?",4,"A",3,"REG","AN","OPC",3,3,0,0,0,2,"motor sessao",""],
+[147,"Rush de puzzles em 3 min","M","?",4,"A",2,"FLU","AN","OPC",2,2,0,0,1,1,"sessao",""],
+[148,"Escolher a versão mais curta que ainda se lê","M","?",4,"A",3,"REG","AN","OPC",3,3,0,0,0,2,"motor sessao","Perto da abreviação livre (fora)"],
+[149,"Pontuação de habilidade (tipo Elo)","M","?",1,"T",2,"MET","—","SIS",4,2,0,1,0,2,"progresso",""],
+[150,"Puzzle com dica gradual","M","?",2,"T",3,"MET","AP","OPC",3,3,0,0,0,1,"sessao ui",""],
+[151,"Replay em câmera lenta do seu erro","M","?",2,"M",3,"ESR","AN","LER",3,3,0,0,0,1,"tela correcao ui",""],
+[152,"Palavras cruzadas com taquigramas","M","?",4,"M",2,"LEI","AP","DIG",5,2,1,0,0,2,"ui conteudo",""],
+[153,"Sudoku de sinais","M","?",4,"M",1,"MOT","AN","ARR",5,1,0,0,0,2,"ui",""],
+[154,"Labirinto de sinais","M","?",3,"M",1,"MOT","AP","ARR",5,1,0,0,0,2,"ui",""],
+[155,"Ovais contínuas no ritmo","N","?",2,"I",3,"ESR","AP","DES",2,3,0,0,0,1,"tela",""],
+[156,"Fileira de um sinal repetido","N","?",2,"I",4,"ESR","AP","DES",2,4,0,0,0,1,"tela correcao",""],
+[157,"Mesmo sinal em 3 tamanhos","N","?",3,"M",3,"ESR","AP","DES",2,2,0,0,0,1,"tela",""],
+[158,"Copiar um parágrafo inteiro","N","?",4,"A",4,"ESR","AP","DES",3,3,0,0,0,1,"tela motor",""],
+[159,"Modelo imprimível para decalcar","N","?",1,"I",3,"ESR","AP","SIS",2,3,0,0,0,1,"ui","Parente do 93"],
+[160,"Linha do tempo da sua caligrafia","N","?",1,"T",3,"MET","AN","LER",4,3,0,1,0,2,"tela ui progresso","Guardar traços ocupa o armazenamento"],
+[161,"Galeria da sua escrita","N","?",1,"T",2,"MOT","—","LER",3,2,0,1,0,2,"ui progresso",""],
+[162,"Suporte a caneta stylus","N","?",1,"T",3,"UX","—","SIS",3,3,0,0,0,2,"tela",""],
+[163,"Linhas paralelas","N","?",1,"I",2,"ESR","AP","DES",1,2,0,0,0,1,"tela",""],
+[164,"Pauta com grade de inclinação","N","?",1,"I",3,"ESR","AP","DES",1,3,0,0,0,1,"tela ui",""],
+[165,"Régua de proporção sobreposta","N","?",1,"M",3,"ESR","AN","LER",2,3,0,0,0,1,"tela ui",""],
+[166,"Escrever pequeno","N","?",4,"A",3,"ESR","AP","DES",1,2,0,0,0,1,"tela",""],
+[167,"Escrever sem levantar a caneta","N","?",4,"A",3,"FLU","AP","DES",3,2,0,0,0,2,"tela correcao",""],
+[168,"Traço que some para forçar a memória","N","?",4,"M",3,"RET","RV","DES",2,3,0,0,0,1,"tela","Parente do 17"],
+[169,"Resposta livre antes das opções","O","?",4,"T",4,"RET","RV","DIG",2,4,0,0,0,1,"sessao",""],
+[170,"Tentar antes de ver o modelo","O","?",3,"I",4,"MET","AP","DES",2,4,0,0,0,1,"tela sessao","Errar de propósito ajuda a fixar"],
+[171,"Pergunta de transferência: palavra nova","O","?",4,"T",5,"LEI","AP","DIG",2,4,0,0,0,1,"motor sessao","Perto do 139"],
+[172,"Exemplo resolvido passo a passo","O","?",1,"I",4,"REG","RC","LER",3,4,1,0,0,1,"motor ui",""],
+[173,"Exemplo errado comentado","O","?",3,"M",4,"REG","AN","OPC",3,3,1,0,0,1,"motor sessao",""],
+[174,"Contraste de dois casos lado a lado","O","?",2,"T",4,"REG","AN","LER",2,4,0,0,0,1,"motor ui",""],
+[175,"Ligação ou sílaba como bloco (chunking)","O","?",3,"M",3,"FLU","RV","OPC",3,3,0,0,0,2,"motor sessao",""],
+[176,"Som + desenho + letra juntos","O","?",1,"T",3,"SOM","RC","LER",1,3,0,0,0,1,"fonetica","Cartão de som já faz parte"],
+[177,"Sobreaprendizagem: 3 acertos em dias distintos","O","?",2,"T",4,"RET","RV","OPC",2,4,0,1,0,1,"revisao progresso",""],
+[178,"Teste surpresa de conteúdo antigo","O","?",3,"T",4,"RET","RV","OPC",2,3,0,0,0,1,"revisao sessao",""],
+[179,"Aluno escolhe a dificuldade","O","?",1,"T",2,"MOT","—","SIS",2,2,0,1,0,1,"sessao ui",""],
+[180,"Sessões de 2 e de 10 min com plano","O","?",1,"T",3,"MOT","—","SIS",2,3,0,0,0,1,"sessao ui",""],
+[181,"Aquecimento de reentrada depois de pausa","O","?",2,"T",3,"RET","RV","OPC",2,3,0,1,0,1,"revisao",""],
+[182,"Aviso de sinais que estão sendo esquecidos","O","?",1,"T",3,"RET","—","LER",2,3,0,1,0,1,"revisao ui",""],
+[183,"Espaçamento ajustado pela dificuldade","O","?",1,"T",4,"RET","—","SIS",3,4,0,1,0,2,"revisao progresso","Leitner atual é fixo"],
+[184,"Palavras por tema","P","?",2,"M",3,"CON","RV","OPC",3,3,1,0,0,1,"conteudo sessao",""],
+[185,"Verbos mais comuns conjugados","P","?",4,"M",4,"REG","AP","DIG",3,4,1,0,0,1,"conteudo motor","Lição 12"],
+[186,"Homófonas (cela/sela)","P","?",3,"M",3,"SOM","AN","OPC",2,3,1,0,0,1,"conteudo sessao",""],
+[187,"Siglas","P","?",3,"A",2,"CON","RV","DIG",2,2,1,0,0,1,"conteudo",""],
+[188,"Estrangeirismos comuns","P","?",4,"A",2,"CON","RV","DIG",2,2,1,0,0,2,"conteudo","Motor não sabe a pronúncia"],
+[189,"Cidades e países","P","?",2,"A",2,"CON","RV","DIG",2,2,1,0,0,1,"conteudo",""],
+[190,"Nomes próprios e sobrenomes comuns","P","?",2,"M",3,"CON","RV","DIG",2,3,1,0,0,1,"conteudo",""],
+[191,"Números por extenso, ordinais, dinheiro","P","?",3,"A",4,"CON","AP","DIG",2,4,0,0,0,1,"motor","Lição 20 existe"],
+[192,"Endereços completos","P","?",4,"A",3,"CON","AP","DIG",2,3,1,0,0,1,"conteudo",""],
+[193,"Datas por extenso","P","?",3,"A",3,"CON","AP","DIG",2,3,0,0,0,1,"motor",""],
+[194,"Vocabulário de profissões","P","?",4,"A",4,"CON","RV","DIG",3,4,1,0,0,2,"conteudo","Escolher a área"],
+[195,"Atas e reuniões","P","?",5,"A",4,"CON","AP","DIG",3,3,1,0,0,2,"conteudo",""],
+[196,"Cartas formais e e-mails","P","?",4,"A",3,"CON","AP","DIG",3,3,1,0,0,1,"conteudo",""],
+[197,"Anotações de aula","P","?",5,"A",4,"FLU","AP","DES",3,3,1,0,0,2,"conteudo ditado",""],
+[198,"Receitas","P","?",3,"A",2,"CON","AP","LER",2,2,1,0,0,1,"conteudo",""],
+[199,"Provérbios e ditados","P","?",3,"M",2,"CON","AP","LER",2,2,1,0,0,1,"conteudo",""],
+[200,"Coloquialismos e gírias","P","?",3,"A",2,"CON","RV","DIG",2,2,1,0,0,2,"conteudo",""],
+[201,"Exportar o progresso como imagem","Q","?",1,"T",1,"SOC","—","SIS",3,2,0,0,0,1,"ui",""],
+[202,"Baixar o cartão do seu nome em Gregg","Q","?",1,"T",2,"SOC","—","SIS",2,3,0,0,0,1,"motor ui","Parente do 67"],
+[203,"Convite de desafio por link","Q","?",2,"T",2,"SOC","—","SIS",3,2,0,0,0,2,"sessao ui",""],
+[204,"Cartão-postal em Gregg","Q","?",2,"T",2,"SOC","CR","DIG",3,2,0,0,0,1,"motor ui",""],
+[205,"Modo professor: escolher palavras e gerar folha","Q","?",2,"T",3,"CON","CR","SIS",3,3,0,0,0,1,"motor ui",""],
+[206,"Modo dupla: um escreve, o outro lê","Q","?",3,"T",3,"MOT","AP","DES",3,2,0,0,0,2,"tela ui",""],
+[207,"Exportar e importar o progresso em arquivo","Q","?",1,"T",3,"UX","—","SIS",1,4,0,1,0,1,"progresso","Protege contra perda do localStorage"],
+[208,"Alto contraste","R","?",1,"T",2,"UX","—","SIS",1,3,0,0,0,1,"ui",""],
+[209,"Reduzir animações","R","?",1,"T",2,"UX","—","SIS",1,2,0,0,0,1,"ui","prefers-reduced-motion"],
+[210,"Atalhos de teclado em todos os exercícios","R","?",1,"T",2,"UX","—","SIS",2,3,0,0,0,1,"ui",""],
+[211,"Sons e vibração ligáveis","R","?",1,"T",2,"UX","—","SIS",2,2,0,0,0,1,"ui",""],
+[212,"Narração das instruções","R","?",1,"T",2,"UX","—","SIS",2,2,0,0,0,1,"fala",""]
+];
+const GRUPOS={A:"Ler",B:"Escrever",C:"Regras",D:"Sons",E:"Vocabulário e velocidade",F:"Personalização",G:"Metacognição",H:"Mecânica do traço",I:"Papel, voz e outros",J:"Mecânicas de apps de idioma",K:"Treinadores de digitação",L:"Leitura à primeira vista",M:"Puzzles",N:"Caligrafia e desenho",O:"Ciência da aprendizagem",P:"Conteúdo do português",Q:"Uso leve, sem servidor",R:"Acessibilidade e conforto"};
+const EST={F:"✅ Fazer",T:"🟡 Talvez","?":"⬜ A triar",X:"❌ Fora"};
+const MOM={I:"Início",M:"Meio",A:"Avançado",T:"Qualquer"};
+const AREA={LEI:"Leitura de taquigramas",ESR:"Escrita e traço",REG:"Regras e abreviação",SOM:"Fonética",FLU:"Fluência e velocidade",RET:"Retenção (revisão)",MET:"Metacognição",MOT:"Motivação e hábito",CON:"Conteúdo e vocabulário",UX:"Acessibilidade e conforto",SOC:"Compartilhar"};
+const COG={RC:"Reconhecer",RV:"Recordar",AP:"Aplicar",AN:"Analisar",CR:"Criar","—":"Não se aplica"};
+const INT={OPC:"Escolher",DIG:"Digitar",DES:"Desenhar",ARR:"Arrastar/tocar",OUV:"Ouvir",LER:"Ler/ver",SIS:"Sistema/config"};
+const REUSO={motor:"Motor Gregg",tela:"Tela de desenho",correcao:"Correção do traço",sessao:"Gerador de sessão",ditado:"Ditado",fala:"Voz do navegador",fonetica:"Módulo de sons",revisao:"Revisão espaçada",progresso:"Progresso salvo",papel:"Modo papel",ui:"Componente novo",conteudo:"Conteúdo a curar",novo:"Infra nova"};
+const CLS={P1:"P1 Vitória rápida",P2:"P2 Projeto estratégico",P3:"P3 Preenchimento",P4:"P4 Adiar ou rever"};
+const DECL={"":"— sem decisão",F:"✅ Fazer",T:"🟡 Talvez",X:"❌ Fora"};
+const SC={nivel:{label:"1–5"}};
+
+const D=RAW.map(a=>{const r={id:a[0],nome:a[1],g:a[2],est:a[3],dif:a[4],mom:a[5],efi:a[6],area:a[7],cog:a[8],inter:a[9],esf:a[10],ret:a[11],cont:a[12],dados:a[13],tempo:a[14],risco:a[15],reuso:a[16].split(" ").filter(Boolean),nota:a[17]};
+  r.valor=(r.efi+r.ret)/2; r.roi=+(r.valor/r.esf).toFixed(2);
+  r.cls=r.esf<=2?(r.ret>=3?"P1":"P3"):(r.ret>=4?"P2":"P4"); return r;});
+[...D].sort((a,b)=>b.roi-a.roi||b.ret-a.ret||a.id-b.id).forEach((r,i)=>r.rank=i+1);
+
+// ---------- estado ----------
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let DEC=ls.get("sh-an-dec",{});
+const SETK=["g","est","mom","area","cog","inter","cls","dec","reuso"];
+const RNG=["dif","efi","esf","ret","risco"];
+const BOOL=["cont","dados","tempo"];
+let S;
+function fresh(){S={q:"",r:{},b:{},roiMin:0};SETK.forEach(k=>S[k]=new Set());RNG.forEach(k=>S.r[k]=[1,5]);BOOL.forEach(k=>S.b[k]="")}
+fresh();
+let sort=[{k:"id",d:1}];
+const UI=ls.get("sh-an-ui",{dens:false,gby:"",cols:null});
+
+// ---------- colunas ----------
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const good=(v,max=5)=>`<span class="bd" style="background:hsl(${(v-1)/(max-1)*120} 60% 45% / .28)">${v}</span>`;
+const cost=v=>`<span class="bd" style="background:hsl(${120-(v-1)/4*120} 60% 45% / .28)">${v}</span>`;
+const neutral=v=>`<span class="bd" style="background:hsl(215 70% 50% / ${.08+v*.07})">${v}</span>`;
+const yn=v=>v?'<span class="tag">sim</span>':'<span class="muted">—</span>';
+const ordM={I:0,M:1,A:2,T:3},ordE={F:0,T:1,"?":2,X:3};
+const COLS=[
+{k:"id",l:"#",c:"num s1",r:r=>r.id,s:r=>r.id,tip:"Número no brainstorm"},
+{k:"nome",l:"Exercício",c:"s2",r:r=>esc(r.nome),s:r=>r.nome.toLowerCase()},
+{k:"g",l:"Grupo",r:r=>r.g+" · "+GRUPOS[r.g],s:r=>r.g},
+{k:"est",l:"Estado",r:r=>EST[r.est],s:r=>ordE[r.est],tip:"Triagem feita com o dono (rodada 1)"},
+{k:"dec",l:"Minha decisão",r:r=>`<select data-dec="${r.id}">${Object.entries(DECL).map(([v,t])=>`<option value="${v}"${(DEC[r.id]||"")===v?" selected":""}>${t}</option>`).join("")}</select>`,s:r=>DEC[r.id]||"~",tip:"Editável; salva neste navegador"},
+{k:"dif",l:"Dificuldade",c:"num",r:r=>neutral(r.dif),s:r=>r.dif,tip:"Dificuldade para o aluno (1 fácil – 5 difícil)"},
+{k:"mom",l:"Momento",r:r=>MOM[r.mom],s:r=>ordM[r.mom],tip:"Quando entra no percurso"},
+{k:"efi",l:"Eficácia",c:"num",r:r=>good(r.efi),s:r=>r.efi,tip:"Eficácia provável (1–5)"},
+{k:"area",l:"Área",r:r=>AREA[r.area],s:r=>r.area},
+{k:"cog",l:"Nível cognitivo",r:r=>COG[r.cog],s:r=>r.cog},
+{k:"inter",l:"Interação",r:r=>INT[r.inter],s:r=>r.inter},
+{k:"esf",l:"Esforço de código",c:"num",r:r=>cost(r.esf),s:r=>r.esf,tip:"1 horas … 5 infraestrutura nova"},
+{k:"ret",l:"Retorno",c:"num",r:r=>good(r.ret),s:r=>r.ret,tip:"Retorno esperado (1–5)"},
+{k:"valor",l:"Valor",c:"num",r:r=>r.valor.toFixed(1),s:r=>r.valor,tip:"Média de eficácia e retorno"},
+{k:"roi",l:"ROI",c:"num",r:r=>r.roi.toFixed(2),s:r=>r.roi,tip:"Valor ÷ esforço"},
+{k:"rank",l:"Ordem ROI",c:"num",r:r=>r.rank,s:r=>r.rank,tip:"Posição por ROI entre os 212"},
+{k:"cls",l:"Classe",r:r=>`<span class="tag">${CLS[r.cls]}</span>`,s:r=>r.cls},
+{k:"risco",l:"Risco",c:"num",r:r=>cost(r.risco*5/3>5?5:Math.round(r.risco*2.5)>5?5:Math.max(1,Math.round(r.risco*2.5-1))).replace(/>\d</,">"+r.risco+"<"),s:r=>r.risco,tip:"1 baixo – 3 alto"},
+{k:"cont",l:"Conteúdo novo",c:"num",r:r=>yn(r.cont),s:r=>r.cont},
+{k:"dados",l:"Dados novos",c:"num",r:r=>yn(r.dados),s:r=>r.dados,tip:"Novo estado salvo ou migração"},
+{k:"tempo",l:"Pressão de tempo",c:"num",r:r=>yn(r.tempo),s:r=>r.tempo},
+{k:"reuso",l:"Reaproveita",r:r=>r.reuso.map(x=>`<span class="tag">${REUSO[x]}</span>`).join(" "),s:r=>r.reuso.length},
+{k:"nota",l:"Nota",c:"nota",r:r=>esc(r.nota),s:r=>r.nota}
+];
+let visible=new Set(UI.cols||COLS.map(c=>c.k));
+const val=(r,k)=>k==="dec"?(DEC[r.id]||""):r[k];
+
+// ---------- filtros ----------
+function pass(r,skip){
+  if(S.q&&skip!=="q"){const t=(r.nome+" "+r.nota+" "+GRUPOS[r.g]+" "+AREA[r.area]).toLowerCase();if(!S.q.split(/\s+/).every(w=>t.includes(w)))return false}
+  for(const k of SETK){if(k===skip||!S[k].size)continue;
+    if(k==="reuso"){if(!r.reuso.some(x=>S.reuso.has(x)))return false}
+    else if(!S[k].has(val(r,k)))return false}
+  for(const k of RNG){const[a,b]=S.r[k];if(r[k]<a||r[k]>b)return false}
+  for(const k of BOOL)if(S.b[k]!==""&&r[k]!=S.b[k])return false;
+  if(r.roi<S.roiMin)return false;
+  return true;
+}
+const OPTS={g:GRUPOS,est:EST,mom:MOM,area:AREA,cog:COG,inter:INT,cls:CLS,dec:{...DECL},reuso:REUSO};
+const FLAB={g:"Grupo",est:"Estado (triagem do dono)",dec:"Minha decisão",mom:"Momento no percurso",area:"Área de aprendizado",cog:"Nível cognitivo",inter:"Tipo de interação",cls:"Classe de prioridade",reuso:"O que reaproveita"};
+const RLAB={dif:"Dificuldade p/ aluno",efi:"Eficácia",esf:"Esforço de código",ret:"Retorno",risco:"Risco (1–3)"};
+const BLAB={cont:"Precisa de conteúdo novo",dados:"Precisa de dados novos",tempo:"Usa pressão de tempo"};
+
+function buildAside(){
+  const A=document.getElementById("filters");
+  let h=`<div class="presets"><b style="width:100%">Atalhos</b>
+  <button data-pre="rapidas">Vitórias rápidas</button><button data-pre="inicio">Para o início</button><button data-pre="regras">Cobrir regras</button><button data-pre="eficaz">Alta eficácia</button><button data-pre="simples">Sem conteúdo/dados novos</button><button data-pre="fazer">Só ✅ do dono</button><button data-pre="semfora">Sem ❌</button><button data-pre="abertos">Ainda a triar</button><button data-pre="minhas">Minhas decisões</button></div>`;
+  for(const k of SETK){h+=`<details ${["est","mom","area","cls"].includes(k)?"open":""}><summary>${FLAB[k]}</summary><div class="chips" id="ch-${k}"></div></details>`}
+  h+=`<details open><summary>Faixas (1–5)</summary>`;
+  for(const k of RNG){h+=`<div class="rg"><span>${RLAB[k]}</span><select data-rg="${k}" data-e="0">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select><select data-rg="${k}" data-e="1">${[1,2,3,4,5].map(n=>`<option${n==5?" selected":""}>${n}</option>`).join("")}</select></div>`}
+  h+=`<div class="rg"><span>ROI mínimo</span><input type="number" id="roiMin" min="0" max="5" step="0.1" value="0" style="width:70px"><span></span></div></details>`;
+  h+=`<details open><summary>Sim / não</summary>`;
+  for(const k of BOOL){h+=`<div class="tri"><span>${BLAB[k]}</span><select data-bl="${k}"><option value="">todos</option><option value="1">sim</option><option value="0">não</option></select></div>`}
+  h+=`</details>`;
+  A.innerHTML=h;
+}
+function renderChips(){
+  for(const k of SETK){
+    const box=document.getElementById("ch-"+k);let h="";
+    for(const[v,l]of Object.entries(OPTS[k])){
+      const n=D.filter(r=>pass(r,k)&&(k==="reuso"?r.reuso.includes(v):val(r,k)===v)).length;
+      h+=`<span class="chip${S[k].has(v)?" on":""}${n?"":" zero"}" data-f="${k}" data-v="${esc(v)}">${esc(l)}<small>${n}</small></span>`;
+    }
+    box.innerHTML=h;
+  }
+}
+
+// ---------- painéis ----------
+function renderPanels(rows){
+  const n=rows.length,avg=k=>n?(rows.reduce((s,r)=>s+r[k],0)/n).toFixed(1):"–";
+  const dec=rows.filter(r=>DEC[r.id]).length;
+  document.getElementById("cards").innerHTML=[["Mostrando",n+" de "+D.length],["Vitórias rápidas",rows.filter(r=>r.cls==="P1").length],["Eficácia média",avg("efi")],["Esforço médio",avg("esf")],["Dificuldade média",avg("dif")],["Com minha decisão",dec]].map(([a,b])=>`<div class="card"><b>${b}</b><span>${a}</span></div>`).join("");
+  const mx=Math.max(1,...Object.keys(CLS).map(c=>rows.filter(r=>r.cls===c).length));
+  document.getElementById("clsbars").innerHTML=Object.entries(CLS).map(([c,l])=>{const m=rows.filter(r=>r.cls===c).length;return `<div class="bar" data-f="cls" data-v="${c}"><span>${l}</span><i style="width:${m/mx*160}px"></i><b>${m}</b></div>`}).join("");
+  // matriz
+  const ms=["I","M","A","T"];let max=1;const cnt={};
+  for(const a of Object.keys(AREA))for(const m of ms){cnt[a+m]=rows.filter(r=>r.area===a&&r.mom===m).length;max=Math.max(max,cnt[a+m])}
+  let h=`<table class="mx"><tr><th>Área</th>${ms.map(m=>`<th>${MOM[m]}</th>`).join("")}<th>Total</th></tr>`;
+  for(const a of Object.keys(AREA)){
+    const tot=rows.filter(r=>r.area===a).length;
+    h+=`<tr><td data-f="area" data-v="${a}" style="cursor:pointer">${AREA[a]}</td>`;
+    for(const m of ms){const c=cnt[a+m];const sel=S.area.has(a)&&S.mom.has(m);h+=`<td class="cell${sel?" sel":""}" data-cell="${a}${m}" style="background:hsl(215 70% 50% / ${c?.1+c/max*.5:0})">${c||""}</td>`}
+    h+=`<td><b>${tot}</b></td></tr>`;
+  }
+  document.getElementById("matrix").innerHTML=h+"</table>";
+}
+
+// ---------- tabela ----------
+function cmp(a,b){for(const{k,d}of sort){const c=COLS.find(c=>c.k===k);let x=c.s(a),y=c.s(b);if(x<y)return -d;if(x>y)return d}return a.id-b.id}
+function renderTable(rows){
+  const cols=COLS.filter(c=>visible.has(c.k)||c.k==="id"||c.k==="nome");
+  rows=[...rows].sort(cmp);
+  const arrow=k=>{const i=sort.findIndex(s=>s.k===k);return i<0?"":(sort[i].d>0?" ▲":" ▼")+(sort.length>1?`<sup>${i+1}</sup>`:"")};
+  let h=`<table class="tb${UI.dens?" dens":""}"><thead><tr>${cols.map(c=>`<th class="${c.c||""}" data-s="${c.k}" title="${esc(c.tip||"")}">${c.l}${arrow(c.k)}</th>`).join("")}</tr></thead><tbody>`;
+  const gb=UI.gby;let last=null;
+  const gkey=r=>gb==="reuso"?r.reuso[0]:val(r,gb);
+  if(gb){rows.sort((a,b)=>String(gkey(a)).localeCompare(String(gkey(b)))||cmp(a,b))}
+  for(const r of rows){
+    if(gb){const g=gkey(r);if(g!==last){last=g;const n=rows.filter(x=>gkey(x)===g).length;h+=`<tr class="gh"><td colspan="${cols.length}">${esc(OPTS[gb][g]||g)} <span class="muted">(${n})</span></td></tr>`}}
+    h+=`<tr>${cols.map(c=>`<td class="${c.c||""}">${c.r(r)}</td>`).join("")}</tr>`;
+  }
+  document.getElementById("tbl").innerHTML=h+"</tbody></table>";
+}
+function render(){
+  const rows=D.filter(r=>pass(r));
+  document.getElementById("cnt").textContent=rows.length+" de "+D.length+" exercícios";
+  renderChips();renderPanels(rows);renderTable(rows);
+  document.getElementById("bDens").classList.toggle("on",!!UI.dens);
+}
+
+// ---------- eventos ----------
+function toggle(k,v){S[k].has(v)?S[k].delete(v):S[k].add(v)}
+document.addEventListener("click",e=>{
+  const ch=e.target.closest("[data-f]");
+  if(ch){const k=ch.dataset.f,v=ch.dataset.v;
+    if(ch.tagName==="TD"||ch.classList.contains("bar")){S[k]=new Set(S[k].has(v)&&S[k].size===1?[]:[v])} else toggle(k,v);
+    render();return}
+  const cell=e.target.closest("[data-cell]");
+  if(cell){const a=cell.dataset.cell.slice(0,-1),m=cell.dataset.cell.slice(-1);
+    const same=S.area.size===1&&S.area.has(a)&&S.mom.size===1&&S.mom.has(m);
+    S.area=new Set(same?[]:[a]);S.mom=new Set(same?[]:[m]);render();return}
+  const th=e.target.closest("th[data-s]");
+  if(th){const k=th.dataset.s,i=sort.findIndex(s=>s.k===k);
+    if(e.shiftKey){if(i<0)sort.push({k,d:1});else sort[i].d*=-1}
+    else{const d=i===0?-sort[0].d:1;sort=[{k,d}]}
+    renderTable(D.filter(r=>pass(r)));return}
+  const pre=e.target.closest("[data-pre]");
+  if(pre){preset(pre.dataset.pre);return}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.dec){const v=t.value;if(v)DEC[t.dataset.dec]=v;else delete DEC[t.dataset.dec];ls.set("sh-an-dec",DEC);render();return}
+  if(t.dataset.rg){const k=t.dataset.rg;S.r[k][+t.dataset.e]=+t.value;render();return}
+  if(t.dataset.bl){S.b[t.dataset.bl]=t.value;render();return}
+  if(t.id==="roiMin"){S.roiMin=+t.value||0;render();return}
+  if(t.id==="gby"){UI.gby=t.value;ls.set("sh-an-ui",UI);render();return}
+  if(t.dataset.col){t.checked?visible.add(t.dataset.col):visible.delete(t.dataset.col);UI.cols=[...visible];ls.set("sh-an-ui",UI);renderTable(D.filter(r=>pass(r)));return}
+});
+document.getElementById("q").addEventListener("input",e=>{S.q=e.target.value.trim().toLowerCase();render()});
+document.getElementById("bClear").onclick=()=>{fresh();document.getElementById("q").value="";syncControls();render()};
+document.getElementById("bDens").onclick=()=>{UI.dens=!UI.dens;ls.set("sh-an-ui",UI);render()};
+document.getElementById("bCols").onclick=e=>{
+  let m=document.getElementById("colmenu");
+  if(m){m.remove();return}
+  m=document.createElement("div");m.id="colmenu";m.className="colmenu";
+  m.innerHTML=COLS.filter(c=>c.k!=="id"&&c.k!=="nome").map(c=>`<label><input type="checkbox" data-col="${c.k}"${visible.has(c.k)?" checked":""}> ${c.l}</label>`).join("")+`<div style="margin-top:6px"><button id="allc">Todas</button> <button id="minc">Essenciais</button></div>`;
+  document.getElementById("main").appendChild(m);
+  m.querySelector("#allc").onclick=()=>{visible=new Set(COLS.map(c=>c.k));UI.cols=[...visible];ls.set("sh-an-ui",UI);m.remove();renderTable(D.filter(r=>pass(r)))};
+  m.querySelector("#minc").onclick=()=>{visible=new Set(["est","dec","dif","mom","efi","area","esf","ret","roi","cls"]);UI.cols=[...visible];ls.set("sh-an-ui",UI);m.remove();renderTable(D.filter(r=>pass(r)))};
+};
+document.getElementById("bCsv").onclick=()=>{
+  const rows=D.filter(r=>pass(r)).sort(cmp);
+  const head=COLS.map(c=>c.l);
+  const cell=(c,r)=>{const v=c.k==="reuso"?r.reuso.map(x=>REUSO[x]).join("; "):c.k==="g"?GRUPOS[r.g]:c.k==="est"?EST[r.est]:c.k==="dec"?(DECL[DEC[r.id]||""]):c.k==="mom"?MOM[r.mom]:c.k==="area"?AREA[r.area]:c.k==="cog"?COG[r.cog]:c.k==="inter"?INT[r.inter]:c.k==="cls"?CLS[r.cls]:(c.k==="cont"||c.k==="dados"||c.k==="tempo")?(r[c.k]?"sim":"não"):r[c.k];return '"'+String(v).replace(/"/g,'""')+'"'};
+  const csv="﻿"+[head.map(h=>'"'+h+'"').join(";"),...rows.map(r=>COLS.map(c=>cell(c,r)).join(";"))].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="exercicios-filtrados.csv";a.click();
+};
+function syncControls(){
+  document.querySelectorAll("[data-rg]").forEach(s=>s.value=S.r[s.dataset.rg][+s.dataset.e]);
+  document.querySelectorAll("[data-bl]").forEach(s=>s.value=S.b[s.dataset.bl]);
+  document.getElementById("roiMin").value=S.roiMin;
+  document.getElementById("q").value=S.q;
+}
+function preset(p){
+  fresh();
+  if(p==="rapidas")S.cls=new Set(["P1"]);
+  if(p==="inicio"){S.mom=new Set(["I"]);S.r.dif=[1,2]}
+  if(p==="regras")S.area=new Set(["REG"]);
+  if(p==="eficaz")S.r.efi=[4,5];
+  if(p==="simples"){S.b.cont="0";S.b.dados="0"}
+  if(p==="fazer")S.est=new Set(["F"]);
+  if(p==="semfora")S.est=new Set(["F","T","?"]);
+  if(p==="abertos")S.est=new Set(["?"]);
+  if(p==="minhas")S.dec=new Set(["F","T","X"]);
+  syncControls();render();
+}
+// agrupar por
+const g=document.getElementById("gby");
+for(const[k,l]of Object.entries({g:"Grupo",est:"Estado",mom:"Momento",area:"Área",cog:"Nível cognitivo",inter:"Interação",cls:"Classe",dec:"Minha decisão"})){g.insertAdjacentHTML("beforeend",`<option value="${k}">${l}</option>`)}
+g.value=UI.gby||"";
+buildAside();syncControls();render();
+</script>
+</body>
+</html>

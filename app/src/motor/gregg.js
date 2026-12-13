@@ -122,6 +122,17 @@ const ehVogal = f => /^[aeiouãõIU]$/.test(f);
 const SEM_O = new Set(["rol", "sol", "cal", "mal", "gel", "mel", "fel", "gol", "mil", "til", "cor", "for", "por", "mor",
   "par", "mar", "lar", "bar", "ser", "ver", "dar", "ler", "tour", "cais", "gas", "mes", "pus", "nos", "vos", "atlas"]);
 
+// palavras que começam como um prefixo desunido sem ser composta ("antigo" não é ant- + igo). Lista curta, sem dicionário
+const SEM_PREFIXO = /^(antig[oa]s?|anten[as]?|antílopes?|antologias?|antártida|antônio|antonieta|paraíso|paraguai|parabéns|paradas?|parados?)$/;
+
+// substantivos e adjetivos em -ar (não verbos): o A final fica (§86 vale só para verbo). Lista curta, sem dicionário
+const NAO_VERBO = /^(lugar|altar|azar|açúcar|avatar|popular|particular|singular|vulgar|polar|lunar|exemplar|familiar|similar|peculiar|escolar|muscular|pilar|molar|colar)(es)?$/;
+
+// timbre da vogal tônica das palavras comuns em que as regras de qualidades() erram (e/o sem acento).
+// Só entram as que a regra erra; onde ela não tem regra, o livro deixa o e/o neutro e o motor também.
+// ponytail: lista curta, sem dicionário; acrescentar quando aparecer outra exceção
+const TIMBRE = { estrela: "Ê", melhor: "É", pior: "Ó", maior: "Ó", menor: "Ó", mulher: "É", colher: "É", qualquer: "É", espelho: "Ê" };
+
 // qualidade de cada vogal escrita, na ordem em que fonemas() as devolve
 function qualidades(palavra) {
   const w = palavra.toLowerCase().normalize("NFC").replace(/[^a-záàâãéêíóôõúüç]/g, "");
@@ -145,6 +156,8 @@ function qualidades(palavra) {
   q.tonica = oxitona && /[iu][rlz]$/.test(w) ? nucleos.at(-1).at(-1) : k; // sair, possuir: hiato, o i é a tônica
   const t = w[pos[k]];
   if (t !== "e" && t !== "o") return q;
+  const fixo = TIMBRE[w] ?? TIMBRE[w.replace(/s$/, "")] ?? TIMBRE[w.replace(/es$/, "")]; // exceções às regras abaixo ("estrela" é fechada)
+  if (fixo) { q[k] = fixo; return q; }
   const fechada = /^(m|n)/.test(w.slice(pos[k] + 1)) || /(or|er|ez|eza|esa|oso)$/.test(w);
   const aberta = /(ol|el|ela|ola|osa|osas|osos)$/.test(w);
   if (fechada) q[k] = t === "e" ? "Ê" : "Ô";
@@ -170,7 +183,7 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   // §98: prefixo desunido, escrito acima; o resto da palavra vai embaixo, à direita
   let prefixo = null, junta;
   if (ate >= 11) {
-    const w0 = palavra.toLowerCase().normalize("NFC"), p = DESUNIDOS.find(([r]) => r.test(w0));
+    const w0 = palavra.toLowerCase().normalize("NFC"), p = !SEM_PREFIXO.test(w0) && DESUNIDOS.find(([r]) => r.test(w0));
     const m = p && w0.match(p[0])[0];
     if (p && w0.length > m.length) [prefixo, palavra, junta] = [p[1], w0.slice(m.length), p[2] === "lado" ? "SEPARA" : "DESUNE"];
   }
@@ -252,7 +265,7 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   // ponytail: sem dicionário não se sabe o que é verbo; só terminações quase sempre verbais, e a raiz precisa de
   // 2 consoantes ("mar", "amar" ficam). "lugar" também perde o A: o livro aceita onde não confunde
   const raiz = n => f.slice(0, -n).filter(x => !ehVogal(x)).length >= 2;
-  if (ate >= 9 && !sufixo && !cao && !plural) {
+  if (ate >= 9 && !sufixo && !cao && !plural && !NAO_VERBO.test(w)) {
     const VERBO = [[["a", "v", "a", "m", "o", "s"], ["V", "M"]], [["a", "v", "N"], ["V", "N"]], [["a", "v", "a", "s"], ["V", "S"]],
       [["a", "v", "a"], ["V"]], [["a", "m", "o", "s"], ["M"]], [["a", "r"], ["R"]]];
     const v86 = VERBO.find(([fs]) => fim(...fs) && raiz(fs.length) && !ehVogal(f[f.length - fs.length - 1])); // "pentear": o EA fica
@@ -339,7 +352,12 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
       else if (base === "e") out.push(acento ?? (fim ? "I" : "Ê"));
       else if (base === "o" || base === "õ") out.push(acento ?? "O");
       else out.push(base.toUpperCase());
-      if ("ãõ".includes(base)) { out.push("N"); if (n1 && ehVogal(n1)) avisos.push(`${palavra}: ditongo nasal aproximado.`); }
+      if ("ãõ".includes(base)) {
+        out.push("N");
+        // "põe", "compõe": o Harter não trata o õe singular; adaptação nossa, igual ao ãe (§57): o N já traz o glide, o -e final não se escreve
+        if (base === "õ" && n1 === "e" && !n2) { i++; v++; }
+        else if (n1 && ehVogal(n1)) avisos.push(`${palavra}: ditongo nasal aproximado.`);
+      }
       continue;
     }
     // um M ou N que ficou no fim porque o sufixo foi cortado não é nasal ("amável")
@@ -479,6 +497,7 @@ function sinaisFrase(texto, opcoes) {
 const INICIAIS = { A: ["A"], B: ["B"], C: ["S (vírgula)", "Ê"], D: ["D"], E: ["Ê"], F: ["F"], G: ["G"], H: ["H (ponto)"], I: ["I"],
   J: ["J"], K: ["K"], L: ["L"], M: ["M"], N: ["N"], O: ["O"], P: ["P"], Q: ["K", "Ê"], R: ["R"], S: ["S (vírgula)"], T: ["T"],
   U: ["U"], V: ["V"], W: ["U", "U"], X: ["X (som de ch)"], Y: ["IA"], Z: ["S (esquerdo)", "Ê"] };
+// C, Q, W e Z seguem o nome da letra em português (cê, quê, dáblio = dois U, zê); Y = IA vem do §138 (teste). Conferido, sem mudança
 // reais/real: adaptação nossa; o livro usa o R embaixo do algarismo para réis
 const UNIDADE = { "réis": ["DESUNE", "R"], reais: ["DESUNE", "R"], real: ["DESUNE", "R"], horas: ["SEPARA", "R"], hora: ["SEPARA", "R"], kg: ["SEPARA", "K", "I"],
   quilos: ["SEPARA", "K", "I"], quilo: ["SEPARA", "K", "I"], litros: ["SEPARA", "L", "I"], litro: ["SEPARA", "L", "I"], metros: ["SEPARA", "M", "Ê"],

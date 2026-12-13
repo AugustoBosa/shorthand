@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { montarSessao, itensDa, itensSessao, pecasDe, rampa } from "../src/sessao.js";
+import { montarSessao, itensDa, itensSessao, pecasDe, rampa, semelhanca } from "../src/sessao.js";
 import { tracar, tracarSinal } from "../src/motor/index.js";
 import { trilhas as todas } from "../src/trilhas/index.js";
 import { soSinais } from "./soSinais.js";
@@ -88,5 +88,12 @@ describe("sessão", () => {
       expect(rotulos.length, item.palavra).toBeGreaterThan(0);
       rotulos.forEach(r => expect(tracarSinal("gregg", r).montado, `${item.palavra}: ${r}`).not.toBeNull());
     }
+  });
+});
+
+describe("semelhança entre palavras (distratores do ler)", () => {
+  it("começo e fim iguais pesam mais; diferença de tamanho desconta", () => {
+    expect(semelhanca("casa", "cama")).toBeGreaterThan(semelhanca("casa", "telefone"));
+    expect(semelhanca("casa", "casas")).toBeGreaterThan(semelhanca("casa", "mala"));
   });
 });

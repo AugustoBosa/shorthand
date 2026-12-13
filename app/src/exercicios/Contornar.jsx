@@ -15,7 +15,10 @@ export const encaixarGuia = ([x0, y0, x1, y1]) => {
 export default function Contornar({ questao, sistema, aoResponder }) {
   const { sinal } = questao;
   const { montado } = useMemo(() => tracarSinal(sistema, sinal), [sistema, sinal]);
-  const modelo = useMemo(() => ({ montado, transform: encaixarGuia(montado.caixa) }), [montado]);
+  const modelo = useMemo(() => {
+    const [x0, , x1] = montado.caixa;
+    return { montado, transform: encaixarGuia(montado.caixa), pauta: { x0: x0 - 12, x1: x1 + 12, base: montado.base ?? montado.postos[0].inicio[1] } };
+  }, [montado]);
   const [tracos, setTracos] = useState([]);
   const [resultado, setResultado] = useState(null);
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tracarSinal } from "../motor/index.js";
 import { Desenho } from "../Sinal.jsx";
-import { SONS, rotulo } from "../fonetica/sons.js";
+import { SONS, ANCORA, rotulo } from "../fonetica/sons.js";
 import { dizer, fala } from "../dizer.js";
 import Retorno from "./Retorno.jsx";
 import Fon from "../Fon.jsx";
@@ -42,6 +42,7 @@ export default function Som({ questao, sistema, aoResponder }) {
     <section className="exercicio">
       <h2>{TITULO[modo]}</h2>
       {modo === "letras" && <p className="palavra"><Fon>{rotulo(alvo)}</Fon> <small>{SONS[alvo].nome ?? ""}</small></p>}
+      {modo === "letras" && fala && ANCORA[alvo] && <button onClick={() => dizer(ANCORA[alvo])}>🔊 Ouvir o som</button>}
       {modo === "sons" && <p className="palavra">{palavra}</p>}
       {(modo === "som" || modo === "sinal") && <p className="palavra"><Destaque ex={ex} letras={letras} /></p>}
       {modo === "armadilha" && <p className="palavra">“<Destaque ex={ex} letras={letras} />”</p>}

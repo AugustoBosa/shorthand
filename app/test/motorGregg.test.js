@@ -226,6 +226,16 @@ describe("motor Gregg", () => {
     expect(ids("nota")[1]).toBe("O"); // sem regra: neutro
   });
 
+  it("exceções às regras sem dicionário: timbre, não-verbo em -ar, não-prefixo, õe", () => {
+    expect(ids("estrela")).not.toContain("É"); // -ela diria aberta; estrela é fechada
+    expect(ids("estrela")).toContain("Ê");
+    expect(ids("melhor")).toContain("É"); // -or diria fechada
+    expect(ids("lugar").at(-1)).toBe("R"); // não é verbo: o A de -ar fica (L G A R)
+    expect(ids("lugar")).toContain("A");
+    expect(ids("antigo")).not.toContain("DESUNE"); // não é o prefixo desunido ant-
+    expect(ids("põe")).toEqual(["P", "O", "N"]); // õe singular: o N traz o glide, como o ãe (§57)
+  });
+
   it("-e final vira I; -o final depois de consoante cai", () => {
     expect(ids("leite")).toEqual(["L", "EI", "T", "I"]);
     expect(ids("gato")).toEqual(["G", "A", "T"]);

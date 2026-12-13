@@ -31,14 +31,16 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
   const q = questoes[k];
 
   // a 1ª tentativa vale para o progresso; o erro volta no fim da lição, sem contar de novo
-  function responder(acertou) {
+  // falhas (só no parear): os sinais em que o aluno errou; os outros do par contam como acerto
+  function responder(acertou, falhas) {
     const primeira = !q.repeticao;
     let p = primeira && q.item ? registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou }) : progresso;
     // sons: errar culpa só o som da questão; acertar soma também os sons da palavra (modo "sons")
     if (primeira && q.tipo === "som") p = registrarSinais(p, acertou ? [...q.sons, ...(q.bonus ?? [])] : q.sons, "som", acertou);
     // sinais: a questão de sinal conta nos dois sentidos; acertar uma palavra só soma (errar não culpa cada sinal)
     const sinais = q.tipo === "som" ? [] : q.sinais ?? (q.sinal ? [q.sinal] : []);
-    if (primeira && sinais.length) p = registrarSinais(p, sinais, trilha.id, acertou);
+    if (primeira && q.tipo === "parear" && falhas) p = registrarSinais(registrarSinais(p, falhas, trilha.id, false), sinais.filter(s => !falhas.includes(s)), trilha.id, true);
+    else if (primeira && sinais.length) p = registrarSinais(p, sinais, trilha.id, acertou);
     else if (primeira && q.item && acertou) p = registrarSinais(p, tracar(trilha.id, q.item).rotulos, trilha.id, true);
     const n = acertos + (primeira && acertou ? 1 : 0);
     const fila = !acertou && primeira ? [...questoes, { ...q, repeticao: true, novos: undefined, novosSons: undefined }] : questoes;

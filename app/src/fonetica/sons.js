@@ -45,6 +45,14 @@ export const SONS = {
   õ: { simbolo: "Õ", ipa: "õ", grupo: "vogal", par: "ô", nome: "o nasal", grafias: [g("õ", "", "limões")] },
 };
 
+// o que a voz do navegador diz para ouvir o som sozinho: a voz não pronuncia consoante solta, então vai a sílaba com /a/
+// (só o som inicial conta). ponytail: depende da voz pt-BR do aparelho; sem voz o botão some.
+export const ANCORA = {
+  p: "pá", b: "bá", t: "tá", d: "dá", k: "cá", g: "gá", f: "fá", v: "vá", s: "sá", z: "zá", x: "chá", j: "já",
+  m: "má", n: "ná", nh: "nhá", l: "lá", lh: "lhá", r: "ará", rr: "rá", // ks (dois sons) fica sem âncora: o cartão mostra só a palavra-exemplo
+  a: "á", ê: "ê", é: "é", i: "i", ô: "ô", ó: "ó", u: "u", ã: "ã", õ: "õ",
+};
+
 // as letras que mais enganam: uma letra, vários sons (ex: palavra em que acontece)
 export const ARMADILHAS = [
   { letra: "c", casos: [{ sons: ["k"], ex: "casa" }, { sons: ["s"], ex: "cidade" }] },

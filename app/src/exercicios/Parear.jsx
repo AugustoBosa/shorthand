@@ -15,12 +15,14 @@ export default function Parear({ questao, sistema, aoResponder }) {
   const [aberto, setAberto] = useState(null);
   const [errado, setErrado] = useState(null);
   const [erros, setErros] = useState(0);
+  const [falhas, setFalhas] = useState([]); // sinais em que o aluno errou o nome: só eles contam como erro
   const pronto = feitos.length === sinais.length;
 
   function nomear(nome) {
     if (aberto === null || feitos.includes(nome)) return;
     if (nome === aberto) { setFeitos([...feitos, nome]); setAberto(null); setErrado(null); return; }
     setErros(erros + 1);
+    setFalhas(f => f.includes(aberto) ? f : [...f, aberto]);
     setErrado(nome);
   }
 
@@ -42,7 +44,7 @@ export default function Parear({ questao, sistema, aoResponder }) {
           ))}
         </div>
       </div>
-      {pronto && <Retorno certo={erros === 0} resposta={`${erros} ${erros === 1 ? "erro" : "erros"}`} aoContinuar={() => aoResponder(erros === 0)} />}
+      {pronto && <Retorno certo={erros === 0} resposta={`${erros} ${erros === 1 ? "erro" : "erros"}`} aoContinuar={() => aoResponder(erros === 0, falhas)} />}
     </section>
   );
 }

@@ -64,10 +64,13 @@ export const pendentesSinais = (p, sistema, dia = hoje()) => Object.entries(p.si
   .filter(([k, r]) => k.startsWith(sistema + ":") && r.proxima <= dia)
   .sort((a, b) => a[1].proxima.localeCompare(b[1].proxima))
   .map(([k]) => k.slice(sistema.length + 1));
+// Limiares de domínio, em caixas de Leitner (INTERVALOS = 1, 2, 4, 7, 15, 30 dias). Escolha nossa, não medida:
+// caixa 3 = 3 acertos seguidos, o que espaça a revisão para 4 dias; é onde o sinal deixa de ser "de ontem".
+export const CAIXA_DOMINADO = 3;
 // novo (nunca visto) | fraco (errou por último) | aprendendo | dominado
 export const dominio = (p, sistema, nome) => {
   const r = p.sinais?.[`${sistema}:${nome}`];
-  return !r ? "novo" : r.caixa === 0 ? "fraco" : r.caixa < 3 ? "aprendendo" : "dominado";
+  return !r ? "novo" : r.caixa === 0 ? "fraco" : r.caixa < CAIXA_DOMINADO ? "aprendendo" : "dominado";
 };
 
 export function registrarResposta(p, { palavra, sistema, acertou }, dia = hoje()) {
