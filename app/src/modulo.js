@@ -40,7 +40,8 @@ function geradoresGregg(m, passo, rng) {
   const montar = comItem(it => { const q = perguntaPalavra(it, "montar", pool, ensinados, rng); return q.pecas ? q : null; });
   const tela = comItem(it => { const q = perguntaPalavra(it, "tela", pool, ensinados, rng); return q.pecas ? q : null; });
   const digitar = comItem(it => ({ tipo: "digitar", item: it }));
-  const contornar = s => () => ({ tipo: "contornar", sinal: s });
+  // em movimento, contornar vira "que sinal é este?": precisa das opções
+  const contornar = s => () => ({ ...perguntaSinal(s, "nome", saber, rng), tipo: "contornar" });
   const parear = () => (foco.length && saber.length >= 4 ? perguntaParear(foco, saber, rng) : null);
   if (passo === "ver") return [...foco.map(ver), ...ps.slice(0, 2)];
   if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...ps];

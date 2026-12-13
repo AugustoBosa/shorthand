@@ -83,6 +83,8 @@ describe("módulos do Gregg", () => {
       qs.filter(q => q.item).forEach(q => sinaisDe(q.item.palavra, cap).forEach(s =>
         expect(ensinados.map(x => (x.startsWith("S (") ? "S" : x)), `${m.id}: ${q.item.palavra}`).toContain(s.startsWith("S (") ? "S" : s)));
       qs.filter(q => q.tipo === "montar").forEach(q => expect(q.pecas, `${m.id} montar sem peças`).toBeTruthy());
+      // em movimento, sinal e contornar viram Reconhecer: precisam de opções
+      qs.filter(q => ["sinal", "contornar"].includes(q.tipo)).forEach(q => expect(q.opcoes?.length, `${m.id} ${q.tipo} sem opções`).toBeGreaterThanOrEqual(2));
       if (passo === "ver") qs.filter(q => q.tipo === "sinal").forEach(q => expect(q.opcoes).toHaveLength(2));
     }
   });
