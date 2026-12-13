@@ -179,7 +179,7 @@ function combinada(c, a, b, d) {
 }
 
 // ate: último capítulo cujas regras valem (as lições passam o seu; a tela Escrever usa todos)
-export function sinaisGregg(palavra, { ate = 99 } = {}) {
+export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
   // §98: prefixo desunido, escrito acima; o resto da palavra vai embaixo, à direita
   let prefixo = null, junta;
   if (ate >= 11) {
@@ -195,7 +195,10 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
   if (plural) f = [...f.slice(0, -3), "ã", "o"];
   // §59: -ão átono (verbo em -am, ou palavra com outro acento: órfão) é só N
   const w = palavra.toLowerCase().normalize("NFC");
-  const atono = f.at(-1) === "o" && f.at(-2) === "ã" && (/am$/.test(w) || /[áéíóúâêô]/.test(w));
+  const atono0 = f.at(-1) === "o" && f.at(-2) === "ã" && (/am$/.test(w) || /[áéíóúâêô]/.test(w));
+  // modo estrito: antes do cap. V o -am se escreve completo (A + N), sem o glide
+  const atono = atono0 && (!estrito || ate >= 5);
+  if (atono0 && !atono) f = f.slice(0, -1);
   // §45: -ção, -são, -sião finais viram a reta pequena
   let k = f.length - 3;
   if (/^[iI]$/.test(f[k])) k--;
@@ -332,7 +335,7 @@ export function sinaisGregg(palavra, { ate = 99 } = {}) {
       if (ate >= 4 && c === "u" && "mn".includes(n1 ?? "-") && (!n2 || (n2 === "s" && !f[i + 3]) || /umas?$/.test(w) && i === f.length - (w.endsWith("s") ? 4 : 3))) { out.push("UM"); i++; continue; }
       if (fim && !acento && c === "e" && td(f[i - 1]) && f[i - 2] === "n") continue; // -nte, -nde: o -e final cai (ente, dente, gente)
       const par = /[nrls]$/.test(w.slice(0, -1)) && SEM_O.has(w.slice(0, -1).normalize("NFD").replace(/[̀-ͯ]/g, ""));
-      if (fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1]) && !par) continue; // §30: -o final cai
+      if ((!estrito || ate >= 3) && fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1]) && !par) continue; // §30: -o final cai
       // §58: ei, ie e iei num círculo só (menos o ie de -ente, que vira ENT)
       const g58 = [["i", "e", "i"], ["e", "i"], ["i", "e"]].find(g => g.every((x, j) => f[i + j] === x));
       if (g58 && !(f[i + g58.length] === "n" && td(f[i + g58.length + 1]))) {
