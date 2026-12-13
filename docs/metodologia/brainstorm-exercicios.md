@@ -18,7 +18,7 @@ Lacunas vistas: as 9 lições de regras não têm exercício próprio; a revisã
 ## Decisões do dono (2026-12-12)
 - Redundantes (10, 11, 89): **ficam na lista**; removemos depois se for o caso.
 - **Fora, definitivo:** vidas, ligas, ranking, comparar sistemas (100), abreviação livre (99), foto do papel (31), reconhecimento de voz (97), quiz de história (101), letras de música (102), rimas (56).
-- Limites do projeto que valem para a rodada 2: sem servidor, sem PWA, só Gregg por enquanto (Maron inativo), nada copiado do Harter, pressão de tempo só opcional.
+- Limites do projeto que valem para a rodada 2: sem servidor, sem PWA, só Gregg, nada copiado do Harter, pressão de tempo só opcional.
 
 ---
 
@@ -314,6 +314,9 @@ Lacunas vistas: as 9 lições de regras não têm exercício próprio; a revisã
 | 210 | Atalhos de teclado em todos os exercícios | ⬜ |
 | 211 | Efeitos de som e vibração ligáveis | ⬜ |
 | 212 | Narração das instruções | ⬜ |
+
+## Análise em tabela
+[analise-exercicios.html](analise-exercicios.html) cruza os 212 itens com dificuldade para o aluno, momento no percurso, eficácia, área de aprendizado, nível cognitivo, esforço de código, retorno, risco, ROI e classe de prioridade. Tem filtros por campo, ordenação, agrupamento, matriz de cobertura área × momento e uma coluna "Minha decisão" (salva no navegador). Notas e escalas são estimativas nossas, a revisar.
 
 ## Próximos passos
 1. Triar a rodada 2 com o dono (marcar ✅/🟡/❌ na tabela).

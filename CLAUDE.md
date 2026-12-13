@@ -3,7 +3,7 @@
 Página web para **aprendizado de técnicas de shorthand/taquigrafia**, com vários sistemas e estratégias, **foco inicial em português (pt-BR)**.
 
 ## Estado atual
-- Fase: base de estudo **concluída** (1ª versão); fase atual = **desenvolvimento do site** (subprojeto 1 pronto). **Ler primeiro [`docs/retomada.md`](docs/retomada.md)** (estado, decisões, direitos, próximos passos). Código do site em `app/` (Vite + React; `npm test`, `npm run dev`); ver `docs/retomada.md`.
+- Fase: base de estudo **concluída** (1ª versão); fase atual = **desenvolvimento do site** (Gregg completo no ar; só o Gregg está ativo). **Ler primeiro [`docs/retomada.md`](docs/retomada.md)** (estado, decisões, direitos, próximos passos). Código do site em `app/` (Vite + React; `npm test`, `npm run dev`); ver `docs/retomada.md`.
 - Documentação em formato wiki na pasta [`docs/`](docs/index.md) (Markdown, links relativos).
 
 ## Regras

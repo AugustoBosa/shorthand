@@ -15,6 +15,7 @@ fontes: []
 | [Base científica e críticas](base-cientifica.md) | Em que literatura o método se apoia e o que estudos independentes dizem |
 | [Apps similares](apps-similares.md) | Projetos de código aberto e o que aproveitar de cada um |
 | [derekwyatt: aproveitamento](derekwyatt-aproveitamento.md) | O que adaptar do treinador de Gregg em MIT: corretor, animação, série de sinais parecidos |
-| [Cobertura do conteúdo](cobertura-do-conteudo.md) | Como as 26 lições do Gregg, o Maron e a velocidade entram no método; lacunas |
+| [Cobertura do conteúdo](cobertura-do-conteudo.md) | Como as lições do Gregg e a velocidade entram no método; lacunas |
 | [Brainstorm de exercícios](brainstorm-exercicios.md) | 212 ideias de exercícios novos para o Gregg, com triagem (rodada 1 triada, rodada 2 a triar) |
+| [Análise dos exercícios (HTML)](analise-exercicios.html) | Tabela filtrável dos 212 itens: dificuldade, momento, eficácia, área, esforço de código, retorno e prioridade |
 | [Artigos citados](artigos-citados.md) | O que se conseguiu ler dos artigos do relatório do Duolingo (e o que ficou fechado) |

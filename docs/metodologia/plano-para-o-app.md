@@ -8,7 +8,7 @@ fontes: [páginas desta seção, app/src]
 
 > O maior problema não é falta de XP ou animação: é a lição. A 1ª mostra 12 sinais de uma vez e depois cobra palavras inteiras.
 
-Proposta nossa, a partir do [método](metodo-duolingo.md). **Cobertura do Gregg, Maron e velocidade: [cobertura-do-conteudo](cobertura-do-conteudo.md)** (as lições de regras, sem sinais novos, precisam de outro tipo de unidade). Ainda não aprovada. Os números marcados como "sugestão" não vêm de estudo.
+Proposta nossa, a partir do [método](metodo-duolingo.md). **Cobertura do Gregg e velocidade: [cobertura-do-conteudo](cobertura-do-conteudo.md)** (as lições de regras, sem sinais novos, precisam de outro tipo de unidade). Ainda não aprovada. Os números marcados como "sugestão" não vêm de estudo.
 
 ## Diagnóstico
 
