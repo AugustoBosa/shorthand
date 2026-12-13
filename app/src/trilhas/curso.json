@@ -102,14 +102,14 @@
             { "pergunta": "O lado do círculo muda o som da vogal?", "opcoes": ["não", "sim"], "resposta": "não", "explica": "O lado só serve para ligar bem; o som vem do tamanho e da marca do círculo." },
             { "pergunta": "Em “maca”, o círculo do A entre o M e o K encosta em…", "opcoes": ["uma reta e uma curva", "duas retas"], "resposta": "uma reta e uma curva" }
           ] },
-        { "id": "I.06", "tipo": "sinal", "titulo": "G: o K longo", "sinais": ["G"],
+        { "id": "I.06", "palavras": ["maga", "magma"], "tipo": "sinal", "titulo": "G: o K longo", "sinais": ["G"],
           "guia": { "textos": [
             { "titulo": "O G", "texto": "O G tem o mesmo jeito do K, só que longo. Escreve o som /g/: g de “gato”, gu de “guerra”." },
             { "titulo": "Por quê: pares pelo comprimento", "texto": "No Gregg, sons parecidos ganham sinais parecidos, e o comprimento separa um do outro. Aprendeu a forma de um, sabe a do outro." }
           ] } },
         { "id": "I.07", "tipo": "par", "titulo": "K × G", "par": ["K", "G"],
           "guia": { "textos": [{ "titulo": "Curto ou longo?", "texto": "K e G têm a mesma curva; o K é curto e o G é longo. Olhe o tamanho antes de responder." }] } },
-        { "id": "I.08", "tipo": "sinal", "titulo": "N", "sinais": ["N"],
+        { "id": "I.08", "palavras": ["cana", "nana", "mana", "manga", "canga", "ganga"], "tipo": "sinal", "titulo": "N", "sinais": ["N"],
           "guia": { "textos": [{ "titulo": "O N", "texto": "O N é uma reta curta para a direita: o M curto." }] } },
         { "id": "I.09", "tipo": "par", "titulo": "M × N", "par": ["M", "N"],
           "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "M e N são a mesma reta; o N é curto e o M é longo." }] } },

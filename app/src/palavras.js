@@ -1,11 +1,13 @@
 import gregg from "./trilhas/gregg.json";
 import banco from "./trilhas/gregg-banco.json";
+import curso from "./trilhas/curso.json";
 import { sinaisGregg } from "./motor/gregg.js";
 
 // palavras soltas das lições e do banco (sem espaço, número ou maiúscula), sem repetir
 export const CANDIDATAS = [...new Set([
   ...gregg.licoes.flatMap(l => (l.palavras ?? []).map(p => (typeof p === "string" ? p : p.palavra))),
   ...Object.values(banco.licoes).flat(),
+  ...curso.unidades.flatMap(u => u.modulos.flatMap(m => m.palavras ?? [])), // reforço de vocabulário onde o banco é curto
 ])].filter(w => typeof w === "string" && /^\p{Ll}+$/u.test(w));
 
 // o lado do S é escolha da geometria: para filtrar, os dois contam como um sinal só
