@@ -49,7 +49,7 @@ const pergunta = (trilha, item, tipo, pool, aprendidos, rng) => {
   return { tipo, item, pecas: rotulos.length ? pecasDe(rotulos, aprendidos, rng) : null, comSom: alterna++ % 2 === 1 };
 };
 // sinal isolado: reconhecer o nome pelo desenho ou o desenho pelo nome; distratores parecidos primeiro
-const perguntaSinal = (sinal, modo, saber, rng) => {
+export const perguntaSinal = (sinal, modo, saber, rng) => {
   const parecidos = PARES.filter(p => p.includes(sinal)).map(p => p.find(x => x !== sinal));
   const outros = saber.filter(x => x !== sinal && !parecidos.includes(x));
   const dis = [...embaralhar(parecidos.filter(x => saber.includes(x)), rng), ...embaralhar(outros, rng)].slice(0, 3);
@@ -63,11 +63,13 @@ const mudaComARegra = (trilha, item) => {
   return !!a && !!b && JSON.stringify(a) !== JSON.stringify(b); // as duas formas precisam existir para aparecer na tela
 };
 // parear: os sinais novos da etapa + parecidos/conhecidos até 4, nomes em outra ordem
-const perguntaParear = (novos, saber, rng) => {
+export const perguntaParear = (novos, saber, rng) => {
   const extras = embaralhar(saber.filter(x => !novos.includes(x)), rng);
   const sinais = embaralhar([...novos, ...extras].slice(0, Math.max(4, novos.length)), rng);
   return { tipo: "parear", sinais, nomes: embaralhar(sinais, rng) };
 };
+// para o curso novo: a mesma pergunta de palavra, sempre no Gregg
+export const perguntaPalavra = (item, tipo, pool, aprendidos, rng) => pergunta({ id: "gregg" }, item, tipo, pool, aprendidos, rng);
 const ensinados = (trilha, ate) => trilha.licoes.slice(0, ate).flatMap(l => l.sinaisNovos);
 
 // rampa fácil → difícil: um terço lendo, depois montando, o resto escrevendo (tela e papel se alternam)
