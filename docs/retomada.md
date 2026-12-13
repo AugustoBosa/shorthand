@@ -41,6 +41,9 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
 - **Conferido:** indicações ao estudante (cartão "Como estudar") e ditado por seção já existiam; a tabela de cobertura estava desatualizada.
 - **Decisões do dono (2026-12-12):** wiki toda `revisado`; descrição do GitHub só com Gregg (Maron desativado por enquanto).
 
+### Abreviaturas, frases, estados, dias e meses (decisão 2026-12-12)
+O dono reverteu "listas ficam fora": haverá capítulos de **material adicional nosso** (fora do original) com abreviaturas frequentes, §81 (coerência) e §82 (plural), frases comerciais, estados, dias e meses, e "Crie as suas". Lista própria por frequência do português, sinais pelo motor; nada copiado do Harter. Estudo da lógica em [abreviaturas-logica-gregg](tecnicas/abreviaturas-logica-gregg.md). Domínio público do livro **não confirmado** (morte de Harter não achada; seguimos como se tivesse copyright). **Próximo:** escolher a fonte da tabela de frequência e desenhar o plano das lições.
+
 ## O que existe
 - **Wiki** em `docs/` (páginas `revisado` desde 2026-12-12, por decisão do dono: guiam o projeto e a pesquisa). Índice: [index.md](index.md).
 - **Referências:** 120 fontes verificadas (✅/🔒/❌/⚠️/❓) em [referencias/index.md](referencias/index.md). Editar as tabelas diretamente (o script gerador era temporário e não está no repo).

@@ -53,6 +53,7 @@ atualizado: 2026-12-11
 - [x] Site: Maron lições 6, 14–19 (L/Z/J, -al, nasal, -ão, -ção) e Gregg lição 6 (ÇÃO, S vírgula).
 - [x] Site: ditado cronometrado (`#/ditado/<sistema>`).
 - [x] Site: sinal Gregg próprio para ÇÃO (Harter, §45).
+- [ ] Site: capítulos adicionais do Gregg (nossos, fora do original): abreviaturas por frequência, §81–82, frases comerciais, estados/dias/meses, "Crie as suas". Estudo: [lógica das abreviaturas](tecnicas/abreviaturas-logica-gregg.md).
 - [ ] Site: Maron lições 8–13 (encontros consonantais e taquigramas).
 - [x] Site: Gregg cap. V e VI (lições 7 a 10).
 - [x] Site: limites do motor Gregg (oval escondendo a consoante, timbre de e/o, -o final do §30, §58, ÃO para a esquerda do §59).

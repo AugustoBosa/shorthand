@@ -54,7 +54,7 @@ A ordem das seções segue a do Harter, que pede "decorar os princípios de cada
 
 ## 3. Lacunas: o que o livro tem e o app não tem
 
-Fora **por decisão do dono** (não mexer): listas de abreviaturas do cap. VIII, frases comerciais, estados, dias e meses, vocabulário do cap. XVIII, omissões livres (§108, §111, §133–135).
+Fora **por decisão do dono** (não mexer): vocabulário do cap. XVIII, omissões livres (§108, §111, §133–135). **Reabertos em 2026-12-12** como material adicional nosso (lista própria, sem copiar o livro): abreviaturas do cap. VIII, frases comerciais, estados, dias e meses; ver [estudo](../tecnicas/abreviaturas-logica-gregg.md).
 
 Ainda fora, **sem decisão registrada** (conferir antes de incluir):
 
