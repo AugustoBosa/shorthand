@@ -24,7 +24,8 @@ export default function Elipse() {
         <ellipse cx={C[0]} cy={C[1]} rx={A} ry={B} transform={`rotate(${INCLINACAO} ${C[0]} ${C[1]})`} fill="none" stroke="var(--borda)" strokeWidth="2" />
         {ARCOS.map(a => <path key={a.id} d={arco(a.t0, a.t1, a.e)} fill="none" stroke={a.cor} strokeWidth="4" strokeLinecap="round" />)}
         {ARCOS.map(a => {
-          const [x, y] = ponto((a.t0 + a.t1) / 2, a.e + 0.28);
+          // curto (K, R): rótulo por dentro; longo (G, L): por fora — assim não se sobrepõem
+          const [x, y] = ponto((a.t0 + a.t1) / 2, a.e === 1 ? 0.7 : a.e + 0.22);
           return <text key={a.id} x={x} y={y} fill={a.cor} fontWeight="700" fontSize="16" textAnchor="middle" dominantBaseline="middle">{a.id}</text>;
         })}
         <text x={C[0]} y={C[1]} fill="var(--suave)" fontSize="14" textAnchor="middle" dominantBaseline="middle">vogais</text>
