@@ -83,8 +83,9 @@ describe("módulos do Gregg", () => {
         expect(ensinados.map(x => (x.startsWith("S (") ? "S" : x)), `${m.id}: ${q.item.palavra}`).toContain(s.startsWith("S (") ? "S" : s)));
       const chaves = qs.map(q => JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais]));
       if (m.id >= "I.04" && ["distinguir", "escrever", "ritmo"].includes(passo)) expect(new Set(chaves).size, `${m.id} ${passo} repete questão`).toBe(chaves.length);
-      if (!regras.includes("nasal")) qs.forEach(q => [q.item?.palavra, ...(q.opcoes ?? []).filter(o => typeof o === "string")].filter(Boolean)
-        .forEach(w => { if (q.tipo === "ler") expect(nasal(w), `${m.id}: ${w} nasal`).toBe(false); }));
+      // palavra de toda questão e opções do ler (as de escolha são frases, não palavras do Gregg)
+      if (!regras.includes("nasal")) qs.forEach(q => [q.item?.palavra, ...(q.tipo === "ler" ? q.opcoes : [])].filter(Boolean)
+        .forEach(w => expect(nasal(w), `${m.id} ${q.tipo}: ${w} nasal`).toBe(false)));
       if (m.id === "I.21" && passo === "escrever") expect(qs.some(q => q.item && nasal(q.item.palavra))).toBe(true);
       qs.filter(q => q.tipo === "montar").forEach(q => expect(q.pecas, `${m.id} montar sem peças`).toBeTruthy());
       // em movimento, sinal e contornar viram Reconhecer: precisam de opções
