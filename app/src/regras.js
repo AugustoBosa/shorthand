@@ -41,4 +41,13 @@ export const REGRAS = {
   mente: { cap: 4, casa: w => /ment[eo]$/u.test(w) },
   // -agem (garagem)
   agem: { cap: 4, casa: w => /agem$/u.test(w) },
+  // --- cap. 5 ---
+  // -am átono (falam, chamam) e -ão átono de palavra acentuada em outra sílaba (órfão, sótão): o final vira só N
+  am: { cap: 5, casa: w => /am$|[áéíóúâêô].*ão$/u.test(w) },
+  // plural de -ão: só se acrescenta S (mãos, leões, pães); regra só de grafia, o motor sempre faz
+  "plural-ao": { cap: 5, motor: false, casa: w => /(?:ões|ães|ãos)$/u.test(w) },
+  // a + í ou é em hiato (país, baía, aéreo)
+  hiato: { cap: 5, casa: w => /a[íé]/u.test(w) },
+  // u átono antes de outra vogal, no meio da palavra (água, suar)
+  "u-atono": { cap: 5, casa: w => /.u[aeiouáéíóúâêôãõ]/u.test(w) },
 };

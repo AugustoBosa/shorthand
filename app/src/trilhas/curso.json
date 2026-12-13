@@ -399,6 +399,694 @@
             { "pergunta": "O J escreve o som do g mole, como em…", "opcoes": ["gelo", "gato"], "resposta": "gelo" }
           ] }
       ]
+    },
+    {
+      "id": "VI",
+      "nome": "Vogais combinadas",
+      "cap": 5,
+      "guia": "Duas ou três vogais seguidas cabem num círculo só. Aqui chegam os círculos combinados e o -ão, com as regras que mexem no fim das palavras.",
+      "modulos": [
+        {
+          "id": "VI.01",
+          "tipo": "regra",
+          "titulo": "Vogais na ordem em que se ouvem",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O som decide",
+                "texto": "Quando duas vogais se juntam, o círculo mostra as duas, na ordem em que soam. O que vale é o som, não a letra. Exemplos: “mau” = M, A, U; “oi” = O, I."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “mau”, a primeira vogal que se ouve é…",
+              "opcoes": [
+                "A",
+                "U"
+              ],
+              "resposta": "A"
+            },
+            {
+              "pergunta": "O que decide a ordem das vogais?",
+              "opcoes": [
+                "a ordem em que soam",
+                "a ordem do alfabeto"
+              ],
+              "resposta": "a ordem em que soam"
+            },
+            {
+              "pergunta": "“Ui” se escreve…",
+              "opcoes": [
+                "U e depois I",
+                "I e depois U"
+              ],
+              "resposta": "U e depois I"
+            }
+          ]
+        },
+        {
+          "id": "VI.02",
+          "tipo": "sinal",
+          "titulo": "AI: círculo grande com traço",
+          "sinais": [
+            "AI"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O AI",
+                "texto": "O círculo grande do A, com o traço entrando, vale a + i (e também ãe). Exemplos: “pai” = P, AI; “mais” = M, AI, S."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.03",
+          "tipo": "sinal",
+          "titulo": "EA: ponto dentro",
+          "sinais": [
+            "EA"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O EA",
+                "texto": "O círculo grande com um ponto dentro vale e + a. Exemplos: “leal” = L, EA, L; “teatro” = T, EA, T, R."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.04",
+          "tipo": "sinal",
+          "titulo": "IA: risquinho dentro",
+          "sinais": [
+            "IA"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O IA",
+                "texto": "O círculo grande com um risquinho dentro vale i + a. Exemplos: “dia” = D, IA; “material” = M, A, T, Ê, R, IA, L."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.05",
+          "tipo": "par",
+          "titulo": "AI × EA × IA",
+          "par": [
+            "AI",
+            "EA",
+            "IA"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Olhe o que tem dentro",
+                "texto": "Os três são o círculo grande. Sem nada dentro e com o traço entrando é AI; ponto dentro é EA; risquinho dentro é IA."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.06",
+          "tipo": "sinal",
+          "titulo": "AIA: círculo pequeno dentro do grande",
+          "sinais": [
+            "AIA"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O AIA",
+                "texto": "Um círculo pequeno dentro do grande vale a + i + a. Exemplos: “saia” = S, AIA; “praia” = P, R, AIA."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.07",
+          "tipo": "sinal",
+          "titulo": "EI: círculo pequeno com ponto em cima",
+          "sinais": [
+            "EI"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O EI",
+                "texto": "O círculo pequeno com um ponto em cima vale e + i (também éi). Exemplos: “leite” = L, EI, T, I; “feijão” = F, EI, J, ÃO."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.08",
+          "tipo": "sinal",
+          "titulo": "IE: círculo pequeno com risco antes",
+          "sinais": [
+            "IE"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O IE",
+                "texto": "O círculo pequeno com um risco antes vale i + e. Exemplos: “fiel” = F, IE, L; “piedade” = P, IE, D, A, D, I."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.09",
+          "tipo": "sinal",
+          "titulo": "IEI: risco e ponto",
+          "sinais": [
+            "IEI"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O IEI",
+                "texto": "O círculo pequeno com risco e ponto vale i + e + i. Exemplos: “copiei” = K, O, P, IEI; “enviei” = I, N, V, IEI."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.10",
+          "tipo": "par",
+          "titulo": "EI × IE × IEI",
+          "par": [
+            "EI",
+            "IE",
+            "IEI"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Ponto, risco ou os dois",
+                "texto": "O ponto em cima é do E, o risco antes é do I. Só ponto: EI; só risco: IE; os dois juntos: IEI."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.11",
+          "tipo": "sinal",
+          "titulo": "ÃO: meio U",
+          "sinais": [
+            "ÃO"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O ÃO",
+                "texto": "O meio U, que sobe e vira para a direita, vale -ão. Exemplos: “mão” = M, ÃO; “irmão” = I, R, M, ÃO."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.12",
+          "tipo": "regra",
+          "sinais": [
+            "ÃO (esquerda)"
+          ],
+          "palavras": [
+            "melão",
+            "barão",
+            "calarão",
+            "falarão"
+          ],
+          "titulo": "ÃO para a esquerda depois de L e R",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Gira para a esquerda",
+                "texto": "Depois de L ou R, o meio U do ÃO gira para a esquerda: segue para a direita e sobe, sem forçar a curva. Exemplos: “melão” = M, Ê, L, ÃO esquerda; “calarão” = K, A, L, A, R, ÃO esquerda."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Depois do L, o ÃO…",
+              "opcoes": [
+                "gira para a esquerda",
+                "fica como em “mão”"
+              ],
+              "resposta": "gira para a esquerda"
+            },
+            {
+              "pergunta": "A regra vale depois de…",
+              "opcoes": [
+                "L e R",
+                "M e N"
+              ],
+              "resposta": "L e R"
+            },
+            {
+              "pergunta": "Em “mão”, o ÃO…",
+              "opcoes": [
+                "fica como no ÃO normal",
+                "gira para a esquerda"
+              ],
+              "resposta": "fica como no ÃO normal"
+            }
+          ]
+        },
+        {
+          "id": "VI.13",
+          "tipo": "regra",
+          "ensina": "am",
+          "titulo": "-am átono = N",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O N no lugar do -am",
+                "texto": "No fim do verbo, o -am sem acento se escreve só com o N. O mesmo vale para o -ão sem acento de palavras como “sótão” e “órfão”. Exemplos: “falam” = F, A, L, N; “falaram” = F, A, L, A, R, N."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “falam”, o final -am vira…",
+              "opcoes": [
+                "N",
+                "A, M"
+              ],
+              "resposta": "N"
+            },
+            {
+              "pergunta": "Em “falaram”, o último traço é…",
+              "opcoes": [
+                "o N",
+                "o M"
+              ],
+              "resposta": "o N"
+            },
+            {
+              "pergunta": "Em “sótão”, o -ão sem acento na última sílaba vira…",
+              "opcoes": [
+                "N",
+                "ÃO"
+              ],
+              "resposta": "N"
+            }
+          ]
+        },
+        {
+          "id": "VI.14",
+          "tipo": "par",
+          "titulo": "-ão × -am",
+          "par": [
+            "ÃO",
+            "N"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Falarão × falam",
+                "texto": "O -ão tônico (falarão) usa o meio U; o -am átono (falam) é só o N. Ouça onde está a força da palavra: no fim, ÃO; antes do fim, N."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.15",
+          "tipo": "regra",
+          "ensina": "plural-ao",
+          "titulo": "Plural de -ão: só o S",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só se acrescenta o S",
+                "texto": "No plural de -ão, o final continua o mesmo e só se acrescenta o S, ainda que o som mude (ões, ães). Exemplos: “mãos” = M, ÃO, S; “leões” = L, Ê, ÃO, S."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “leões”, o plural se escreve…",
+              "opcoes": [
+                "ÃO e S",
+                "um sinal novo"
+              ],
+              "resposta": "ÃO e S"
+            },
+            {
+              "pergunta": "O que muda do singular para o plural?",
+              "opcoes": [
+                "só se acrescenta o S",
+                "o ÃO vira outra forma"
+              ],
+              "resposta": "só se acrescenta o S"
+            },
+            {
+              "pergunta": "“Mãos” = M, ÃO e…",
+              "opcoes": [
+                "S",
+                "N"
+              ],
+              "resposta": "S"
+            }
+          ]
+        },
+        {
+          "id": "VI.16",
+          "tipo": "regra",
+          "ensina": "hiato",
+          "sinais": [
+            "AÍ",
+            "AÉ"
+          ],
+          "titulo": "AÍ, AÉ: hiato tônico",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O risco ou o ponto embaixo",
+                "texto": "Quando a e i (ou a e é) soam separados, o círculo do AI ganha uma marca embaixo: risco para o AÍ, ponto para o AÉ. Exemplos: “país” = P, AÍ, S; “aéreo” = AÉ, R, Ê, O."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "O AÍ é o círculo do AI com…",
+              "opcoes": [
+                "risco embaixo",
+                "ponto embaixo"
+              ],
+              "resposta": "risco embaixo"
+            },
+            {
+              "pergunta": "O AÉ é o círculo do AI com…",
+              "opcoes": [
+                "ponto embaixo",
+                "risco embaixo"
+              ],
+              "resposta": "ponto embaixo"
+            },
+            {
+              "pergunta": "“País” tem as vogais…",
+              "opcoes": [
+                "separadas",
+                "juntas"
+              ],
+              "resposta": "separadas"
+            }
+          ]
+        },
+        {
+          "id": "VI.17",
+          "tipo": "par",
+          "titulo": "Ditongo × hiato",
+          "par": [
+            "AI",
+            "AÍ"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Pai × país",
+                "texto": "Em “pai” as vogais soam juntas: AI. Em “país” soam separadas, com acento no i: AÍ, com a marca embaixo. Ouça se as duas vogais são uma sílaba só."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VI.18",
+          "tipo": "regra",
+          "ensina": "u-atono",
+          "sinais": [
+            "U (átono)"
+          ],
+          "titulo": "U átono antes de vogal",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Um risco embaixo",
+                "texto": "O u fraco antes de outra vogal, no meio da palavra, vira um risco embaixo da vogal seguinte. Exemplos: “água” = A, G, A com risco embaixo; “suar” = S, A com risco, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "O u átono antes de vogal vira…",
+              "opcoes": [
+                "um risco embaixo da vogal seguinte",
+                "o gancho do U"
+              ],
+              "resposta": "um risco embaixo da vogal seguinte"
+            },
+            {
+              "pergunta": "Em “água”, o risco fica embaixo do…",
+              "opcoes": [
+                "A final",
+                "G"
+              ],
+              "resposta": "A final"
+            },
+            {
+              "pergunta": "Esse U é…",
+              "opcoes": [
+                "fraco, sem força",
+                "o U tônico"
+              ],
+              "resposta": "fraco, sem força"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VII",
+      "nome": "Consoantes combinadas",
+      "cap": 6,
+      "guia": "Algumas sequências comuns, como ten, tem, ent e men, ganham um traço só. É mais velocidade: menos voltas na mão.",
+      "modulos": [
+        {
+          "id": "VII.01",
+          "tipo": "regra",
+          "titulo": "Um traço só no lugar de três",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Curva em vez de ângulo",
+                "texto": "Quando T ou D, o E e o N (ou M) vêm em sequência, o ângulo aberto vira uma curva e o E do meio não se escreve. A sequência toda sai num traço só. Exemplo: “tenda” não leva E entre o T e o N."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “tenda”, o E entre o T e o N…",
+              "opcoes": [
+                "não se escreve",
+                "vira um círculo"
+              ],
+              "resposta": "não se escreve"
+            },
+            {
+              "pergunta": "O ângulo aberto da sequência vira…",
+              "opcoes": [
+                "uma curva",
+                "dois traços"
+              ],
+              "resposta": "uma curva"
+            },
+            {
+              "pergunta": "A sequência toda é escrita em…",
+              "opcoes": [
+                "um traço só",
+                "três traços"
+              ],
+              "resposta": "um traço só"
+            }
+          ]
+        },
+        {
+          "id": "VII.02",
+          "tipo": "sinal",
+          "titulo": "TEN / DEN",
+          "sinais": [
+            "TEN"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O TEN",
+                "texto": "O mesmo sinal vale ten e den: sobe e curva para a direita. Exemplos: “tenda” = TEN, D, A; “tenor” = TEN, Ô, R."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.03",
+          "tipo": "sinal",
+          "titulo": "TEM / DEM",
+          "sinais": [
+            "TEM"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O TEM",
+                "texto": "O TEM é como o TEN, só que mais longo. Vale tem e dem. Exemplos: “tema” = TEM, A; “temer” = TEM, Ê, R."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.04",
+          "tipo": "par",
+          "titulo": "TEN × TEM",
+          "par": [
+            "TEN",
+            "TEM"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Curto × longo",
+                "texto": "Os dois sobem e curvam. O mais curto é o TEN (tenda); o mais longo é o TEM (tempo). O som do m ou do n decide."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.05",
+          "tipo": "sinal",
+          "titulo": "ENT / END",
+          "sinais": [
+            "ENT"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O ENT",
+                "texto": "O ENT vale ent e end: vai para a direita e curva para cima. Exemplos: “vento” = V, ENT; “sentar” = S, ENT, A, R."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.06",
+          "tipo": "par",
+          "titulo": "TEN × ENT",
+          "par": [
+            "TEN",
+            "ENT"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Tenor × vento",
+                "texto": "O TEN sobe e curva para a direita, e começa por t ou d. O ENT vai para a direita e curva para cima, e vem depois de uma vogal ou no começo."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.07",
+          "tipo": "sinal",
+          "titulo": "MEN / MEM",
+          "sinais": [
+            "MEN"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O MEN",
+                "texto": "O MEN vale men e mem: é uma reta mais longa que a do M. Exemplos: “menino” = MEN, I, N; “mente” = MEN, T."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.08",
+          "tipo": "sinal",
+          "titulo": "TED / DED / DET",
+          "sinais": [
+            "TED"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O TED",
+                "texto": "O TED vale ted, ded e det: sobe, mais longo que o D. Exemplos: “dedal” = TED, A, L; “dedo” = TED."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.09",
+          "tipo": "par",
+          "titulo": "M × MEN, D × TED",
+          "par": [
+            "M",
+            "MEN",
+            "D",
+            "TED"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O encontro é a reta mais longa",
+                "texto": "O MEN é um M esticado, e o TED é um D esticado. Compare o tamanho do traço: a forma é a mesma, a reta mais longa traz o E e a consoante a mais."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.10",
+          "tipo": "sinal",
+          "titulo": "DEF / DEV",
+          "sinais": [
+            "DEF"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O DEF",
+                "texto": "O DEF vale def, dev e tiv: sobe, faz a volta e desce. Exemplos: “dever” = DEF, Ê, R; “devo” = DEF."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.11",
+          "tipo": "sinal",
+          "titulo": "JENT / PENT",
+          "sinais": [
+            "JENT"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O JENT",
+                "texto": "O JENT vale jent e pent: desce, faz a curva e sobe. Exemplos: “gente” = JENT; “pente” = JENT."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VII.12",
+          "tipo": "sinal",
+          "titulo": "SES",
+          "sinais": [
+            "SES"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O SES",
+                "texto": "O SES são dois S ligados. Vale ses e zes. Exemplos: “meses” = M, Ê, SES; “sexta” = SES, T, A."
+              }
+            ]
+          }
+        }
+      ]
     }
   ]
 }
