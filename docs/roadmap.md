@@ -25,14 +25,19 @@ atualizado: 2026-12-13
 ## Pendente: nova trilha (decidida em 2026-12-13)
 - [x] Fase 1: spec em [metodologia/nova-trilha.md](metodologia/nova-trilha.md).
 - [x] Dono revisou a lista de módulos, unidade por unidade (2026-12-13): ~200 módulos do Gregg + 12 de fonética.
-- [x] Fase 2 (branch `nova-trilha-fase-2`, não mesclada nem enviada): motor de módulos, histórico (IndexedDB), Fonética, regras travadas por capítulo. Plano: [2026-12-13-nova-trilha-fase-2.md](superpowers/plans/2026-12-13-nova-trilha-fase-2.md) (10 tarefas).
+- [x] Fase 2 (mesclada na main local em 2026-12-13, não enviada): motor de módulos, histórico (IndexedDB), Fonética, regras travadas por capítulo. Plano: [2026-12-13-nova-trilha-fase-2.md](superpowers/plans/2026-12-13-nova-trilha-fase-2.md) (10 tarefas).
   - [ ] Módulos F.01, F.04 e F.11 repetem perguntas dentro de um passo (pouco conteúdo).
   - [ ] Estilo do botão "rever explicação".
   - [ ] Reabrir o guia no meio de um passo deixa o cronômetro rodando.
   - [ ] Importação do histórico valida só ts/certo/tentativa.
-  - [ ] Travar plural -ão, ditongos e ent/end no modo estrito antes da 1ª unidade do Gregg.
+  - [x] Plural -ão, ditongos e ent/end: resolvido na Fase 3a sem mexer no motor; palavra com sinal ainda não ensinado (ÃO, AI, ENT…) fica fora dos exercícios.
   - [ ] Histórico: filtro por sinal (spec, seção 4).
-- [ ] Fase 3: unidades do Gregg, uma por vez; depois retirar a trilha antiga.
+- [x] Fase 3a (branch `nova-trilha-fase-3a`, não mesclada nem enviada): módulos do Gregg (sinal, par, regra) e Unidade I (21 módulos). Plano: [2026-12-13-nova-trilha-fase-3a.md](superpowers/plans/2026-12-13-nova-trilha-fase-3a.md).
+  - [ ] Figura da elipse no I.01 e traço animado na guia.
+  - [ ] Dono revisa os textos das guias de I.05, I.16 e I.21 (rascunho nosso).
+  - [ ] Exercício "com e sem a regra" (`Regra`) nos módulos de regra; hoje só perguntas de compreensão.
+  - [ ] I.02 e I.03 não têm palavras: o passo Escrever usa reconhecer o sinal.
+- [ ] Fase 3: Unidades II a XX, uma por vez; depois retirar a trilha antiga.
 
 ## Pendente: conteúdo
 - Nenhum item aberto no Gregg.

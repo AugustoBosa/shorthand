@@ -15,7 +15,12 @@ A trilha será **refeita do zero** em módulos de 1 conceito (guia antes, passos
 - **Verificado no navegador a 375 px:** módulo F.01 de ponta a ponta, guia na 1ª e na 2ª visita, item mais fácil após 2 erros, refazer pela meta, Ritmo com cronômetro, histórico mantido após recarregar, nivelamento marcando módulos, reforço com ids acentuados, sem erro de console.
 - **Não verificado no navegador:** desafio da unidade (precisa dos 12 módulos) e exportar/importar pelo seletor de arquivo.
 - **Pendências:** ver [roadmap](roadmap.md), seção "Pendente: nova trilha".
-- **Próximo passo:** o dono revisa e mescla o branch; depois a Fase 3 (unidades do Gregg, uma por vez).
+- Fase 2 mesclada na main local (2026-12-13).
+
+**Fase 3a implementada (2026-12-13, branch `nova-trilha-fase-3a`, não mesclada nem enviada).** O curso novo tem a Unidade I (I.01–I.21): módulos de sinal (Guia → Ver → Distinguir → Montar → Escrever → Ritmo), de par (sem Ver) e de regra (Ver → Distinguir → Escrever → Ritmo, com perguntas). Meta de 80% no Escrever. As palavras vêm do banco e de `palavras` no módulo, só com sinais já ensinados (`app/src/palavras.js`); vogal nasal só depois do I.21. Reforço sugerido também para pares de sinais (ex.: `#/reforco/K/G`).
+- **Verificado no navegador a 375 px:** I.01 a I.04 de ponta a ponta, contornar, montar e escrever na tela, modo "em movimento", guia de volta após erros, reforço K × G, histórico.
+- **Não verificado no navegador:** módulos de par (I.07 em diante) e o desafio da Unidade I.
+- **Próximo passo:** o dono revisa e mescla o branch; depois a Unidade II.
 
 ## Estado atual (2026-12-13)
 App no ar com o **Gregg completo** (26 lições de sinais e regras + 4 de sons + 7 de material adicional, 189 testes). Trilha no método Duolingo, fases 1–5 do [plano](metodologia/plano-para-o-app.md): etapas de 3 sinais, rampa ler → montar → escrever, erro volta no fim, 3 níveis por lição, mapa em seções, desafio e ditado por seção, domínio por sinal, meta diária, proteção da sequência, registro semanal de velocidade. Sem vidas e sem ligas (decisão do dono). Pesquisa em [metodologia](metodologia/index.md); o [brainstorm de exercícios](metodologia/brainstorm-exercicios.md) tem a rodada 2 a triar. **Próximo passo: re-planejar a trilha** a partir de [metodologia/resumo-e-retomada-trilha.md](metodologia/resumo-e-retomada-trilha.md). Limites conhecidos: distratores do "ler" vêm das lições já vistas; limiares de domínio são escolha nossa; fichas dos sinais conferidas por amostra no scan.
