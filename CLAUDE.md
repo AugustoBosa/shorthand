@@ -7,6 +7,7 @@ Página web para **aprendizado de técnicas de shorthand/taquigrafia**, com vár
 - Documentação em formato wiki na pasta [`docs/`](docs/index.md) (Markdown, links relativos).
 
 ## Regras
+- **Só o Gregg está ativo.** Maron, Leite Alves, Taylor, Martí e outros sistemas ficam pausados: não entram em pendências, melhorias nem próximos passos (retomada, roadmap, respostas) até o Gregg estar completo.
 - Idioma: tudo em pt-BR (docs, commits, respostas). Termos em inglês só quando for o nome oficial (ex.: Teeline, brief forms).
 - Terminologia BR: *taquigrafia/estenografia* = escrita rápida à mão; *estenotipia* = máquina/teclado (Plover).
 - Cada página de `docs/` usa o modelo [`docs/_template.md`](docs/_template.md) (frontmatter: `status`, `atualizado`, `fontes`).

@@ -1,14 +1,14 @@
 ---
 status: revisado
 atualizado: 2026-12-12
-fontes: [docs/sistemas/geometricos/gregg-harter-licoes.md, docs/sistemas/brasil/maron-licoes.md, app/src/trilhas/gregg.json, app/src/trilhas/maron.json, docs/trilhas/velocidade.md]
+fontes: [docs/sistemas/geometricos/gregg-harter-licoes.md, app/src/trilhas/gregg.json, docs/trilhas/velocidade.md]
 ---
 
 # Cobertura do conteúdo no método Duolingo
 
 > O [plano](plano-para-o-app.md) foi pensado em "sinais novos por unidade". Isso cobre só **metade** do Gregg. As 9 lições de regras (verbos, prefixos, sufixos, frases) têm **zero sinais novos** e precisam de outro tipo de unidade.
 
-Cruza o conteúdo do Harter (18 capítulos), o do Maron (19 lições) e a velocidade com o plano. Lido: o resumo dos dois métodos, `gregg.json` (26 lições), `maron.json` (9 lições) e a trilha de velocidade. Não reli o scan do Harter.
+Cruza o conteúdo do Harter (18 capítulos) e a velocidade com o plano. Lido: o resumo do método, `gregg.json` e a trilha de velocidade. Não reli o scan do Harter.
 
 ## 1. Achado: dois tipos de lição
 
@@ -67,25 +67,7 @@ Ainda fora, **sem decisão registrada** (conferir antes de incluir):
 | Exercícios do livro ("leitura e ditado", "exercício para escrever") | fim de cada cap. | Feito: cada seção do mapa termina com desafio e ditado | — |
 | Chave do Livro do Mestre | à parte | Palavras e textos são nossos | Sem mudança |
 
-## 4. Maron: 19 lições, 9 no app
-
-O app tem 9 lições, que cobrem cerca de 9 das 19 do curso (as lições 7 a 13 do curso faltam). Está desativado por enquanto ("outros métodos vêm em breve"). Quando voltar, usar o mesmo modelo.
-
-| Lições do curso | Tema | Tipo | No app |
-|---|---|---|---|
-| 1–6 | Sinais base, M N, LH NH, R, Ç CH, L Z J | sinais | sim (lições 1–6 do app) |
-| 7 | Sinais vocálicos, ênclise | regra | **não** |
-| 8–9 | Biconsonantais e triconsonantais (PR, PL, BR; BRAN, PLAN) | sinais | **não** |
-| 10 | Nasais: sílaba seguinte pequena e embaixo | posição | **não** (só o terminal nasal, na lição 8 do app) |
-| 11–13 | Posição na pauta; sílaba seguinte depois de S, R, L | posição | **não** |
-| 14–16 | Terminais ar, as, al | regra | só o -al (lição 7 do app) |
-| 17–19 | Terminais nasais, -ão, -ção/-são | regra | parcial (lições 8–9 do app) |
-
-Atenção: a numeração do app (9 lições) não bate com a do curso (19), porque o app agrupou. Ao reativar, mapear lição por lição.
-
-Exercício novo que só o Maron pede: **posição na pauta**. O aluno escolhe onde a sílaba seguinte vai (em cima, embaixo, cortando). Mesmo desenho, lugar diferente: serve de exercício "Montar" com alvos na pauta.
-
-## 5. Velocidade (pós-método)
+## 4. Velocidade (pós-método)
 
 A trilha de velocidade pede: ditar devagar, subir a velocidade só se a leitura for sem erro, ler tudo o que escreveu, medir palavras por minuto, passar a papel sem pauta.
 
@@ -99,7 +81,7 @@ A trilha de velocidade pede: ditar devagar, subir a velocidade só se a leitura 
 
 Entra na **fase 5** (hábito) do plano.
 
-## 6. O que muda no plano
+## 5. O que muda no plano
 
 1. A **fase 1** (rampa da lição) vale para unidades de sinais. Unidades de regra entram na **fase 2** com os exercícios da seção 1.
 2. A **fase 3** (caminho) ganha 9 seções em vez de uma lista, e a migração do progresso passa de 26 ids para cerca de 50.
@@ -108,4 +90,4 @@ Entra na **fase 5** (hábito) do plano.
 
 ## Fontes
 
-- [Resumo do Harter](../sistemas/geometricos/gregg-harter-licoes.md), [resumo do Maron](../sistemas/brasil/maron-licoes.md), [velocidade](../trilhas/velocidade.md) e [plano](plano-para-o-app.md).
+- [Resumo do Harter](../sistemas/geometricos/gregg-harter-licoes.md), [velocidade](../trilhas/velocidade.md) e [plano](plano-para-o-app.md).

@@ -163,3 +163,12 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
 ## Fontes
 
 - Ver [referências](../referencias/index.md).
+
+## Rodada de limites do motor (2026-12-12)
+
+- **Timbre:** lista `TIMBRE` para as palavras em que as regras de e/o erram ("estrela" fechada; "melhor", "mulher", "colher", "qualquer" abertas; "pior", "maior", "menor" abertas). Onde não há regra o e/o segue neutro, como no livro.
+- **Verbo em -ar:** lista `NAO_VERBO` ("lugar", "altar", "azar", "popular"…): o A final fica.
+- **Prefixo desunido:** lista `SEM_PREFIXO` ("antigo", "antena", "paraíso"…): não são prefixo + resto.
+- **õe singular:** "põe", "compõe" = P O N (o N traz o glide, como o ãe do §57). Adaptação nossa, o Harter não trata.
+- **Iniciais:** C, Q, W e Z seguem o nome da letra (cê, quê, dáblio = dois U, zê); Y = IA vem do §138.
+- **Continuam:** o motor segue sem dicionário; palavra fora das listas pode errar nesses pontos.

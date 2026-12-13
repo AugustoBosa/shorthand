@@ -1,12 +1,14 @@
 ---
 status: revisado
-atualizado: 2026-12-11
+atualizado: 2026-12-12
 fontes: [Internet Archive — Estenografia Gregg (Harter), Internet Archive — Livro do Mestre]
 ---
 
 # Gregg em português — resumo do manual de Harter
 
 > Resumo, capítulo a capítulo, de *Estenografia Gregg* (Eugênio Cláudio Harter, 2ª ed. brasileira, 1942). Contexto e histórico em [Gregg](gregg.md).
+>
+> **Direitos:** Harter morreu em 27/07/1969 (data informada pelo dono; ⚠️ a confirmar em fonte). Pela Lei 9.610 a obra entra em domínio público em 01/01/2040. Até lá não copiamos texto, figuras nem listas dele; só lemos as regras e refazemos tudo do zero.
 
 **Aviso de método:** resumido a partir do OCR e depois **conferido nas imagens do scan** (2026-12-09), por amostragem das páginas de regras de todas as partes; páginas só de exercícios e listas não foram revistas. O resumo cobre as **regras escritas**, não os desenhos. Os capítulos seguem a numeração do manual (§). Na versão em PDF, a página do arquivo é a página do livro + 6. Exercícios, listas de abreviaturas e vocabulário não foram copiados (obra com copyright; ver [direitos](gregg.md)). Confira sempre no [scan original](https://archive.org/details/estenografia-gregg).
 
