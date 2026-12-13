@@ -36,11 +36,12 @@ function colher(gs, n) {
 }
 
 export function montarPasso(m, passo, { rng = Math.random, reforco = [], limiteMs = null } = {}) {
-  const n = TAMANHO[passo] ?? 0;
+  const n = TAMANHO[passo];
+  if (!n) return []; // guia não tem questões
   let qs = colher(geradores(m, passo, rng), n);
   if (qs.length < n) qs = [...qs, ...colher(geradores(m, "distinguir", rng), n - qs.length)]; // som sem "como soa" nem "letras" (a, i, u)
   if (passo === "ritmo") return embaralhar(qs, rng).map(q => ({ ...q, limiteMs }));
-  const extra = reforco.filter(id => SONS[id]).slice(0, 2).map(id => ({ ...qOuvir(id, rng), reforco: true }));
+  const extra = reforco.filter(id => SONS[id]).slice(0, 2).map(id => ({ ...(passo === "ver" ? ouvir2(id, rng) : qOuvir(id, rng)), reforco: true }));
   return [...qs, ...extra];
 }
 
@@ -61,5 +62,5 @@ export const montarReforco = ([a, b], rng = Math.random) =>
 export const montarPraticar = (conceitos, rng = Math.random) =>
   conceitos.filter(id => SONS[id]).slice(0, 5).flatMap(id => [qOuvir(id, rng), qLetras(id, rng) ?? qOuvir(id, rng)]);
 
-// acertos na 1ª tentativa, sem os itens fáceis que a Rodada põe depois de 2 erros
-export const taxa = resultados => { const r = resultados.filter(x => !x.q.facil); return r.length ? r.filter(x => x.certo).length / r.length : 1; };
+// acertos na 1ª tentativa, sem os itens fáceis que a Rodada põe depois de 2 erros e sem o reforço de outros módulos
+export const taxa = resultados => { const r = resultados.filter(x => !x.q.facil && !x.q.reforco); return r.length ? r.filter(x => x.certo).length / r.length : 1; };

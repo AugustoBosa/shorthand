@@ -18,7 +18,7 @@ describe("módulo", () => {
 
   it("ver usa 2 opções; ritmo leva o limite de tempo", () => {
     const m = F.modulos.find(x => x.id === "F.05");
-    montarPasso(m, "ver", { rng: rng() }).filter(q => q.modo === "som").forEach(q => expect(q.opcoes).toHaveLength(2));
+    montarPasso(m, "ver", { rng: rng(), reforco: ["t"] }).filter(q => q.modo === "som").forEach(q => expect(q.opcoes).toHaveLength(2));
     montarPasso(m, "ritmo", { rng: rng(), limiteMs: 9000 }).forEach(q => expect(q.limiteMs).toBe(9000));
   });
 
@@ -53,5 +53,7 @@ describe("módulo", () => {
   it("taxa só conta questões normais", () => {
     expect(taxa([{ q: {}, certo: true }, { q: {}, certo: false }, { q: { facil: true }, certo: false }])).toBe(0.5);
     expect(taxa([])).toBe(1);
+    expect(taxa([{ q: {}, certo: true }, { q: { reforco: true }, certo: false }])).toBe(1);
+    expect(montarPasso(F.modulos[0], "guia", { rng: rng(), reforco: ["p"] })).toEqual([]);
   });
 });
