@@ -1,0 +1,32 @@
+import curso from "./trilhas/curso.json";
+export { curso };
+
+const todos = curso.unidades.flatMap(u => u.modulos);
+
+export function acharModulo(id) {
+  for (const [iu, unidade] of curso.unidades.entries()) {
+    const j = unidade.modulos.findIndex(m => m.id === id);
+    if (j >= 0) return { unidade, iu, modulo: unidade.modulos[j], j, indice: todos.findIndex(m => m.id === id) };
+  }
+  return null;
+}
+
+// estado no progresso: curso.modulos[id] = { guiaVista, concluido, meta, nivelamento }; curso.unidades[id] = { desafio }
+export const estado = (p, id) => p.curso?.modulos?.[id] ?? {};
+export const estadoUnidade = (p, id) => p.curso?.unidades?.[id] ?? {};
+const comCurso = (p, modulos, unidades) => ({ ...p, curso: { modulos: modulos ?? { ...p.curso?.modulos }, unidades: unidades ?? { ...p.curso?.unidades } } });
+export const marcarModulo = (p, id, dados) => comCurso(p, { ...p.curso?.modulos, [id]: { ...estado(p, id), ...dados } });
+export const marcarUnidade = (p, id, dados) => comCurso(p, undefined, { ...p.curso?.unidades, [id]: { ...estadoUnidade(p, id), ...dados } });
+
+// dentro da unidade: um depois do outro (módulo já feito continua aberto)
+export const moduloLiberado = (unidade, p, j) => j === 0 || !!estado(p, unidade.modulos[j - 1].id).concluido || !!estado(p, unidade.modulos[j].id).concluido;
+// unidade opcional (Fonética) nunca trava nem é trava; as outras abrem com o desafio da anterior não opcional
+export function unidadeLiberada(p, iu) {
+  if (curso.unidades[iu].opcional) return true;
+  const antes = curso.unidades.slice(0, iu).filter(u => !u.opcional);
+  return !antes.length || !!estadoUnidade(p, antes.at(-1).id).desafio;
+}
+export const unidadeFeita = (unidade, p) => unidade.modulos.every(m => estado(p, m.id).concluido);
+
+// tempo por item no Ritmo e no desafio: 12 s no começo, 0,25 s a menos por módulo, até 5 s
+export const limiteMs = indice => Math.max(5000, 12000 - 250 * indice);

@@ -1,0 +1,76 @@
+{
+  "id": "curso",
+  "nome": "Curso de Gregg",
+  "unidades": [
+    {
+      "id": "F",
+      "nome": "Sons: antes dos sinais",
+      "fonetica": true,
+      "opcional": true,
+      "guia": "Opcional e recomendado. A taquigrafia escreve o som, não a letra. Se você já ouve bem os sons do português, faça o teste de nivelamento e pule o que já sabe.",
+      "modulos": [
+        { "id": "F.01", "tipo": "som", "titulo": "Letra não é som",
+          "guia": { "textos": [
+            { "titulo": "Letra não é som", "texto": "A taquigrafia escreve o que você ouve, não o que está escrito. Antes de escrever, diga a palavra em voz alta e escute os sons, um por um.", "palavra": "casa", "sons": "/k/ /a/ /z/ /a/" },
+            { "titulo": "Um símbolo para cada som", "texto": "Para não confundir som com letra, cada som ganha um símbolo entre barras, de um alfabeto fonético usado no mundo todo. Quando vir /…/, leia o som, não a letra. O símbolo vale sempre o mesmo som, em qualquer palavra.", "palavra": "nada", "sons": "/n/ /a/ /d/ /a/" }
+          ] },
+          "sons": [],
+          "exemplos": ["pássaro", "assado", "cidade", "nascer", "cabeça", "caça", "mesa", "cebola", "gesso"],
+          "perguntas": [
+            { "pergunta": "Quantos sons tem “hora”?", "opcoes": ["3", "4"], "resposta": "3", "ouvir": "hora", "explica": "O h não tem som: /ɔ/ /ɾ/ /a/." },
+            { "pergunta": "Em “casa”, o s soa como…", "opcoes": ["/s/ de sapo", "/z/ de zebra"], "resposta": "/z/ de zebra", "ouvir": "casa", "explica": "Entre vogais, o s soa /z/." },
+            { "pergunta": "O x de “táxi” é…", "opcoes": ["um som", "dois sons: /k/ e /s/"], "resposta": "dois sons: /k/ e /s/", "ouvir": "táxi", "explica": "Uma letra pode valer dois sons." }
+          ] },
+        { "id": "F.02", "tipo": "som", "titulo": "Vogais /a/, /i/, /u/",
+          "guia": { "textos": [{ "titulo": "Três vogais que não mudam", "texto": "O a, o i e o u quase sempre soam igual, em qualquer palavra. São o ponto de partida para ouvir as outras vogais.", "palavra": "uva", "sons": "/u/ /v/ /a/" }] },
+          "sons": ["a", "i", "u"], "exemplos": ["uva", "ilha", "pura", "vida"] },
+        { "id": "F.03", "tipo": "som", "titulo": "E e O: abertos e fechados",
+          "guia": { "textos": [{ "titulo": "Aberto ou fechado?", "texto": "Compare avô e avó: a única diferença é a boca mais aberta no fim. A escrita comum às vezes nem marca isso (festa tem e aberto, mesa tem e fechado). Escute antes de escrever.", "palavra": "avó", "sons": "/a/ /v/ /ɔ/" }] },
+          "sons": ["ê", "é", "ô", "ó"], "exemplos": ["pé", "ipê", "avó", "avô", "café", "vovô"] },
+        { "id": "F.04", "tipo": "som", "titulo": "Vogais nasais",
+          "guia": { "textos": [{ "titulo": "O som que sai pelo nariz", "texto": "O til marca a vogal nasal: o ar sai também pelo nariz. Diga “lá” e “lã” e sinta a diferença.", "palavra": "lã", "sons": "/l/ /ã/" }] },
+          "sons": ["ã", "õ"], "exemplos": ["manhã", "limões", "lã", "mãe"] },
+        { "id": "F.05", "tipo": "som", "titulo": "Pares: /p/ /b/, /t/ /d/, /k/ /g/",
+          "guia": { "textos": [{ "titulo": "Sons parecidos andam em par", "texto": "Diga /p/ e /b/ com a mão na garganta: a boca faz o mesmo movimento, mas no /b/ a garganta vibra. O mesmo vale para /t/ e /d/ e para /k/ e /g/. Esses pares são os que mais se confundem.", "palavra": "bala", "sons": "/b/ /a/ /l/ /a/" }] },
+          "sons": ["p", "b", "t", "d", "k", "g"], "exemplos": ["pato", "bato", "tia", "dia", "quilo", "guerra"] },
+        { "id": "F.06", "tipo": "som", "titulo": "Pares: /f/ /v/, /s/ /z/, /ʃ/ /ʒ/",
+          "guia": { "textos": [{ "titulo": "Mais três pares", "texto": "Faca e vaca, selo e zelo, chá e já: a boca é a mesma, só a garganta muda. O /ʃ/ é o som de ch; o /ʒ/ é o de j.", "palavra": "chave", "sons": "/ʃ/ /a/ /v/ /i/" }] },
+          "sons": ["f", "v", "s", "z", "x", "j"], "exemplos": ["faca", "vaca", "zebra", "chave", "gelo", "mesa"] },
+        { "id": "F.07", "tipo": "som", "titulo": "/m/, /n/, /ɲ/",
+          "guia": { "textos": [{ "titulo": "Sons pelo nariz", "texto": "M, N e NH soam com o ar pelo nariz. O NH são duas letras e um som só, o /ɲ/.", "palavra": "ninho", "sons": "/n/ /i/ /ɲ/ /u/" }] },
+          "sons": ["m", "n", "nh"], "exemplos": ["ninho", "sonho", "manhã"] },
+        { "id": "F.08", "tipo": "som", "titulo": "/l/, /ʎ/, /ɾ/, /ʁ/",
+          "guia": { "textos": [{ "titulo": "L e R, fracos e fortes", "texto": "O r entre vogais é fraco, /ɾ/ (cara); no começo da palavra ou dobrado é forte, /ʁ/ (rato, carro). O LH é um som só, o /ʎ/ (filho).", "palavra": "carro", "sons": "/k/ /a/ /ʁ/ /u/" }] },
+          "sons": ["l", "lh", "r", "rr"], "exemplos": ["filho", "carro", "rosa", "honra", "ilha"] },
+        { "id": "F.09", "tipo": "som", "titulo": "Uma letra, vários sons",
+          "guia": { "textos": [{ "titulo": "Uma letra, vários sons", "texto": "A mesma letra pode soar de jeitos diferentes, e sons iguais vêm de letras diferentes: o c de “cera” soa como o s de “sapo”. Vale o som, nunca a letra.", "palavra": "cera", "sons": "/s/ /e/ /ɾ/ /a/" }] },
+          "sons": ["k", "s", "z", "ks"], "armadilhas": ["c", "g", "s", "x"],
+          "exemplos": ["casa", "quilo", "queijo", "cera", "cidade", "caça", "cabeça", "nascer", "exame", "rosa", "assado"] },
+        { "id": "F.10", "tipo": "som", "titulo": "Duas letras, um som",
+          "guia": { "textos": [{ "titulo": "Duas letras, um som só", "texto": "Às vezes duas letras fazem um som só: o ch de “chá” é um único som, o /ʃ/. Também lh, nh, rr, ss, qu e gu. E o h sozinho não faz som nenhum.", "palavra": "chá", "sons": "/ʃ/ /a/" }] },
+          "sons": ["x", "lh", "nh", "rr", "k", "g"], "armadilhas": ["h"],
+          "exemplos": ["chave", "filho", "ninho", "carro", "queijo", "guerra", "hoje"] },
+        { "id": "F.11", "tipo": "som", "titulo": "Ditongos e hiatos",
+          "guia": { "textos": [{ "titulo": "Juntas ou separadas?", "texto": "Duas vogais podem caber numa sílaba só (pai, mau: ditongo) ou ficar em sílabas separadas (país, baú: hiato). No Gregg, ditongo e hiato às vezes têm sinais diferentes, então é preciso ouvir a diferença.", "palavra": "país", "sons": "/p/ /a/ /i/ /s/" }] },
+          "sons": [],
+          "perguntas": [
+            { "pergunta": "“pai” tem quantas sílabas?", "opcoes": ["1", "2"], "resposta": "1", "ouvir": "pai", "explica": "a e i na mesma sílaba: ditongo." },
+            { "pergunta": "“país” tem quantas sílabas?", "opcoes": ["1", "2"], "resposta": "2", "ouvir": "país", "explica": "pa-ís: cada vogal na sua sílaba (hiato)." },
+            { "pergunta": "“mau”: ditongo ou hiato?", "opcoes": ["ditongo", "hiato"], "resposta": "ditongo", "ouvir": "mau" },
+            { "pergunta": "“baú”: ditongo ou hiato?", "opcoes": ["ditongo", "hiato"], "resposta": "hiato", "ouvir": "baú" },
+            { "pergunta": "“ouro”: ditongo ou hiato?", "opcoes": ["ditongo", "hiato"], "resposta": "ditongo", "ouvir": "ouro" },
+            { "pergunta": "“saída”: ditongo ou hiato?", "opcoes": ["ditongo", "hiato"], "resposta": "hiato", "ouvir": "saída" }
+          ] },
+        { "id": "F.12", "tipo": "som", "titulo": "Ponte: o Gregg escreve o som",
+          "guia": { "textos": [{ "titulo": "Agora, os sinais", "texto": "Daqui em diante, cada sinal do Gregg escreve um som. Antes de escrever, pergunte: que sons eu ouço? É esse o sinal, seja qual for a letra.", "palavra": "gelo", "sons": "/ʒ/ /e/ /l/ /u/" }] },
+          "sons": [], "exemplos": ["queijo", "gelo", "hora", "exame"],
+          "perguntas": [
+            { "pergunta": "“gelo” começa com o sinal de…", "opcoes": ["G", "J"], "resposta": "J", "ouvir": "gelo", "explica": "Vale o som: g antes de e soa /ʒ/." },
+            { "pergunta": "“queixa” começa com o sinal de…", "opcoes": ["Q", "K"], "resposta": "K", "ouvir": "queixa" },
+            { "pergunta": "“hora” começa com…", "opcoes": ["o sinal do H", "a vogal"], "resposta": "a vogal", "ouvir": "hora", "explica": "O h não tem som, então não tem sinal." },
+            { "pergunta": "Em “exame”, o x soa como…", "opcoes": ["/ʃ/", "/z/"], "resposta": "/z/", "ouvir": "exame" }
+          ] }
+      ]
+    }
+  ]
+}

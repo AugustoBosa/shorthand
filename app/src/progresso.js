@@ -38,7 +38,8 @@ export function valido(p) {
     && (p.hoje === undefined || (!!p.hoje && Number.isFinite(p.hoje.xp) && /^\d{4}-\d{2}-\d{2}$/.test(p.hoje.dia)))
     && (p.sinais === undefined || (!!p.sinais && typeof p.sinais === "object" && !Array.isArray(p.sinais) && Object.values(p.sinais).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))))
     && (p.revisao === undefined || (!!p.revisao && typeof p.revisao === "object" && !Array.isArray(p.revisao)
-      && Object.values(p.revisao).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))));
+      && Object.values(p.revisao).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))))
+    && (p.curso === undefined || (!!p.curso && typeof p.curso === "object" && !!p.curso.modulos && typeof p.curso.modulos === "object" && !!p.curso.unidades && typeof p.curso.unidades === "object"));
 }
 
 export function carregar(armazem = localStorage) {
