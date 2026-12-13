@@ -60,7 +60,7 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
   - Sinais novos: AI (o traço entra no círculo grande, §55), EA (ponto dentro, §56), IA (risquinho dentro, §56), AIA (círculo pequeno dentro do grande, §57) e ÃO (ganchinho com arremate para cima, o mesmo sinal de *um*, §59).
   - Todos foram comparados com as figuras: "pai", "mãe", "pão", "mão", "cão", "Dea", "Maria", "Tiago", "saias" e "baías".
   - **Divergência no §56:** o texto diz "risco" para E antes de A e "ponto" para I antes de A. As figuras mostram o contrário: ponto em "Dea" e risquinho em "Maria" e "Tiago". Esse é o mesmo padrão do É (ponto) e do I (risco). Seguimos as figuras e marcamos EA e IA como `divergente` nas fichas.
-  - Fora por enquanto: AÉ e AÍ com marca embaixo (§55) e o U átono com reta embaixo (nota do §54).
+  - Feito depois (commit b06f4c0, cobertos por testes): AÉ e AÍ com marca embaixo (§55) e o U átono com risco embaixo da vogal seguinte (nota do §54).
 
 - **Gregg, cap. VI (consoantes combinadas):**
   - Sinais novos: TEN (ten, den) e TEM (tem, dem), §65; ENT (ent, end), §65; DEF (def, dev, tiv) e JENT (jent, pent), §66; MEN (men, mem), TED (ted, ded, det) e SES, §67.

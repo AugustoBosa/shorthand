@@ -190,7 +190,7 @@ export function montarSessao(trilha, indice, rng = Math.random, total = 12, anti
     const digitar = sobra.length >= 2 ? sobra.at(-1) : -1;
     const completar = por >= 6 ? tipos.indexOf("montar") : -1;
     const ultima = ei === etapas.length - 1;
-    const sons = licao.adicional ? [] : questoesDeSom({ novos, saber, sons: licao.sons, etapa: ei, palavras: prontos.map(i => i.palavra), rng });
+    const sons = questoesDeSom({ novos, saber, sons: licao.sons, etapa: ei, palavras: prontos.map(i => i.palavra), rng });
     const qs = [...sinais, ...sons, ...tipos.map((tipo, k) => {
       if (slots.includes(k) && regras.length) return { tipo: "regra", item: regras[slots.indexOf(k)], ordem: embaralhar([0, 1], rng) };
       if (k === digitar) return { tipo: "digitar", item: doze[k] };

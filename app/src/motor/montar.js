@@ -1,5 +1,8 @@
 import { ponto } from "./sinais.js";
 
+// ponytail: cópia das vogais-círculo de gregg.js (OVAL); importar de lá criaria ciclo
+const CIRCULOS = new Set(["A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "Ê", "É", "I", "EI", "IE", "IEI"]);
+
 // copiado de docs/ferramentas/sinais.html
 // ---------- montagem: liga o começo de cada sinal ao fim do anterior ----------
 export function pontos(d) {
@@ -74,6 +77,7 @@ export function montar({ itens, marcas, sublinha }) {
   }
   if (sublinha) extras.push(`M${tudo[0]} ${tudo[3] + 12} L${Math.max(tudo[2], tudo[0] + 20)} ${tudo[3] + 12}`);
   const todos = caixa([[tudo[0], tudo[1]], [tudo[2], tudo[3]], ...extras.flatMap(pontos)]);
-  // base = altura onde o 1º sinal começa: a pauta do desenho passa por ela (ponytail: não distingue vogal inicial)
-  return { postos, extras, caixa: todos, base: postos[0].inicio[1] };
+  // base = linha de escrita: onde começa o 1º sinal que não é círculo de vogal (a vogal inicial fica pendurada na linha da consoante)
+  const ancora = postos.find(q => !CIRCULOS.has(q.rotulo)) ?? postos[0];
+  return { postos, extras, caixa: todos, base: ancora.inicio[1] };
 }

@@ -131,7 +131,7 @@ const NAO_VERBO = /^(lugar|altar|azar|açúcar|avatar|popular|particular|singula
 // timbre da vogal tônica das palavras comuns em que as regras de qualidades() erram (e/o sem acento).
 // Só entram as que a regra erra; onde ela não tem regra, o livro deixa o e/o neutro e o motor também.
 // ponytail: lista curta, sem dicionário; acrescentar quando aparecer outra exceção
-const TIMBRE = { estrela: "Ê", melhor: "É", pior: "Ó", maior: "Ó", menor: "Ó", mulher: "É", colher: "É", qualquer: "É", espelho: "Ê" };
+const TIMBRE = { estrela: "Ê", melhor: "É", pior: "Ó", maior: "Ó", menor: "Ó", mulher: "É", colher: "É", qualquer: "É", espelho: "Ê", festa: "É", letra: "É", terra: "É", perna: "É", pedra: "É", certo: "É", aberto: "É", perto: "É", gelo: "Ê", preto: "Ê", medo: "Ê", seco: "Ê", hoje: "Ô", novo: "Ô" };
 
 // qualidade de cada vogal escrita, na ordem em que fonemas() as devolve
 function qualidades(palavra) {

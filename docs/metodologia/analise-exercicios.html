@@ -353,7 +353,29 @@ const RAW=[
 [209,"Reduzir animações","R","?",1,"T",2,"UX","—","SIS",1,2,0,0,0,1,"ui","prefers-reduced-motion"],
 [210,"Atalhos de teclado em todos os exercícios","R","?",1,"T",2,"UX","—","SIS",2,3,0,0,0,1,"ui",""],
 [211,"Sons e vibração ligáveis","R","?",1,"T",2,"UX","—","SIS",2,2,0,0,0,1,"ui",""],
-[212,"Narração das instruções","R","?",1,"T",2,"UX","—","SIS",2,2,0,0,0,1,"fala",""]
+[212,"Narração das instruções","R","?",1,"T",2,"UX","—","SIS",2,2,0,0,0,1,"fala",""],
+[213,"Cartão do sinal novo antes da etapa","S","I",1,"I",4,"LEI","RC","LER",1,4,0,0,0,1,"motor ui",""],
+[214,"Que sinal é este? (desenho → nome)","S","I",2,"I",3,"LEI","RC","OPC",1,3,0,0,0,1,"motor ui",""],
+[215,"Qual é o sinal? (nome → desenho)","S","I",2,"I",3,"LEI","RC","OPC",1,3,0,0,0,1,"motor ui",""],
+[216,"Parear sinais e nomes","S","I",2,"I",3,"LEI","RC","ARR",1,3,0,0,0,1,"motor ui",""],
+[217,"Contornar o sinal","S","I",2,"I",4,"ESR","AP","DES",1,4,0,0,0,1,"motor ui",""],
+[218,"Ler: taquigrama → palavra (4 opções)","S","I",2,"T",4,"LEI","RC","OPC",1,4,0,0,0,1,"motor ui",""],
+[219,"Montar a palavra com peças de sinais","S","I",3,"I",4,"LEI","AP","ARR",1,4,0,0,0,1,"motor ui",""],
+[220,"Qual sinal falta? (completar)","S","I",3,"M",3,"LEI","AN","OPC",1,3,0,0,0,1,"motor ui",""],
+[221,"Escrever na tela, com conferência do traço","S","I",4,"M",4,"ESR","AP","DES",1,4,0,0,0,1,"motor ui",""],
+[222,"Escrever no papel e autoavaliar","S","I",3,"M",3,"ESR","AP","DES",1,3,0,0,0,1,"motor ui",""],
+[223,"Exercícios de som (5 modos)","S","I",2,"I",3,"SOM","RC","OPC",1,3,0,0,0,1,"motor ui",""],
+[224,"Ditado cronometrado por seção","S","I",4,"A",4,"FLU","AP","OUV",1,4,0,0,0,1,"motor ui",""],
+[225,"Escrita livre com reconhecimento","S","I",3,"M",4,"ESR","AP","DES",1,4,0,0,0,1,"motor ui",""],
+[226,"Escrever: texto → Gregg","S","I",1,"T",3,"LEI","RC","LER",1,3,0,0,0,1,"motor ui",""],
+[227,"Revisão espaçada de palavras, sinais e sons","S","I",3,"T",5,"RET","RV","OPC",1,5,0,0,0,1,"motor ui",""],
+[228,"Modo em movimento (sem desenhar)","S","I",1,"T",3,"UX","—","SIS",1,3,0,0,0,1,"motor ui",""],
+[229,"Meta diária de XP e sequência com proteção","S","I",1,"T",4,"MOT","—","SIS",1,4,0,0,0,1,"motor ui",""],
+[230,"Registro semanal de velocidade","S","I",1,"T",3,"MET","—","LER",1,3,0,0,0,1,"motor ui",""],
+[231,"Auto-ajuste do traço","S","I",1,"T",3,"UX","—","SIS",1,3,0,0,0,1,"motor ui",""],
+[232,"Erro volta no fim da sessão","S","I",2,"T",4,"RET","RV","OPC",1,4,0,0,0,1,"motor ui",""],
+[233,"Catálogo de sinais com domínio","S","I",1,"T",3,"LEI","RC","LER",1,3,0,0,0,1,"motor ui",""],
+[234,"Guia da unidade e cartão “Como estudar”","S","I",1,"T",3,"MET","—","LER",1,3,0,0,0,1,"motor ui",""]
 ];
 const EX=[
 ["Mostra uma frase inteira em Gregg e a pessoa digita o que leu.","Vê o taquigrama de “o gato bebe leite” e digita as 4 palavras."],
@@ -567,28 +589,52 @@ const EX=[
 ["Reduz o movimento da tela.","Sem animação de transição."],
 ["Responder com o teclado.","Teclas 1–4 escolhem a opção."],
 ["Liga ou desliga efeitos de som e vibração.","Som ao acertar, desligável."],
-["Lê as instruções em voz alta.","A voz lê “Monte a palavra”."]
+["Lê as instruções em voz alta.","A voz lê “Monte a palavra”."],
+["Sinal novo aparece animado com a dica de como traçar.","Vê o “K” sendo traçado e lê a dica antes de qualquer pergunta."],
+["Aparece um sinal e a pessoa escolhe o nome entre 4.","Vê o desenho do “M” e escolhe M, N, K ou L."],
+["Aparece o nome e a pessoa escolhe o desenho certo.","Lê “T” e toca no desenho que sobe com a base na pauta."],
+["Ligar cada desenho ao seu nome.","Liga 4 desenhos a K, G, M e N."],
+["Passar o dedo por cima do sinal esmaecido.","Contorna o “D” e o app confere forma e sentido."],
+["Vê a palavra em Gregg e escolhe entre 4.","Vê o desenho de “cama” e escolhe entre cama, cana, cala e gama."],
+["Dada a palavra, arrastar as peças na ordem.","Monta “mala” com M, A, L, A entre peças extras."],
+["A palavra aparece com um sinal faltando; escolher o desenho.","Em “lata” falta o T; escolha entre 4 desenhos."],
+["Desenha a palavra no quadro e o app confere.","Escreve “casa” e recebe “Correto” ou “Ficou diferente”."],
+["Escreve no papel, revela o modelo e marca acertei ou errei.","Escreve “bola” no caderno e compara."],
+["Ouvir e escolher o som, o sinal ou as letras.","“Que som tem o x em táxi?”"],
+["A voz dita palavras em ritmo escolhido; a pessoa escreve e confere.","Ditado de 10 palavras a 20 por minuto."],
+["Desenha à vontade e o app reconhece e limpa o traço.","Desenha um “R” e o app responde “R”."],
+["Digitar uma frase e ver como se escreve.","Digita “casa de pedra” e vê as três formas ligadas."],
+["Sessão com o que está pendente hoje.","5 palavras, 3 sinais e 2 sons que venceram."],
+["Troca os exercícios de desenho por escolha.","No ônibus, sem caneta, a sessão só usa toques."],
+["Meta de XP por dia; falta de um dia pode ser perdoada.","Meta de 20 XP; sequência de 7 dias protegida."],
+["Tabela semanal de ditados e melhor ritmo.","Semana de 08/12: 3 ditados, melhor 20 ppm."],
+["O app mostra o seu traço limpo sobre o modelo.","Traço torto vira o desenho limpo no lugar certo."],
+["Quem errou vê a questão de novo no fim.","Errou “vaca” no começo; ela volta no fim."],
+["Consulta de todos os sinais.","Abre a tela e toca no “P” para ver a animação."],
+["Texto curto no topo de cada seção.","“O S tem duas formas e gira junto da curva.”"]
 ];
-const GRUPOS={A:"Ler",B:"Escrever",C:"Regras",D:"Sons",E:"Vocabulário e velocidade",F:"Personalização",G:"Metacognição",H:"Mecânica do traço",I:"Papel, voz e outros",J:"Mecânicas de apps de idioma",K:"Treinadores de digitação",L:"Leitura à primeira vista",M:"Puzzles",N:"Caligrafia e desenho",O:"Ciência da aprendizagem",P:"Conteúdo do português",Q:"Uso leve, sem servidor",R:"Acessibilidade e conforto"};
-const EST={F:"✅ Fazer",T:"🟡 Talvez","?":"⬜ A triar",X:"❌ Fora"};
+const IMPL={1:["S","Digitar com frases (lições 19 e a4)"],8:["P","Regra mostra 2 variações (com e sem a regra); faltam as 4 variações de laço"],9:["P","Ler escolhe distratores parecidos (semelhança de forma); falta a lista de pares mínimos"],13:["P","Frases das lições 19 e a4 (comerciais); falta texto corrido"],17:["S","Tela sem modelo: aparece só a palavra e o modelo vem depois da conferência (níveis 2 e 3)"],18:["P","Contornar tem o modelo esmaecido e a Tela não tem modelo; falta a transição gradual"],19:["P","Tela mostra o modelo e o traço ajustado (auto-ajuste); não marca os desvios"],25:["P","Ditado existe, mas a pessoa confere sozinha no papel; sem correção do traço"],26:["P","Ditado a 10/20/30/40 ppm escolhidos pela pessoa; a velocidade não sobe sozinha"],27:["P","Ditado sorteia palavras das lições liberadas, inclusive os números da lição 20"],30:["P","Papel: a pessoa revela o modelo e diz se acertou; sem checklist"],33:["S","Exercício Regra (“Qual forma segue a regra?”)"],34:["S","Exercício Digitar: vê o taquigrama e digita a palavra"],35:["P","Tela, Papel e Montar escrevem a palavra com a regra do capítulo; o app não diz qual regra"],49:["P","Som “Como esta palavra soa?” (palavra → sons); não pede a contagem"],50:["S","Bloco de sons, lição 4 (vogais abertas, fechadas e nasais)"],52:["S","Som: ouvir → som"],54:["S","Som: letras e armadilhas (“Que som tem esta letra aqui?”)"],58:["S","Lições a1–a3 (material adicional)"],59:["S","Lições a4–a6 (frases comerciais, meses, dias e estados)"],60:["P","Lição 20 (números, horas, medidas); faltam telefone e CEP"],62:["P","Ditado grava o ritmo (ppm) e o registro semanal mostra o melhor"],66:["P","Ditado com a voz do navegador em ppm escolhido"],67:["P","A tela Escrever aceita qualquer nome e mostra em Gregg; não é exercício"],68:["P","A tela Escrever aceita qualquer nome e mostra em Gregg; não é exercício"],79:["S","Desafio da seção (Mapa) mistura as lições da seção"],92:["P","O traçado é animado e repete ao tocar; faltam setas e ordem numerada"],96:["P","Voz em Som, cartões de som e ditado; não há botão em toda palavra"],103:["P","Som: ouvir → escolher entre 4 sinais (modo “sinal”)"],109:["S","O retorno mostra o motivo do erro (dica do sinal e armadilhas de som)"],110:["P","O erro volta a pendente hoje e entra na Revisão; não há sessão só do dia"],112:["P","Meta diária de XP (Perfil e tela final)"],133:["P","Revisão (Início → Revisar) monta a sessão com palavras, sinais e sons pendentes"],134:["P","Ditado em 10/20/30/40 ppm escolhidos; sem metas por faixa"],135:["P","O Perfil mostra o registro semanal de ditados"],136:["S","A tela de Sinais colore cada sinal por domínio (novo, fraco, aprendendo, dominado)"],141:["P","Ditado: ouve e escreve no papel; sem tela"],142:["P","A tela Escrever tem o controle de abreviação (inteira, 1 a 3 consoantes)"],169:["S","Digitar: a pessoa responde sem ver opções"],170:["P","Tela e Papel mostram a palavra e só depois o modelo; o cartão do sinal vem antes na lição"],171:["P","Banco de cerca de 7.700 palavras extras: as sessões sorteiam palavras não estudadas"],176:["S","Cartão de som antes de cada sinal novo (som, sinal e letra)"],177:["P","Domínio por sinal usa caixas de Leitner e contagem de acertos"],178:["S","Uma palavra antiga entra no meio da sessão (revisão no meio)"],179:["S","Três níveis por lição"],182:["P","O Início mostra as revisões pendentes"],185:["P","Lição 12 (verbos no infinitivo; irregulares só no infinitivo)"],187:["P","Lição 20 (iniciais)"],189:["P","Estados na lição a6; faltam cidades e países"],190:["P","Nomes próprios na lição 20 (Dina, Lena)"],191:["P","Lição 20 (algarismos, reais, litros, metros, horas); sem números por extenso"],193:["P","Meses (a5) e dias (a6)"],196:["P","Frases comerciais (a4)"],207:["S","Perfil: exportar o progresso; importar com validação (progresso.js)"],210:["P","Só Enter no Digitar"],213:["S","CartaoSinal: desenho animado e dica antes das questões"],214:["S","Reconhecer, modo nome"],215:["S","Reconhecer, modo desenho"],216:["S","Parear: sinais novos mais conhecidos"],217:["S","Contornar: modelo esmaecido ampliado, correção da forma"],218:["S","Ler: distratores da mesma forma e parecidos"],219:["S","Montar: banco de peças, com ou sem som"],220:["S","Completar: um sinal da palavra some"],221:["S","Tela: correcao.js mede forma e sentido"],222:["S","Papel: revelar e dizer se acertou"],223:["S","Som: som, sinal, sons, letras e armadilha"],224:["S","Ditado: 10 palavras a 10–40 ppm, registro semanal"],225:["S","Treino: o app diz qual sinal ou palavra foi desenhada"],226:["S","Tela Escrever: qualquer texto vira Gregg, com abreviação 0–3"],227:["S","Revisão (Leitner 1–30 dias) a partir do Início"],228:["S","Preferência “movimento”: tela e papel viram montar"],229:["S","progresso.js: meta, sequência e proteções"],230:["S","Perfil: ditados por semana e melhor ppm"],231:["S","Tela e Treino: o traço é limpo e encaixado no modelo"],232:["S","Sessão: a questão errada repete antes de terminar"],233:["S","Tela Sinais: todos os sinais com cor de domínio"],234:["S","Mapa: guia de cada seção e introdução da trilha"]};
+const IMPLS={S:"✔ Implementado",P:"◐ Parcial",N:"— Não implementado"};
+const GRUPOS={A:"Ler",B:"Escrever",C:"Regras",D:"Sons",E:"Vocabulário e velocidade",F:"Personalização",G:"Metacognição",H:"Mecânica do traço",I:"Papel, voz e outros",J:"Mecânicas de apps de idioma",K:"Treinadores de digitação",L:"Leitura à primeira vista",M:"Puzzles",N:"Caligrafia e desenho",O:"Ciência da aprendizagem",P:"Conteúdo do português",Q:"Uso leve, sem servidor",R:"Acessibilidade e conforto",S:"Já implementados antes do brainstorm"};
+const EST={I:"✔ Já existe",F:"✅ Fazer",T:"🟡 Talvez","?":"⬜ A triar",X:"❌ Fora"};
 const MOM={I:"Início",M:"Meio",A:"Avançado",T:"Qualquer"};
 const AREA={LEI:"Leitura de taquigramas",ESR:"Escrita e traço",REG:"Regras e abreviação",SOM:"Fonética",FLU:"Fluência e velocidade",RET:"Retenção (revisão)",MET:"Metacognição",MOT:"Motivação e hábito",CON:"Conteúdo e vocabulário",UX:"Acessibilidade e conforto",SOC:"Compartilhar"};
 const COG={RC:"Reconhecer",RV:"Recordar",AP:"Aplicar",AN:"Analisar",CR:"Criar","—":"Não se aplica"};
 const INT={OPC:"Escolher",DIG:"Digitar",DES:"Desenhar",ARR:"Arrastar/tocar",OUV:"Ouvir",LER:"Ler/ver",SIS:"Sistema/config"};
 const REUSO={motor:"Motor Gregg",tela:"Tela de desenho",correcao:"Correção do traço",sessao:"Gerador de sessão",ditado:"Ditado",fala:"Voz do navegador",fonetica:"Módulo de sons",revisao:"Revisão espaçada",progresso:"Progresso salvo",papel:"Modo papel",ui:"Componente novo",conteudo:"Conteúdo a curar",novo:"Infra nova"};
-const CLS={P1:"P1 Vitória rápida",P2:"P2 Projeto estratégico",P3:"P3 Preenchimento",P4:"P4 Adiar ou rever"};
+const CLS={PX:"Já implementado",P1:"P1 Vitória rápida",P2:"P2 Projeto estratégico",P3:"P3 Preenchimento",P4:"P4 Adiar ou rever"};
 const DECL={"":"— sem decisão",F:"✅ Fazer",T:"🟡 Talvez",X:"❌ Fora"};
 const SC={nivel:{label:"1–5"}};
 
 const D=RAW.map(a=>{const r={id:a[0],nome:a[1],g:a[2],est:a[3],dif:a[4],mom:a[5],efi:a[6],area:a[7],cog:a[8],inter:a[9],esf:a[10],ret:a[11],cont:a[12],dados:a[13],tempo:a[14],risco:a[15],reuso:a[16].split(" ").filter(Boolean),nota:a[17]};
   r.valor=(r.efi+r.ret)/2; r.roi=+(r.valor/r.esf).toFixed(2);
-  r.cls=r.esf<=2?(r.ret>=3?"P1":"P3"):(r.ret>=4?"P2":"P4"); return r;});
-[...D].sort((a,b)=>b.roi-a.roi||b.ret-a.ret||a.id-b.id).forEach((r,i)=>r.rank=i+1);
+  r.cls=r.esf<=2?(r.ret>=3?"P1":"P3"):(r.ret>=4?"P2":"P4");r.impl=(IMPL[r.id]||["N"])[0];r.onde=(IMPL[r.id]||["N",""])[1];if(r.impl==="S")r.cls="PX";return r;});
+D.filter(r=>r.impl!=="S").sort((a,b)=>b.roi-a.roi||b.ret-a.ret||a.id-b.id).forEach((r,i)=>r.rank=i+1);
 
 // ---------- estado ----------
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let DEC=ls.get("sh-an-dec",{});
-const SETK=["g","est","mom","area","cog","inter","cls","dec","reuso"];
+const SETK=["g","impl","est","mom","area","cog","inter","cls","dec","reuso"];
 const RNG=["dif","efi","esf","ret","risco"];
 const BOOL=["cont","dados","tempo"];
 let S;
@@ -603,11 +649,13 @@ const good=(v,max=5)=>`<span class="bd" style="background:hsl(${(v-1)/(max-1)*12
 const cost=v=>`<span class="bd" style="background:hsl(${120-(v-1)/4*120} 60% 45% / .28)">${v}</span>`;
 const neutral=v=>`<span class="bd" style="background:hsl(215 70% 50% / ${.08+v*.07})">${v}</span>`;
 const yn=v=>v?'<span class="tag">sim</span>':'<span class="muted">—</span>';
-const ordM={I:0,M:1,A:2,T:3},ordE={F:0,T:1,"?":2,X:3};
+const ordM={I:0,M:1,A:2,T:3},ordE={I:-1,F:0,T:1,"?":2,X:3};
 const COLS=[
 {k:"id",l:"#",c:"num s1",r:r=>r.id,s:r=>r.id,tip:"Número no brainstorm"},
 {k:"nome",l:"Exercício",c:"s2",r:r=>`<button class="xp" data-x="${r.id}" title="Ver explicação e exemplo"><b>▸</b><span>${esc(r.nome)}</span></button>`,s:r=>r.nome.toLowerCase()},
 {k:"g",l:"Grupo",r:r=>r.g+" · "+GRUPOS[r.g],s:r=>r.g},
+{k:"impl",l:"No app",r:r=>`<span title="${esc(r.onde)}">${r.impl==="S"?"✔ Implementado":r.impl==="P"?"◐ Parcial":"—"}</span>`,s:r=>({S:0,P:1,N:2})[r.impl],tip:"Já existe na trilha atual do app?"},
+{k:"onde",l:"Onde no app / o que falta",c:"nota",r:r=>esc(r.onde),s:r=>r.onde},
 {k:"est",l:"Estado",r:r=>EST[r.est],s:r=>ordE[r.est],tip:"Triagem feita com o dono (rodada 1)"},
 {k:"dec",l:"Minha decisão",r:r=>`<select data-dec="${r.id}">${Object.entries(DECL).map(([v,t])=>`<option value="${v}"${(DEC[r.id]||"")===v?" selected":""}>${t}</option>`).join("")}</select>`,s:r=>DEC[r.id]||"~",tip:"Editável; salva neste navegador"},
 {k:"dif",l:"Dificuldade",c:"num",r:r=>neutral(r.dif),s:r=>r.dif,tip:"Dificuldade para o aluno (1 fácil – 5 difícil)"},
@@ -620,7 +668,7 @@ const COLS=[
 {k:"ret",l:"Retorno",c:"num",r:r=>good(r.ret),s:r=>r.ret,tip:"Retorno esperado (1–5)"},
 {k:"valor",l:"Valor",c:"num",r:r=>r.valor.toFixed(1),s:r=>r.valor,tip:"Média de eficácia e retorno"},
 {k:"roi",l:"ROI",c:"num",r:r=>r.roi.toFixed(2),s:r=>r.roi,tip:"Valor ÷ esforço"},
-{k:"rank",l:"Ordem ROI",c:"num",r:r=>r.rank,s:r=>r.rank,tip:"Posição por ROI entre os 212"},
+{k:"rank",l:"Ordem ROI",c:"num",r:r=>r.rank||"—",s:r=>r.rank||999,tip:"Posição por ROI entre os que ainda não existem"},
 {k:"cls",l:"Classe",r:r=>`<span class="tag">${CLS[r.cls]}</span>`,s:r=>r.cls},
 {k:"risco",l:"Risco",c:"num",r:r=>`<span class="bd" style="background:hsl(${120-(r.risco-1)*60} 60% 45% / .28)">${r.risco}</span>`,s:r=>r.risco,tip:"1 baixo – 3 alto"},
 {k:"cont",l:"Conteúdo novo",c:"num",r:r=>yn(r.cont),s:r=>r.cont},
@@ -643,15 +691,15 @@ function pass(r,skip){
   if(r.roi<S.roiMin)return false;
   return true;
 }
-const OPTS={g:GRUPOS,est:EST,mom:MOM,area:AREA,cog:COG,inter:INT,cls:CLS,dec:{...DECL},reuso:REUSO};
-const FLAB={g:"Grupo",est:"Estado (triagem do dono)",dec:"Minha decisão",mom:"Momento no percurso",area:"Área de aprendizado",cog:"Nível cognitivo",inter:"Tipo de interação",cls:"Classe de prioridade",reuso:"O que reaproveita"};
+const OPTS={g:GRUPOS,impl:IMPLS,est:EST,mom:MOM,area:AREA,cog:COG,inter:INT,cls:CLS,dec:{...DECL},reuso:REUSO};
+const FLAB={g:"Grupo",impl:"No app hoje",est:"Estado (triagem do dono)",dec:"Minha decisão",mom:"Momento no percurso",area:"Área de aprendizado",cog:"Nível cognitivo",inter:"Tipo de interação",cls:"Classe de prioridade",reuso:"O que reaproveita"};
 const RLAB={dif:"Dificuldade p/ aluno",efi:"Eficácia",esf:"Esforço de código",ret:"Retorno",risco:"Risco (1–3)"};
 const BLAB={cont:"Precisa de conteúdo novo",dados:"Precisa de dados novos",tempo:"Usa pressão de tempo"};
 
 function buildAside(){
   const A=document.getElementById("filters");
   let h=`<div class="presets"><b style="width:100%">Atalhos</b>
-  <button data-pre="rapidas">Vitórias rápidas</button><button data-pre="inicio">Para o início</button><button data-pre="regras">Cobrir regras</button><button data-pre="eficaz">Alta eficácia</button><button data-pre="simples">Sem conteúdo/dados novos</button><button data-pre="fazer">Só ✅ do dono</button><button data-pre="semfora">Sem ❌</button><button data-pre="abertos">Ainda a triar</button><button data-pre="minhas">Minhas decisões</button></div>`;
+  <button data-pre="naoimpl">Ainda não implementados</button><button data-pre="parcial">Parciais</button><button data-pre="rapidas">Vitórias rápidas</button><button data-pre="inicio">Para o início</button><button data-pre="regras">Cobrir regras</button><button data-pre="eficaz">Alta eficácia</button><button data-pre="simples">Sem conteúdo/dados novos</button><button data-pre="fazer">Só ✅ do dono</button><button data-pre="semfora">Sem ❌</button><button data-pre="abertos">Ainda a triar</button><button data-pre="minhas">Minhas decisões</button></div>`;
   for(const k of SETK){h+=`<details ${["est","mom","area","cls"].includes(k)?"open":""}><summary>${FLAB[k]}</summary><div class="chips" id="ch-${k}"></div></details>`}
   h+=`<details open><summary>Faixas (1–5)</summary>`;
   for(const k of RNG){h+=`<div class="rg"><span>${RLAB[k]}</span><select data-rg="${k}" data-e="0">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select><select data-rg="${k}" data-e="1">${[1,2,3,4,5].map(n=>`<option${n==5?" selected":""}>${n}</option>`).join("")}</select></div>`}
@@ -676,7 +724,7 @@ function renderChips(){
 function renderPanels(rows){
   const n=rows.length,avg=k=>n?(rows.reduce((s,r)=>s+r[k],0)/n).toFixed(1):"–";
   const dec=rows.filter(r=>DEC[r.id]).length;
-  document.getElementById("cards").innerHTML=[["Mostrando",n+" de "+D.length],["Vitórias rápidas",rows.filter(r=>r.cls==="P1").length],["Eficácia média",avg("efi")],["Esforço médio",avg("esf")],["Dificuldade média",avg("dif")],["Com minha decisão",dec]].map(([a,b])=>`<div class="card"><b>${b}</b><span>${a}</span></div>`).join("");
+  document.getElementById("cards").innerHTML=[["Mostrando",n+" de "+D.length],["✔ Implementados",rows.filter(r=>r.impl==="S").length],["◐ Parciais",rows.filter(r=>r.impl==="P").length],["Vitórias rápidas",rows.filter(r=>r.cls==="P1").length],["Eficácia média",avg("efi")],["Esforço médio",avg("esf")],["Dificuldade média",avg("dif")],["Com minha decisão",dec]].map(([a,b])=>`<div class="card"><b>${b}</b><span>${a}</span></div>`).join("");
   const mx=Math.max(1,...Object.keys(CLS).map(c=>rows.filter(r=>r.cls===c).length));
   document.getElementById("clsbars").innerHTML=Object.entries(CLS).map(([c,l])=>{const m=rows.filter(r=>r.cls===c).length;return `<div class="bar" data-f="cls" data-v="${c}"><span>${l}</span><i style="width:${m/mx*160}px"></i><b>${m}</b></div>`}).join("");
   // matriz
@@ -720,12 +768,12 @@ function render(){
 function toggle(k,v){S[k].has(v)?S[k].delete(v):S[k].add(v)}
 function openPop(id){
   const r=D.find(x=>x.id===id),ex=EX[id-1],i=ORDER.indexOf(id);
-  const rows=[["Grupo",r.g+" · "+GRUPOS[r.g]],["Estado",EST[r.est]],["Momento",MOM[r.mom]],["Área",AREA[r.area]],["Nível cognitivo",COG[r.cog]],["Interação",INT[r.inter]],["Dificuldade",r.dif+" / 5"],["Eficácia",r.efi+" / 5"],["Esforço de código",r.esf+" / 5"],["Retorno",r.ret+" / 5"],["ROI",r.roi.toFixed(2)+" (#"+r.rank+")"],["Classe",CLS[r.cls]],["Risco",r.risco+" / 3"],["Conteúdo novo",r.cont?"sim":"não"],["Dados novos",r.dados?"sim":"não"],["Pressão de tempo",r.tempo?"sim":"não"]];
+  const rows=[["No app",IMPLS[r.impl]],["Grupo",r.g+" · "+GRUPOS[r.g]],["Estado",EST[r.est]],["Momento",MOM[r.mom]],["Área",AREA[r.area]],["Nível cognitivo",COG[r.cog]],["Interação",INT[r.inter]],["Dificuldade",r.dif+" / 5"],["Eficácia",r.efi+" / 5"],["Esforço de código",r.esf+" / 5"],["Retorno",r.ret+" / 5"],["ROI",r.roi.toFixed(2)+" (#"+r.rank+")"],["Classe",CLS[r.cls]],["Risco",r.risco+" / 3"],["Conteúdo novo",r.cont?"sim":"não"],["Dados novos",r.dados?"sim":"não"],["Pressão de tempo",r.tempo?"sim":"não"]];
   document.getElementById("pop").innerHTML=`<h2>#${r.id} · ${esc(r.nome)}</h2><div class="sub">${esc(GRUPOS[r.g])}</div>
   <div class="bx"><b>O que é</b><p>${esc(ex[0])}</p></div><div class="bx"><b>Exemplo rápido</b><p>${esc(ex[1])}</p></div>
   <div class="mt">${rows.map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join("")}</div>
   <p style="margin:8px 0 0"><span class="muted">Reaproveita:</span> ${r.reuso.map(x=>`<span class="tag">${REUSO[x]}</span>`).join(" ")||"—"}</p>
-  ${r.nota?`<p class="muted" style="margin:6px 0 0">Nota: ${esc(r.nota)}</p>`:""}
+  ${r.onde?`<p style="margin:6px 0 0"><span class="muted">No app:</span> ${esc(r.onde)}</p>`:""}${r.nota?`<p class="muted" style="margin:6px 0 0">Nota: ${esc(r.nota)}</p>`:""}
   <div class="nv"><button data-nav="-1"${i<=0?" disabled":""}>◀ Anterior</button><button data-nav="1"${i<0||i>=ORDER.length-1?" disabled":""}>Próximo ▶</button><span class="muted">${i+1} de ${ORDER.length} na lista atual</span><span style="flex:1"></span><button id="xclose">Fechar (Esc)</button></div>`;
   document.getElementById("ov").classList.add("on");POP=id;
 }
@@ -776,7 +824,7 @@ document.getElementById("bCols").onclick=e=>{
 document.getElementById("bCsv").onclick=()=>{
   const rows=D.filter(r=>pass(r)).sort(cmp);
   const head=COLS.map(c=>c.l);
-  const cell=(c,r)=>{const v=c.k==="reuso"?r.reuso.map(x=>REUSO[x]).join("; "):c.k==="g"?GRUPOS[r.g]:c.k==="est"?EST[r.est]:c.k==="dec"?(DECL[DEC[r.id]||""]):c.k==="mom"?MOM[r.mom]:c.k==="area"?AREA[r.area]:c.k==="cog"?COG[r.cog]:c.k==="inter"?INT[r.inter]:c.k==="cls"?CLS[r.cls]:(c.k==="cont"||c.k==="dados"||c.k==="tempo")?(r[c.k]?"sim":"não"):r[c.k];return '"'+String(v).replace(/"/g,'""')+'"'};
+  const cell=(c,r)=>{const v=c.k==="impl"?IMPLS[r.impl]:c.k==="onde"?r.onde:c.k==="reuso"?r.reuso.map(x=>REUSO[x]).join("; "):c.k==="g"?GRUPOS[r.g]:c.k==="est"?EST[r.est]:c.k==="dec"?(DECL[DEC[r.id]||""]):c.k==="mom"?MOM[r.mom]:c.k==="area"?AREA[r.area]:c.k==="cog"?COG[r.cog]:c.k==="inter"?INT[r.inter]:c.k==="cls"?CLS[r.cls]:(c.k==="cont"||c.k==="dados"||c.k==="tempo")?(r[c.k]?"sim":"não"):r[c.k];return '"'+String(v).replace(/"/g,'""')+'"'};
   const csv="﻿"+[head.map(h=>'"'+h+'"').join(";"),...rows.map(r=>COLS.map(c=>cell(c,r)).join(";"))].join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="exercicios-filtrados.csv";a.click();
 };
@@ -788,7 +836,9 @@ function syncControls(){
 }
 function preset(p){
   fresh();
-  if(p==="rapidas")S.cls=new Set(["P1"]);
+  if(p==="naoimpl")S.impl=new Set(["N"]);
+  if(p==="parcial")S.impl=new Set(["P"]);
+  if(p==="rapidas"){S.cls=new Set(["P1"]);S.impl=new Set(["N","P"])}
   if(p==="inicio"){S.mom=new Set(["I"]);S.r.dif=[1,2]}
   if(p==="regras")S.area=new Set(["REG"]);
   if(p==="eficaz")S.r.efi=[4,5];
@@ -801,7 +851,7 @@ function preset(p){
 }
 // agrupar por
 const g=document.getElementById("gby");
-for(const[k,l]of Object.entries({g:"Grupo",est:"Estado",mom:"Momento",area:"Área",cog:"Nível cognitivo",inter:"Interação",cls:"Classe",dec:"Minha decisão"})){g.insertAdjacentHTML("beforeend",`<option value="${k}">${l}</option>`)}
+for(const[k,l]of Object.entries({g:"Grupo",impl:"No app",est:"Estado",mom:"Momento",area:"Área",cog:"Nível cognitivo",inter:"Interação",cls:"Classe",dec:"Minha decisão"})){g.insertAdjacentHTML("beforeend",`<option value="${k}">${l}</option>`)}
 g.value=UI.gby||"";
 buildAside();syncControls();render();
 </script>

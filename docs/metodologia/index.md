@@ -17,5 +17,6 @@ fontes: []
 | [derekwyatt: aproveitamento](derekwyatt-aproveitamento.md) | O que adaptar do treinador de Gregg em MIT: corretor, animação, série de sinais parecidos |
 | [Cobertura do conteúdo](cobertura-do-conteudo.md) | Como as lições do Gregg e a velocidade entram no método; lacunas |
 | [Brainstorm de exercícios](brainstorm-exercicios.md) | 212 ideias de exercícios novos para o Gregg, com triagem (rodada 1 triada, rodada 2 a triar) |
-| [Análise dos exercícios (HTML)](analise-exercicios.html) | Tabela filtrável dos 212 itens: dificuldade, momento, eficácia, área, esforço de código, retorno e prioridade |
+| [Análise dos exercícios (HTML)](analise-exercicios.html) | Tabela filtrável dos 212 itens (mais 22 já implementados): dificuldade, momento, eficácia, área, esforço, retorno, prioridade e situação no app |
+| [Progressão do curso (HTML)](progressao-do-curso.html) | As 21 etapas do livro de Harter em ordem (§, regras, sinais, lições do app) com os exercícios recomendados para cada uma |
 | [Artigos citados](artigos-citados.md) | O que se conseguiu ler dos artigos do relatório do Duolingo (e o que ficou fechado) |

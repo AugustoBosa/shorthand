@@ -318,6 +318,8 @@ Lacunas vistas: as 9 lições de regras não têm exercício próprio; a revisã
 ## Análise em tabela
 [analise-exercicios.html](analise-exercicios.html) cruza os 212 itens com dificuldade para o aluno, momento no percurso, eficácia, área de aprendizado, nível cognitivo, esforço de código, retorno, risco, ROI e classe de prioridade. Tem filtros por campo, ordenação, agrupamento, matriz de cobertura área × momento e uma coluna "Minha decisão" (salva no navegador). Notas e escalas são estimativas nossas, a revisar.
 
+O HTML também marca o que **já existe no app** (✔ implementado, ◐ parcial, — não) e lista 22 exercícios e recursos que já existiam antes do brainstorm (grupo S).
+
 ## Próximos passos
 1. Triar a rodada 2 com o dono (marcar ✅/🟡/❌ na tabela).
 2. Planejar o top 6 da rodada 1.
