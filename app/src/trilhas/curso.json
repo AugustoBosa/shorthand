@@ -5075,6 +5075,1168 @@
           ]
         }
       ]
+    },
+    {
+      "id": "XVII",
+      "nome": "Revisão final",
+      "cap": 18,
+      "guia": "Sem conteúdo novo: uma amostra de palavras de cada bloco do curso. Leia, monte e escreva sem pressa, depois no ritmo.",
+      "modulos": [
+        {
+          "id": "XVII.01",
+          "tipo": "regra",
+          "titulo": "Revisão: sinais",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só os sinais",
+                "texto": "Palavras comuns, sem regra especial: cada letra vira o seu sinal. Leia o desenho e diga a palavra."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Numa palavra comum, cada som vira…",
+              "opcoes": [
+                "o seu sinal",
+                "um sinal de abreviatura"
+              ],
+              "resposta": "o seu sinal"
+            },
+            {
+              "pergunta": "Antes de escrever, o que se faz?",
+              "opcoes": [
+                "ouvir os sons da palavra",
+                "contar as letras"
+              ],
+              "resposta": "ouvir os sons da palavra"
+            },
+            {
+              "pergunta": "A vogal entra no desenho?",
+              "opcoes": [
+                "sim, como círculo, gancho ou traço",
+                "nunca"
+              ],
+              "resposta": "sim, como círculo, gancho ou traço"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "abra"
+            },
+            {
+              "palavra": "joga"
+            },
+            {
+              "palavra": "vaga"
+            },
+            {
+              "palavra": "casca"
+            },
+            {
+              "palavra": "fofas"
+            },
+            {
+              "palavra": "mídia"
+            },
+            {
+              "palavra": "raios"
+            },
+            {
+              "palavra": "vasos"
+            },
+            {
+              "palavra": "bigode"
+            },
+            {
+              "palavra": "deverá"
+            },
+            {
+              "palavra": "igreja"
+            },
+            {
+              "palavra": "cúpulas"
+            }
+          ]
+        },
+        {
+          "id": "XVII.02",
+          "tipo": "regra",
+          "titulo": "Revisão: regras",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "As regras do começo",
+                "texto": "Palavras que usam as regras dos primeiros capítulos: O e U deitados, S de lado, E inicial, nasais, terminações e o R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Uma regra de escrita serve para…",
+              "opcoes": [
+                "escrever mais rápido e mais curto",
+                "enfeitar o desenho"
+              ],
+              "resposta": "escrever mais rápido e mais curto"
+            },
+            {
+              "pergunta": "Quando a palavra pede uma regra, você…",
+              "opcoes": [
+                "usa a forma da regra",
+                "escreve letra por letra"
+              ],
+              "resposta": "usa a forma da regra"
+            },
+            {
+              "pergunta": "“Andam” termina como…",
+              "opcoes": [
+                "-am",
+                "-ão"
+              ],
+              "resposta": "-am"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "adora"
+            },
+            {
+              "palavra": "curar"
+            },
+            {
+              "palavra": "caldo"
+            },
+            {
+              "palavra": "bomba"
+            },
+            {
+              "palavra": "espia"
+            },
+            {
+              "palavra": "corda"
+            },
+            {
+              "palavra": "manga"
+            },
+            {
+              "palavra": "acendo"
+            },
+            {
+              "palavra": "amado"
+            },
+            {
+              "palavra": "viagem"
+            },
+            {
+              "palavra": "saída"
+            },
+            {
+              "palavra": "andam"
+            }
+          ]
+        },
+        {
+          "id": "XVII.03",
+          "tipo": "regra",
+          "titulo": "Revisão: prefixos e sufixos",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Começos e fins",
+                "texto": "Prefixos e sufixos têm sinal próprio. Procure o começo e o fim da palavra: o que sobra no meio é escrito letra por letra."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Prefixos e sufixos têm…",
+              "opcoes": [
+                "sinal próprio",
+                "o mesmo sinal da letra"
+              ],
+              "resposta": "sinal próprio"
+            },
+            {
+              "pergunta": "“Jogador” termina em…",
+              "opcoes": [
+                "-ador",
+                "-ante"
+              ],
+              "resposta": "-ador"
+            },
+            {
+              "pergunta": "“Contrato” começa com…",
+              "opcoes": [
+                "contr-",
+                "con-"
+              ],
+              "resposta": "contr-"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "contrato"
+            },
+            {
+              "palavra": "construir"
+            },
+            {
+              "palavra": "subir"
+            },
+            {
+              "palavra": "alterar"
+            },
+            {
+              "palavra": "superar"
+            },
+            {
+              "palavra": "transferi"
+            },
+            {
+              "palavra": "jogador"
+            },
+            {
+              "palavra": "dança"
+            },
+            {
+              "palavra": "notável"
+            },
+            {
+              "palavra": "altura"
+            },
+            {
+              "palavra": "habilidade"
+            },
+            {
+              "palavra": "biólogo"
+            }
+          ]
+        },
+        {
+          "id": "XVII.04",
+          "tipo": "regra",
+          "titulo": "Revisão: frases",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Num traço só",
+                "texto": "Palavras curtas que andam juntas se escrevem ligadas. Leia a frase inteira, não palavra por palavra."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Numa frase, as palavras curtas…",
+              "opcoes": [
+                "se escrevem ligadas",
+                "se escrevem separadas"
+              ],
+              "resposta": "se escrevem ligadas"
+            },
+            {
+              "pergunta": "O que se ganha ao ligar?",
+              "opcoes": [
+                "o tempo de levantar a caneta",
+                "um desenho mais bonito"
+              ],
+              "resposta": "o tempo de levantar a caneta"
+            },
+            {
+              "pergunta": "“As casas” se escreve…",
+              "opcoes": [
+                "num traço só",
+                "em dois traços"
+              ],
+              "resposta": "num traço só"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "eu canto"
+            },
+            {
+              "palavra": "o carro"
+            },
+            {
+              "palavra": "este livro"
+            },
+            {
+              "palavra": "aquela casa"
+            },
+            {
+              "palavra": "nós falamos"
+            },
+            {
+              "palavra": "de comprar"
+            },
+            {
+              "palavra": "para vender"
+            },
+            {
+              "palavra": "vou falar"
+            },
+            {
+              "palavra": "se lava"
+            },
+            {
+              "palavra": "vende-se"
+            },
+            {
+              "palavra": "as casas"
+            },
+            {
+              "palavra": "os gatos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "XVIII",
+      "nome": "Abreviar: palavras de uso comum",
+      "cap": 18,
+      "adicional": true,
+      "guia": "Material nosso, fora do livro: as palavras mais usadas ganham uma forma curta.",
+      "modulos": [
+        {
+          "id": "XVIII.01",
+          "tipo": "regra",
+          "titulo": "Abreviar: o princípio",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Tire as vogais",
+                "texto": "Escreva só a consoante inicial e uma ou duas marcantes. A vogal fica só quando é a primeira letra. Quem lê decide pelo contexto."
+              },
+              {
+                "titulo": "Mesmo sinal, contexto",
+                "texto": "“Mais” e “março” saem iguais. O contexto diz qual é."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Na abreviatura, o que se tira?",
+              "opcoes": [
+                "as vogais, menos a primeira letra",
+                "as consoantes"
+              ],
+              "resposta": "as vogais, menos a primeira letra"
+            },
+            {
+              "pergunta": "Quantas consoantes ficam?",
+              "opcoes": [
+                "a inicial e mais uma ou duas",
+                "todas"
+              ],
+              "resposta": "a inicial e mais uma ou duas"
+            },
+            {
+              "pergunta": "Quem decide entre “mais” e “março”?",
+              "opcoes": [
+                "o contexto",
+                "um sinal a mais sempre"
+              ],
+              "resposta": "o contexto"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "que",
+              "abrev": 2
+            },
+            {
+              "palavra": "não",
+              "abrev": 2
+            },
+            {
+              "palavra": "para",
+              "abrev": 2
+            },
+            {
+              "palavra": "com",
+              "abrev": 2
+            },
+            {
+              "palavra": "como",
+              "abrev": 2
+            },
+            {
+              "palavra": "mais",
+              "abrev": 2
+            }
+          ]
+        },
+        {
+          "id": "XVIII.02",
+          "tipo": "regra",
+          "titulo": "Abreviaturas: grupo 2",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Mais do mesmo",
+                "texto": "Mesmo princípio, com outras palavras. Quando duas saem iguais, uma ganha um sinal a mais para se distinguir."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Se duas abreviaturas saem iguais…",
+              "opcoes": [
+                "uma ganha um sinal a mais",
+                "escreve-se igual mesmo"
+              ],
+              "resposta": "uma ganha um sinal a mais"
+            },
+            {
+              "pergunta": "A vogal fica quando…",
+              "opcoes": [
+                "é a primeira letra",
+                "é a última"
+              ],
+              "resposta": "é a primeira letra"
+            },
+            {
+              "pergunta": "Abreviar serve para…",
+              "opcoes": [
+                "escrever mais depressa",
+                "escrever mais devagar"
+              ],
+              "resposta": "escrever mais depressa"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "muito",
+              "abrev": 2
+            },
+            {
+              "palavra": "quando",
+              "abrev": 2
+            },
+            {
+              "palavra": "sobre",
+              "abrev": 2
+            },
+            {
+              "palavra": "mesmo",
+              "abrev": 3
+            },
+            {
+              "palavra": "também",
+              "abrev": 2
+            },
+            {
+              "palavra": "porque",
+              "abrev": 2
+            }
+          ]
+        },
+        {
+          "id": "XVIII.03",
+          "tipo": "regra",
+          "titulo": "Abreviaturas: grupo 3",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Palavras do dia a dia",
+                "texto": "Palavras que aparecem toda hora ganham forma curta. Confira sempre se a forma não confunde com outra palavra."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Que palavras valem a pena abreviar?",
+              "opcoes": [
+                "as que você escreve toda hora",
+                "as raras"
+              ],
+              "resposta": "as que você escreve toda hora"
+            },
+            {
+              "pergunta": "Antes de usar uma abreviatura, confira…",
+              "opcoes": [
+                "se não sai igual a outra palavra",
+                "a cor do traço"
+              ],
+              "resposta": "se não sai igual a outra palavra"
+            },
+            {
+              "pergunta": "“Primeiro” leva…",
+              "opcoes": [
+                "um sinal a mais que “para”",
+                "menos sinais que “para”"
+              ],
+              "resposta": "um sinal a mais que “para”"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "governo",
+              "abrev": 2
+            },
+            {
+              "palavra": "todos",
+              "abrev": 2
+            },
+            {
+              "palavra": "tempo",
+              "abrev": 2
+            },
+            {
+              "palavra": "grande",
+              "abrev": 2
+            },
+            {
+              "palavra": "trabalho",
+              "abrev": 2
+            },
+            {
+              "palavra": "segundo",
+              "abrev": 2
+            }
+          ]
+        },
+        {
+          "id": "XVIII.04",
+          "tipo": "regra",
+          "titulo": "Abreviaturas: grupo 4",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Mais algumas",
+                "texto": "Mesmo método: consoante inicial, mais uma ou duas marcantes, sem as vogais."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "O método é sempre…",
+              "opcoes": [
+                "o mesmo",
+                "outro para cada palavra"
+              ],
+              "resposta": "o mesmo"
+            },
+            {
+              "pergunta": "“Presidente” leva…",
+              "opcoes": [
+                "mais um sinal, para se distinguir",
+                "só a inicial"
+              ],
+              "resposta": "mais um sinal, para se distinguir"
+            },
+            {
+              "pergunta": "A vogal do meio da palavra…",
+              "opcoes": [
+                "não entra",
+                "sempre entra"
+              ],
+              "resposta": "não entra"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "depois",
+              "abrev": 2
+            },
+            {
+              "palavra": "primeiro",
+              "abrev": 3
+            },
+            {
+              "palavra": "melhor",
+              "abrev": 2
+            },
+            {
+              "palavra": "presidente",
+              "abrev": 3
+            },
+            {
+              "palavra": "pagamento",
+              "abrev": 2
+            },
+            {
+              "palavra": "cliente",
+              "abrev": 2
+            }
+          ]
+        },
+        {
+          "id": "XVIII.05",
+          "tipo": "regra",
+          "titulo": "Família e plural",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Mesma família, mesmo sinal",
+                "texto": "Trabalho, trabalhar e trabalhador usam o mesmo sinal. O contexto diz qual é."
+              },
+              {
+                "titulo": "Plural",
+                "texto": "No plural, liga-se o S ao fim do sinal, sem mudar o resto."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“Trabalhador” usa…",
+              "opcoes": [
+                "o mesmo sinal de “trabalho”",
+                "um sinal novo"
+              ],
+              "resposta": "o mesmo sinal de “trabalho”"
+            },
+            {
+              "pergunta": "No plural…",
+              "opcoes": [
+                "liga-se o S ao fim do sinal",
+                "muda o sinal inteiro"
+              ],
+              "resposta": "liga-se o S ao fim do sinal"
+            },
+            {
+              "pergunta": "“Clientes” é…",
+              "opcoes": [
+                "o sinal de “cliente” com o S ligado",
+                "um sinal novo"
+              ],
+              "resposta": "o sinal de “cliente” com o S ligado"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "trabalhar",
+              "abrev": 2,
+              "base": "trabalho"
+            },
+            {
+              "palavra": "trabalhador",
+              "abrev": 2,
+              "base": "trabalho"
+            },
+            {
+              "palavra": "trabalhos",
+              "abrev": 2,
+              "base": "trabalho"
+            },
+            {
+              "palavra": "governar",
+              "abrev": 2,
+              "base": "governo"
+            },
+            {
+              "palavra": "governos",
+              "abrev": 2,
+              "base": "governo"
+            },
+            {
+              "palavra": "tempos",
+              "abrev": 2,
+              "base": "tempo"
+            },
+            {
+              "palavra": "grandes",
+              "abrev": 2,
+              "base": "grande"
+            },
+            {
+              "palavra": "primeira",
+              "abrev": 3,
+              "base": "primeiro"
+            },
+            {
+              "palavra": "primeiros",
+              "abrev": 3,
+              "base": "primeiro"
+            },
+            {
+              "palavra": "melhores",
+              "abrev": 2,
+              "base": "melhor"
+            },
+            {
+              "palavra": "mesmos",
+              "abrev": 3,
+              "base": "mesmo"
+            },
+            {
+              "palavra": "clientes",
+              "abrev": 2,
+              "base": "cliente"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "XIX",
+      "nome": "Frases comerciais",
+      "cap": 18,
+      "adicional": true,
+      "guia": "Material nosso, fora do livro: frases de escritório, com as palavras longas abreviadas.",
+      "modulos": [
+        {
+          "id": "XIX.01",
+          "tipo": "regra",
+          "titulo": "Frases comerciais: grupo 1",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Curtas inteiras, longas abreviadas",
+                "texto": "Numa frase comercial, as palavras de quatro letras ou menos ficam inteiras e as mais longas usam a abreviatura. Tudo num traço só."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Palavras de 4 letras ou menos…",
+              "opcoes": [
+                "ficam inteiras",
+                "são abreviadas"
+              ],
+              "resposta": "ficam inteiras"
+            },
+            {
+              "pergunta": "A frase vai…",
+              "opcoes": [
+                "num traço só",
+                "uma palavra por traço"
+              ],
+              "resposta": "num traço só"
+            },
+            {
+              "pergunta": "“Cliente” na frase usa…",
+              "opcoes": [
+                "a abreviatura",
+                "a palavra inteira"
+              ],
+              "resposta": "a abreviatura"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "o pedido do cliente",
+              "abrev": 2
+            },
+            {
+              "palavra": "o preço da mercadoria",
+              "abrev": 2
+            },
+            {
+              "palavra": "o prazo de entrega",
+              "abrev": 2
+            },
+            {
+              "palavra": "o valor da conta",
+              "abrev": 2
+            },
+            {
+              "palavra": "a empresa e o cliente",
+              "abrev": 2
+            },
+            {
+              "palavra": "enviar o pagamento",
+              "abrev": 2
+            }
+          ]
+        },
+        {
+          "id": "XIX.02",
+          "tipo": "regra",
+          "titulo": "Frases comerciais: grupo 2",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Mesmo método",
+                "texto": "Mesmas duas ideias: curtas inteiras, longas abreviadas, num traço só."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“O prazo do pedido”: “prazo” e “pedido” são…",
+              "opcoes": [
+                "abreviados",
+                "escritos inteiros"
+              ],
+              "resposta": "abreviados"
+            },
+            {
+              "pergunta": "“O” e “do” ficam…",
+              "opcoes": [
+                "inteiros",
+                "abreviados"
+              ],
+              "resposta": "inteiros"
+            },
+            {
+              "pergunta": "A frase comercial ganha…",
+              "opcoes": [
+                "tempo de escrita",
+                "mais sinais"
+              ],
+              "resposta": "tempo de escrita"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "receber o pedido",
+              "abrev": 2
+            },
+            {
+              "palavra": "comprar e vender",
+              "abrev": 2
+            },
+            {
+              "palavra": "favor enviar a carta",
+              "abrev": 2
+            },
+            {
+              "palavra": "o pagamento do pedido",
+              "abrev": 2
+            },
+            {
+              "palavra": "o cliente pagou o preço",
+              "abrev": 2
+            },
+            {
+              "palavra": "o prazo do pedido",
+              "abrev": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "XX",
+      "nome": "Meses, dias, estados e as suas",
+      "cap": 18,
+      "adicional": true,
+      "guia": "Material nosso, fora do livro: listas que se repetem muito, e como criar a sua abreviatura.",
+      "modulos": [
+        {
+          "id": "XX.01",
+          "tipo": "regra",
+          "titulo": "Meses",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Os doze meses",
+                "texto": "Cada mês tem forma curta própria. Alguns usam a vogal inicial: abril, agosto, outubro. “Março” e “mais” saem iguais: o contexto decide."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Usam a vogal inicial…",
+              "opcoes": [
+                "abril, agosto e outubro",
+                "janeiro e fevereiro"
+              ],
+              "resposta": "abril, agosto e outubro"
+            },
+            {
+              "pergunta": "“Março” e “mais” saem…",
+              "opcoes": [
+                "iguais",
+                "muito diferentes"
+              ],
+              "resposta": "iguais"
+            },
+            {
+              "pergunta": "O que resolve a dúvida?",
+              "opcoes": [
+                "o contexto",
+                "a cor do traço"
+              ],
+              "resposta": "o contexto"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "janeiro",
+              "abrev": 2
+            },
+            {
+              "palavra": "fevereiro",
+              "abrev": 2
+            },
+            {
+              "palavra": "março",
+              "abrev": 2
+            },
+            {
+              "palavra": "abril",
+              "abrev": 2
+            },
+            {
+              "palavra": "maio",
+              "abrev": 2
+            },
+            {
+              "palavra": "junho",
+              "abrev": 2
+            },
+            {
+              "palavra": "julho",
+              "abrev": 2
+            },
+            {
+              "palavra": "agosto",
+              "abrev": 2
+            },
+            {
+              "palavra": "setembro",
+              "abrev": 2
+            },
+            {
+              "palavra": "outubro",
+              "abrev": 2
+            },
+            {
+              "palavra": "novembro",
+              "abrev": 2
+            },
+            {
+              "palavra": "dezembro",
+              "abrev": 2
+            }
+          ]
+        },
+        {
+          "id": "XX.02",
+          "tipo": "regra",
+          "titulo": "Dias da semana",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Os dias",
+                "texto": "Os dias da semana também são abreviados, com o mesmo método."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Os dias da semana…",
+              "opcoes": [
+                "também são abreviados",
+                "nunca se abreviam"
+              ],
+              "resposta": "também são abreviados"
+            },
+            {
+              "pergunta": "Para “sábado”, tira-se…",
+              "opcoes": [
+                "as vogais, menos a primeira letra",
+                "as consoantes"
+              ],
+              "resposta": "as vogais, menos a primeira letra"
+            },
+            {
+              "pergunta": "“Domingo” guarda…",
+              "opcoes": [
+                "a consoante inicial e uma ou duas marcantes",
+                "todas as letras"
+              ],
+              "resposta": "a consoante inicial e uma ou duas marcantes"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "segunda",
+              "abrev": 2
+            },
+            {
+              "palavra": "terça",
+              "abrev": 2
+            },
+            {
+              "palavra": "quarta",
+              "abrev": 2
+            },
+            {
+              "palavra": "quinta",
+              "abrev": 2
+            },
+            {
+              "palavra": "sexta",
+              "abrev": 2
+            },
+            {
+              "palavra": "sábado",
+              "abrev": 2
+            },
+            {
+              "palavra": "domingo",
+              "abrev": 2
+            }
+          ]
+        },
+        {
+          "id": "XX.03",
+          "tipo": "regra",
+          "titulo": "Estados",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Nome com duas palavras",
+                "texto": "Nome de estado com duas palavras escreve as duas, a longa em forma curta. Se dois saem iguais, o segundo ganha um sinal a mais."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Estado com duas palavras…",
+              "opcoes": [
+                "escreve as duas, a longa em forma curta",
+                "escreve só a primeira"
+              ],
+              "resposta": "escreve as duas, a longa em forma curta"
+            },
+            {
+              "pergunta": "Se dois saem iguais, o segundo…",
+              "opcoes": [
+                "ganha um sinal a mais",
+                "fica igual"
+              ],
+              "resposta": "ganha um sinal a mais"
+            },
+            {
+              "pergunta": "Quem ganha mais sinais?",
+              "opcoes": [
+                "pernambuco",
+                "bahia"
+              ],
+              "resposta": "pernambuco"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "bahia",
+              "abrev": 2
+            },
+            {
+              "palavra": "ceará",
+              "abrev": 2
+            },
+            {
+              "palavra": "goiás",
+              "abrev": 2
+            },
+            {
+              "palavra": "paraná",
+              "abrev": 2
+            },
+            {
+              "palavra": "pernambuco",
+              "abrev": 4
+            },
+            {
+              "palavra": "minas gerais",
+              "abrev": 2
+            },
+            {
+              "palavra": "são paulo",
+              "abrev": 2
+            },
+            {
+              "palavra": "santa catarina",
+              "abrev": 2
+            }
+          ]
+        },
+        {
+          "id": "XX.04",
+          "tipo": "regra",
+          "titulo": "Crie as suas",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Seu método",
+                "texto": "Tire as vogais, menos a primeira letra. Guarde a consoante inicial e mais uma ou duas. Veja se outra palavra sua sai igual; se sair, acrescente um sinal. Use o mesmo sinal na família e ligue o S no plural."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "O primeiro passo é…",
+              "opcoes": [
+                "tirar as vogais, menos a primeira letra",
+                "escolher a letra final"
+              ],
+              "resposta": "tirar as vogais, menos a primeira letra"
+            },
+            {
+              "pergunta": "Se outra palavra sua sai igual…",
+              "opcoes": [
+                "acrescenta-se um sinal",
+                "usa-se assim mesmo"
+              ],
+              "resposta": "acrescenta-se um sinal"
+            },
+            {
+              "pergunta": "O plural…",
+              "opcoes": [
+                "liga o S ao fim",
+                "muda o sinal inteiro"
+              ],
+              "resposta": "liga o S ao fim"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "produto",
+              "abrev": 2
+            },
+            {
+              "palavra": "cidade",
+              "abrev": 2
+            },
+            {
+              "palavra": "telefone",
+              "abrev": 2
+            },
+            {
+              "palavra": "documento",
+              "abrev": 2
+            },
+            {
+              "palavra": "endereço",
+              "abrev": 2
+            },
+            {
+              "palavra": "assunto",
+              "abrev": 2
+            },
+            {
+              "palavra": "resposta",
+              "abrev": 2
+            },
+            {
+              "palavra": "reunião",
+              "abrev": 2
+            },
+            {
+              "palavra": "contrato",
+              "abrev": 2
+            },
+            {
+              "palavra": "relatório",
+              "abrev": 2
+            },
+            {
+              "palavra": "projeto",
+              "abrev": 3
+            },
+            {
+              "palavra": "material",
+              "abrev": 2
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -33,7 +33,8 @@ function geradoresGregg(m, passo, rng) {
   // itens explícitos (frases, números, iniciais, pontuação) são o conteúdo do módulo e as opções do ler
   const ws = m.itens ? m.itens.map(i => i.palavra) : palavrasCom(ensinados, cap, { foco: ensina ? [] : foco, regras, so: ensina });
   const pool = m.itens ? ws : palavrasCom(ensinados, cap, { regras });
-  const item = () => ws.length ? { palavra: ws[Math.floor(rng() * ws.length)], cap, estrito: true } : null;
+  // item de abreviatura leva `abrev` e `base` para o tracar (abreviatura é forma própria, fora do motor por capítulo)
+  const item = () => { if (!ws.length) return null; const k = Math.floor(rng() * ws.length), { abrev, base } = m.itens?.[k] ?? {}; return { palavra: ws[k], ...(abrev && { abrev }), ...(base && { base }), cap, estrito: true }; };
   const comItem = fazer => () => { const it = item(); return it && fazer(it); };
   const ps = (m.perguntas ?? []).map(p => () => escolha(p, rng));
   const modo = () => (rng() < 0.5 ? "nome" : "desenho");

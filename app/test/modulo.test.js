@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { curso, contexto } from "../src/curso.js";
 import { montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
+import { tracar } from "../src/motor/index.js";
 import { sinaisDe, nasal, itemOk, aplica, POSICAO } from "../src/palavras.js";
 
 const rng = (s = 1) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
@@ -79,12 +80,14 @@ describe("módulos do Gregg", () => {
       const qs = montarPasso(m, passo, { rng: rng(), limiteMs: 9000 });
       expect(qs.length, `${m.id} ${passo}`).toBeGreaterThanOrEqual(3);
       qs.forEach(q => expect(TIPOS_G, `${m.id} ${passo} ${q.tipo}`).toContain(q.tipo));
-      qs.filter(q => q.item).forEach(q => sinaisDe(q.item.palavra, cap).filter(s => !POSICAO.has(s)).forEach(s =>
+      // abreviatura (item com `abrev`) é forma própria: não tem os sinais da palavra, só precisa desenhar
+      qs.filter(q => q.item?.abrev).forEach(q => expect(tracar("gregg", q.item).montado, `${m.id}: ${q.item.palavra} sem desenho`).toBeTruthy());
+      qs.filter(q => q.item && !q.item.abrev).forEach(q => sinaisDe(q.item.palavra, cap).filter(s => !POSICAO.has(s)).forEach(s =>
         expect(ensinados.map(x => (x.startsWith("S (") ? "S" : x)), `${m.id}: ${q.item.palavra}`).toContain(s.startsWith("S (") ? "S" : s)));
       const chaves = qs.map(q => JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais]));
       if (!["I.01", "I.02", "I.03"].includes(m.id) && ["distinguir", "escrever", "ritmo"].includes(passo)) expect(new Set(chaves).size, `${m.id} ${passo} repete questão`).toBe(chaves.length);
       // palavra de toda questão e opções do ler (as de escolha são frases, não palavras do Gregg)
-      qs.forEach(q => [q.item?.palavra, ...(q.tipo === "ler" ? q.opcoes : [])].filter(Boolean)
+      if (!m.itens?.some(i => i.abrev)) qs.forEach(q => [q.item?.palavra, ...(q.tipo === "ler" ? q.opcoes : [])].filter(Boolean)
         .forEach(w => expect(itemOk(w, cap, regras), `${m.id} ${q.tipo}: ${w} usa regra não ensinada`).toBe(true)));
       if (m.ensina && passo === "escrever") expect(qs.some(q => q.item && aplica(m.ensina, q.item.palavra)), `${m.id}: escrever sem palavra da regra`).toBe(true);
       qs.filter(q => q.tipo === "montar").forEach(q => expect(q.pecas, `${m.id} montar sem peças`).toBeTruthy());
@@ -101,7 +104,9 @@ describe("itens explícitos (frases, números, iniciais, pontuação)", () => {
   it.each(ms)("%s: todo item só usa sinais e regras ensinados", (_, m) => {
     const { ensinados, cap, regras } = contexto(m), S = x => (x.startsWith("S (") ? "S" : x);
     expect(m.itens.length, `${m.id}: ler precisa de 2+ itens`).toBeGreaterThanOrEqual(2);
-    m.itens.forEach(({ palavra }) => {
+    m.itens.forEach(it => {
+      const { palavra } = it;
+      if (it.abrev) return expect(tracar("gregg", it).montado, `${m.id}: ${palavra} sem desenho`).toBeTruthy(); // abreviatura: forma própria, sem sinais ensinados
       const ids = sinaisDe(palavra, cap);
       expect(ids.length, `${m.id}: ${palavra} sem sinais`).toBeGreaterThan(0);
       ids.filter(s => !POSICAO.has(s)).forEach(s => expect(ensinados.map(S), `${m.id}: ${palavra} usa ${s}`).toContain(S(s)));
