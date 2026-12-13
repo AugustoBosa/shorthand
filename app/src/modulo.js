@@ -3,6 +3,7 @@ import { SONS } from "./fonetica/sons.js";
 import { embaralhar } from "./util.js";
 import { perguntaSinal, perguntaParear, perguntaPalavra } from "./sessao.js";
 import { palavrasCom } from "./palavras.js";
+import { REGRAS } from "./regras.js";
 import { contexto } from "./curso.js";
 
 // Passos de um módulo (spec, seção 3.1). Módulo "som": guia → ver → distinguir → aplicar (meta) → ritmo.
@@ -39,15 +40,17 @@ function geradoresGregg(m, passo, rng) {
   const ler = comItem(it => (pool.length >= 2 ? perguntaPalavra(it, "ler", pool, ensinados, rng) : null));
   const montar = comItem(it => { const q = perguntaPalavra(it, "montar", pool, ensinados, rng); return q.pecas ? q : null; });
   const tela = comItem(it => { const q = perguntaPalavra(it, "tela", pool, ensinados, rng); return q.pecas ? q : null; });
+  // regra do motor: a forma com e sem a regra (a nasal é só de grafia e não entra)
+  const regra = ensina && REGRAS[ensina]?.motor !== false ? comItem(it => ({ tipo: "regra", item: { ...it, cap: REGRAS[ensina].cap }, ordem: embaralhar([0, 1], rng) })) : null;
   const digitar = comItem(it => ({ tipo: "digitar", item: it }));
   // em movimento, contornar vira "que sinal é este?": precisa das opções
   const contornar = s => () => ({ ...perguntaSinal(s, "nome", saber, rng), tipo: "contornar" });
   const parear = () => (foco.length && saber.length >= 4 ? perguntaParear(foco, saber, rng) : null);
   if (passo === "ver") return [...foco.map(ver), ...ps.slice(0, 2)];
-  if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...ps];
+  if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...(regra ? [regra] : []), ...ps];
   if (passo === "montar") return [...foco.map(contornar), montar];
   if (passo === "escrever") return [tela, digitar, tela, ...(ws.length ? [] : [...foco.map(reconhecer), ...ps])];
-  if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...ps];
+  if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...(regra ? [regra] : []), ...ps];
   return [];
 }
 

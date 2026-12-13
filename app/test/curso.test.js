@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { curso, acharModulo, marcarModulo, marcarUnidade, moduloLiberado, unidadeLiberada, unidadeFeita, limiteMs, estado, contexto, SINAIS_DO_CURSO } from "../src/curso.js";
 import { SONS, ARMADILHAS } from "../src/fonetica/sons.js";
+import { REGRAS } from "../src/regras.js";
 import { vazio, valido } from "../src/progresso.js";
 
 describe("curso", () => {
@@ -65,8 +66,13 @@ describe("Unidade I", () => {
     expect(u().cap).toBe(1);
     expect(u().modulos).toHaveLength(21);
   });
-  it("todo sinal do curso existe no motor", () => {
-    u().modulos.flatMap(m => [...(m.sinais ?? []), ...(m.par ?? [])]).forEach(s => expect(tracarSinal("gregg", s).montado, s).toBeTruthy());
+  it("todo sinal do curso existe no motor (todas as unidades do Gregg)", () => {
+    curso.unidades.filter(x => !x.fonetica).flatMap(x => x.modulos).flatMap(m => [...(m.sinais ?? []), ...(m.par ?? [])]).forEach(s => expect(tracarSinal("gregg", s).montado, s).toBeTruthy());
+  });
+  it("todo ensina existe em REGRAS e os ids de módulo seguem o padrão", () => {
+    const ms = curso.unidades.filter(x => !x.fonetica).flatMap(x => x.modulos);
+    ms.forEach(m => expect(m.id).toMatch(/^[IVX]+\.\d{2}$/));
+    ms.filter(m => m.ensina).forEach(m => expect(REGRAS[m.ensina], m.id).toBeTruthy());
   });
   it("par só usa sinais já ensinados antes dele", () => {
     u().modulos.filter(m => m.par).forEach(m => {

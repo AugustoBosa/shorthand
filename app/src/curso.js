@@ -39,7 +39,7 @@ export function contexto(m) {
   return {
     ensinados: [...new Set(ate.flatMap(x => x.sinais ?? []))],
     daUnidade: [...new Set(a.unidade.modulos.flatMap(x => [...(x.sinais ?? []), ...(x.par ?? [])]))],
-    cap: a.unidade.cap ?? 99,
+    cap: m.cap ?? a.unidade.cap ?? 99,
     foco: m.par ?? m.sinais ?? [],
     regras: ate.map(x => x.ensina).filter(Boolean),
     ensina: m.ensina ?? null,

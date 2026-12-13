@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { curso, contexto } from "../src/curso.js";
 import { montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
-import { sinaisDe, nasal } from "../src/palavras.js";
+import { sinaisDe, nasal, regrasOk, aplica } from "../src/palavras.js";
 
 const rng = (s = 1) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 const TIPOS = ["som", "escolha"];
@@ -70,7 +70,7 @@ describe("passos por tipo", () => {
   });
 });
 
-const TIPOS_G = ["sinal", "parear", "ler", "contornar", "montar", "tela", "digitar", "escolha", "som"];
+const TIPOS_G = ["sinal", "parear", "ler", "contornar", "montar", "tela", "digitar", "escolha", "som", "regra"];
 describe("módulos do Gregg", () => {
   const ms = curso.unidades.filter(u => !u.fonetica).flatMap(u => u.modulos.map(m => [m.id, m, u]));
   it.each(ms)("%s: passos com 3+ questões e só sinais ensinados", (_, m) => {
@@ -84,9 +84,9 @@ describe("módulos do Gregg", () => {
       const chaves = qs.map(q => JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais]));
       if (m.id >= "I.04" && ["distinguir", "escrever", "ritmo"].includes(passo)) expect(new Set(chaves).size, `${m.id} ${passo} repete questão`).toBe(chaves.length);
       // palavra de toda questão e opções do ler (as de escolha são frases, não palavras do Gregg)
-      if (!regras.includes("nasal")) qs.forEach(q => [q.item?.palavra, ...(q.tipo === "ler" ? q.opcoes : [])].filter(Boolean)
-        .forEach(w => expect(nasal(w), `${m.id} ${q.tipo}: ${w} nasal`).toBe(false)));
-      if (m.id === "I.21" && passo === "escrever") expect(qs.some(q => q.item && nasal(q.item.palavra))).toBe(true);
+      qs.forEach(q => [q.item?.palavra, ...(q.tipo === "ler" ? q.opcoes : [])].filter(Boolean)
+        .forEach(w => expect(regrasOk(w, cap, regras), `${m.id} ${q.tipo}: ${w} usa regra não ensinada`).toBe(true)));
+      if (m.ensina && passo === "escrever") expect(qs.some(q => q.item && aplica(m.ensina, q.item.palavra)), `${m.id}: escrever sem palavra da regra`).toBe(true);
       qs.filter(q => q.tipo === "montar").forEach(q => expect(q.pecas, `${m.id} montar sem peças`).toBeTruthy());
       // em movimento, sinal e contornar viram Reconhecer: precisam de opções
       qs.filter(q => ["sinal", "contornar"].includes(q.tipo)).forEach(q => expect(q.opcoes?.length, `${m.id} ${q.tipo} sem opções`).toBeGreaterThanOrEqual(2));
