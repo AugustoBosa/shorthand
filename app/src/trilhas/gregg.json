@@ -52,6 +52,12 @@
       "nome": "Revisão final",
       "de": "gregg-21",
       "guia": "Tudo misturado, sem sinal novo. Se errar algo, o app leva o sinal para a revisão espaçada."
+    },
+    {
+      "nome": "Material adicional (nosso)",
+      "de": "gregg-a1",
+      "adicional": true,
+      "guia": "Capítulos nossos, fora do livro de Harter: abreviaturas das palavras mais frequentes, frases comerciais, meses, dias e estados. A lista é escolhida pela frequência do português (Leipzig Corpora Collection, CC BY 4.0) e os sinais saem do mesmo motor."
     }
   ],
   "licoes": [
@@ -689,12 +695,15 @@
       "id": "gregg-7",
       "cap": 5,
       "titulo": "Vogais combinadas",
-      "regra": "Duas vogais seguidas se escrevem na ordem em que se ouvem: mau é A e depois U. Alguns pares usam o círculo grande com uma marca: no ai, o traço entra no círculo; E antes de A é um ponto dentro dele; I antes de A, um risquinho dentro; e aia é o círculo pequeno dentro do grande.",
+      "regra": "Duas vogais seguidas se escrevem na ordem em que se ouvem: mau é A e depois U. Alguns pares usam o círculo grande com uma marca: no ai, o traço entra no círculo; E antes de A é um ponto dentro dele; I antes de A, um risquinho dentro; e aia é o círculo pequeno dentro do grande. Ei e ie também cabem num círculo pequeno só: o ponto em cima é o E (EI), o risquinho antes é o I (IE), e os dois juntos fazem IEI.",
       "sinaisNovos": [
         "AI",
         "EA",
         "IA",
-        "AIA"
+        "AIA",
+        "EI",
+        "IE",
+        "IEI"
       ],
       "palavras": [
         "mau",
@@ -710,7 +719,10 @@
         "leal",
         "joia",
         "boia",
-        "vaia"
+        "vaia",
+        "leis",
+        "fiel",
+        "leite"
       ]
     },
     {
@@ -1070,6 +1082,436 @@
         "lição",
         "trabalho",
         "comprar"
+      ]
+    },
+    {
+      "id": "gregg-a1",
+      "cap": 18,
+      "adicional": true,
+      "titulo": "Abreviar: o princípio",
+      "regra": "As palavras mais usadas ganham uma forma curta: tire as vogais e escreva só a consoante inicial e uma ou duas marcantes. A vogal só fica quando é a primeira letra. Quem lê decide pelo contexto, como em “mais” e “março”, que têm o mesmo sinal. Esta lista é nossa, escolhida pela frequência do português, e fica fora do livro de Harter.",
+      "sinaisNovos": [],
+      "palavras": [
+        {
+          "palavra": "que",
+          "abrev": 2
+        },
+        {
+          "palavra": "não",
+          "abrev": 2
+        },
+        {
+          "palavra": "para",
+          "abrev": 2
+        },
+        {
+          "palavra": "com",
+          "abrev": 2
+        },
+        {
+          "palavra": "como",
+          "abrev": 2
+        },
+        {
+          "palavra": "mais",
+          "abrev": 2
+        },
+        {
+          "palavra": "muito",
+          "abrev": 2
+        },
+        {
+          "palavra": "quando",
+          "abrev": 2
+        },
+        {
+          "palavra": "sobre",
+          "abrev": 2
+        },
+        {
+          "palavra": "mesmo",
+          "abrev": 3
+        },
+        {
+          "palavra": "também",
+          "abrev": 2
+        },
+        {
+          "palavra": "porque",
+          "abrev": 2
+        }
+      ]
+    },
+    {
+      "id": "gregg-a2",
+      "cap": 18,
+      "adicional": true,
+      "titulo": "Mais abreviaturas",
+      "regra": "Mesmo princípio, com palavras que aparecem toda hora. Quando duas abreviaturas saem iguais, uma ganha um sinal a mais para se distinguir (primeiro tem P R M, para tem P R). Confira sempre se a forma não confunde com outra palavra.",
+      "sinaisNovos": [],
+      "palavras": [
+        {
+          "palavra": "governo",
+          "abrev": 2
+        },
+        {
+          "palavra": "todos",
+          "abrev": 2
+        },
+        {
+          "palavra": "tempo",
+          "abrev": 2
+        },
+        {
+          "palavra": "grande",
+          "abrev": 2
+        },
+        {
+          "palavra": "trabalho",
+          "abrev": 2
+        },
+        {
+          "palavra": "segundo",
+          "abrev": 2
+        },
+        {
+          "palavra": "depois",
+          "abrev": 2
+        },
+        {
+          "palavra": "primeiro",
+          "abrev": 3
+        },
+        {
+          "palavra": "melhor",
+          "abrev": 2
+        },
+        {
+          "palavra": "presidente",
+          "abrev": 3
+        },
+        {
+          "palavra": "pagamento",
+          "abrev": 2
+        },
+        {
+          "palavra": "cliente",
+          "abrev": 2
+        }
+      ]
+    },
+    {
+      "id": "gregg-a3",
+      "cap": 18,
+      "adicional": true,
+      "titulo": "Família e plural",
+      "regra": "A abreviatura vale para a família da palavra: trabalho, trabalhar e trabalhador usam o mesmo sinal, e o contexto diz qual é. No plural, liga-se o S ao fim do sinal, sem mudar o resto.",
+      "sinaisNovos": [],
+      "palavras": [
+        {
+          "palavra": "trabalhar",
+          "abrev": 2,
+          "base": "trabalho"
+        },
+        {
+          "palavra": "trabalhador",
+          "abrev": 2,
+          "base": "trabalho"
+        },
+        {
+          "palavra": "trabalhos",
+          "abrev": 2,
+          "base": "trabalho"
+        },
+        {
+          "palavra": "governar",
+          "abrev": 2,
+          "base": "governo"
+        },
+        {
+          "palavra": "governos",
+          "abrev": 2,
+          "base": "governo"
+        },
+        {
+          "palavra": "tempos",
+          "abrev": 2,
+          "base": "tempo"
+        },
+        {
+          "palavra": "grandes",
+          "abrev": 2,
+          "base": "grande"
+        },
+        {
+          "palavra": "primeira",
+          "abrev": 3,
+          "base": "primeiro"
+        },
+        {
+          "palavra": "primeiros",
+          "abrev": 3,
+          "base": "primeiro"
+        },
+        {
+          "palavra": "melhores",
+          "abrev": 2,
+          "base": "melhor"
+        },
+        {
+          "palavra": "mesmos",
+          "abrev": 3,
+          "base": "mesmo"
+        },
+        {
+          "palavra": "clientes",
+          "abrev": 2,
+          "base": "cliente"
+        }
+      ]
+    },
+    {
+      "id": "gregg-a4",
+      "cap": 18,
+      "adicional": true,
+      "titulo": "Frases comerciais",
+      "regra": "Numa frase comercial, as palavras de quatro letras ou menos ficam inteiras e as mais longas usam a abreviatura, tudo num traço só. As frases desta lição são nossas.",
+      "sinaisNovos": [],
+      "palavras": [
+        {
+          "palavra": "o pedido do cliente",
+          "abrev": 2
+        },
+        {
+          "palavra": "o preço da mercadoria",
+          "abrev": 2
+        },
+        {
+          "palavra": "o prazo de entrega",
+          "abrev": 2
+        },
+        {
+          "palavra": "o valor da conta",
+          "abrev": 2
+        },
+        {
+          "palavra": "a empresa e o cliente",
+          "abrev": 2
+        },
+        {
+          "palavra": "enviar o pagamento",
+          "abrev": 2
+        },
+        {
+          "palavra": "receber o pedido",
+          "abrev": 2
+        },
+        {
+          "palavra": "comprar e vender",
+          "abrev": 2
+        },
+        {
+          "palavra": "favor enviar a carta",
+          "abrev": 2
+        },
+        {
+          "palavra": "o pagamento do pedido",
+          "abrev": 2
+        },
+        {
+          "palavra": "o cliente pagou o preço",
+          "abrev": 2
+        },
+        {
+          "palavra": "o prazo do pedido",
+          "abrev": 2
+        }
+      ]
+    },
+    {
+      "id": "gregg-a5",
+      "cap": 18,
+      "adicional": true,
+      "titulo": "Meses",
+      "regra": "Os doze meses, com forma curta própria. Alguns usam a vogal inicial (abril, agosto, outubro). “Março” e “mais” saem iguais: o contexto decide.",
+      "sinaisNovos": [],
+      "palavras": [
+        {
+          "palavra": "janeiro",
+          "abrev": 2
+        },
+        {
+          "palavra": "fevereiro",
+          "abrev": 2
+        },
+        {
+          "palavra": "março",
+          "abrev": 2
+        },
+        {
+          "palavra": "abril",
+          "abrev": 2
+        },
+        {
+          "palavra": "maio",
+          "abrev": 2
+        },
+        {
+          "palavra": "junho",
+          "abrev": 2
+        },
+        {
+          "palavra": "julho",
+          "abrev": 2
+        },
+        {
+          "palavra": "agosto",
+          "abrev": 2
+        },
+        {
+          "palavra": "setembro",
+          "abrev": 2
+        },
+        {
+          "palavra": "outubro",
+          "abrev": 2
+        },
+        {
+          "palavra": "novembro",
+          "abrev": 2
+        },
+        {
+          "palavra": "dezembro",
+          "abrev": 2
+        }
+      ]
+    },
+    {
+      "id": "gregg-a6",
+      "cap": 18,
+      "adicional": true,
+      "titulo": "Dias e estados",
+      "regra": "Os dias da semana e alguns estados, também abreviados. Nome de estado com duas palavras escreve as duas, a longa em forma curta. Se dois saem iguais, o segundo ganha um sinal a mais (paraná, pernambuco).",
+      "sinaisNovos": [],
+      "palavras": [
+        {
+          "palavra": "segunda",
+          "abrev": 2
+        },
+        {
+          "palavra": "terça",
+          "abrev": 2
+        },
+        {
+          "palavra": "quarta",
+          "abrev": 2
+        },
+        {
+          "palavra": "quinta",
+          "abrev": 2
+        },
+        {
+          "palavra": "sexta",
+          "abrev": 2
+        },
+        {
+          "palavra": "sábado",
+          "abrev": 2
+        },
+        {
+          "palavra": "domingo",
+          "abrev": 2
+        },
+        {
+          "palavra": "bahia",
+          "abrev": 2
+        },
+        {
+          "palavra": "ceará",
+          "abrev": 2
+        },
+        {
+          "palavra": "goiás",
+          "abrev": 2
+        },
+        {
+          "palavra": "paraná",
+          "abrev": 2
+        },
+        {
+          "palavra": "pernambuco",
+          "abrev": 4
+        },
+        {
+          "palavra": "minas gerais",
+          "abrev": 2
+        },
+        {
+          "palavra": "são paulo",
+          "abrev": 2
+        },
+        {
+          "palavra": "santa catarina",
+          "abrev": 2
+        }
+      ]
+    },
+    {
+      "id": "gregg-a7",
+      "cap": 18,
+      "adicional": true,
+      "titulo": "Crie as suas",
+      "regra": "Escolha a palavra que você mais escreve. 1) Tire as vogais, menos a primeira letra. 2) Guarde a consoante inicial e mais uma ou duas marcantes. 3) Veja se alguma outra palavra sua sai igual; se sair, acrescente um sinal. 4) Use o mesmo sinal na família e ligue o S no plural. Na tela Escrever, marque “Abreviar” para ver a forma de qualquer palavra.",
+      "sinaisNovos": [],
+      "palavras": [
+        {
+          "palavra": "produto",
+          "abrev": 2
+        },
+        {
+          "palavra": "cidade",
+          "abrev": 2
+        },
+        {
+          "palavra": "telefone",
+          "abrev": 2
+        },
+        {
+          "palavra": "documento",
+          "abrev": 2
+        },
+        {
+          "palavra": "endereço",
+          "abrev": 2
+        },
+        {
+          "palavra": "assunto",
+          "abrev": 2
+        },
+        {
+          "palavra": "resposta",
+          "abrev": 2
+        },
+        {
+          "palavra": "reunião",
+          "abrev": 2
+        },
+        {
+          "palavra": "contrato",
+          "abrev": 2
+        },
+        {
+          "palavra": "relatório",
+          "abrev": 2
+        },
+        {
+          "palavra": "projeto",
+          "abrev": 3
+        },
+        {
+          "palavra": "material",
+          "abrev": 2
+        }
       ]
     }
   ],

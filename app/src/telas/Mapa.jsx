@@ -7,7 +7,7 @@ export const secoesDe = trilha => {
   const grupos = [];
   trilha.licoes.forEach((l, i) => {
     const s = trilha.secoes?.find(x => x.de === l.id);
-    if (s || !grupos.length) grupos.push({ nome: s?.nome ?? trilha.nome, guia: s?.guia, licoes: [] });
+    if (s || !grupos.length) grupos.push({ nome: s?.nome ?? trilha.nome, guia: s?.guia, adicional: s?.adicional, licoes: [] });
     grupos.at(-1).licoes.push([l, i]);
   });
   return grupos;
@@ -25,7 +25,7 @@ export default function Mapa({ trilha, progresso }) {
       )}
       {secoesDe(trilha).map((sec, n) => (
         <section key={sec.nome} className="secao">
-          <h2>{sec.nome}</h2>
+          <h2>{sec.nome}{sec.adicional && <small className="selo"> fora do livro</small>}</h2>
           {sec.guia && <p className="guia-secao">{sec.guia}</p>}
           <ol className="mapa">
             {sec.licoes.map(([l, i]) => {

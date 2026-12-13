@@ -109,6 +109,8 @@ Por tipo: [GitHub](github.md) · [Sites/cursos/PDFs](sites.md) · [Fóruns](foru
 | Site | Let's Love Teeline Together (newsletter) | Teeline, série iniciante | EN | ✅ | https://buttondown.com/letsloveteelinetogether |
 | Site | Pitman Training — Teeline | Curso pago (até 40 ppm) | EN | ✅ | https://pitman-training.com/our-courses/office-secretarial/shorthand-courses/ |
 | Site | Wikipedia — List of shorthand systems | Visão geral | EN | ✅ | https://en.wikipedia.org/wiki/List_of_shorthand_systems |
+| Site | Wikipedia (en) — Portuguese phonology | Inventário de sons do português (CC BY-SA); usada para conferir a tabela de sons do app | EN | ✅ | https://en.wikipedia.org/wiki/Portuguese_phonology |
+| Site | Leipzig Corpora Collection — Portuguese | Listas de palavras por frequência (CC BY 4.0); fonte da lista de abreviaturas do app (corpus `por-br_newscrawl_2011_100K`, notícias do Brasil de 2011) | PT | ✅ | https://wortschatz.uni-leipzig.de/en/download/Portuguese |
 | Site | Britannica — Shorthand | Visão geral | EN | ✅ | https://www.britannica.com/topic/shorthand |
 | Site | IGT — Instituto Goiano de Taquigrafia | Curso de taquigrafia (Goiânia, EAD) | PT | ✅ | https://igttaquigrafia.com.br/ |
 | Fórum | r/shorthand + wiki (FAQ, Recommended Systems, Links) | Comunidade principal | EN | ✅ | https://www.reddit.com/r/shorthand/wiki/faq |
@@ -135,7 +137,7 @@ Por tipo: [GitHub](github.md) · [Sites/cursos/PDFs](sites.md) · [Fóruns](foru
 | Livro | Sampaio — Caderno de Taquigrafia (Leite Alves, Scribd) | Cópia de terceiros | PT | 🔒 | https://www.scribd.com/document/58462024/Sampaio-Caderno-de-Taquigrafia |
 | Livro | Métodos de Taquigrafia no Brasil (Scribd) | Panorama; cita Maron e Leite Alves como mais usados e Nelson de Oliveira na Bahia | PT | ✅ | https://www.scribd.com/document/864026311/Metodos-de-Taquigrafia |
 | Livro | A taquigrafia e seus fundamentos (SlideShare) | Espelho do livro INESP/ALCE | PT | ✅ | https://www.slideshare.net/slideshow/2012-livro-a-taquigrafia-e-seus-fundamentos/227646114 |
-| Livro | Estenografia Gregg (Eugênio Cláudio Harter) — Internet Archive | Adaptação do Gregg ao português do Brasil; scan da 2ª ed. brasileira (copyright 1942). Uploader: usuário. Autor morto em 1969 (⚠️ data informada pelo dono): domínio público no Brasil só em 01/01/2040 | PT | ✅ | https://archive.org/details/estenografia-gregg |
+| Livro | Estenografia Gregg (Eugênio Cláudio Harter) — Internet Archive | Adaptação do Gregg ao português do Brasil; scan da 2ª ed. brasileira (copyright 1942). Uploader: usuário. Autor morto em 1969 (data confirmada pelo dono): domínio público no Brasil só em 01/01/2040 | PT | ✅ | https://archive.org/details/estenografia-gregg |
 | Livro | Estenografia Gregg — Livro do Mestre (Harter) — Internet Archive | Chave dos exercícios (item de 1943) | PT | ✅ | https://archive.org/details/estenografia-gregg-livro-do-mestre |
 | Livro | Acervo Norma Vigio — livros Gregg doados (PDF) | Lista inclui Estenografia Gregg (Harter, 1955) e séries Anniversary, Diamond Jubilee e Series 90 | PT/EN | ✅ | http://www.taquigrafiaemfoco.com.br/imagens_05/norma_vigio_livros_doados.pdf |
 | Livro | Gregg Shorthand: a light-line phonography for the million (1916/early ed.) | PDF no Internet Archive | EN | ✅ | https://ia802807.us.archive.org/34/items/greggshorthandli00greg/greggshorthandli00greg.pdf |

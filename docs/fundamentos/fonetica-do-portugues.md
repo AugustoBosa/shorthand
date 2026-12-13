@@ -1,7 +1,7 @@
 ---
 status: revisado
 atualizado: 2026-12-12
-fontes: []   # descrição própria dos sons do pt-BR; sem fonte citada ainda (ver "Pendências")
+fontes: [Wikipedia (en) — Portuguese phonology]
 ---
 
 # Sons do português (fonética para taquigrafia)
@@ -65,10 +65,13 @@ Pares de som parecido, que o app usa como distratores: P/B, T/D, K/G, F/V, S/Z, 
 - Nas lições de sinais: cada etapa traz questões de som (ouvir → sinal; letras ou armadilha quando a lição pede; senão "como esta palavra soa?" com uma palavra da etapa). No "monte a palavra" as peças não têm letra: alternam só o desenho e desenho + som.
 - Cada sinal novo: cartão com o som, a palavra-exemplo (botão de ouvir) e as letras que o escrevem, antes do desenho.
 - Questões de som: ouvir e dar o som, ouvir e escolher o sinal, "como esta palavra soa?", marcar as letras de um som, e uma letra com vários sons.
-- A tabela de sons mora em `app/src/fonetica/sons.js` e é independente do sistema; o Maron usa a mesma quando for reativado.
+- A tabela de sons mora em `app/src/fonetica/sons.js` e é independente do sistema. O botão "só o som" fala a sílaba-âncora de `ANCORA` (a voz do navegador não diz consoante solta).
 
-## Pendências
+## Conferência com fonte (2026-12-12)
 
-- O inventário é nosso, feito a partir do motor do app e do conhecimento do português; falta cruzar com uma fonte (gramática ou dicionário fonético) e registrá-la na [tabela mestra](../referencias/index.md).
-- O /ʁ/ e o s/z no fim de sílaba mudam com a região; o app usa a pronúncia mais neutra.
-- A voz do navegador lê palavras, não sons isolados: o som é ouvido pela palavra-exemplo.
+O inventário foi cruzado com [Portuguese phonology](https://en.wikipedia.org/wiki/Portuguese_phonology): as consoantes /p b t d k g f v s z ʃ ʒ m n ɲ l ʎ ɾ ʁ/ e as vogais orais /a e ɛ i o ɔ u/ batem com a tabela. Diferenças que a tabela deixa de fora de propósito (o app ensina o som "de dicionário", não o regional):
+- Na maior parte do Brasil, /t/ e /d/ antes de /i/ soam [tʃ] e [dʒ] (*tia*, *dia*). Em alguns dialetos não.
+- No fim da sílaba, /l/ soa como [w] (*mal*, *Brasil*) na maior parte do país.
+- O /ʁ/ e o /s/ ou /z/ no fim de sílaba mudam com a região; o app usa a pronúncia mais neutra.
+- As vogais nasais *ẽ ĩ ũ* existem; o app trata só *ã* e *õ*, as que têm sinal próprio no Gregg.
+

@@ -5,7 +5,8 @@ const trilhas = Object.fromEntries(Object.entries(todas).map(([k, t]) => [k, soS
 import { tracar } from "../src/motor/index.js";
 import { itensBanco } from "../src/sessao.js";
 
-const t = trilhas.gregg;
+// o material adicional (abreviaturas) não tem banco: as formas saem da regra de abrev.js
+const t = { ...trilhas.gregg, licoes: trilhas.gregg.licoes.filter(l => !l.adicional) };
 
 describe("banco de palavras do Gregg (tools/gregg-banco)", () => {
   it("cada lição tem 300 palavras no banco; só a lição 1 fica abaixo (poucos sinais)", () => {

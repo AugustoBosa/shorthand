@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 ---
 
 # Roadmap
@@ -21,6 +21,9 @@ atualizado: 2026-12-12
 
 ## Pendente: pesquisa
 - Nenhuma em aberto para o Gregg.
+
+## Pendente: conteúdo
+- Nenhum item aberto no Gregg.
 - [x] Gregg PT: regras conferidas nas imagens do scan (amostra das páginas de regras); nenhuma adaptação PT mais recente que a de Harter encontrada.
 - [x] Rascunho dos sinais de Gregg, Maron, Taylor, Pitman e Teeline em [sinais](ferramentas/sinais.html).
 
@@ -45,11 +48,12 @@ atualizado: 2026-12-12
 - [x] Site: Maron lições 6, 14–19 (L/Z/J, -al, nasal, -ão, -ção) e Gregg lição 6 (ÇÃO, S vírgula).
 - [x] Site: ditado cronometrado (`#/ditado/<sistema>`).
 - [x] Site: sinal Gregg próprio para ÇÃO (Harter, §45).
-- [ ] Site: capítulos adicionais do Gregg (nossos, fora do original): abreviaturas por frequência, §81–82, frases comerciais, estados/dias/meses, "Crie as suas". Estudo: [lógica das abreviaturas](tecnicas/abreviaturas-logica-gregg.md).
+- [x] Site: capítulos adicionais do Gregg (nossos, fora do original): abreviaturas por frequência, §81–82, frases comerciais, meses, dias e estados, "Crie as suas" (2026-12-13). Estudo: [lógica das abreviaturas](tecnicas/abreviaturas-logica-gregg.md).
+- [x] Banco de palavras com verbos irregulares e ei/ie (7.775 palavras); tabela de sons conferida com fonte.
 - [x] Site: Gregg cap. V e VI (lições 7 a 10).
 - [x] Site: limites do motor Gregg (oval escondendo a consoante, timbre de e/o, -o final do §30, §58, ÃO para a esquerda do §59).
 - [x] Site: Gregg completo, caps. III–XVIII (lições 3b, 6b–6d, 8b, 11–21), 2026-12-11. Fora: listas do Harter (decisão do dono) e omissões livres (§108, §111, §133–135). Ver [revisão dos sinais](ferramentas/revisao-sinais.md).
 - [x] Site: método Duolingo, fases 1–5 (rampa, exercícios novos, mapa em seções, domínio por sinal, meta diária) e 3 níveis por lição.
-- [x] Site: bloco de sons (fonética em IPA) antes dos sinais, banco de 7.707 palavras, pontuação (§13), maiúscula inicial, medidas (§144), intersecção (§135), §83.
+- [x] Site: bloco de sons (fonética em IPA) antes dos sinais, banco de palavras, pontuação (§13), maiúscula inicial, medidas (§144), intersecção (§135), §83.
 - [x] Site: pauta no Contornar, Parear por sinal, distratores parecidos, limiar da correção por simulação, voz dos sons e exceções do motor (2026-12-12).
 - Regra do repo: só o Gregg está ativo; outros sistemas ficam fora das listas até o Gregg estar completo.

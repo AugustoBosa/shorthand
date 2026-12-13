@@ -1,6 +1,6 @@
 ---
-status: rascunho
-atualizado: 2026-12-12
+status: revisado
+atualizado: 2026-12-13
 fontes: [Estenografia Gregg (Harter) — scan, cap. VIII, p. 47–52 do livro]
 ---
 
@@ -11,7 +11,7 @@ fontes: [Estenografia Gregg (Harter) — scan, cap. VIII, p. 47–52 do livro]
 ## Decisão do dono (2026-12-12)
 - Vamos ter capítulos de abreviaturas, frases comerciais, estados, dias e meses.
 - Tudo é **material nosso**: lista escolhida por frequência do português e sinais gerados pelo motor (desenho à mão só onde preciso). Fica na trilha como **material adicional, fora do original**.
-- Revoga, para estas listas, a regra "listas do Harter ficam fora" (retomada de 2026-12-11). A decisão de não copiar continua. Domínio público do livro **não confirmado** (data de morte de Harter não achada; ver [retomada](../retomada.md)).
+- Revoga, para estas listas, a regra "listas do Harter ficam fora" (retomada de 2026-12-11). A decisão de não copiar continua. Harter morreu em 27/07/1969: o livro só entra em domínio público em 01/01/2040 (ver [retomada](../retomada.md)); por isso a lista é própria.
 
 ## O que o livro faz (observado no scan)
 1. **A lista cobre palavras muito frequentes** (comerciais e gerais), cerca de 230, em ordem alfabética, mais uma lista adicional (§80) e uma chave de leitura (§79). O critério é frequência de uso, não tema.
@@ -38,10 +38,11 @@ fontes: [Estenografia Gregg (Harter) — scan, cap. VIII, p. 47–52 do livro]
 4. Estados, dias e meses.
 5. "Crie as suas": regra e exercício na tela de escrever.
 
-## Em aberto
-- Fonte da tabela de frequência (a definir; precisa ter licença aberta).
-- Como o motor gera a forma abreviada (regra por palavra ou lista manual de exceções).
-- Como marcar na trilha que o conteúdo é "adicional, nosso".
+## Decisões (2026-12-13)
+- **Fonte da frequência:** Leipzig Corpora Collection, português do Brasil (CC BY 4.0). Ver [referências](../referencias/index.md).
+- **Geração da forma abreviada:** por regra (`app/src/motor/abrev.js`): sem vogais, menos a inicial, as `abrev` primeiras consoantes. Cada colisão se resolve no item da lição (`abrev` maior). Um teste impede abreviaturas iguais na mesma lição.
+- **Marcação na trilha:** seção "Material adicional (nosso)" com a etiqueta "fora do livro" no mapa (`adicional: true`).
+- Lições `gregg-a1` a `gregg-a7`; ver [retomada](../retomada.md).
 
 ## Fontes
 - Harter, *Estenografia Gregg*, cap. VIII (§78–85), scan do Internet Archive. Ver [referências](../referencias/index.md).

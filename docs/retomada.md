@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-12
+atualizado: 2026-12-13
 fontes: []
 ---
 
@@ -16,7 +16,7 @@ Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e 
 
 ### Fonética e sons (2026-12-12)
 - **Feito:** tabela de sons em `app/src/fonetica/sons.js` (símbolo próprio + IPA, grafias, armadilhas, sinal→som), questões em `fonetica/questoes.js`, exercício `Som` (ouvir→som, ouvir→sinal, palavra→sons, marcar letras, letra com vários sons), `CartaoSom` antes de cada sinal novo, 3 cartões "Pense em sons" na lição 1 do Gregg, campo `sons` por lição e revisão de sons (`progresso.sinais` com a chave `som:<id>`). Página [sons do português](fundamentos/fonetica-do-portugues.md). 163 testes.
-- **Em aberto:** cruzar a tabela com uma fonte. O botão "só o som" fala uma sílaba-âncora (`ANCORA` em `fonetica/sons.js`) e depende da voz pt-BR do aparelho.
+- **Conferido com fonte (2026-12-13):** [Portuguese phonology](https://en.wikipedia.org/wiki/Portuguese_phonology); ver [sons do português](fundamentos/fonetica-do-portugues.md). O botão "só o som" fala uma sílaba-âncora (`ANCORA` em `fonetica/sons.js`) e depende da voz pt-BR do aparelho.
 
 ### Bloco de sons antes dos sinais (2026-12-12, pedido do dono)
 - Nova 1ª seção "Sons: antes dos sinais" (lições `gregg-som-1` a `-4`, `fonetica: true`, sem sinais nem palavras): cartões "Pense em sons" (os 3 da lição 1 foram para cá), um cartão por som e só questões de som; níveis 2/3 e desafio sem cartões; sem ditado na seção. Lição já começada continua liberada (`liberada` em `progresso.js`), então quem já fez a lição 1 não fica trancado.
@@ -25,7 +25,7 @@ Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e 
 - Testes de sinais usam a trilha sem o bloco (`test/soSinais.js`); 176 testes.
 
 ### Banco de palavras (2026-12-12)
-Cada lição Gregg ganhou um `banco` de até 300 palavras extras (`app/src/trilhas/gregg-banco.json`, 7.707 no total, sem repetição), só com sinais e regras já vistos; a lição 1 tem ~200 (poucos sinais). As sessões, desafios, ditado e revisão sorteiam de `palavras` + banco; o treino de escrita livre e a tela de reconhecimento usam só `palavras`. Como refazer: `app/tools/gregg-banco/README.md`. Limites: palavras escolhidas por dicionário + minhas listas, sem revisão humana; verbos irregulares só no infinitivo; palavras com ei/ie ficam de fora (sinais não ensinados).
+Cada lição Gregg ganhou um `banco` de até 300 palavras extras (`app/src/trilhas/gregg-banco.json`, 7.775 no total, sem repetição), só com sinais e regras já vistos; a lição 1 tem ~275 (poucos sinais). As sessões, desafios, ditado e revisão sorteiam de `palavras` + banco; o treino de escrita livre e a tela de reconhecimento usam só `palavras`. Como refazer: `app/tools/gregg-banco/README.md`. Limites: palavras escolhidas por dicionário + minhas listas, sem revisão humana. Entraram 127 formas dos verbos irregulares (`irregulares.txt`) e as palavras com ei/ie (EI, IE e IEI passaram a ser ensinados na lição 7).
 
 ### Rodada no scan (2026-12-12)
 O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem camada de texto: ler como imagem; página do PDF = página do livro + 6). Conferidos os §56, §58, §59, §135 e §143–144.
@@ -41,23 +41,20 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
 - **Conferido:** indicações ao estudante (cartão "Como estudar") e ditado por seção já existiam; a tabela de cobertura estava desatualizada.
 - **Decisões do dono (2026-12-12):** wiki toda `revisado`; descrição do GitHub só com Gregg.
 
-### Abreviaturas, frases, estados, dias e meses (decisão 2026-12-12) — PRÓXIMO TRABALHO
-**Decisão do dono:** reverter "listas do Harter ficam fora". Haverá capítulos de **material adicional nosso** (fora do original, marcados como tal na trilha), com: (1) princípio da abreviatura e lotes de palavras frequentes; (2) §81 coerência de formas e §82 plural; (3) frases comerciais (frases nossas); (4) estados, dias e meses; (5) "Crie as suas" (regra + exercício na tela Escrever). Lista própria por frequência do português, sinais gerados pelo motor (desenho à mão só onde preciso); **nada copiado** do Harter. O §83 já está feito.
+### Abreviaturas, frases, estados, dias e meses (feito em 2026-12-13)
+Nova seção do mapa, **"Material adicional (nosso)"**, com a etiqueta "fora do livro" (`adicional: true` na seção e nas lições `gregg-a1` a `gregg-a7`). Nada copiado do Harter: a lista vem da frequência do português e os sinais saem do motor.
+- **Fonte da frequência:** [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/Portuguese) (CC BY 4.0), corpus `por-br_newscrawl_2011_100K` (notícias do Brasil, 2011). Baixado só para consulta; o repo guarda apenas as palavras escolhidas, nas lições. Notícias subestimam o vocabulário comercial; as palavras comerciais (pedido, preço, prazo…) são escolha nossa.
+- **Como o motor gera a forma abreviada:** por regra, não por lista. `app/src/motor/abrev.js`: escreve a palavra pelo motor, tira os sinais de vogal (menos a vogal inicial) e fica com as `abrev` primeiras consoantes (padrão 2). O item da lição diz `{ palavra, abrev: n }`; `base` liga a família (§81) e o S do plural é ligado (§82). Colisão se resolve subindo `abrev` (primeiro = P R M, para = P R). Teste `test/abrev.test.js` falha se duas abreviaturas da mesma lição saírem iguais. Em frase, palavra de até 4 letras fica inteira.
+- **Lições:** a1 princípio; a2 mais abreviaturas; a3 família e plural; a4 frases comerciais; a5 meses; a6 dias e estados; a7 "Crie as suas" (regra em 4 passos). Na tela **Escrever** o seletor "Abreviar palavras longas" (1–3 consoantes) mostra a forma de qualquer palavra.
+- **Limites:** "março" e "mais" saem iguais (o contexto decide, como no livro); as lições a1–a7 não têm banco nem questões de som; sem revisão humana da lista.
+- **Direitos:** Eugênio Cláudio Harter morreu em 27/07/1969 (confirmado pelo dono). Pela Lei 9.610 (70 anos, contados do 1º de janeiro seguinte) a obra dele entra em domínio público em **01/01/2040**; até lá segue protegida e continuamos sem copiar texto, figuras nem listas. O sistema de J. R. Gregg (morto em 1948) é livre desde 2019.
 
-**O que o scan mostra** (`docs/material/gregg/estenografia-gregg.pdf`; PDF = livro + 6): cap. VIII nas p. 48–53 do livro (PDF 54–59). Lista de ~230 palavras gerais/comerciais (não jurídicas) nas p. 43–51, §79 chave de leitura (p. 47), §80 lista adicional (p. 48), §81 coerência (p. 51), §82 plural (p. 52), §84 exercício, §85 exercício para escrever (p. 54). Lógica deduzida em [abreviaturas-logica-gregg](tecnicas/abreviaturas-logica-gregg.md) (frequência; forma encurtada com consoantes marcantes; homófonas dividem sinal; família mantém a abreviatura; S ligado no plural; diferenciação por tamanho/posição/pontos).
-
-**As 4 pontas em aberto (começar por aqui):**
-1. **Fonte da tabela de frequência** do português com licença aberta (a pesquisar).
-2. **Como o motor gera a forma abreviada:** regra por palavra ou lista manual de exceções (`app/src/motor/gregg.js`, `app/src/trilhas/gregg.json`, motor com nível por capítulo `cap`).
-3. **Como marcar na trilha** que o conteúdo é "adicional, nosso, fora do original" (seção/etiqueta no mapa).
-4. **Direitos:** Eugênio Cláudio Harter morreu em 27/07/1969 (informado pelo dono; ⚠️ a confirmar em fonte). Pela Lei 9.610 (70 anos, contados do 1º de janeiro seguinte) a obra dele entra em domínio público em **01/01/2040**; até lá segue protegida e continuamos sem copiar texto, figuras nem listas. O sistema de J. R. Gregg (morto em 1948) é livre desde 2019. A lista própria é segura nos dois casos.
-
-**Retirados da lista de pendências por decisão do dono (2026-12-12):** revisão visual por quem estuda; revisão humana do banco de 7.707 palavras e verbos irregulares só no infinitivo. Não vão acontecer.
+**Retirados da lista de pendências por decisão do dono (2026-12-12):** revisão visual por quem estuda; revisão humana do banco de palavras. Não vai acontecer.
 
 ### Melhorias e limites (2026-12-12, 178 testes)
 - **Feito:** pauta alinhada no Contornar (`Quadro` desenha a pauta dentro do grupo do modelo); Parear só culpa o sinal em que a pessoa errou (`falhas`); distratores do "ler" ordenados por `semelhanca` (começo, fim e tamanho); `CAIXA_DOMINADO` nomeada em `progresso.js`; `LIMITE` da correção 0,13 → **0,15** por simulação (`app/tools/calibrar-limite.js`: com tremido forte rejeita 10,5% em vez de 13,8% e aceita sinal errado 6,7% em vez de 5,6%; é simulação, não uso real); botão "só o som" (`ANCORA`); motor com `TIMBRE` (estrela, melhor, pior, maior, menor, mulher, colher, qualquer, espelho), `NAO_VERBO` (lugar, altar, azar…), `SEM_PREFIXO` (antigo, antena, paraíso…) e õe singular ("põe" = P O N, adaptação nossa). Iniciais C, Q, W, Z seguem o nome da letra; Y = IA vem do §138.
 - **Conferido no celular (375 px):** Contornar com pauta, sem erro de console. Completar e Regra não foram reabertos nesta rodada.
-- **Não feito:** banco de palavras com verbos irregulares conjugados e ei/ie. O gerador (`app/tools/gregg-banco`) precisa do dicionário pt_BR do LibreOffice, que não está instalado nesta máquina. Quando houver, seguir `app/tools/gregg-banco/README.md`.
+- **Banco de palavras:** feito depois (ver "Banco de palavras" acima).
 
 ## O que existe
 - **Wiki** em `docs/` (páginas `revisado` desde 2026-12-12, por decisão do dono: guiam o projeto e a pesquisa). Índice: [index.md](index.md).

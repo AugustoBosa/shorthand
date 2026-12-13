@@ -10,6 +10,9 @@ for (const f of arqTracos.split(",")) for (const [w, o] of Object.entries(JSON.p
 const tipos = JSON.parse(readFileSync("candidatas.json", "utf8"));
 const extras = existsSync("extras.txt") ? readFileSync("extras.txt", "utf8").split(/\r?\n/).filter(Boolean) : [];
 for (const w of extras) tipos[w] ??= "n";
+// formas dos verbos irregulares (ser, ir, ter…): o dicionário não as listou como verbo, então entram como tal aqui
+const irregulares = existsSync("irregulares.txt") ? readFileSync("irregulares.txt", "utf8").split(/\s+/).filter(Boolean) : [];
+for (const w of irregulares) tipos[w] = "v";
 const especiais = arqEspeciais && existsSync(arqEspeciais) ? JSON.parse(readFileSync(arqEspeciais, "utf8")) : {};
 const nucleo = new Set(trilha.licoes.flatMap(l => l.palavras.map(p => p.palavra ?? p)));
 const hash = s => { let h = 7; for (const c of s) h = (h * 33 + c.codePointAt(0)) >>> 0; return h; };
@@ -29,6 +32,7 @@ const ens = new Set();
 trilha.licoes.forEach((l, li) => {
   l.sinaisNovos.forEach(s => ens.add(s));
   ensAte[li] = new Set(ens);
+  if (l.adicional) { cand[li] = []; return; } // abreviaturas: as formas saem de src/motor/abrev.js, sem banco
   if (especiais[l.id]) { cand[li] = null; return; }
   const max = li < 1 ? 6 : li < 2 ? 6 : li < 4 ? 7 : li < 12 ? 8 : 10, min = 3;
   const regraLicao = l.sinaisNovos.length === 0, lista = [];

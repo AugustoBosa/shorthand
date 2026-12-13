@@ -11,12 +11,12 @@ const sem = l => l.map(s => (/^[ÉÊ]$/.test(s) ? "E" : /^[ÓÔO]$/.test(s) ? "O
 
 describe("motor Gregg", () => {
   it("reproduz as palavras escolhidas à mão (sem a qualidade da vogal)", () => {
-    for (const l of trilhas.gregg.licoes)
+    for (const l of trilhas.gregg.licoes.filter(l => !l.adicional))
       for (const p of l.palavras.filter(p => p.sinais)) expect(sem(ids(p.palavra, l.cap)), p.palavra).toEqual(sem(p.sinais));
   });
 
   it("regras de capítulos novos não mudam as lições antigas (snapshot)", () => {
-    const todas = Object.fromEntries(trilhas.gregg.licoes.flatMap(l => l.palavras.map(p => p.palavra ?? p).map(w => [`${l.id} ${w}`, ids(w, l.cap).join(" ")])));
+    const todas = Object.fromEntries(trilhas.gregg.licoes.filter(l => !l.adicional).flatMap(l => l.palavras.map(p => p.palavra ?? p).map(w => [`${l.id} ${w}`, ids(w, l.cap).join(" ")])));
     expect(todas).toMatchSnapshot();
   });
 
