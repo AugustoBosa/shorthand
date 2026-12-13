@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Rodada from "./Rodada.jsx";
 import CartaoSom from "../CartaoSom.jsx";
 import Fon from "../Fon.jsx";
@@ -7,6 +7,7 @@ import { estado, marcarModulo, limiteMs } from "../curso.js";
 import { montarPasso, PASSOS, PASSO_META, META, taxa } from "../modulo.js";
 import { fracos } from "../historico.js";
 import { concluirLicao } from "../progresso.js";
+import { embaralhar } from "../util.js";
 
 const NOME = { ver: "Ver", distinguir: "Distinguir", aplicar: "Aplicar", ritmo: "Ritmo" };
 
@@ -31,6 +32,8 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
   const { unidade, modulo, indice } = achado;
   const primeira = !estado(progresso, modulo.id).guiaVista;
   const [guia, setGuia] = useState(primeira);
+  const [comecou, setComecou] = useState(!primeira); // a Rodada só monta depois do guia inicial
+  const remontar = useRef(false); // guia aberto por erros: a Rodada nova só começa a contar ao fechar
   const [viuGuia, setViuGuia] = useState(primeira);
   const [p, setP] = useState(1); // índice em PASSOS (0 = guia)
   const [refazer, setRefazer] = useState(null); // itens errados do passo de meta
@@ -46,11 +49,14 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
   function fecharGuia() {
     if (primeira) atualizar(ant => marcarModulo(ant, modulo.id, { guiaVista: true }));
     setGuia(false);
+    setComecou(true);
+    if (remontar.current) { remontar.current = false; setRodada(x => x + 1); }
   }
   function terminouPasso(res) {
     const t = taxa(res), soma = acertos + res.filter(r => r.certo).length;
     setAcertos(soma);
     if (passo === PASSO_META && !refazer) setMetaTaxa(t);
+    if (res.filter(r => !r.certo).length >= 3) { setGuia(true); setViuGuia(true); remontar.current = true; } // muitos erros: a explicação volta
     // passo de meta abaixo de 80%: refaz só os itens errados, uma vez, antes de seguir
     if (passo === PASSO_META && !refazer && t < META) {
       setRefazer(res.filter(r => !r.certo).map(r => ({ ...r.q, repeticao: false })));
@@ -60,19 +66,24 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
     }
     setRefazer(null);
     setAviso("");
-    if (res.filter(r => !r.certo).length >= 3) { setGuia(true); setViuGuia(true); } // muitos erros: a explicação volta
     if (p + 1 < PASSOS.length) { setP(p + 1); setRodada(x => x + 1); return; }
     // atualização por função: a última resposta (registrada pelo App no mesmo instante) não se perde
     atualizar(ant => concluirLicao(marcarModulo(ant, modulo.id, { concluido: true, meta: metaTaxa }), null, soma).progresso);
     aoTerminar({ titulo: `${modulo.id} · ${modulo.titulo}`, cabecalho: "Módulo concluído!", acertos: soma, total: "", xpGanho: 10 + soma, voltar: "#/curso" });
   }
 
-  if (guia) return <Guia modulo={modulo} primeira={primeira} aoFechar={fecharGuia} />;
   return (
-    <Rodada key={`${p}-${rodada}`} questoes={questoes} sair="#/curso"
-      titulo={<p className="passo"><strong>{modulo.titulo}</strong> · passo {p} de {PASSOS.length - 1}: {NOME[passo]} {aviso && <span className="aviso">{aviso}</span>} <button className="link" onClick={() => setGuia(true)}>rever explicação</button></p>}
-      aoResponder={anotar({ sessao, unidade: unidade.id, modulo: modulo.id, passo, viuGuia })}
-      facil={p > 1 ? () => montarPasso(modulo, PASSOS[p - 1])[0] ?? null : null}
-      aoTerminar={terminouPasso} />
+    <>
+      {guia && <Guia modulo={modulo} primeira={primeira} aoFechar={fecharGuia} />}
+      {comecou && (
+        <div hidden={guia}>
+          <Rodada key={`${p}-${rodada}`} questoes={questoes} sair="#/curso"
+            titulo={<p className="passo"><strong>{modulo.titulo}</strong> · passo {p} de {PASSOS.length - 1}: {NOME[passo]} {aviso && <span className="aviso">{aviso}</span>} <button className="link" onClick={() => { setGuia(true); setViuGuia(true); }}>rever explicação</button></p>}
+            aoResponder={anotar({ sessao, unidade: unidade.id, modulo: modulo.id, passo, viuGuia })}
+            facil={p > 1 ? () => embaralhar(montarPasso(modulo, PASSOS[p - 1]))[0] ?? null : null}
+            aoTerminar={terminouPasso} />
+        </div>
+      )}
+    </>
   );
 }
