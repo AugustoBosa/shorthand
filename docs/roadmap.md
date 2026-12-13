@@ -22,6 +22,12 @@ atualizado: 2026-12-13
 ## Pendente: pesquisa
 - Nenhuma em aberto para o Gregg.
 
+## Pendente: nova trilha (decidida em 2026-12-13)
+- [x] Fase 1: spec em [metodologia/nova-trilha.md](metodologia/nova-trilha.md).
+- [x] Dono revisou a lista de módulos, unidade por unidade (2026-12-13): ~200 módulos do Gregg + 12 de fonética.
+- [ ] Fase 2: motor de módulos, histórico (IndexedDB), Fonética, regras travadas por capítulo. Plano: [2026-12-13-nova-trilha-fase-2.md](superpowers/plans/2026-12-13-nova-trilha-fase-2.md) (10 tarefas).
+- [ ] Fase 3: unidades do Gregg, uma por vez; depois retirar a trilha antiga.
+
 ## Pendente: conteúdo
 - Nenhum item aberto no Gregg.
 - [x] Gregg PT: regras conferidas nas imagens do scan (amostra das páginas de regras); nenhuma adaptação PT mais recente que a de Harter encontrada.

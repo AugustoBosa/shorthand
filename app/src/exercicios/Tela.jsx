@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { tracar } from "../motor/index.js";
+import { tracar, adiantadas } from "../motor/index.js";
+import Nota from "./Nota.jsx";
 import { comparar, LIMITE } from "../correcao.js";
 import { linhasDe, semPontos, reconhecer, encaixar, todosSinais, candidatoPalavra } from "../reconhecer.js";
 import { usePref } from "../prefs.js";
@@ -9,6 +10,7 @@ import Sinal from "../Sinal.jsx";
 // palavras: itens da sessão, para reconhecer quando o usuário escreve outra palavra da lição
 export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
   const montado = useMemo(() => tracar(sistema, questao.item).montado, [sistema, questao.item]);
+  const ad = useMemo(() => adiantadas(sistema, questao.item), [sistema, questao.item]);
   const [tracos, setTracos] = useState([]);
   const [resultado, setResultado] = useState(null);
   const [ajustado, setAjustado] = useState(null);
@@ -16,9 +18,12 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
 
   function conferir() {
     const desenho = semPontos(tracos);
-    const r = comparar(desenho, linhasDe(montado));
+    // a forma da lição e as formas mais curtas de capítulos adiante: a mais próxima do traço vale
+    const alvos = [montado, ...ad.formas.map(f => f.montado)].map(m => ({ m, r: comparar(desenho, linhasDe(m)) }));
+    const melhorAlvo = alvos.find(a => a.r.certo) ?? alvos.reduce((a, b) => (b.r.distancia < a.r.distancia ? b : a));
+    const r = melhorAlvo.r, usouCurta = melhorAlvo.m !== montado;
     let outro = null, mostrar = null;
-    if (r.certo) mostrar = montado;
+    if (r.certo) mostrar = melhorAlvo.m;
     else if (autoajuste) {
       // parece outro sinal ou palavra? mostra o que ele escreveu, limpo
       const cands = [...todosSinais(), ...palavras.map(i => candidatoPalavra(i, sistema))].filter(c => c && c.nome !== questao.item.palavra);
@@ -26,7 +31,7 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
       if (melhor && melhor.distancia < LIMITE) [outro, mostrar] = [melhor.nome, melhor.montado];
     }
     if (autoajuste && mostrar) setAjustado({ montado: mostrar, transform: encaixar(mostrar.caixa, desenho) });
-    setResultado({ ...r, outro });
+    setResultado({ ...r, outro, usouCurta });
   }
 
   return (
@@ -42,6 +47,7 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
             <strong>{resultado.certo ? "Correto!"
               : resultado.outro ? `Parece que você escreveu “${resultado.outro}”.`
               : resultado.invertido ? "Parece que você traçou no sentido contrário." : "Ficou diferente do modelo."}</strong>
+            <Nota ad={ad} usouCurta={resultado.usouCurta} />
             {resultado.certo
               ? <button className="principal" onClick={() => aoResponder(true)} autoFocus>Continuar</button>
               : <div className="duplo">

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { tracar, tracarSinal, ligar } from "../motor/index.js";
+import { tracar, tracarSinal, ligar, adiantadas } from "../motor/index.js";
+import Nota from "./Nota.jsx";
 import Sinal, { Desenho } from "../Sinal.jsx";
 import Retorno from "./Retorno.jsx";
 import Fon from "../Fon.jsx";
@@ -25,7 +26,10 @@ export default function Montar({ questao, sistema, aoResponder }) {
   const [escolhidas, setEscolhidas] = useState([]); // ids das peças, na ordem
   const [verificado, setVerificado] = useState(false);
   const nomes = escolhidas.map(id => pecas.find(p => p.id === id).nome);
-  const certo = nomes.length === rotulos.length && nomes.every((n, i) => n === rotulos[i]);
+  const ad = useMemo(() => adiantadas(sistema, item), [sistema, item]);
+  const igual = r => nomes.length === r.length && nomes.every((n, i) => n === r[i]);
+  const curta = ad.formas.find(f => igual(f.rotulos));
+  const certo = igual(rotulos) || !!curta;
   const previa = useMemo(() => (nomes.length ? ligar(nomes) : null), [nomes.join("|")]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -44,7 +48,7 @@ export default function Montar({ questao, sistema, aoResponder }) {
         {pecas.map(p => <Peca key={p.id} nome={p.nome} comSom={comSom} usada={verificado || escolhidas.includes(p.id)} onClick={() => setEscolhidas(e => [...e, p.id])} />)}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta={rotulos.every(somDoSinal) ? rotulos.map(somDoSinal).join(" · ") : "veja o desenho acima"} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} nota={<Nota ad={ad} usouCurta={!!curta} />} resposta={rotulos.every(somDoSinal) ? rotulos.map(somDoSinal).join(" · ") : "veja o desenho acima"} aoContinuar={() => aoResponder(certo)} />
         : <footer className="retorno"><button className="principal" disabled={!escolhidas.length} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );
