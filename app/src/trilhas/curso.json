@@ -3075,6 +3075,1166 @@
           ]
         }
       ]
+    },
+    {
+      "id": "XIII",
+      "nome": "Sufixos unidos",
+      "cap": 14,
+      "guia": "Finais comuns que se escrevem ligados ao resto da palavra, cada um com um sinal curto.",
+      "modulos": [
+        {
+          "id": "XIII.01",
+          "tipo": "regra",
+          "titulo": "-ante, -inte = ENT",
+          "ensina": "ante-inte",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O sinal ENT",
+                "texto": "O final -ante ou -inte se escreve com o sinal ENT, o mesmo de “ente”. Exemplos: “gigante” = J, I, G, ENT; “garante” = G, A, R, ENT."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “gigante”, o -ante vira…",
+              "opcoes": [
+                "ENT",
+                "A N T E"
+              ],
+              "resposta": "ENT"
+            },
+            {
+              "pergunta": "O final -inte, como em “pedinte”, também vira…",
+              "opcoes": [
+                "I N T",
+                "ENT"
+              ],
+              "resposta": "ENT"
+            },
+            {
+              "pergunta": "“Garante” se escreve G, A, R e…",
+              "opcoes": [
+                "ENT",
+                "N T"
+              ],
+              "resposta": "ENT"
+            }
+          ]
+        },
+        {
+          "id": "XIII.02",
+          "tipo": "regra",
+          "titulo": "-ador = O",
+          "ensina": "ador",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o O",
+                "texto": "O final -ador cai e vira só o O. Exemplos: “jogador” = J, O, G, O; “trabalhador” = T, R, A, B, A, LH, O."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “jogador”, o -ador vira…",
+              "opcoes": [
+                "A D O R",
+                "O"
+              ],
+              "resposta": "O"
+            },
+            {
+              "pergunta": "“Trabalhador” termina em…",
+              "opcoes": [
+                "LH, O",
+                "LH, A, D, O, R"
+              ],
+              "resposta": "LH, O"
+            },
+            {
+              "pergunta": "Quantos sinais tem “jogador”?",
+              "opcoes": [
+                "7",
+                "4"
+              ],
+              "resposta": "4"
+            }
+          ]
+        },
+        {
+          "id": "XIII.03",
+          "tipo": "regra",
+          "titulo": "-edor, -idor = E O",
+          "ensina": "edor-idor",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "E e O",
+                "texto": "Os finais -edor e -idor viram E e O. Exemplos: “vendedor” = V, ENT, E, O; “consumidor” = K, S, UM, E, O."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “vendedor”, o -edor vira…",
+              "opcoes": [
+                "O",
+                "E O"
+              ],
+              "resposta": "E O"
+            },
+            {
+              "pergunta": "Em “consumidor”, o -idor vira…",
+              "opcoes": [
+                "I D O R",
+                "E O"
+              ],
+              "resposta": "E O"
+            },
+            {
+              "pergunta": "Qual dos dois leva o E: “jogador” ou “vendedor”?",
+              "opcoes": [
+                "vendedor",
+                "jogador"
+              ],
+              "resposta": "vendedor"
+            }
+          ]
+        },
+        {
+          "id": "XIII.04",
+          "tipo": "regra",
+          "titulo": "-ador × -edor",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Olhe o E",
+                "texto": "Só uma coisa separa os dois: -ador é só O; -edor e -idor são E O. Compare “jogador” (J, O, G, O) com “vendedor” (V, ENT, E, O)."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“Trabalhador” termina em…",
+              "opcoes": [
+                "só O",
+                "E O"
+              ],
+              "resposta": "só O"
+            },
+            {
+              "pergunta": "“Consumidor” termina em…",
+              "opcoes": [
+                "só O",
+                "E O"
+              ],
+              "resposta": "E O"
+            },
+            {
+              "pergunta": "Qual leva E e O no final?",
+              "opcoes": [
+                "lutador",
+                "vendedor"
+              ],
+              "resposta": "vendedor"
+            },
+            {
+              "pergunta": "“Cantador” termina em…",
+              "opcoes": [
+                "E O",
+                "só O"
+              ],
+              "resposta": "só O"
+            }
+          ]
+        },
+        {
+          "id": "XIII.05",
+          "tipo": "regra",
+          "titulo": "-ança, -ância = N S",
+          "ensina": "anca",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "N S",
+                "texto": "Os finais -ança e -ância viram N S: o A do final cai. Exemplos: “esperança” = S, P, E, R, N, S; “distância” = D, S, T, N, S."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “distância”, o final -ância vira…",
+              "opcoes": [
+                "N S",
+                "A N S I A"
+              ],
+              "resposta": "N S"
+            },
+            {
+              "pergunta": "“Criança” termina em…",
+              "opcoes": [
+                "I, N, S, A",
+                "N, S"
+              ],
+              "resposta": "N, S"
+            },
+            {
+              "pergunta": "Em “esperança”, depois do R vem…",
+              "opcoes": [
+                "A N S",
+                "N S"
+              ],
+              "resposta": "N S"
+            }
+          ]
+        },
+        {
+          "id": "XIII.06",
+          "tipo": "regra",
+          "titulo": "-ença, -ência = E N S",
+          "ensina": "enca",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "E N S",
+                "texto": "Os finais -ença e -ência viram E N S. Exemplos: “presença” = P, R, E, S, E, N, S; “licença” = L, I, S, E, N, S."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “presença”, o final -ença vira…",
+              "opcoes": [
+                "E N S",
+                "N S"
+              ],
+              "resposta": "E N S"
+            },
+            {
+              "pergunta": "“Licença” termina em…",
+              "opcoes": [
+                "A N S",
+                "E N S"
+              ],
+              "resposta": "E N S"
+            },
+            {
+              "pergunta": "Qual leva o E antes do N S: “presença” ou “esperança”?",
+              "opcoes": [
+                "esperança",
+                "presença"
+              ],
+              "resposta": "presença"
+            }
+          ]
+        },
+        {
+          "id": "XIII.07",
+          "tipo": "regra",
+          "titulo": "-ança × -ença",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Olhe a vogal",
+                "texto": "Só a vogal antes do N S separa os dois: -ança não tem vogal (N S); -ença tem o E (E N S). Compare “esperança” (…R, N, S) com “presença” (…E, N, S)."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“Criança” termina em…",
+              "opcoes": [
+                "N S",
+                "E N S"
+              ],
+              "resposta": "N S"
+            },
+            {
+              "pergunta": "“Licença” termina em…",
+              "opcoes": [
+                "N S",
+                "E N S"
+              ],
+              "resposta": "E N S"
+            },
+            {
+              "pergunta": "“Distância” termina em…",
+              "opcoes": [
+                "E N S",
+                "N S"
+              ],
+              "resposta": "N S"
+            },
+            {
+              "pergunta": "Qual leva o E: “lembrança” ou “diferença”?",
+              "opcoes": [
+                "lembrança",
+                "diferença"
+              ],
+              "resposta": "diferença"
+            }
+          ]
+        },
+        {
+          "id": "XIII.08",
+          "tipo": "regra",
+          "titulo": "-ário = R I",
+          "ensina": "ario",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "R I",
+                "texto": "O final -ário (e -ária) vira R I: o A cai. Exemplos: “diário” = D, I, R, I; “necessário” = N, E, SES, R, I."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “diário”, o final -ário vira…",
+              "opcoes": [
+                "A R I O",
+                "R I"
+              ],
+              "resposta": "R I"
+            },
+            {
+              "pergunta": "“Armário” termina em…",
+              "opcoes": [
+                "A R",
+                "R I"
+              ],
+              "resposta": "R I"
+            },
+            {
+              "pergunta": "Em “necessária”, o A do -ária…",
+              "opcoes": [
+                "cai",
+                "fica"
+              ],
+              "resposta": "cai"
+            }
+          ]
+        },
+        {
+          "id": "XIII.09",
+          "tipo": "regra",
+          "titulo": "-al = L",
+          "ensina": "al",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o L",
+                "texto": "No final, -al vira só o L: o A cai. Exemplos: “canal” = K, A, N, L; “social” = S, O, S, I, L."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “canal”, o final -al vira…",
+              "opcoes": [
+                "A L",
+                "L"
+              ],
+              "resposta": "L"
+            },
+            {
+              "pergunta": "Em “social”, o último sinal é…",
+              "opcoes": [
+                "L",
+                "A"
+              ],
+              "resposta": "L"
+            },
+            {
+              "pergunta": "O A do -al…",
+              "opcoes": [
+                "fica",
+                "cai"
+              ],
+              "resposta": "cai"
+            }
+          ]
+        },
+        {
+          "id": "XIII.10",
+          "tipo": "regra",
+          "titulo": "-ável = V",
+          "ensina": "avel",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o V",
+                "texto": "O final -ável vira só o V. Exemplos: “amável” = A, M, V; “saudável” = S, A, U, D, V."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “amável”, o -ável vira…",
+              "opcoes": [
+                "A V E L",
+                "V"
+              ],
+              "resposta": "V"
+            },
+            {
+              "pergunta": "“Notável” termina em…",
+              "opcoes": [
+                "V",
+                "A V"
+              ],
+              "resposta": "V"
+            },
+            {
+              "pergunta": "Quantos sinais tem “amável”?",
+              "opcoes": [
+                "3",
+                "5"
+              ],
+              "resposta": "3"
+            }
+          ]
+        },
+        {
+          "id": "XIII.11",
+          "tipo": "regra",
+          "titulo": "-ível = I V",
+          "ensina": "ivel",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "I V",
+                "texto": "O final -ível vira I V. Exemplos: “possível” = P, O, S, I, V; “visível” = V, I, S, I, V."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “possível”, o -ível vira…",
+              "opcoes": [
+                "V",
+                "I V"
+              ],
+              "resposta": "I V"
+            },
+            {
+              "pergunta": "Qual termina só em V: “amável” ou “possível”?",
+              "opcoes": [
+                "amável",
+                "possível"
+              ],
+              "resposta": "amável"
+            },
+            {
+              "pergunta": "“Terrível” termina em…",
+              "opcoes": [
+                "I V",
+                "V"
+              ],
+              "resposta": "I V"
+            }
+          ]
+        },
+        {
+          "id": "XIII.12",
+          "tipo": "regra",
+          "titulo": "-ura, -uro: o R cai",
+          "ensina": "ura",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O R não aparece",
+                "texto": "Nos finais -ura e -uro o R não se escreve: sobram o U e a vogal final. Exemplos: “pura” = P, U, A; “seguro” = S, E, G, U, O. O -tura tem regra própria, logo adiante."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “pura”, o sinal que falta é o…",
+              "opcoes": [
+                "U",
+                "R"
+              ],
+              "resposta": "R"
+            },
+            {
+              "pergunta": "“Seguro” termina em…",
+              "opcoes": [
+                "U, R, O",
+                "U, O"
+              ],
+              "resposta": "U, O"
+            },
+            {
+              "pergunta": "“Dura” se escreve D, U e…",
+              "opcoes": [
+                "A",
+                "R, A"
+              ],
+              "resposta": "A"
+            }
+          ]
+        },
+        {
+          "id": "XIII.13",
+          "tipo": "regra",
+          "titulo": "-tude = T",
+          "ensina": "tude",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o T",
+                "texto": "O final -tude vira só o T. Exemplos: “atitude” = A, T, I, T; “virtude” = V, I, R, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “atitude”, o final -tude vira…",
+              "opcoes": [
+                "T U D E",
+                "T"
+              ],
+              "resposta": "T"
+            },
+            {
+              "pergunta": "Em “latitude”, o último sinal é…",
+              "opcoes": [
+                "D",
+                "T"
+              ],
+              "resposta": "T"
+            },
+            {
+              "pergunta": "Quantos sinais tem “atitude”?",
+              "opcoes": [
+                "4",
+                "7"
+              ],
+              "resposta": "4"
+            }
+          ]
+        },
+        {
+          "id": "XIII.14",
+          "tipo": "regra",
+          "titulo": "-tura = T R",
+          "ensina": "tura",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "T R",
+                "texto": "O final -tura vira T R: o U cai e a vogal final continua. Exemplos: “cultura” = K, U, L, T, R, A; “altura” = A, L, T, R, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “altura”, o U do -tura…",
+              "opcoes": [
+                "cai",
+                "fica"
+              ],
+              "resposta": "cai"
+            },
+            {
+              "pergunta": "“Cultura” termina em…",
+              "opcoes": [
+                "T, U, R, A",
+                "T, R, A"
+              ],
+              "resposta": "T, R, A"
+            },
+            {
+              "pergunta": "“Futuro” termina em…",
+              "opcoes": [
+                "T, R",
+                "T, U, R"
+              ],
+              "resposta": "T, R"
+            }
+          ]
+        },
+        {
+          "id": "XIII.15",
+          "tipo": "regra",
+          "titulo": "-íssimo = S M",
+          "ensina": "issimo",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "S M",
+                "texto": "O final -íssimo vira S M. Exemplos: “belíssimo” = B, E, L, S, M; “riquíssimo” = RR, I, K, S, M."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “belíssimo”, o -íssimo vira…",
+              "opcoes": [
+                "I S I M O",
+                "S M"
+              ],
+              "resposta": "S M"
+            },
+            {
+              "pergunta": "“Riquíssimo” termina em…",
+              "opcoes": [
+                "S M",
+                "I M"
+              ],
+              "resposta": "S M"
+            },
+            {
+              "pergunta": "Em “belíssimo”, o sinal antes do S M é…",
+              "opcoes": [
+                "B",
+                "L"
+              ],
+              "resposta": "L"
+            }
+          ],
+          "palavras": [
+            "lindíssimo",
+            "altíssimo",
+            "grandíssimo",
+            "novíssimo",
+            "baratíssimo"
+          ]
+        },
+        {
+          "id": "XIII.16",
+          "tipo": "regra",
+          "titulo": "-putação, -posição, -scrição",
+          "ensina": "cao-pos",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Com ÇÃO",
+                "texto": "Os finais -putação e -posição viram P U ÇÃO e P O ÇÃO. No -scrição, o I cai. Exemplos: “computação” = K, P, U, ÇÃO; “posição” = P, O, ÇÃO; “descrição” = D, S, K, R, ÇÃO."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “computação”, depois de K, P, U vem…",
+              "opcoes": [
+                "T, A, ÇÃO",
+                "ÇÃO"
+              ],
+              "resposta": "ÇÃO"
+            },
+            {
+              "pergunta": "“Posição” se escreve P, O e…",
+              "opcoes": [
+                "S, I, ÇÃO",
+                "ÇÃO"
+              ],
+              "resposta": "ÇÃO"
+            },
+            {
+              "pergunta": "Em “descrição”, o I antes do -ção…",
+              "opcoes": [
+                "fica",
+                "cai"
+              ],
+              "resposta": "cai"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "XIV",
+      "nome": "Sufixos desunidos",
+      "cap": 15,
+      "guia": "Finais longos escritos separados, logo depois do resto da palavra.",
+      "modulos": [
+        {
+          "id": "XIV.01",
+          "tipo": "regra",
+          "titulo": "O final escrito à parte",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Separado, logo depois",
+                "texto": "Alguns finais se escrevem logo depois do resto da palavra, sem ligar. Na lista de sinais, a marca SEPARA mostra esse corte; a marca SOBE, em um caso, põe o final acima da linha. Exemplo: “diagrama” = D, IA, SEPARA, G."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "No sufixo desunido, o final é escrito…",
+              "opcoes": [
+                "ligado ao resto",
+                "separado, logo depois"
+              ],
+              "resposta": "separado, logo depois"
+            },
+            {
+              "pergunta": "Em “diagrama”, o G do -grama fica…",
+              "opcoes": [
+                "ligado ao IA",
+                "separado do IA"
+              ],
+              "resposta": "separado do IA"
+            },
+            {
+              "pergunta": "A marca SEPARA mostra…",
+              "opcoes": [
+                "onde o final se desliga",
+                "um sinal novo para aprender"
+              ],
+              "resposta": "onde o final se desliga"
+            }
+          ]
+        },
+        {
+          "id": "XIV.02",
+          "tipo": "regra",
+          "titulo": "-bilidade = B",
+          "ensina": "bilidade",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o B",
+                "texto": "O final -bilidade vira só o B, separado do resto. Exemplos: “possibilidade” = P, O, S, I, SEPARA, B; “mobilidade” = M, O, SEPARA, B."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “mobilidade”, o -bilidade vira…",
+              "opcoes": [
+                "B I L I D A D E",
+                "B"
+              ],
+              "resposta": "B"
+            },
+            {
+              "pergunta": "O B do -bilidade fica…",
+              "opcoes": [
+                "separado do resto",
+                "ligado ao resto"
+              ],
+              "resposta": "separado do resto"
+            },
+            {
+              "pergunta": "Em “possibilidade”, o último sinal é…",
+              "opcoes": [
+                "D",
+                "B"
+              ],
+              "resposta": "B"
+            }
+          ]
+        },
+        {
+          "id": "XIV.03",
+          "tipo": "regra",
+          "titulo": "-grama = G",
+          "ensina": "grama",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o G",
+                "texto": "O final -grama vira só o G, separado. Exemplos: “diagrama” = D, IA, SEPARA, G; “telegrama” = T, E, L, E, SEPARA, G."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “telegrama”, o -grama vira…",
+              "opcoes": [
+                "G",
+                "G R A M A"
+              ],
+              "resposta": "G"
+            },
+            {
+              "pergunta": "O G do -grama fica…",
+              "opcoes": [
+                "ligado",
+                "separado"
+              ],
+              "resposta": "separado"
+            },
+            {
+              "pergunta": "“Programa” termina em…",
+              "opcoes": [
+                "G, R, A, M, A",
+                "G separado"
+              ],
+              "resposta": "G separado"
+            }
+          ]
+        },
+        {
+          "id": "XIV.04",
+          "tipo": "regra",
+          "titulo": "-ficação, -fica = F",
+          "ensina": "fica",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "F desunido e F ligado",
+                "texto": "O final -ficação vira F, separado (o -ção some). O final -fica vira F ligado ao resto. Exemplos: “identificação” = I, TEN, T, I, SEPARA, F; “classifica” = K, L, A, S, I, F."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “identificação”, o -ficação vira…",
+              "opcoes": [
+                "F, ÇÃO",
+                "F separado"
+              ],
+              "resposta": "F separado"
+            },
+            {
+              "pergunta": "Em “classifica”, o F fica…",
+              "opcoes": [
+                "separado",
+                "ligado ao resto"
+              ],
+              "resposta": "ligado ao resto"
+            },
+            {
+              "pergunta": "“Modificação” termina em…",
+              "opcoes": [
+                "ÇÃO",
+                "SEPARA, F"
+              ],
+              "resposta": "SEPARA, F"
+            }
+          ]
+        },
+        {
+          "id": "XIV.05",
+          "tipo": "regra",
+          "titulo": "-áculo, -ical = K",
+          "ensina": "aculo",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o K",
+                "texto": "Os finais -áculo e -ical viram K, separado. Exemplos: “espetáculo” = S, P, E, T, SEPARA, K; “vertical” = V, E, R, T, SEPARA, K."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “espetáculo”, o -áculo vira…",
+              "opcoes": [
+                "A K U L O",
+                "K"
+              ],
+              "resposta": "K"
+            },
+            {
+              "pergunta": "“Vertical” termina em…",
+              "opcoes": [
+                "A L",
+                "K separado"
+              ],
+              "resposta": "K separado"
+            },
+            {
+              "pergunta": "Em “obstáculo”, o K fica…",
+              "opcoes": [
+                "ligado",
+                "separado"
+              ],
+              "resposta": "separado"
+            }
+          ]
+        },
+        {
+          "id": "XIV.06",
+          "tipo": "regra",
+          "titulo": "-ridade, -lidade, -cidade",
+          "ensina": "idade",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "A consoante antes",
+                "texto": "Nos finais -ridade, -lidade e -cidade escreve-se só a consoante antes do -idade (R, L ou S), separada. Exemplos: “caridade” = K, SEPARA, R; “facilidade” = F, A, S, SEPARA, L; “velocidade” = V, E, L, SEPARA, S."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “facilidade”, o final vira…",
+              "opcoes": [
+                "I D A D E",
+                "L"
+              ],
+              "resposta": "L"
+            },
+            {
+              "pergunta": "Em “velocidade”, o final vira…",
+              "opcoes": [
+                "S",
+                "L"
+              ],
+              "resposta": "S"
+            },
+            {
+              "pergunta": "“Caridade” termina em…",
+              "opcoes": [
+                "SEPARA, R",
+                "D, A, D"
+              ],
+              "resposta": "SEPARA, R"
+            }
+          ]
+        },
+        {
+          "id": "XIV.07",
+          "tipo": "regra",
+          "titulo": "-tico = círculo grande",
+          "ensina": "tico",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O A grande",
+                "texto": "O final -tico (e -tica) vira o círculo grande do A, separado. Exemplos: “prático” = P, R, A, SEPARA, A; “política” = P, O, L, I, SEPARA, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “política”, o -tica vira…",
+              "opcoes": [
+                "T I K A",
+                "A"
+              ],
+              "resposta": "A"
+            },
+            {
+              "pergunta": "O A do -tico fica…",
+              "opcoes": [
+                "ligado",
+                "separado"
+              ],
+              "resposta": "separado"
+            },
+            {
+              "pergunta": "“Crítica” termina em…",
+              "opcoes": [
+                "T, I, K, A",
+                "SEPARA, A"
+              ],
+              "resposta": "SEPARA, A"
+            }
+          ]
+        },
+        {
+          "id": "XIV.08",
+          "tipo": "regra",
+          "titulo": "-stico = S T",
+          "ensina": "stico",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "S T",
+                "texto": "O final -stico vira S T, separado. Exemplos: “plástico” = P, L, A, SEPARA, S, T; “fantástico” = F, A, ENT, A, SEPARA, S, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “plástico”, o -stico vira…",
+              "opcoes": [
+                "S T",
+                "A"
+              ],
+              "resposta": "S T"
+            },
+            {
+              "pergunta": "Qual leva S T: “prático” ou “plástico”?",
+              "opcoes": [
+                "prático",
+                "plástico"
+              ],
+              "resposta": "plástico"
+            },
+            {
+              "pergunta": "O S T do -stico fica…",
+              "opcoes": [
+                "separado",
+                "ligado"
+              ],
+              "resposta": "separado"
+            }
+          ]
+        },
+        {
+          "id": "XIV.09",
+          "tipo": "regra",
+          "titulo": "-ógrafo = O",
+          "ensina": "ografo",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o O",
+                "texto": "O final -ógrafo vira só o O, separado. Exemplos: “fotógrafo” = F, O, T, SEPARA, O; “tipógrafo” = T, I, P, SEPARA, O."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “fotógrafo”, o -ógrafo vira…",
+              "opcoes": [
+                "G R A F O",
+                "O"
+              ],
+              "resposta": "O"
+            },
+            {
+              "pergunta": "O O do -ógrafo fica…",
+              "opcoes": [
+                "ligado",
+                "separado"
+              ],
+              "resposta": "separado"
+            },
+            {
+              "pergunta": "“Tipógrafo” termina em…",
+              "opcoes": [
+                "SEPARA, O",
+                "P, O"
+              ],
+              "resposta": "SEPARA, O"
+            }
+          ]
+        },
+        {
+          "id": "XIV.10",
+          "tipo": "regra",
+          "titulo": "-ólogo, -lógico = O deitado",
+          "ensina": "ologo",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O deitado",
+                "texto": "O final -logo (ólogo) e -lógico vira o O deitado, separado. Exemplos: “diálogo” = D, IA, SEPARA, O deitado; “zoológico” = S, O, O, SEPARA, O deitado."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “diálogo”, o -logo vira…",
+              "opcoes": [
+                "O deitado",
+                "L O G O"
+              ],
+              "resposta": "O deitado"
+            },
+            {
+              "pergunta": "Em “zoológico”, o -lógico vira…",
+              "opcoes": [
+                "L O J I K O",
+                "O deitado"
+              ],
+              "resposta": "O deitado"
+            },
+            {
+              "pergunta": "O O deitado do final fica…",
+              "opcoes": [
+                "separado",
+                "ligado"
+              ],
+              "resposta": "separado"
+            }
+          ]
+        },
+        {
+          "id": "XIV.11",
+          "tipo": "regra",
+          "titulo": "-égrafo, -igrafia = I em cima",
+          "ensina": "egrafo",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "I acima da linha",
+                "texto": "O final -égrafo (ou -ígrafo) e -igrafia vira um I acima da linha, marcado por SOBE. Exemplos: “telégrafo” = T, E, L, SOBE, I; “caligrafia” = K, A, L, SOBE, I."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “telégrafo”, o -égrafo vira…",
+              "opcoes": [
+                "G R A F O",
+                "I acima da linha"
+              ],
+              "resposta": "I acima da linha"
+            },
+            {
+              "pergunta": "A marca SOBE quer dizer que o I fica…",
+              "opcoes": [
+                "ao lado, separado",
+                "acima da linha"
+              ],
+              "resposta": "acima da linha"
+            },
+            {
+              "pergunta": "“Caligrafia” termina em…",
+              "opcoes": [
+                "SEPARA, G",
+                "SOBE, I"
+              ],
+              "resposta": "SOBE, I"
+            }
+          ],
+          "palavras": [
+            "polígrafo",
+            "radiotelégrafo"
+          ]
+        },
+        {
+          "id": "XIV.12",
+          "tipo": "regra",
+          "titulo": "-ula, -ulo, -ular: o L cai",
+          "ensina": "ula",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O L cai",
+                "texto": "Nos finais -ula, -ulo e -ular o L não se escreve. Exemplos: “título” = T, I, T, U; “muscular” = M, U, S, K, U, R. O -áculo tem regra própria."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “título”, o -ulo vira…",
+              "opcoes": [
+                "U L O",
+                "U"
+              ],
+              "resposta": "U"
+            },
+            {
+              "pergunta": "“Cédula” termina em…",
+              "opcoes": [
+                "D, U, L",
+                "D, U"
+              ],
+              "resposta": "D, U"
+            },
+            {
+              "pergunta": "Em “muscular”, o -ular vira…",
+              "opcoes": [
+                "U R",
+                "U L A R"
+              ],
+              "resposta": "U R"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

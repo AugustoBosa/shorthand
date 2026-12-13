@@ -13,8 +13,8 @@ export const CANDIDATAS = [...new Set([
 ])].filter(w => typeof w === "string" && /^\p{Ll}+$/u.test(w));
 
 // o lado do S é escolha da geometria: para filtrar, os dois contam como um sinal só
-// marcas de posição (prefixo desunido, sub- + vogal): não são sinal para aprender; a palavra que as usa já exige a regra do prefixo (regrasOk)
-export const POSICAO = new Set(["DESUNE", "SEPARA"]);
+// marcas de posição (prefixo e sufixo desunidos, sub- + vogal): não são sinal para aprender; a palavra que as usa já exige a regra do prefixo (regrasOk)
+export const POSICAO = new Set(["DESUNE", "SEPARA", "SOBE"]);
 const S = id => (id.startsWith("S (") ? "S" : id);
 const cache = new Map();
 export function sinaisDe(palavra, cap) {

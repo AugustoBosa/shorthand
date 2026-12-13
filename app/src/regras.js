@@ -138,4 +138,56 @@ export const REGRAS = {
   "per-pro": { cap: 13, casa: w => /^(?:p[eéoóô]r|pr[oóô])/u.test(w) },
   // consoante leve: d antes de m, v, j; g antes de n; p antes de t (admirar, ignorar, adaptar)
   leves: { cap: 13, casa: w => /d[mvj]|gn|pt/u.test(w) },
+  // --- cap. 14: sufixos unidos ---
+  // -ante, -inte = ENT (gigante, pedinte); "vinte" é numeral, sem sufixo
+  "ante-inte": { cap: 14, casa: w => /[ai]nte$/u.test(w) && w !== "vinte" },
+  // -ador = O (jogador)
+  ador: { cap: 14, casa: w => /ador$/u.test(w) },
+  // -edor, -idor = E O (vendedor, consumidor)
+  "edor-idor": { cap: 14, casa: w => /[eií]dor$/u.test(w) },
+  // -ança, -ância = N S. "cansa", "pensa" (verbo) e "melancia" (sem acento) soam parecido, mas não têm o sufixo: o motor os lê assim por engano e ficam fora
+  anca: { cap: 14, casa: w => /(?:anç[ao]|ânci[ao])$/u.test(w) },
+  // -ença, -ência (e -íncia) = E N S. "tensa", "intensa", "imprensa" e "influencia" (verbo) ficam fora pelo mesmo motivo
+  enca: { cap: 14, casa: w => /(?:ença|[êí]nci[ao])$/u.test(w) },
+  // -ário, -ária = R I (diário, necessária)
+  ario: { cap: 14, casa: w => /ári[oa]s?$/u.test(w) },
+  // -al = L (o A cai: canal, social)
+  al: { cap: 14, casa: w => /al$/u.test(w) },
+  // -ável = V (amável)
+  avel: { cap: 14, casa: w => /ável$/u.test(w) },
+  // -ível = I V (possível)
+  ivel: { cap: 14, casa: w => /[ií]vel$/u.test(w) },
+  // -ura, -uro: o R cai (pura, seguro). Fora: -tura/-turo (regra própria) e "ouro", "oura" (o motor lê o U como vogal: couro, tesoura)
+  ura: { cap: 14, casa: w => /(?<![to])ur[ao]$/u.test(w) },
+  // -tude = T (atitude)
+  tude: { cap: 14, casa: w => /tude$/u.test(w) },
+  // -tura, -turo = T R (cultura)
+  tura: { cap: 14, casa: w => /tur[ao]$/u.test(w) },
+  // -íssimo = S M (belíssimo)
+  issimo: { cap: 14, casa: w => /íssim[oa]$/u.test(w) },
+  // -putação, -posição = P U ção, P O ção; -scrição = o I cai (descrição)
+  "cao-pos": { cap: 14, casa: w => /(?:putação|posição|scrição)$/u.test(w) },
+  // --- cap. 15: sufixos desunidos (o final escrito à parte) ---
+  // -bilidade = B (possibilidade)
+  bilidade: { cap: 15, casa: w => /bilidade$/u.test(w) },
+  // -grama = G (diagrama)
+  grama: { cap: 15, casa: w => /grama$/u.test(w) },
+  // -ficação = F desunido; -fica = F ligado.
+  fica: { cap: 15, casa: w => /fica(?:ção)?$/u.test(w) },
+  // -áculo, -ical = K (espetáculo, vertical)
+  aculo: { cap: 15, casa: w => /(?:[aáií]culo|ical)$/u.test(w) },
+  // -ridade, -lidade, -cidade, -sidade = a consoante antes de -idade (R, L, S). -bilidade tem regra própria
+  idade: { cap: 15, casa: w => /(?:[rcsz]|(?<!bi)l)idade$/u.test(w) },
+  // -tico, -tica = A (prático). -stico tem regra própria; "pratica/pratico" (verbo) ficam fora
+  tico: { cap: 15, casa: w => /(?<!s)tic[oa]$/u.test(w) && !/^pratic[oa]$/u.test(w) },
+  // -stico = S T (plástico)
+  stico: { cap: 15, casa: w => /stic[oa]$/u.test(w) },
+  // -ógrafo = O (fotógrafo)
+  ografo: { cap: 15, casa: w => /[oó]graf[oa]$/u.test(w) },
+  // -ólogo, -lógico = O deitado (psicólogo, zoológico)
+  ologo: { cap: 15, casa: w => /l[oó]g(?:ic)?[oa]$/u.test(w) },
+  // -égrafo, -igrafia = I em cima (telégrafo, caligrafia)
+  egrafo: { cap: 15, casa: w => /(?:[eéií]grafo|igrafia)$/u.test(w) },
+  // -ula, -ulo, -ular: o L cai (título, muscular); -áculo tem regra própria. Fora: "jaula" (au é ditongo) e "pular" (verbo)
+  ula: { cap: 15, casa: w => !/[aáií]culo$/u.test(w) && /(?:(?<![aeiou])ul[ao]|[a-z]{3,}ular)$/u.test(w) },
 };
