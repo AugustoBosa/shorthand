@@ -456,7 +456,7 @@ const AUX = /^(deve|devo|devemos|pode|posso|podemos|vou|vai|vamos|quer|quero|que
 const INFINITIVO = /[aeiô]r$/;
 // §135: intersecção. O livro só dá locuções fixas (lista, fora por decisão do dono); estas são nossas.
 // A 1ª letra da 2ª palavra corta o fim da 1ª. ponytail: lista curta; aumentar só com locução de uso real
-const INTERSECCAO = { "custo de vida": ["K", "CRUZA", "V"], "nota fiscal": ["N", "CRUZA", "F"],
+export const INTERSECCAO = { "custo de vida": ["K", "CRUZA", "V"], "nota fiscal": ["N", "CRUZA", "F"],
   "mercado de trabalho": ["M", "CRUZA", "T"], "taxa de juros": ["T", "CRUZA", "J"] };
 // §13: pontuação. Quebra de linha = fim de parágrafo; " - ", "--" e "–" = travessão; hífen só entre letras
 const PONTUACAO = { ".": "PONTO", "¶": "PARÁGRAFO", "—": "TRAVESSÃO", "-": "HÍFEN", "?": "INTERROGAÇÃO", ",": "VÍRGULA",
@@ -517,7 +517,8 @@ function sinaisNumero(texto) {
   return { ids: [...digitos, ...fim, ...extra], avisos: [] };
 }
 
-export function motorGregg(palavra, opcoes) {
+// ids do motor para um item do curso (palavra, frase, inicial, número ou pontuação), com as marcas de posição
+export function idsGregg(palavra, opcoes) {
   const ate = opcoes?.ate ?? 99, p = palavra.trim();
   const frase = /[\s-]/.test(p) && ate >= 16;
   const { ids, avisos } = PONTUACAO[p] ? { ids: [PONTUACAO[p]], avisos: [] }
@@ -527,6 +528,12 @@ export function motorGregg(palavra, opcoes) {
     : frase ? sinaisFrase(p.toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);
   // §13: maiúscula inicial = sinal igual ao hífen (os dois risquinhos da inicial) embaixo da palavra
   if (/^\p{Lu}\p{Ll}/u.test(p)) ids.push("DESUNE", "INICIAL");
+  return { ids, avisos };
+}
+
+export function motorGregg(palavra, opcoes) {
+  const ate = opcoes?.ate ?? 99, p = palavra.trim();
+  const { ids, avisos } = idsGregg(palavra, opcoes);
   const e = escreverGregg(ids);
   // §143–144: junto dos algarismos, N, I, M, K, R… são escritos pequenos (no livro, o M mede ~3 algarismos)
   if (ate >= 17 && /^\d/.test(p)) e.itens.forEach(it => { if (!/^\d$/.test(it.rotulo)) it.s = ESCALA_NUMERO; });

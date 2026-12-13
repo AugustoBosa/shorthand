@@ -4235,6 +4235,846 @@
           ]
         }
       ]
+    },
+    {
+      "id": "XV",
+      "nome": "Frases",
+      "cap": 16,
+      "guia": "Palavras que andam juntas se escrevem num traço só, sem tirar a caneta.",
+      "modulos": [
+        {
+          "id": "XV.01",
+          "tipo": "regra",
+          "titulo": "Frase: um traço só",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Sem tirar a caneta",
+                "texto": "Palavras curtas que andam sempre juntas se escrevem ligadas, como se fossem uma palavra só. Ganha-se o tempo de levantar a caneta. Exemplo: “eu canto” = Ê, U, K, A, ENT, num traço só."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Numa frase, as palavras curtas que andam juntas…",
+              "opcoes": [
+                "se escrevem ligadas",
+                "se escrevem separadas"
+              ],
+              "resposta": "se escrevem ligadas"
+            },
+            {
+              "pergunta": "O que se ganha ao ligar as palavras?",
+              "opcoes": [
+                "o tempo de levantar a caneta",
+                "mais clareza no desenho"
+              ],
+              "resposta": "o tempo de levantar a caneta"
+            },
+            {
+              "pergunta": "“O gato” se escreve…",
+              "opcoes": [
+                "O, G, A, T num traço só",
+                "O, depois G, A, T separado"
+              ],
+              "resposta": "O, G, A, T num traço só"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "eu canto"
+            },
+            {
+              "palavra": "ele fala"
+            },
+            {
+              "palavra": "o carro"
+            },
+            {
+              "palavra": "um dia"
+            },
+            {
+              "palavra": "eu falo"
+            },
+            {
+              "palavra": "o gato"
+            }
+          ]
+        },
+        {
+          "id": "XV.02",
+          "tipo": "regra",
+          "titulo": "Artigos, este, aquele e pronomes",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Ligam-se à palavra seguinte",
+                "texto": "O, a, um, uma, este, esse, aquele (e os femininos e plurais) e os pronomes eu, tu, ele, nós ligam-se à palavra que vem depois. Exemplo: “este livro” = S, T, I, L, I, V, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "O artigo “um” liga-se…",
+              "opcoes": [
+                "à palavra seguinte",
+                "à palavra anterior"
+              ],
+              "resposta": "à palavra seguinte"
+            },
+            {
+              "pergunta": "Em “aquele dia”, quantos traços?",
+              "opcoes": [
+                "um só",
+                "dois"
+              ],
+              "resposta": "um só"
+            },
+            {
+              "pergunta": "Qual destas palavras se liga à seguinte?",
+              "opcoes": [
+                "ele",
+                "carro"
+              ],
+              "resposta": "ele"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "um livro"
+            },
+            {
+              "palavra": "este livro"
+            },
+            {
+              "palavra": "aquele dia"
+            },
+            {
+              "palavra": "esta mesa"
+            },
+            {
+              "palavra": "essa cama"
+            },
+            {
+              "palavra": "aquela casa"
+            },
+            {
+              "palavra": "nós falamos"
+            },
+            {
+              "palavra": "eles comem"
+            },
+            {
+              "palavra": "uma vaca"
+            },
+            {
+              "palavra": "esse carro"
+            },
+            {
+              "palavra": "tu falas"
+            },
+            {
+              "palavra": "elas cantam"
+            },
+            {
+              "palavra": "ela come"
+            },
+            {
+              "palavra": "ele come"
+            }
+          ]
+        },
+        {
+          "id": "XV.03",
+          "tipo": "regra",
+          "titulo": "A, de, para, por + infinitivo",
+          "ensina": "infinitivo",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O infinitivo perde o final",
+                "texto": "Depois de a, de, para, por ou de um auxiliar (pode, deve, vou, quero, vamos), o infinitivo vem ligado e perde o -ar, -er ou -ir. Exemplo: “para vender” = P, A, R, A, V, ENT (sem o -er). Verbo curto, como “ler”, fica inteiro."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “pode pagar”, o -ar de “pagar”…",
+              "opcoes": [
+                "cai",
+                "fica"
+              ],
+              "resposta": "cai"
+            },
+            {
+              "pergunta": "“De comprar” termina em…",
+              "opcoes": [
+                "K, P, R",
+                "K, P, R, A, R"
+              ],
+              "resposta": "K, P, R"
+            },
+            {
+              "pergunta": "Em “de ler”, o verbo…",
+              "opcoes": [
+                "fica inteiro: é curto",
+                "perde o -er"
+              ],
+              "resposta": "fica inteiro: é curto"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "de comprar"
+            },
+            {
+              "palavra": "para vender"
+            },
+            {
+              "palavra": "pode pagar"
+            },
+            {
+              "palavra": "de ler"
+            },
+            {
+              "palavra": "vou falar"
+            },
+            {
+              "palavra": "deve chegar"
+            },
+            {
+              "palavra": "por falar"
+            },
+            {
+              "palavra": "quero comer"
+            },
+            {
+              "palavra": "vamos cantar"
+            },
+            {
+              "palavra": "posso pagar"
+            },
+            {
+              "palavra": "a cantar"
+            }
+          ]
+        },
+        {
+          "id": "XV.04",
+          "tipo": "regra",
+          "titulo": "Se antes e depois do verbo",
+          "ensina": "se",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O lado do S diz onde está o se",
+                "texto": "Antes do verbo, o se é o S vírgula ligado ao verbo. Depois do verbo (lava-se), use o S do lado contrário ao do S de plural da mesma palavra, para não confundir. Exemplos: “se lava” = S, L, A, V, A; “lava-se” = L, A, V, A, S (esquerdo)."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “se fala”, o se é…",
+              "opcoes": [
+                "o S vírgula, antes do verbo",
+                "um S depois do verbo"
+              ],
+              "resposta": "o S vírgula, antes do verbo"
+            },
+            {
+              "pergunta": "Em “lava-se”, o S do se fica…",
+              "opcoes": [
+                "no lado contrário ao do plural",
+                "igual ao do plural"
+              ],
+              "resposta": "no lado contrário ao do plural"
+            },
+            {
+              "pergunta": "“Vende-se” e “se vende” têm o S…",
+              "opcoes": [
+                "em lugares diferentes",
+                "no mesmo lugar"
+              ],
+              "resposta": "em lugares diferentes"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "se lava"
+            },
+            {
+              "palavra": "lava-se"
+            },
+            {
+              "palavra": "se fala"
+            },
+            {
+              "palavra": "vende-se"
+            },
+            {
+              "palavra": "se vende"
+            },
+            {
+              "palavra": "aluga-se"
+            },
+            {
+              "palavra": "fala-se"
+            },
+            {
+              "palavra": "se come"
+            }
+          ]
+        },
+        {
+          "id": "XV.05",
+          "tipo": "regra",
+          "titulo": "As casa: o S que cai",
+          "ensina": "as-casa",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O artigo já diz o plural",
+                "texto": "Depois de os ou as, o S do plural da palavra seguinte cai: o artigo já mostra que é plural. Exemplo: “as casas” = A, S, K, A, S, A (como “as casa”); “os gatos” = O, S, G, A, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “os livros”, o S de “livros”…",
+              "opcoes": [
+                "cai",
+                "fica"
+              ],
+              "resposta": "cai"
+            },
+            {
+              "pergunta": "Por que o S pode cair?",
+              "opcoes": [
+                "o artigo já mostra o plural",
+                "o S é difícil de ligar"
+              ],
+              "resposta": "o artigo já mostra o plural"
+            },
+            {
+              "pergunta": "“As mesas” se escreve como…",
+              "opcoes": [
+                "as mesa",
+                "a mesas"
+              ],
+              "resposta": "as mesa"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "as casas"
+            },
+            {
+              "palavra": "os gatos"
+            },
+            {
+              "palavra": "as mesas"
+            },
+            {
+              "palavra": "os carros"
+            },
+            {
+              "palavra": "as camas"
+            },
+            {
+              "palavra": "os livros"
+            },
+            {
+              "palavra": "as vacas"
+            },
+            {
+              "palavra": "os dias"
+            }
+          ]
+        },
+        {
+          "id": "XV.06",
+          "tipo": "regra",
+          "titulo": "Intersecção",
+          "ensina": "interseccao",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Uma letra corta a outra",
+                "texto": "Em algumas expressões fixas, só se escrevem duas letras: a inicial da primeira palavra e a da última, que corta a primeira. Exemplo: “nota fiscal” = um N cortado por um F; “taxa de juros” = um T cortado por um J."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “nota fiscal”, o F…",
+              "opcoes": [
+                "corta o N",
+                "vem depois do N, ligado"
+              ],
+              "resposta": "corta o N"
+            },
+            {
+              "pergunta": "A intersecção vale para…",
+              "opcoes": [
+                "algumas expressões fixas",
+                "qualquer par de palavras"
+              ],
+              "resposta": "algumas expressões fixas"
+            },
+            {
+              "pergunta": "“Custo de vida” é…",
+              "opcoes": [
+                "um K cortado por um V",
+                "K, D, V ligados"
+              ],
+              "resposta": "um K cortado por um V"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "custo de vida"
+            },
+            {
+              "palavra": "nota fiscal"
+            },
+            {
+              "palavra": "mercado de trabalho"
+            },
+            {
+              "palavra": "taxa de juros"
+            }
+          ]
+        },
+        {
+          "id": "XV.07",
+          "tipo": "regra",
+          "titulo": "Pontuação",
+          "sinais": [
+            "PONTO",
+            "PARÁGRAFO",
+            "TRAVESSÃO",
+            "HÍFEN",
+            "INTERROGAÇÃO",
+            "VÍRGULA",
+            "ABRE PARÊNTESE",
+            "FECHA PARÊNTESE"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Sinais próprios",
+                "texto": "Um ponto comum se confundiria com os sinais que levam ponto; por isso o ponto final é um risquinho que desce para a direita. Fim de parágrafo é um ângulo, travessão são dois traços longos, hífen são dois risquinhos e a interrogação é um x. A vírgula é a comum; os parênteses levam dois risquinhos."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "O ponto final se escreve…",
+              "opcoes": [
+                "como um risquinho",
+                "como um ponto"
+              ],
+              "resposta": "como um risquinho"
+            },
+            {
+              "pergunta": "A interrogação é…",
+              "opcoes": [
+                "um x",
+                "o ? comum"
+              ],
+              "resposta": "um x"
+            },
+            {
+              "pergunta": "A vírgula é…",
+              "opcoes": [
+                "a comum",
+                "dois risquinhos"
+              ],
+              "resposta": "a comum"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "."
+            },
+            {
+              "palavra": "¶"
+            },
+            {
+              "palavra": "—"
+            },
+            {
+              "palavra": "-"
+            },
+            {
+              "palavra": "?"
+            },
+            {
+              "palavra": ","
+            },
+            {
+              "palavra": "("
+            },
+            {
+              "palavra": ")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "XVI",
+      "nome": "Iniciais e números",
+      "cap": 17,
+      "guia": "Iniciais com dois risquinhos embaixo; números com algarismos, e os zeros redondos viram letras.",
+      "modulos": [
+        {
+          "id": "XVI.01",
+          "tipo": "regra",
+          "titulo": "Iniciais e maiúscula",
+          "sinais": [
+            "INICIAL",
+            "H (ponto)"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Dois risquinhos embaixo",
+                "texto": "Uma inicial é o sinal da letra com dois risquinhos embaixo: “A.” = A e os risquinhos. O H vira um ponto. A mesma marca embaixo de uma palavra diz que ela começa com maiúscula (nome próprio): “Dina” = D, I, N, A e os risquinhos. No começo da frase não se marca."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "A inicial “B.” é…",
+              "opcoes": [
+                "o B com dois risquinhos embaixo",
+                "o B com um ponto"
+              ],
+              "resposta": "o B com dois risquinhos embaixo"
+            },
+            {
+              "pergunta": "Os dois risquinhos embaixo de “Lena” dizem que…",
+              "opcoes": [
+                "é nome próprio",
+                "é plural"
+              ],
+              "resposta": "é nome próprio"
+            },
+            {
+              "pergunta": "A palavra no começo da frase leva a marca de maiúscula?",
+              "opcoes": [
+                "não",
+                "sim"
+              ],
+              "resposta": "não"
+            },
+            {
+              "pergunta": "A inicial H é…",
+              "opcoes": [
+                "um ponto",
+                "um traço"
+              ],
+              "resposta": "um ponto"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "A."
+            },
+            {
+              "palavra": "B."
+            },
+            {
+              "palavra": "C."
+            },
+            {
+              "palavra": "D."
+            },
+            {
+              "palavra": "F."
+            },
+            {
+              "palavra": "M."
+            },
+            {
+              "palavra": "H."
+            },
+            {
+              "palavra": "Dina"
+            },
+            {
+              "palavra": "Lena"
+            },
+            {
+              "palavra": "Maria"
+            },
+            {
+              "palavra": "Ana"
+            }
+          ]
+        },
+        {
+          "id": "XVI.02",
+          "tipo": "sinal",
+          "titulo": "Algarismos 0–6",
+          "sinais": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Os algarismos de sempre",
+                "texto": "Números se escrevem com os algarismos comuns, pequenos e lado a lado. Exemplo: “153” = 1, 5, 3."
+              }
+            ]
+          },
+          "itens": [
+            {
+              "palavra": "12"
+            },
+            {
+              "palavra": "25"
+            },
+            {
+              "palavra": "36"
+            },
+            {
+              "palavra": "153"
+            },
+            {
+              "palavra": "204"
+            },
+            {
+              "palavra": "61"
+            },
+            {
+              "palavra": "3.456"
+            },
+            {
+              "palavra": "16"
+            },
+            {
+              "palavra": "40"
+            },
+            {
+              "palavra": "520"
+            }
+          ]
+        },
+        {
+          "id": "XVI.03",
+          "tipo": "regra",
+          "titulo": "Cento, mil, milhão, por cento",
+          "ensina": "redondo",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Os zeros viram letra",
+                "texto": "Em número redondo, os zeros viram letra: N embaixo do último algarismo é cento, I embaixo é mil, M ao lado é milhão. Por cento é um S ao lado. Exemplos: “400” = 4 com N embaixo; “3.000” = 3 com I embaixo; “6%” = 6 e S."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“500” se escreve…",
+              "opcoes": [
+                "5 com N embaixo",
+                "5, 0, 0"
+              ],
+              "resposta": "5 com N embaixo"
+            },
+            {
+              "pergunta": "O I embaixo do algarismo vale…",
+              "opcoes": [
+                "mil",
+                "cento"
+              ],
+              "resposta": "mil"
+            },
+            {
+              "pergunta": "“2.000.000” é…",
+              "opcoes": [
+                "2 e M ao lado",
+                "2 e I embaixo"
+              ],
+              "resposta": "2 e M ao lado"
+            },
+            {
+              "pergunta": "O sinal de por cento é…",
+              "opcoes": [
+                "um S ao lado",
+                "um P ao lado"
+              ],
+              "resposta": "um S ao lado"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "400"
+            },
+            {
+              "palavra": "16.000"
+            },
+            {
+              "palavra": "5.000.000"
+            },
+            {
+              "palavra": "6%"
+            },
+            {
+              "palavra": "3.000"
+            },
+            {
+              "palavra": "2.000.000"
+            },
+            {
+              "palavra": "500"
+            },
+            {
+              "palavra": "25%"
+            }
+          ]
+        },
+        {
+          "id": "XVI.04",
+          "tipo": "regra",
+          "titulo": "Quilos, litros, metros, horas",
+          "ensina": "medida",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "A medida ao lado do número",
+                "texto": "A medida vem ao lado do número, pequena: quilos = K, I; litros = L, I; metros = M, Ê; horas = R. Exemplo: “5 litros” = 5 e L, I."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“Quilos” ao lado do número é…",
+              "opcoes": [
+                "K, I",
+                "K, L"
+              ],
+              "resposta": "K, I"
+            },
+            {
+              "pergunta": "“16 horas” termina em…",
+              "opcoes": [
+                "R",
+                "H"
+              ],
+              "resposta": "R"
+            },
+            {
+              "pergunta": "“Metros” é…",
+              "opcoes": [
+                "M, Ê",
+                "M, T"
+              ],
+              "resposta": "M, Ê"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "36 kg"
+            },
+            {
+              "palavra": "5 litros"
+            },
+            {
+              "palavra": "2 metros"
+            },
+            {
+              "palavra": "16 horas"
+            },
+            {
+              "palavra": "3 quilos"
+            },
+            {
+              "palavra": "1 litro"
+            },
+            {
+              "palavra": "4 horas"
+            },
+            {
+              "palavra": "10 metros"
+            }
+          ]
+        },
+        {
+          "id": "XVI.05",
+          "tipo": "regra",
+          "titulo": "Reais e centavos",
+          "ensina": "dinheiro",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "R embaixo, S no alto",
+                "texto": "Reais é um R embaixo do número; centavos é um S no alto. Exemplos: “20 reais” = 2, 0 e R embaixo; “50 centavos” = 5, 0 e S no alto."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“Reais” é…",
+              "opcoes": [
+                "um R embaixo do número",
+                "um R no alto"
+              ],
+              "resposta": "um R embaixo do número"
+            },
+            {
+              "pergunta": "“Centavos” é…",
+              "opcoes": [
+                "um S no alto",
+                "um S embaixo"
+              ],
+              "resposta": "um S no alto"
+            },
+            {
+              "pergunta": "“300 reais” é…",
+              "opcoes": [
+                "3, N e R",
+                "3, 0, 0 e R"
+              ],
+              "resposta": "3, N e R"
+            }
+          ],
+          "itens": [
+            {
+              "palavra": "20 reais"
+            },
+            {
+              "palavra": "50 centavos"
+            },
+            {
+              "palavra": "1 real"
+            },
+            {
+              "palavra": "5 reais"
+            },
+            {
+              "palavra": "35 centavos"
+            },
+            {
+              "palavra": "300 reais"
+            },
+            {
+              "palavra": "2 reais"
+            },
+            {
+              "palavra": "15 centavos"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

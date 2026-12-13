@@ -1,7 +1,7 @@
 import gregg from "./trilhas/gregg.json";
 import banco from "./trilhas/gregg-banco.json";
 import curso from "./trilhas/curso.json";
-import { sinaisGregg } from "./motor/gregg.js";
+import { idsGregg } from "./motor/gregg.js";
 import { REGRAS, nasal } from "./regras.js";
 export { nasal };
 
@@ -13,15 +13,16 @@ export const CANDIDATAS = [...new Set([
 ])].filter(w => typeof w === "string" && /^\p{Ll}+$/u.test(w));
 
 // o lado do S é escolha da geometria: para filtrar, os dois contam como um sinal só
-// marcas de posição (prefixo e sufixo desunidos, sub- + vogal): não são sinal para aprender; a palavra que as usa já exige a regra do prefixo (regrasOk)
-export const POSICAO = new Set(["DESUNE", "SEPARA", "SOBE"]);
+// marcas de posição (prefixo e sufixo desunidos, sub- + vogal, algarismos lado a lado, intersecção): não são sinal para aprender;
+// o item que as usa já exige a regra (regrasOk, itemOk) ou os algarismos ensinados
+export const POSICAO = new Set(["DESUNE", "SEPARA", "SOBE", "ALINHA", "CRUZA"]);
 const S = id => (id.startsWith("S (") ? "S" : id);
 const cache = new Map();
 export function sinaisDe(palavra, cap) {
   const k = `${palavra}|${cap}`;
   if (!cache.has(k)) {
     let ids = [];
-    try { ids = sinaisGregg(palavra, { ate: cap, estrito: true }).ids; } catch { ids = []; }
+    try { ids = idsGregg(palavra, { ate: cap, estrito: true }).ids; } catch { ids = []; }
     cache.set(k, ids);
   }
   return cache.get(k);
@@ -49,6 +50,12 @@ export function regrasOk(w, cap, regras) {
     return casam.length > 0 && casam.every(([id]) => regras.includes(id));
   });
 }
+
+// itens explícitos do curso (frases, números, iniciais, pontuação): as palavras de letras que o motor traça uma a uma
+export const palavrasDoItem = p => (/^\d|^\p{Lu}\.$/u.test(p) ? [] : p.toLowerCase().match(/\p{L}+/gu) ?? []);
+// o item só usa regras ensinadas: as só de grafia (frase, número) sobre o item inteiro e cada palavra dele (regrasOk)
+export const itemOk = (p, cap, regras) => /^\p{Ll}+$/u.test(p) ? regrasOk(p, cap, regras)
+  : Object.entries(REGRAS).every(([id, r]) => r.motor !== false || regras.includes(id) || !r.casa(p)) && palavrasDoItem(p).every(w => regrasOk(w, cap, regras));
 
 // a regra se aplica à palavra: casa na grafia e (se o motor a liga) muda os sinais no capítulo dela
 export const aplica = (id, w) => REGRAS[id].casa(w) && (REGRAS[id].motor === false || mudancas(w).includes(REGRAS[id].cap));

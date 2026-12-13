@@ -1,3 +1,5 @@
+import { INTERSECCAO } from "./motor/gregg.js";
+
 // Regras do curso: cada uma vale a partir do capítulo `cap` do motor e `casa(w)` diz se a grafia da palavra a usa.
 // `motor: false` = regra só de grafia, que o motor não liga por capítulo (a palavra some até a regra ser ensinada).
 
@@ -190,4 +192,19 @@ export const REGRAS = {
   egrafo: { cap: 15, casa: w => /(?:[eéií]grafo|igrafia)$/u.test(w) },
   // -ula, -ulo, -ular: o L cai (título, muscular); -áculo tem regra própria. Fora: "jaula" (au é ditongo) e "pular" (verbo)
   ula: { cap: 15, casa: w => !/[aáií]culo$/u.test(w) && /(?:(?<![aeiou])ul[ao]|[a-z]{3,}ular)$/u.test(w) },
+  // --- caps. 16 e 17: frases, números. `motor: false` porque valem sobre o item inteiro (itemOk), não sobre a palavra solta ---
+  // a, de, para, por ou auxiliar + infinitivo de 5+ letras: o infinitivo perde o -ar/-er/-ir (para vender = para vend)
+  infinitivo: { cap: 16, motor: false, casa: p => /(?:^|\s)(?:a|de|para|por|deve|devo|devemos|pode|posso|podemos|vou|vai|vamos|quer|quero|queremos) \p{L}{3,}[aeiô]r(?:\s|$)/u.test(p) },
+  // se antes do verbo (se lava) ou depois (lava-se)
+  se: { cap: 16, motor: false, casa: p => /[\s-]/.test(p) && /(?:^|[\s-])se(?:\s|$)/u.test(p) },
+  // §83: depois de os/as, o S do plural cai (as casas = as casa)
+  "as-casa": { cap: 16, motor: false, casa: p => /(?:^|\s)[oa]s \p{L}*[^ãõ\s][ao]s(?:\s|$)/u.test(p) },
+  // intersecção: locuções fixas do motor (nota fiscal)
+  interseccao: { cap: 16, motor: false, casa: p => Object.hasOwn(INTERSECCAO, p.toLowerCase()) },
+  // número redondo (400, 3.000, 2.000.000) ou por cento (6%): N, I, M ou S no lugar dos zeros
+  redondo: { cap: 17, motor: false, casa: p => { const n = /^\d/.test(p) ? Number(p.split(" ")[0].replace(/\D/g, "")) : 0; return /^\d\S*%/.test(p) || (n >= 100 && n % 100 === 0); } },
+  // medida junto do número (36 kg, 5 litros, 2 metros, 16 horas)
+  medida: { cap: 17, motor: false, casa: p => /^\d\S* (?:kg|quilos?|litros?|metros?|horas?)$/u.test(p) },
+  // reais e centavos junto do número (20 reais, 50 centavos)
+  dinheiro: { cap: 17, motor: false, casa: p => /^\d\S* (?:reais|real|réis|centavos?)$/u.test(p) },
 };

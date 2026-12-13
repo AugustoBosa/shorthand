@@ -30,7 +30,9 @@ const ouvir2 = (id, rng) => { const q = qOuvir(id, rng); return ouvirEntre(id, S
 function geradoresGregg(m, passo, rng) {
   const { ensinados, daUnidade, cap, foco, regras, ensina } = contexto(m);
   const saber = [...new Set([...ensinados, ...daUnidade])];
-  const ws = palavrasCom(ensinados, cap, { foco: ensina ? [] : foco, regras, so: ensina }), pool = palavrasCom(ensinados, cap, { regras });
+  // itens explícitos (frases, números, iniciais, pontuação) são o conteúdo do módulo e as opções do ler
+  const ws = m.itens ? m.itens.map(i => i.palavra) : palavrasCom(ensinados, cap, { foco: ensina ? [] : foco, regras, so: ensina });
+  const pool = m.itens ? ws : palavrasCom(ensinados, cap, { regras });
   const item = () => ws.length ? { palavra: ws[Math.floor(rng() * ws.length)], cap, estrito: true } : null;
   const comItem = fazer => () => { const it = item(); return it && fazer(it); };
   const ps = (m.perguntas ?? []).map(p => () => escolha(p, rng));
@@ -42,7 +44,8 @@ function geradoresGregg(m, passo, rng) {
   const tela = comItem(it => { const q = perguntaPalavra(it, "tela", pool, ensinados, rng); return q.pecas ? q : null; });
   // regra do motor: a forma com e sem a regra (a nasal é só de grafia e não entra)
   const regra = ensina && REGRAS[ensina]?.motor !== false ? comItem(it => ({ tipo: "regra", item: { ...it, cap: REGRAS[ensina].cap }, ordem: embaralhar([0, 1], rng) })) : null;
-  const digitar = comItem(it => ({ tipo: "digitar", item: it }));
+  // pontuação (¶, —) não se digita: sem letra nem algarismo, o item fica fora do digitar
+  const digitar = comItem(it => (/[\p{L}\d]/u.test(it.palavra) ? { tipo: "digitar", item: it } : null));
   // em movimento, contornar vira "que sinal é este?": precisa das opções
   const contornar = s => () => ({ ...perguntaSinal(s, "nome", saber, rng), tipo: "contornar" });
   const parear = () => (foco.length && saber.length >= 4 ? perguntaParear(foco, saber, rng) : null);
