@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { curso, acharModulo, marcarModulo, marcarUnidade, moduloLiberado, unidadeLiberada, unidadeFeita, limiteMs, estado } from "../src/curso.js";
+import { curso, acharModulo, marcarModulo, marcarUnidade, moduloLiberado, unidadeLiberada, unidadeFeita, limiteMs, estado, contexto, SINAIS_DO_CURSO } from "../src/curso.js";
 import { SONS, ARMADILHAS } from "../src/fonetica/sons.js";
 import { vazio, valido } from "../src/progresso.js";
 
@@ -39,5 +39,20 @@ describe("curso", () => {
     expect(limiteMs(0)).toBe(12000);
     expect(limiteMs(10)).toBeLessThan(limiteMs(0));
     expect(limiteMs(500)).toBe(5000);
+  });
+});
+
+describe("contexto do módulo", () => {
+  it("acumula os sinais ensinados até o módulo, inclusive", () => {
+    const u = curso.unidades.find(x => x.id === "I");
+    if (!u) return; // a Unidade I entra na Task 3
+    const c = contexto(u.modulos.find(m => m.id === "I.04"));
+    expect(c.ensinados).toEqual(expect.arrayContaining(["A", "K", "M"]));
+    expect(c.ensinados).not.toContain("G");
+    expect(c.cap).toBe(1);
+    expect(c.foco).toEqual(["M"]);
+  });
+  it("SINAIS_DO_CURSO junta os sinais de todos os módulos", () => {
+    curso.unidades.flatMap(u => u.modulos).forEach(m => (m.sinais ?? []).forEach(s => expect(SINAIS_DO_CURSO.has(s)).toBe(true)));
   });
 });

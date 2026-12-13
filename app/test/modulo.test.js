@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { curso } from "../src/curso.js";
-import { montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, PASSOS } from "../src/modulo.js";
+import { curso, contexto } from "../src/curso.js";
+import { montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
+import { sinaisDe } from "../src/palavras.js";
 
 const rng = (s = 1) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 const TIPOS = ["som", "escolha"];
@@ -55,5 +56,42 @@ describe("módulo", () => {
     expect(taxa([])).toBe(1);
     expect(taxa([{ q: {}, certo: true }, { q: { reforco: true }, certo: false }])).toBe(1);
     expect(montarPasso(F.modulos[0], "guia", { rng: rng(), reforco: ["p"] })).toEqual([]);
+  });
+});
+
+describe("passos por tipo", () => {
+  it("som, sinal, par e regra", () => {
+    expect(passosDe({ tipo: "som" })).toEqual(["guia", "ver", "distinguir", "aplicar", "ritmo"]);
+    expect(passosDe({ tipo: "sinal" })).toEqual(["guia", "ver", "distinguir", "montar", "escrever", "ritmo"]);
+    expect(passosDe({ tipo: "par" })).toEqual(["guia", "distinguir", "montar", "escrever", "ritmo"]);
+    expect(passosDe({ tipo: "regra" })).toEqual(["guia", "ver", "distinguir", "escrever", "ritmo"]);
+    expect(passoMeta({ tipo: "som" })).toBe("aplicar");
+    expect(passoMeta({ tipo: "par" })).toBe("escrever");
+  });
+});
+
+const TIPOS_G = ["sinal", "parear", "ler", "contornar", "montar", "tela", "digitar", "escolha", "som"];
+describe("módulos do Gregg", () => {
+  const ms = curso.unidades.filter(u => !u.fonetica).flatMap(u => u.modulos.map(m => [m.id, m, u]));
+  it.each(ms.length ? ms : [["(nenhum ainda)", null, null]])("%s: passos com 3+ questões e só sinais ensinados", (_, m) => {
+    if (!m) return;
+    const { ensinados, cap } = contexto(m);
+    for (const passo of passosDe(m).slice(1)) {
+      const qs = montarPasso(m, passo, { rng: rng(), limiteMs: 9000 });
+      expect(qs.length, `${m.id} ${passo}`).toBeGreaterThanOrEqual(3);
+      qs.forEach(q => expect(TIPOS_G, `${m.id} ${passo} ${q.tipo}`).toContain(q.tipo));
+      qs.filter(q => q.item).forEach(q => sinaisDe(q.item.palavra, cap).forEach(s =>
+        expect(ensinados.map(x => (x.startsWith("S (") ? "S" : x)), `${m.id}: ${q.item.palavra}`).toContain(s.startsWith("S (") ? "S" : s)));
+      qs.filter(q => q.tipo === "montar").forEach(q => expect(q.pecas, `${m.id} montar sem peças`).toBeTruthy());
+      if (passo === "ver") qs.filter(q => q.tipo === "sinal").forEach(q => expect(q.opcoes).toHaveLength(2));
+    }
+  });
+});
+
+describe("reforço de sinais", () => {
+  it("par de sinais vira reconhecer só entre os dois", () => {
+    const qs = montarReforco(["K", "G"], rng());
+    expect(qs.length).toBe(8);
+    qs.forEach(q => { expect(q.tipo).toBe("sinal"); expect([...q.opcoes].sort()).toEqual(["G", "K"]); });
   });
 });

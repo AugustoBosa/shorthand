@@ -1,21 +1,58 @@
 import { qOuvir, qLetras, qArmadilha, qSons, armadilhaDo } from "./fonetica/questoes.js";
 import { SONS } from "./fonetica/sons.js";
 import { embaralhar } from "./util.js";
+import { perguntaSinal, perguntaParear, perguntaPalavra } from "./sessao.js";
+import { palavrasCom } from "./palavras.js";
+import { contexto } from "./curso.js";
 
 // Passos de um módulo (spec, seção 3.1). Módulo "som": guia → ver → distinguir → aplicar (meta) → ritmo.
 // Fase 3 acrescenta os passos de "sinal", "par" e "regra" (montar, escrever) aqui mesmo.
 export const PASSOS = ["guia", "ver", "distinguir", "aplicar", "ritmo"];
 export const PASSO_META = "aplicar";
+export const PASSOS_DE = {
+  som: PASSOS,
+  sinal: ["guia", "ver", "distinguir", "montar", "escrever", "ritmo"],
+  par: ["guia", "distinguir", "montar", "escrever", "ritmo"],
+  regra: ["guia", "ver", "distinguir", "escrever", "ritmo"],
+};
+export const passosDe = m => PASSOS_DE[m.tipo] ?? PASSOS;
+export const passoMeta = m => (m.tipo === "som" || !PASSOS_DE[m.tipo] ? PASSO_META : "escrever");
 export const META = 0.8;
-const TAMANHO = { ver: 5, distinguir: 7, aplicar: 6, ritmo: 8 };
+const TAMANHO = { ver: 5, distinguir: 7, aplicar: 6, montar: 6, escrever: 6, ritmo: 8 };
 
 const escolha = (p, rng) => ({ tipo: "escolha", ...p, opcoes: embaralhar(p.opcoes, rng) });
 // "que som é?" só entre o som e outro (o par, se houver)
 const ouvirEntre = (id, outra, rng) => ({ ...qOuvir(id, rng), opcoes: embaralhar([id, outra], rng) });
 const ouvir2 = (id, rng) => { const q = qOuvir(id, rng); return ouvirEntre(id, SONS[id].par ?? q.opcoes.find(o => o !== id), rng); };
 
+// Gregg: sinal sozinho → palavra curta. Palavras só com sinais já ensinados (palavras.js)
+function geradoresGregg(m, passo, rng) {
+  const { ensinados, daUnidade, cap, foco } = contexto(m);
+  const saber = [...new Set([...ensinados, ...daUnidade])];
+  const ws = palavrasCom(ensinados, cap, { foco }), pool = palavrasCom(ensinados, cap);
+  const item = () => ws.length ? { palavra: ws[Math.floor(rng() * ws.length)], cap, estrito: true } : null;
+  const comItem = fazer => () => { const it = item(); return it && fazer(it); };
+  const ps = (m.perguntas ?? []).map(p => () => escolha(p, rng));
+  const modo = () => (rng() < 0.5 ? "nome" : "desenho");
+  const ver = s => () => { const q = perguntaSinal(s, modo(), saber, rng); return { ...q, opcoes: embaralhar([s, q.opcoes.find(o => o !== s)], rng) }; };
+  const reconhecer = s => () => perguntaSinal(s, modo(), saber, rng);
+  const ler = comItem(it => (pool.length >= 2 ? perguntaPalavra(it, "ler", pool, ensinados, rng) : null));
+  const montar = comItem(it => { const q = perguntaPalavra(it, "montar", pool, ensinados, rng); return q.pecas ? q : null; });
+  const tela = comItem(it => { const q = perguntaPalavra(it, "tela", pool, ensinados, rng); return q.pecas ? q : null; });
+  const digitar = comItem(it => ({ tipo: "digitar", item: it }));
+  const contornar = s => () => ({ tipo: "contornar", sinal: s });
+  const parear = () => (foco.length && saber.length >= 4 ? perguntaParear(foco, saber, rng) : null);
+  if (passo === "ver") return [...foco.map(ver), ...ps.slice(0, 2)];
+  if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...ps];
+  if (passo === "montar") return [...foco.map(contornar), montar];
+  if (passo === "escrever") return [tela, digitar, tela, ...(ws.length ? [] : [...foco.map(contornar), ...ps])];
+  if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...ps];
+  return [];
+}
+
 // geradores: cada um devolve uma questão nova (ou null quando o som não rende aquele tipo)
 function geradores(m, passo, rng) {
+  if (m.tipo !== "som") return geradoresGregg(m, passo, rng);
   const sons = m.sons ?? [], ps = m.perguntas ?? [], ex = m.exemplos ?? [];
   const arm = [...(m.armadilhas ?? []), ...sons.map(armadilhaDo)].filter((x, i, a) => x && a.indexOf(x) === i);
   const comoSoa = () => embaralhar(ex, rng).map(w => qSons(w, rng)).find(Boolean) ?? null;
@@ -41,13 +78,17 @@ export function montarPasso(m, passo, { rng = Math.random, reforco = [], limiteM
   let qs = colher(geradores(m, passo, rng), n);
   if (qs.length < n) qs = [...qs, ...colher(geradores(m, "distinguir", rng), n - qs.length)]; // som sem "como soa" nem "letras" (a, i, u)
   if (passo === "ritmo") return embaralhar(qs, rng).map(q => ({ ...q, limiteMs }));
-  const extra = reforco.filter(id => SONS[id]).slice(0, 2).map(id => ({ ...(passo === "ver" ? ouvir2(id, rng) : qOuvir(id, rng)), reforco: true }));
+  const ens = m.tipo !== "som" ? contexto(m).ensinados : [];
+  const extra = reforco.slice(0, 2).map(id =>
+    SONS[id] ? (passo === "ver" ? ouvir2(id, rng) : qOuvir(id, rng))
+    : ens.includes(id) ? perguntaSinal(id, "nome", ens, rng)
+    : null).filter(Boolean).map(q => ({ ...q, reforco: true }));
   return [...qs, ...extra];
 }
 
 // desafio: 1 de distinguir e 1 de aplicar por módulo, embaralhadas, até 12, com tempo
 export const montarDesafioUnidade = (u, { rng = Math.random, limiteMs = null } = {}) =>
-  embaralhar(u.modulos.flatMap(m => [...colher(geradores(m, "distinguir", rng), 1), ...colher(geradores(m, "aplicar", rng), 1)]), rng)
+  embaralhar(u.modulos.flatMap(m => [...colher(geradores(m, "distinguir", rng), 1), ...colher(geradores(m, passoMeta(m), rng), 1)]), rng)
     .slice(0, 12).map(q => ({ ...q, limiteMs }));
 
 // nivelamento: 2 questões de cada módulo; acertar as duas marca o módulo como feito
@@ -56,7 +97,9 @@ export const montarNivelamento = (u, rng = Math.random) =>
 
 // reforço de um par confundido: só os dois sons como opção, 4 de cada
 export const montarReforco = ([a, b], rng = Math.random) =>
-  embaralhar([a, a, a, a, b, b, b, b].map(id => ouvirEntre(id, id === a ? b : a, rng)), rng);
+  embaralhar([a, a, a, a, b, b, b, b].map(id => SONS[id]
+    ? ouvirEntre(id, id === a ? b : a, rng)
+    : { tipo: "sinal", sinal: id, modo: rng() < 0.5 ? "nome" : "desenho", opcoes: embaralhar([a, b], rng) }), rng);
 
 // praticar meus erros: os sons fracos, ouvir e letras
 export const montarPraticar = (conceitos, rng = Math.random) =>

@@ -30,3 +30,17 @@ export const unidadeFeita = (unidade, p) => unidade.modulos.every(m => estado(p,
 
 // tempo por item no Ritmo e no desafio: 12 s no começo, 0,25 s a menos por módulo, até 5 s
 export const limiteMs = indice => Math.max(5000, 12000 - 250 * indice);
+
+// o que um módulo do Gregg pode usar: sinais ensinados até ele (inclusive), sinais da unidade (distratores) e o capítulo
+export function contexto(m) {
+  const a = acharModulo(m.id);
+  const antes = curso.unidades.slice(0, a.iu + 1).flatMap(u => u.modulos);
+  const ate = antes.slice(0, antes.findIndex(x => x.id === m.id) + 1);
+  return {
+    ensinados: [...new Set(ate.flatMap(x => x.sinais ?? []))],
+    daUnidade: [...new Set(a.unidade.modulos.flatMap(x => [...(x.sinais ?? []), ...(x.par ?? [])]))],
+    cap: a.unidade.cap ?? 99,
+    foco: m.par ?? m.sinais ?? [],
+  };
+}
+export const SINAIS_DO_CURSO = new Set(curso.unidades.flatMap(u => u.modulos.flatMap(m => [...(m.sinais ?? []), ...(m.par ?? [])])));
