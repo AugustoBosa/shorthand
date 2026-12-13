@@ -41,6 +41,7 @@ export default function Treino({ progresso }) {
     <main>
       <header className="topo"><a href="#/" aria-label="Voltar">←</a><h1>Escrita livre</h1></header>
       <p className="aviso">Escreva um sinal ou uma palavra do curso. Ao parar, o app reconhece e limpa o traço. Escreva mais ou menos do tamanho do desenho dos exercícios.</p>
+      <p><a className="link" href="#/ditado/gregg">Treino de escrita real: ditado em papel, cronometrado</a></p>
       <Quadro tracos={tracos} aoMudar={setTracos} ajustado={ajustado} guia
         aoComecar={() => { clearTimeout(timer.current); setAchados(null); }}
         aoSoltar={() => { clearTimeout(timer.current); timer.current = setTimeout(analisar, PAUSA); }} />

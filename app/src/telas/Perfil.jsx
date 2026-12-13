@@ -50,6 +50,7 @@ export default function Perfil({ progresso, atualizar }) {
             </table>
           </>}
       <p>O progresso fica só neste navegador. Para usar em outro aparelho, exporte aqui e importe lá.</p>
+      <p><a className="link" href="#/historico">Ver o histórico de respostas</a></p>
       <div className="pilha">
         <button onClick={baixar}>Exportar progresso</button>
         <label className="botao">Importar progresso<input type="file" accept="application/json,.json" onChange={abrir} hidden /></label>

@@ -117,7 +117,10 @@ button:disabled { cursor: default; }
 /* hábito */
 .meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; }
 .meta progress { width: 100%; }
-.historico { padding-left: 18px; color: var(--suave); font-size: 14px; }
+.historico { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.historico li { border-left: 4px solid var(--borda); padding-left: 8px; }
+.historico li.errada { border-color: var(--erro); }
+.traco-mini { width: 96px; height: 60px; vertical-align: middle; }
 .botao.desafio { display: block; text-align: center; margin: 14px auto 0; max-width: 320px; border-color: var(--destaque); color: var(--destaque); }
 .guia { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--borda, #ddd); border-radius: 12px; }
 .guia summary { cursor: pointer; font-weight: 600; }
