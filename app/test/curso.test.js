@@ -54,7 +54,7 @@ describe("contexto do módulo", () => {
   });
   it("SINAIS_DO_CURSO tem os sinais ensinados e só eles", () => {
     expect(SINAIS_DO_CURSO.has("K")).toBe(true);
-    expect(SINAIS_DO_CURSO.has("RR")).toBe(false); // trocar quando a Unidade IV ensinar o RR
+    expect(SINAIS_DO_CURSO.has("Z (inexistente)")).toBe(false); // não é sinal do motor, então nenhuma unidade o ensina
   });
 });
 

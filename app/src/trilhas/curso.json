@@ -283,6 +283,122 @@
             { "pergunta": "O M da nasal vem antes de…", "opcoes": ["P e B", "T e D"], "resposta": "P e B" }
           ] }
       ]
+    },
+    {
+      "id": "IV",
+      "nome": "O S e o -ção",
+      "cap": 4,
+      "guia": "O S tem dois lados e uma regra para escolher. Depois entram o E que cai no começo, o -ção, o US e o UM, e o R, o L e o N com ponto.",
+      "modulos": [
+        { "id": "IV.01", "tipo": "sinal", "titulo": "S esquerdo: o P pequeno", "sinais": ["S (esquerdo)"],
+          "guia": { "textos": [{ "titulo": "O S esquerdo", "texto": "O S é uma curva bem pequena. O S esquerdo tem a barriga para a esquerda, como um P em miniatura. Escreve o s e o z de “sapo”, “sala” e “esposa”." }] } },
+        { "id": "IV.02", "tipo": "sinal", "titulo": "S vírgula: o F pequeno", "sinais": ["S (vírgula)"],
+          "guia": { "textos": [{ "titulo": "O S vírgula", "texto": "O S vírgula tem a barriga para a direita, como um F em miniatura, e parece uma vírgula. É o mesmo S, com o mesmo som: muda só o lado." }] } },
+        { "id": "IV.03", "tipo": "regra", "titulo": "O lado do S: no sentido da curva vizinha",
+          "guia": { "textos": [{ "titulo": "Sem ângulo", "texto": "Você não escolhe o lado do S pelo som, e sim pelo vizinho: o S se liga à curva do lado seguindo o mesmo sentido dela, sem formar ângulo. Por isso a mesma letra aparece com um lado ou com o outro." }] },
+          "perguntas": [
+            { "pergunta": "O lado do S se escolhe…", "opcoes": ["pela curva vizinha", "pelo som do s"], "resposta": "pela curva vizinha" },
+            { "pergunta": "O S esquerdo e o S vírgula têm sons diferentes?", "opcoes": ["não: só o lado muda", "sim"], "resposta": "não: só o lado muda" },
+            { "pergunta": "Ligado à curva vizinha, o S forma…", "opcoes": ["uma junção sem ângulo", "um ângulo marcado"], "resposta": "uma junção sem ângulo" }
+          ] },
+        { "id": "IV.04", "tipo": "par", "titulo": "S × S vírgula: quando usar cada um", "par": ["S (esquerdo)", "S (vírgula)"],
+          "guia": { "textos": [{ "titulo": "Casos fixos", "texto": "Três casos em que vale sempre o S vírgula: palavra só de S e vogais, S junto de X ou J, e S no começo seguido de O (“só”, “sol”). Fora deles, olhe a curva vizinha." }] } },
+        { "id": "IV.05", "tipo": "regra", "ensina": "s-reta", "titulo": "S junto de T, D, N e M",
+          "guia": { "textos": [{ "titulo": "A volta mais fechada", "texto": "Junto de T, D, N ou M, que são retas, vale o S que faz a volta mais fechada na junção, e não a curva vizinha. Exemplo: “mesa” = M, Ê, S esquerdo, A. O mesmo vale para o NH, mais à frente." }] },
+          "perguntas": [
+            { "pergunta": "Junto de T, D, N ou M, o S escolhido é o que…", "opcoes": ["faz a volta mais fechada", "faz a volta mais aberta"], "resposta": "faz a volta mais fechada" },
+            { "pergunta": "Em “mesa”, o S fica…", "opcoes": ["esquerdo, junto do M", "vírgula"], "resposta": "esquerdo, junto do M" },
+            { "pergunta": "T, D, N e M são…", "opcoes": ["retas", "curvas"], "resposta": "retas" }
+          ] },
+        { "id": "IV.06", "tipo": "regra", "ensina": "e-inicial", "titulo": "E inicial antes de S + consoante cai",
+          "guia": { "textos": [{ "titulo": "Escola sem E", "texto": "No começo da palavra, o E antes de S + consoante não se escreve: o S já avisa. Exemplo: “escola” = S, K, Ó, L, A. Em “estado”, o E cai do mesmo jeito." }] },
+          "perguntas": [
+            { "pergunta": "Em “escola”, o E inicial…", "opcoes": ["cai", "fica"], "resposta": "cai" },
+            { "pergunta": "A regra vale quando o E vem antes de…", "opcoes": ["S + consoante", "S + vogal"], "resposta": "S + consoante" },
+            { "pergunta": "Em “ele”, o E…", "opcoes": ["fica: não há S", "cai"], "resposta": "fica: não há S" }
+          ] },
+        { "id": "IV.07", "tipo": "sinal", "titulo": "-ção e -são: a reta pequena", "sinais": ["ÇÃO"],
+          "guia": { "textos": [{ "titulo": "O -ção", "texto": "-ção, -são e -ssão se escrevem com uma reta pequena. Ela substitui o som todo: “canção” = K, A, N, ÇÃO; “nação” = N, A, ÇÃO." }] } },
+        { "id": "IV.08", "tipo": "par", "titulo": "-ção × S: reta pequena × curva", "par": ["ÇÃO", "S (esquerdo)", "S (vírgula)"],
+          "guia": { "textos": [{ "titulo": "Reta ou curva?", "texto": "O -ção é uma reta pequena; o S é uma curva. Se o traço não tem barriga, é -ção." }] } },
+        { "id": "IV.09", "tipo": "sinal", "ensina": "us", "titulo": "US: a curva só", "sinais": ["US"],
+          "guia": { "textos": [{ "titulo": "O US", "texto": "U e S saem num traço só, sem ângulo. Exemplos: “usar” = US, A, R; “custo” = K, US, T." }] } },
+        { "id": "IV.10", "tipo": "sinal", "ensina": "um", "titulo": "UM: meio U", "sinais": ["UM"],
+          "guia": { "textos": [{ "titulo": "O UM", "texto": "O meio U vale um, uns e uma, e também o um final de “algum”. Exemplos: “uma” = UM, A; “algum” = A, L, G, UM." }] } },
+        { "id": "IV.11", "tipo": "sinal", "titulo": "RR: o R com ponto", "sinais": ["RR"],
+          "guia": { "textos": [{ "titulo": "O RR", "texto": "O R com um ponto em cima é o R forte: o rr de “carro” e “terra” e o r do começo da palavra, em “rato”. Não o confunda com o É, que leva ponto embaixo." }] } },
+        { "id": "IV.12", "tipo": "sinal", "titulo": "LH: o L com ponto", "sinais": ["LH"],
+          "guia": { "textos": [{ "titulo": "O LH", "texto": "O L com um ponto em cima é o lh. Exemplo: “filho” = F, I, LH." }] } },
+        { "id": "IV.13", "tipo": "sinal", "titulo": "NH: o N com ponto", "sinais": ["NH"],
+          "guia": { "textos": [{ "titulo": "O NH", "texto": "O N com um ponto em cima é o nh. Exemplo: “banho” = B, A, NH." }] } },
+        { "id": "IV.14", "tipo": "par", "titulo": "R × RR, L × LH, N × NH", "par": ["R", "RR", "L", "LH", "N", "NH"],
+          "guia": { "textos": [{ "titulo": "Com ponto ou sem?", "texto": "O ponto em cima faz a diferença: R forte, lh e nh levam ponto; R, L e N simples não levam. Olhe o ponto antes de olhar o traço." }] } }
+      ]
+    },
+    {
+      "id": "V",
+      "nome": "Começo e fim de palavra",
+      "cap": 4,
+      "guia": "Aqui a mão começa a poupar traços: o que se repete muito ganha forma curta. Primeiro NG e NK; depois começos e fins de palavra que viram um traço só.",
+      "modulos": [
+        { "id": "V.01", "tipo": "regra", "titulo": "Por que abreviar",
+          "guia": { "textos": [{ "titulo": "O que se repete, encurta", "texto": "As palavras e as terminações mais comuns do português ganham uma forma curta. Quem escreve rápido não gasta traço onde o leitor já adivinha. Daqui em diante, cada atalho vem com a sua regra." }] },
+          "perguntas": [
+            { "pergunta": "Que partes da palavra ganham forma curta?", "opcoes": ["as que mais se repetem", "as mais raras"], "resposta": "as que mais se repetem" },
+            { "pergunta": "Por que se pode poupar traço?", "opcoes": ["o leitor adivinha o que falta", "o som deixa de existir"], "resposta": "o leitor adivinha o que falta" },
+            { "pergunta": "Cada atalho vem…", "opcoes": ["com a sua regra", "sem regra"], "resposta": "com a sua regra" }
+          ] },
+        { "id": "V.02", "tipo": "sinal", "ensina": "ng", "titulo": "NG: o N inclinado", "sinais": ["NG"],
+          "guia": { "textos": [{ "titulo": "O NG", "texto": "O N inclinado para baixo vale n + g. Exemplo: “manga” = M, A, NG, A." }] } },
+        { "id": "V.03", "tipo": "sinal", "ensina": "nk", "titulo": "NK: o N reto", "sinais": ["NK"],
+          "guia": { "textos": [{ "titulo": "O NK", "texto": "O sinal do NK vale n + k, n + qu e n + c duro. Exemplos: “banco” = B, A, NK; “tanque” = T, A, NK, I." }] } },
+        { "id": "V.04", "tipo": "par", "titulo": "NG × NK", "par": ["NG", "NK"],
+          "guia": { "textos": [{ "titulo": "Manga × manca", "texto": "NG vem do g de “manga” e NK do c de “manca”. Diga a palavra: o som do g ou o som do k decide." }] } },
+        { "id": "V.05", "tipo": "regra", "ensina": "in", "titulo": "in-, im-, en-, em- sem vogal",
+          "guia": { "textos": [{ "titulo": "O começo que cai", "texto": "No começo da palavra, in-, im-, en- e em- antes de consoante não se escrevem. Exemplos: “invadir” = N, V, A, D, I, R; “embora” = M, B, O, R, A." }] },
+          "perguntas": [
+            { "pergunta": "Em “invadir”, o I inicial…", "opcoes": ["cai", "fica"], "resposta": "cai" },
+            { "pergunta": "A regra vale quando depois do N ou M vem…", "opcoes": ["consoante", "vogal"], "resposta": "consoante" },
+            { "pergunta": "Em “embora”, o primeiro traço escrito é…", "opcoes": ["o M", "o E"], "resposta": "o M" }
+          ] },
+        { "id": "V.06", "tipo": "regra", "ensina": "con", "titulo": "con-, com- = K",
+          "guia": { "textos": [{ "titulo": "O K sozinho", "texto": "No começo da palavra, con- e com- antes de consoante se escrevem só com o K. Exemplos: “comprar” = K, P, R, A, R; “contar” = K, T, A, R." }] },
+          "perguntas": [
+            { "pergunta": "Em “comprar”, o começo com- vira…", "opcoes": ["K", "K, O, M"], "resposta": "K" },
+            { "pergunta": "A regra vale antes de…", "opcoes": ["consoante", "vogal"], "resposta": "consoante" },
+            { "pergunta": "Em “contar”, depois do K vem…", "opcoes": ["o T", "o N"], "resposta": "o T" }
+          ] },
+        { "id": "V.07", "tipo": "regra", "ensina": "ando", "titulo": "-ando, -endo, -indo = ponto", "sinais": ["-ANDO"],
+          "guia": { "textos": [{ "titulo": "Um ponto ao lado", "texto": "Os finais -ando, -endo e -indo se escrevem com um ponto ao lado da última letra da raiz. Exemplos: “falando” = F, A, L, -ANDO; “partindo” = P, A, R, T, -ANDO." }] },
+          "perguntas": [
+            { "pergunta": "Em “falando”, o final -ando vira…", "opcoes": ["um ponto ao lado", "A, N, D, O"], "resposta": "um ponto ao lado" },
+            { "pergunta": "A mesma regra vale para -endo e -indo?", "opcoes": ["sim", "não"], "resposta": "sim" },
+            { "pergunta": "Em “partindo”, o ponto se junta ao…", "opcoes": ["T", "P"], "resposta": "T" }
+          ] },
+        { "id": "V.08", "tipo": "regra", "ensina": "ado", "titulo": "-ado, -ido = D",
+          "guia": { "textos": [{ "titulo": "Só o D", "texto": "Os finais -ado e -ido se escrevem só com o D. Exemplos: “ligado” = L, I, G, D; “sumido” = S, UM, D." }] },
+          "perguntas": [
+            { "pergunta": "Em “ligado”, o final -ado vira…", "opcoes": ["D", "A, D, O"], "resposta": "D" },
+            { "pergunta": "A regra vale também para -ido?", "opcoes": ["sim", "não"], "resposta": "sim" },
+            { "pergunta": "O que sobra de “ligado” antes do D?", "opcoes": ["L, I, G", "L, I"], "resposta": "L, I, G" }
+          ] },
+        { "id": "V.09", "tipo": "par", "titulo": "-ando × -ado", "par": ["-ANDO", "D"],
+          "guia": { "textos": [{ "titulo": "Falando × falado", "texto": "Com o ponto ao lado é -ando (falando); só o D no fim é -ado (falado). Ouça se há o n antes do d." }] } },
+        { "id": "V.10", "tipo": "regra", "ensina": "mente", "titulo": "-mente, -mento = M",
+          "guia": { "textos": [{ "titulo": "Só o M", "texto": "Os finais -mente e -mento se escrevem só com o M. Exemplos: “somente” = S, O, M; “pagamento” = P, A, G, A, M." }] },
+          "perguntas": [
+            { "pergunta": "Em “somente”, o final -mente vira…", "opcoes": ["M", "M, E, N, T"], "resposta": "M" },
+            { "pergunta": "A regra vale também para -mento?", "opcoes": ["sim", "não"], "resposta": "sim" },
+            { "pergunta": "Em “pagamento”, o último traço é…", "opcoes": ["o M do final", "o T"], "resposta": "o M do final" }
+          ] },
+        { "id": "V.11", "tipo": "regra", "ensina": "agem", "titulo": "-agem = J",
+          "guia": { "textos": [{ "titulo": "Só o J", "texto": "O final -agem se escreve só com o J. Exemplos: “garagem” = G, A, R, J; “imagem” = I, M, J." }] },
+          "perguntas": [
+            { "pergunta": "Em “garagem”, o final -agem vira…", "opcoes": ["J", "A, J, E, M"], "resposta": "J" },
+            { "pergunta": "Em “garagem”, o traço antes do J é…", "opcoes": ["o R", "o A"], "resposta": "o R" },
+            { "pergunta": "O J escreve o som do g mole, como em…", "opcoes": ["gelo", "gato"], "resposta": "gelo" }
+          ] }
+      ]
     }
   ]
 }

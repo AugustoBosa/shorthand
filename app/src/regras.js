@@ -16,4 +16,29 @@ export const REGRAS = {
   ld: { cap: 3, casa: w => /ld/u.test(w) },
   // nasal com M antes de p/b (campo, samba); o motor faz isso desde o cap. 1
   "m-pb": { cap: 1, motor: false, casa: w => /[aeiouáéíóúâêô]m[pb]/u.test(w) },
+  // --- cap. 4 ---
+  // S (letra s, ss, z, ç, c mole, x de "s") com T, D, N, NH ou M ao lado, só com círculo no meio: o lado do S muda (mesa, cristão)
+  "s-reta": { cap: 4, casa: w => /(?:[tdm]|nh?)[aeiouáéíóúâêôãõ]*(?:[sçz]|c[eiéíê]|x)|(?:[sçz]|c[eiéíê]|x)[aeiouáéíóúâêôãõ]*[tdnm]/u.test(w) },
+  // e inicial antes de s ou x + consoante cai (escola, estado)
+  "e-inicial": { cap: 4, casa: w => /^e[sx](?![aeiouáéíóúâêôãõ])/u.test(w) },
+  // u + s num traço só (custo, usar, sucesso)
+  us: { cap: 4, casa: w => /[uú](?:[sçz]|c[eiéíê])/u.test(w) },
+  // meio U: um, uns, un- (uma, algum)
+  um: { cap: 4, casa: w => /[uú][mn]/u.test(w) },
+  // n + g (manga, longo)
+  ng: { cap: 4, casa: w => /ng/u.test(w) },
+  // n + k, qu ou c duro (tanque, banco)
+  nk: { cap: 4, casa: w => /n(?:k|qu|c(?![eiéíêh]))/u.test(w) },
+  // in-, im-, en-, em- sem vogal depois (invadir, embora)
+  in: { cap: 4, casa: w => /^[ei][mn](?![aeiouáéíóúâêôãõ])/u.test(w) },
+  // con-, com- sem vogal depois (contar, comprar)
+  con: { cap: 4, casa: w => /^co[mn](?![aeiouáéíóúâêôãõ])/u.test(w) },
+  // -ando, -endo, -indo (falando, fazendo)
+  ando: { cap: 4, casa: w => /[aei]ndo$/u.test(w) },
+  // -ado, -ido (ligado, sumido)
+  ado: { cap: 4, casa: w => /[aií]do$/u.test(w) },
+  // -mente, -mento (somente, pagamento)
+  mente: { cap: 4, casa: w => /ment[eo]$/u.test(w) },
+  // -agem (garagem)
+  agem: { cap: 4, casa: w => /agem$/u.test(w) },
 };
