@@ -114,3 +114,13 @@ describe("reforço de sinais", () => {
     qs.forEach(q => { expect(q.tipo).toBe("sinal"); expect([...q.opcoes].sort()).toEqual(["G", "K"]); });
   });
 });
+
+describe("módulos de som com variedade", () => {
+  it.each(["F.01", "F.04", "F.11"])("%s: nenhum passo repete questão", id => {
+    const m = F.modulos.find(x => x.id === id);
+    for (const passo of PASSOS.slice(1)) for (const s of [1, 2, 3]) {
+      const chaves = montarPasso(m, passo, { rng: rng(s) }).map(q => JSON.stringify([q.tipo, q.pergunta, q.modo, q.sons, q.alvo, q.palavra, q.ex]));
+      expect(new Set(chaves).size, `${id} ${passo} semente ${s}`).toBe(chaves.length);
+    }
+  });
+});

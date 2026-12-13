@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { historicoValido, substituir } from "../historico.js";
+import { filtrar, historicoValido, substituir } from "../historico.js";
 import { hoje } from "../progresso.js";
 import Fon from "../Fon.jsx";
 
@@ -13,9 +13,11 @@ function Resposta({ dada }) {
 export default function Historico({ eventos, setEventos }) {
   const [soErros, setSoErros] = useState(false);
   const [modulo, setModulo] = useState("");
+  const [sinal, setSinal] = useState("");
   const [msg, setMsg] = useState("");
   const modulos = [...new Set(eventos.map(e => e.modulo).filter(Boolean))];
-  const lista = eventos.filter(e => (!soErros || !e.certo) && (!modulo || e.modulo === modulo)).slice(-200).reverse();
+  const sinais = [...new Set(eventos.flatMap(e => e.conceitos ?? []))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const lista = filtrar(eventos, { modulo, sinal, soErros }).slice(-200).reverse();
 
   function baixar() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(eventos)], { type: "application/json" }));
@@ -29,6 +31,7 @@ export default function Historico({ eventos, setEventos }) {
     try {
       const l = JSON.parse(await arquivo.text());
       if (!historicoValido(l)) throw new Error();
+      if (!window.confirm(`Trocar ${eventos.length} respostas por ${l.length} do arquivo?`)) return;
       await substituir(l);
       setEventos(l);
       setMsg(`${l.length} respostas importadas.`);
@@ -43,6 +46,10 @@ export default function Historico({ eventos, setEventos }) {
       <select value={modulo} onChange={e => setModulo(e.target.value)} aria-label="Módulo">
         <option value="">Todos os módulos</option>
         {modulos.map(m => <option key={m}>{m}</option>)}
+      </select>
+      <select value={sinal} onChange={e => setSinal(e.target.value)} aria-label="Sinal ou som">
+        <option value="">Todos os sinais</option>
+        {sinais.map(s => <option key={s}>{s}</option>)}
       </select>
       <ol className="historico">
         {lista.map(e => (

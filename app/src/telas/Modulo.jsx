@@ -3,6 +3,7 @@ import Rodada from "./Rodada.jsx";
 import CartaoSom from "../CartaoSom.jsx";
 import CartaoSinal from "../CartaoSinal.jsx";
 import Fon from "../Fon.jsx";
+import Elipse from "../Elipse.jsx";
 import { dizer } from "../dizer.js";
 import { estado, marcarModulo, limiteMs } from "../curso.js";
 import { montarPasso, passosDe, passoMeta, META, taxa } from "../modulo.js";
@@ -20,6 +21,7 @@ function Guia({ modulo, aoFechar, primeira }) {
         <section key={t.titulo} className="guia-texto">
           <h2>{t.titulo}</h2>
           <p><Fon>{t.texto}</Fon></p>
+          {t.figura === "elipse" && <Elipse />}
           {t.palavra && <p className="palavra">{t.palavra} {t.sons && <small>→ <Fon>{t.sons}</Fon></small>} <button onClick={() => dizer(t.palavra)}>🔊</button></p>}
         </section>
       ))}
@@ -80,8 +82,8 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
       {guia && <Guia modulo={modulo} primeira={primeira} aoFechar={fecharGuia} />}
       {comecou && !(guia && remontar.current) && (
         <div hidden={guia}>
-          <Rodada key={`${p}-${rodada}`} questoes={questoes} sair="#/curso"
-            titulo={<p className="passo"><strong>{modulo.titulo}</strong> · passo {p} de {passos.length - 1}: {NOME[passo]} {aviso && <span className="aviso">{aviso}</span>} <button className="link" onClick={() => { setGuia(true); setViuGuia(true); }}>rever explicação</button></p>}
+          <Rodada key={`${p}-${rodada}`} questoes={questoes} sair="#/curso" pausada={guia}
+            titulo={<p className="passo"><strong>{modulo.titulo}</strong> · passo {p} de {passos.length - 1}: {NOME[passo]} {aviso && <span className="aviso">{aviso}</span>} <button className="rever" onClick={() => { setGuia(true); setViuGuia(true); }}>rever explicação</button></p>}
             aoResponder={anotar({ sessao, unidade: unidade.id, modulo: modulo.id, passo, viuGuia })}
             facil={p > 1 ? () => embaralhar(montarPasso(modulo, passos[p - 1]))[0] ?? null : null}
             aoTerminar={terminouPasso} />

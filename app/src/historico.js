@@ -48,8 +48,12 @@ export function fracos(eventos, min = 2) {
   return [...por].filter(([, l]) => l.slice(-5).filter(x => !x).length >= min).map(([c]) => c);
 }
 
-// o arquivo importado vem de fora: confere a forma antes de aceitar
-export const historicoValido = l => Array.isArray(l) && l.every(e => !!e && Number.isFinite(e.ts) && typeof e.certo === "boolean" && Number.isInteger(e.tentativa) && Array.isArray(e.conceitos ?? []) && (e.pergunta == null || typeof e.pergunta === "string"));
+// filtros da tela do histórico: módulo, sinal/som (conceitos) e só os erros
+export const filtrar = (eventos, { modulo = "", sinal = "", soErros = false } = {}) =>
+  eventos.filter(e => (!soErros || !e.certo) && (!modulo || e.modulo === modulo) && (!sinal || (e.conceitos ?? []).includes(sinal)));
+
+// o arquivo importado vem de fora: confere a forma antes de aceitar (modulo e passo são null nas rodadas de revisão/desafio)
+export const historicoValido = l => Array.isArray(l) && l.every(e => !!e && Number.isFinite(e.ts) && typeof e.certo === "boolean" && Number.isInteger(e.tentativa) && Array.isArray(e.conceitos ?? []) && (e.pergunta == null || typeof e.pergunta === "string") && typeof e.tipo === "string" && [e.modulo, e.passo].every(c => c === null || typeof c === "string"));
 
 // IndexedDB: um banco, uma loja, chave automática
 const BANCO = "taquigrafia-historico", LOJA = "eventos";

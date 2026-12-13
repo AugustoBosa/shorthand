@@ -57,7 +57,7 @@ function geradores(m, passo, rng) {
   const sons = m.sons ?? [], ps = m.perguntas ?? [], ex = m.exemplos ?? [];
   const arm = [...(m.armadilhas ?? []), ...sons.map(armadilhaDo)].filter((x, i, a) => x && a.indexOf(x) === i);
   const comoSoa = () => embaralhar(ex, rng).map(w => qSons(w, rng)).find(Boolean) ?? null;
-  if (passo === "ver") return [...sons.map(id => () => ouvir2(id, rng)), ...ps.slice(0, 2).map(p => () => escolha(p, rng))];
+  if (passo === "ver") return [...sons.map(id => () => ouvir2(id, rng)), ...ps.slice(0, sons.length ? 2 : 5).map(p => () => escolha(p, rng))];
   if (passo === "distinguir") return [...sons.map(id => () => qOuvir(id, rng)), ...arm.map(l => () => qArmadilha(l, rng)), ...ps.map(p => () => escolha(p, rng))];
   if (passo === "aplicar") return [comoSoa, ...sons.map(id => () => qLetras(id, rng)), ...ps.slice(2).map(p => () => escolha(p, rng))];
   if (passo === "ritmo") return [...geradores(m, "distinguir", rng), ...geradores(m, "aplicar", rng)];
@@ -67,7 +67,7 @@ function geradores(m, passo, rng) {
 function colher(gs, n) {
   const qs = [], vistas = new Set();
   for (let k = 0, nulos = 0; qs.length < n && gs.length && nulos < 30; k++) {
-    const q = gs[k % gs.length](), c = q && JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais]);
+    const q = gs[k % gs.length](), c = q && JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais, q.tipo === "som" && [q.modo, q.sons, q.alvo, q.palavra, q.ex]]);
     if (q && !vistas.has(c)) { vistas.add(c); qs.push(q); nulos = 0; } else nulos++;
   }
   // sem variedade suficiente: completa com repetidas, o passo sempre tem 3+

@@ -4,7 +4,7 @@ import { usePref } from "../prefs.js";
 
 // Toca uma lista de questões. Erro na 1ª tentativa volta no fim (sem contar de novo); 2 erros seguidos põem
 // uma questão mais fácil logo depois; o tempo vai até a resposta ser verificada.
-export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoTerminar }) {
+export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoTerminar, pausada = false }) {
   const [fila, setFila] = useState(questoes);
   const [k, setK] = useState(0);
   const [seguidos, setSeguidos] = useState(0);
@@ -19,6 +19,13 @@ export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoT
     const t = setInterval(() => setAgora(performance.now() - inicio.current), 200);
     return () => clearInterval(t);
   }, [k, q?.limiteMs]);
+
+  // guia reaberta por cima: o tempo parado não conta (a Rodada fica montada, escondida)
+  useEffect(() => {
+    if (!pausada) return;
+    const t0 = performance.now();
+    return () => { const d = performance.now() - t0; inicio.current += d; if (verificado.current) verificado.current += d; };
+  }, [pausada]);
 
   function responder(certo, extra = {}) {
     const tempoMs = Math.round((verificado.current ?? performance.now()) - inicio.current);

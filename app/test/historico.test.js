@@ -1,8 +1,8 @@
 // app/test/historico.test.js
 import { describe, it, expect } from "vitest";
-import { reduzirTracos, resumo, eventoDe, confusoes, fracos, historicoValido } from "../src/historico.js";
+import { reduzirTracos, resumo, eventoDe, confusoes, fracos, historicoValido, filtrar } from "../src/historico.js";
 
-const ev = (gabarito, dada, certo, extra = {}) => ({ ts: 1, tentativa: 1, gabarito, dada, certo, conceitos: [gabarito], ...extra });
+const ev = (gabarito, dada, certo, extra = {}) => ({ tipo: "som", modulo: "F.05", passo: "ver", ts: 1, tentativa: 1, gabarito, dada, certo, conceitos: [gabarito], ...extra });
 
 describe("histórico", () => {
   it("reduzirTracos guarda no máximo ~n pontos inteiros, com o último de cada traço", () => {
@@ -52,6 +52,15 @@ describe("histórico", () => {
     expect(fracos(l)).toEqual(["p"]);
   });
 
+  it("filtrar combina módulo, sinal e só os erros", () => {
+    const l = [ev("p", "p", true), ev("p", "b", false), ev("b", "b", false, { modulo: "F.06" })];
+    expect(filtrar(l, {})).toHaveLength(3);
+    expect(filtrar(l, { sinal: "p" })).toHaveLength(2);
+    expect(filtrar(l, { sinal: "p", soErros: true })).toHaveLength(1);
+    expect(filtrar(l, { modulo: "F.06", sinal: "p" })).toHaveLength(0);
+    expect(filtrar(l, { modulo: "F.06", soErros: true })).toHaveLength(1);
+  });
+
   it("historicoValido recusa lixo", () => {
     expect(historicoValido([ev("p", "p", true)])).toBe(true);
     expect(historicoValido([{ ts: "x" }])).toBe(false);
@@ -59,5 +68,9 @@ describe("histórico", () => {
     expect(historicoValido([ev("p", "p", true, { conceitos: "p" })])).toBe(false);
     expect(historicoValido([ev("p", "p", true, { pergunta: 3 })])).toBe(false);
     expect(historicoValido([ev("p", "p", true, { pergunta: "pato" })])).toBe(true);
+    expect(historicoValido([ev("p", "p", true, { modulo: null, passo: null })])).toBe(true);
+    expect(historicoValido([ev("p", "p", true, { tipo: undefined })])).toBe(false);
+    expect(historicoValido([ev("p", "p", true, { modulo: undefined })])).toBe(false);
+    expect(historicoValido([ev("p", "p", true, { passo: 3 })])).toBe(false);
   });
 });

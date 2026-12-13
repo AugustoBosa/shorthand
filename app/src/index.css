@@ -148,4 +148,6 @@ svg path.ponto { stroke-width: calc(var(--fio, 4) * 2.2); }
 .palavra .ipa { font-size: 1.15em; }
 
 .tempo { width: 100%; height: 6px; accent-color: var(--destaque); }
-.passo { font-size: 14px; color: var(--suave); }
+.passo { font-size: 14px; color: var(--suave); overflow: hidden; }
+.passo .rever { float: right; min-height: 44px; padding: 0 8px; margin: -10px 0 0 8px; border: 0; background: none; color: var(--destaque); font-size: 14px; text-decoration: underline; }
+.elipse { margin: 8px 0; text-align: center; }
