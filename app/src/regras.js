@@ -77,8 +77,8 @@ export const REGRAS = {
   ul: { cap: 10, casa: w => /^ul(?![aeiouáéíóúâêôãõ])/u.test(w) },
   // sub- = S (subir, substância)
   sub: { cap: 10, casa: w => /^sub/u.test(w) },
-  // des-, dis- (e dez, diz) antes de consoante = D S (desligar, distante); "decido": o motor lê dec + -ido como des + D
-  des: { cap: 10, casa: w => /^d[ei][sz](?![aeiouáéíóúâêôãõ])|^decid[oa]s?$/u.test(w) },
+  // des-, dis- (e dez, diz) antes de consoante = D S (desligar, distante). "decido" fica fora: o motor lê dec + -ido como des + D (erro do motor)
+  des: { cap: 10, casa: w => /^d[ei][sz](?![aeiouáéíóúâêôãõ])/u.test(w) },
   // --- cap. 11: prefixos desunidos com TR ---
   // contr- (e contér) = K
   contr: { cap: 11, casa: w => /^(?:contr[aeiouáéíóúâêô]|cont[eé]r)/u.test(w) },
