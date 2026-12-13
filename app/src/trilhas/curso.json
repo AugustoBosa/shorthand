@@ -71,6 +71,83 @@
             { "pergunta": "Em “exame”, o x soa como…", "opcoes": ["/ʃ/", "/z/"], "resposta": "/z/", "ouvir": "exame" }
           ] }
       ]
+    },
+    {
+      "id": "I",
+      "nome": "Consoantes e vogais-círculo",
+      "cap": 1,
+      "guia": "Os primeiros sinais: consoantes que correm para a direita ou sobem, e as vogais em forma de círculo. Cada módulo ensina uma coisa só.",
+      "modulos": [
+        { "id": "I.01", "tipo": "regra", "titulo": "Por quê: a elipse e o som",
+          "guia": { "textos": [
+            { "titulo": "De onde vêm os sinais", "texto": "Os sinais do Gregg são pedaços de uma elipse inclinada, com a mesma inclinação da letra cursiva. As consoantes são arcos e retas tirados dessa figura; as vogais são a figura fechada, em círculos." },
+            { "titulo": "Escreve-se o som", "texto": "Como no bloco de sons, vale o que se ouve. “Queijo” começa com o sinal do K, porque o qu soa /k/. Duas palavras que soam igual são escritas igual." }
+          ] },
+          "perguntas": [
+            { "pergunta": "Os sinais do Gregg vêm de…", "opcoes": ["uma elipse inclinada", "um quadrado"], "resposta": "uma elipse inclinada" },
+            { "pergunta": "As vogais do Gregg têm forma de…", "opcoes": ["círculo", "traço reto"], "resposta": "círculo" },
+            { "pergunta": "“Queijo” começa com o sinal de…", "opcoes": ["K", "Q"], "resposta": "K", "ouvir": "queijo", "explica": "O qu soa /k/." },
+            { "pergunta": "Duas palavras que soam igual se escrevem…", "opcoes": ["igual", "diferente, pela letra"], "resposta": "igual" }
+          ] },
+        { "id": "I.02", "tipo": "sinal", "titulo": "A: o círculo grande", "sinais": ["A"],
+          "guia": { "textos": [{ "titulo": "O A", "texto": "A vogal A é um círculo grande. Quase sempre fica entre consoantes; por enquanto, só reconheça o desenho." }] } },
+        { "id": "I.03", "tipo": "sinal", "titulo": "K", "sinais": ["K"],
+          "guia": { "textos": [{ "titulo": "O K", "texto": "O K é uma curva curta que vai da esquerda para a direita. Ele escreve o som /k/: c de “casa”, qu de “queijo”." }] } },
+        { "id": "I.04", "tipo": "sinal", "titulo": "M", "sinais": ["M"],
+          "guia": { "textos": [{ "titulo": "O M", "texto": "O M é uma reta longa para a direita. Com A e K você já escreve “cama” e “maca”." }] } },
+        { "id": "I.05", "tipo": "regra", "titulo": "O círculo dentro da curva",
+          "guia": { "textos": [{ "titulo": "Por dentro da curva", "texto": "Quando o círculo da vogal encosta numa curva, ele fica do lado de dentro dela. Olhe o A de “cama” junto do K." }] },
+          "perguntas": [
+            { "pergunta": "Junto de uma curva, o círculo fica…", "opcoes": ["do lado de dentro", "do lado de fora"], "resposta": "do lado de dentro" },
+            { "pergunta": "O lado do círculo muda o som da vogal?", "opcoes": ["não", "sim"], "resposta": "não", "explica": "O lado só serve para ligar bem; o som vem do tamanho e da marca do círculo." },
+            { "pergunta": "Em “maca”, o círculo do A entre o M e o K encosta em…", "opcoes": ["uma reta e uma curva", "duas retas"], "resposta": "uma reta e uma curva" }
+          ] },
+        { "id": "I.06", "tipo": "sinal", "titulo": "G: o K longo", "sinais": ["G"],
+          "guia": { "textos": [
+            { "titulo": "O G", "texto": "O G tem o mesmo jeito do K, só que longo. Escreve o som /g/: g de “gato”, gu de “guerra”." },
+            { "titulo": "Por quê: pares pelo comprimento", "texto": "No Gregg, sons parecidos ganham sinais parecidos, e o comprimento separa um do outro. Aprendeu a forma de um, sabe a do outro." }
+          ] } },
+        { "id": "I.07", "tipo": "par", "titulo": "K × G", "par": ["K", "G"],
+          "guia": { "textos": [{ "titulo": "Curto ou longo?", "texto": "K e G têm a mesma curva; o K é curto e o G é longo. Olhe o tamanho antes de responder." }] } },
+        { "id": "I.08", "tipo": "sinal", "titulo": "N", "sinais": ["N"],
+          "guia": { "textos": [{ "titulo": "O N", "texto": "O N é uma reta curta para a direita: o M curto." }] } },
+        { "id": "I.09", "tipo": "par", "titulo": "M × N", "par": ["M", "N"],
+          "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "M e N são a mesma reta; o N é curto e o M é longo." }] } },
+        { "id": "I.10", "tipo": "sinal", "titulo": "R", "sinais": ["R"],
+          "guia": { "textos": [{ "titulo": "O R", "texto": "O R é uma curva curta para a direita, curvada para o lado contrário do K. Escreve o r fraco de “cara” e o de “mar”." }] } },
+        { "id": "I.11", "tipo": "sinal", "titulo": "L: o R longo", "sinais": ["L"],
+          "guia": { "textos": [{ "titulo": "O L", "texto": "O L tem o jeito do R, só que longo." }] } },
+        { "id": "I.12", "tipo": "par", "titulo": "R × L", "par": ["R", "L"],
+          "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "R e L são a mesma curva; o R é curto e o L é longo." }] } },
+        { "id": "I.13", "tipo": "sinal", "titulo": "T: o primeiro que sobe", "sinais": ["T"],
+          "guia": { "textos": [{ "titulo": "O T", "texto": "O T é uma reta curta que sobe, inclinada para a direita. Até aqui os sinais corriam para a direita; o T e o D sobem." }] } },
+        { "id": "I.14", "tipo": "sinal", "titulo": "D: o T longo", "sinais": ["D"],
+          "guia": { "textos": [{ "titulo": "O D", "texto": "O D tem o jeito do T, só que longo." }] } },
+        { "id": "I.15", "tipo": "par", "titulo": "T × D", "par": ["T", "D"],
+          "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "T e D sobem pela mesma reta; o T é curto e o D é longo." }] } },
+        { "id": "I.16", "tipo": "regra", "titulo": "O círculo junto de reta",
+          "guia": { "textos": [{ "titulo": "Junto de reta", "texto": "Junto de uma reta, o círculo da vogal gira no sentido do relógio. Entre duas curvas que se dobram para lados contrários, observe nos exemplos de que lado ele fica: o app desenha a forma certa." }] },
+          "perguntas": [
+            { "pergunta": "Junto de uma reta, o círculo gira…", "opcoes": ["no sentido do relógio", "contra o relógio"], "resposta": "no sentido do relógio" },
+            { "pergunta": "Em “data”, o A fica junto de…", "opcoes": ["retas", "curvas"], "resposta": "retas", "explica": "D e T são retas que sobem." },
+            { "pergunta": "Mudar o lado do círculo muda a vogal?", "opcoes": ["não", "sim"], "resposta": "não" }
+          ] },
+        { "id": "I.17", "tipo": "sinal", "titulo": "Ê: o círculo pequeno", "sinais": ["Ê"],
+          "guia": { "textos": [{ "titulo": "O Ê", "texto": "O e fechado, de “mesa” e “ipê”, é um círculo pequeno." }] } },
+        { "id": "I.18", "tipo": "sinal", "titulo": "É: círculo pequeno com ponto", "sinais": ["É"],
+          "guia": { "textos": [{ "titulo": "O É", "texto": "O e aberto, de “pé” e “mel”, é o círculo pequeno com um ponto embaixo." }] } },
+        { "id": "I.19", "tipo": "sinal", "titulo": "I: círculo pequeno com risquinho", "sinais": ["I"],
+          "guia": { "textos": [{ "titulo": "O I", "texto": "O I é o círculo pequeno com um risquinho." }] } },
+        { "id": "I.20", "tipo": "par", "titulo": "A × Ê × É × I", "par": ["A", "Ê", "É", "I"],
+          "guia": { "textos": [{ "titulo": "Quatro círculos", "texto": "Grande é A; pequeno é Ê; pequeno com ponto é É; pequeno com risquinho é I. Olhe primeiro o tamanho, depois a marca." }] } },
+        { "id": "I.21", "tipo": "regra", "titulo": "Vogal nasal: a vogal e o N",
+          "guia": { "textos": [{ "titulo": "O som pelo nariz", "texto": "Por enquanto, a vogal nasal se escreve com o círculo da vogal e depois o N, como se ouve: vogal e um n fraco no fim." }] },
+          "perguntas": [
+            { "pergunta": "A vogal nasal se escreve com…", "opcoes": ["a vogal e o N", "só a vogal"], "resposta": "a vogal e o N" },
+            { "pergunta": "O til de “lã” tem sinal próprio?", "opcoes": ["não: vira vogal e N", "sim"], "resposta": "não: vira vogal e N", "ouvir": "lã" },
+            { "pergunta": "O que vale para escrever: a letra ou o som?", "opcoes": ["o som", "a letra"], "resposta": "o som" }
+          ] }
+      ]
     }
   ]
 }

@@ -56,3 +56,22 @@ describe("contexto do módulo", () => {
     curso.unidades.flatMap(u => u.modulos).forEach(m => (m.sinais ?? []).forEach(s => expect(SINAIS_DO_CURSO.has(s)).toBe(true)));
   });
 });
+
+import { tracarSinal } from "../src/motor/index.js";
+describe("Unidade I", () => {
+  const u = () => curso.unidades.find(x => x.id === "I");
+  it("existe, com 21 módulos e cap. 1", () => {
+    expect(u()).toBeTruthy();
+    expect(u().cap).toBe(1);
+    expect(u().modulos).toHaveLength(21);
+  });
+  it("todo sinal do curso existe no motor", () => {
+    u().modulos.flatMap(m => [...(m.sinais ?? []), ...(m.par ?? [])]).forEach(s => expect(tracarSinal("gregg", s).montado, s).toBeTruthy());
+  });
+  it("par só usa sinais já ensinados antes dele", () => {
+    u().modulos.filter(m => m.par).forEach(m => {
+      const c = contexto(m);
+      m.par.forEach(s => expect(c.ensinados, `${m.id}: ${s}`).toContain(s));
+    });
+  });
+});
