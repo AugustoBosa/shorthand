@@ -13,6 +13,8 @@ export const CANDIDATAS = [...new Set([
 ])].filter(w => typeof w === "string" && /^\p{Ll}+$/u.test(w));
 
 // o lado do S é escolha da geometria: para filtrar, os dois contam como um sinal só
+// marcas de posição (prefixo desunido, sub- + vogal): não são sinal para aprender; a palavra que as usa já exige a regra do prefixo (regrasOk)
+export const POSICAO = new Set(["DESUNE", "SEPARA"]);
 const S = id => (id.startsWith("S (") ? "S" : id);
 const cache = new Map();
 export function sinaisDe(palavra, cap) {
@@ -57,7 +59,7 @@ export function palavrasCom(ensinados, cap, { foco = [], max = 40, regras = [], 
   const ok = new Set(ensinados.map(S)), f = foco.map(S);
   return CANDIDATAS.filter(w => {
     const s = sinaisDe(w, cap).map(S);
-    return s.length > 0 && s.every(x => ok.has(x)) && (!f.length || s.some(x => f.includes(x)))
+    return s.length > 0 && s.every(x => ok.has(x) || POSICAO.has(x)) && (!f.length || s.some(x => f.includes(x)))
       && regrasOk(w, cap, regras) && (!so || aplica(so, w));
   }).sort((a, b) => a.length - b.length || a.localeCompare(b)).slice(0, max);
 }

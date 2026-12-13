@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { curso, contexto } from "../src/curso.js";
 import { montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
-import { sinaisDe, nasal, regrasOk, aplica } from "../src/palavras.js";
+import { sinaisDe, nasal, regrasOk, aplica, POSICAO } from "../src/palavras.js";
 
 const rng = (s = 1) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 const TIPOS = ["som", "escolha"];
@@ -79,7 +79,7 @@ describe("módulos do Gregg", () => {
       const qs = montarPasso(m, passo, { rng: rng(), limiteMs: 9000 });
       expect(qs.length, `${m.id} ${passo}`).toBeGreaterThanOrEqual(3);
       qs.forEach(q => expect(TIPOS_G, `${m.id} ${passo} ${q.tipo}`).toContain(q.tipo));
-      qs.filter(q => q.item).forEach(q => sinaisDe(q.item.palavra, cap).forEach(s =>
+      qs.filter(q => q.item).forEach(q => sinaisDe(q.item.palavra, cap).filter(s => !POSICAO.has(s)).forEach(s =>
         expect(ensinados.map(x => (x.startsWith("S (") ? "S" : x)), `${m.id}: ${q.item.palavra}`).toContain(s.startsWith("S (") ? "S" : s)));
       const chaves = qs.map(q => JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais]));
       if (!["I.01", "I.02", "I.03"].includes(m.id) && ["distinguir", "escrever", "ritmo"].includes(passo)) expect(new Set(chaves).size, `${m.id} ${passo} repete questão`).toBe(chaves.length);

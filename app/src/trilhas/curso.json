@@ -1607,6 +1607,1474 @@
           ]
         }
       ]
+    },
+    {
+      "id": "X",
+      "nome": "Prefixos unidos",
+      "cap": 10,
+      "guia": "Prefixos curtos ganham um sinal só e se ligam ao resto da palavra.",
+      "modulos": [
+        {
+          "id": "X.01",
+          "tipo": "regra",
+          "titulo": "con-, com-: o O cai antes de vogal, R, L",
+          "ensina": "con-km",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O O cai",
+                "texto": "Antes de vogal, R ou L, o com- e o con- escrevem só o K e a nasal: o O não aparece. Também o can- antes de D vale K. Exemplos: “comer” = K, M, E, R; “conectar” = K, N, E, K, T, R; “candidato” = K, D, I, D, A, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “comer”, o O do com- …",
+              "opcoes": [
+                "cai",
+                "fica"
+              ],
+              "resposta": "cai"
+            },
+            {
+              "pergunta": "Em “comida”, o prefixo com- vira…",
+              "opcoes": [
+                "K O M",
+                "K M"
+              ],
+              "resposta": "K M"
+            },
+            {
+              "pergunta": "Em “candidato”, o can- antes de D vira…",
+              "opcoes": [
+                "K",
+                "K A N"
+              ],
+              "resposta": "K"
+            }
+          ]
+        },
+        {
+          "id": "X.02",
+          "tipo": "regra",
+          "titulo": "for- = F",
+          "ensina": "for",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o F",
+                "texto": "Antes de consoante, o prefixo for- se escreve só com o F: o O e o R caem. Exemplos: “forma” = F, M, A; “forte” = F, T, I."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “forma”, o for- vira…",
+              "opcoes": [
+                "F O R",
+                "F"
+              ],
+              "resposta": "F"
+            },
+            {
+              "pergunta": "Em “forte”, depois do F vem…",
+              "opcoes": [
+                "T",
+                "O"
+              ],
+              "resposta": "T"
+            },
+            {
+              "pergunta": "No for-, o que cai?",
+              "opcoes": [
+                "o F",
+                "o O e o R"
+              ],
+              "resposta": "o O e o R"
+            }
+          ]
+        },
+        {
+          "id": "X.03",
+          "tipo": "regra",
+          "titulo": "ox-, aux- = O S",
+          "ensina": "ox-aux",
+          "palavras": [
+            "oxidar",
+            "oxidado",
+            "oxigênio",
+            "auxílio",
+            "auxiliar",
+            "auxiliou"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O e S",
+                "texto": "Os prefixos ox- e aux- se escrevem com O e S: no aux- o U cai. Exemplos: “oxidar” = O, S, I, D, R; “auxiliar” = O, S, I, L, IA, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “auxiliar”, o aux- vira…",
+              "opcoes": [
+                "O S",
+                "A U S"
+              ],
+              "resposta": "O S"
+            },
+            {
+              "pergunta": "Em “oxidar”, o ox- vira…",
+              "opcoes": [
+                "O K S",
+                "O S"
+              ],
+              "resposta": "O S"
+            },
+            {
+              "pergunta": "No aux-, o U…",
+              "opcoes": [
+                "cai",
+                "fica"
+              ],
+              "resposta": "cai"
+            }
+          ]
+        },
+        {
+          "id": "X.04",
+          "tipo": "regra",
+          "titulo": "ul- = U",
+          "ensina": "ul",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o U",
+                "texto": "Antes de consoante, o prefixo ul- se escreve só com o U: o L cai. Exemplos: “último” = U, T, I, M; “ulterior” = U, T, E, R, I, O, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “último”, o ul- vira…",
+              "opcoes": [
+                "U L",
+                "U"
+              ],
+              "resposta": "U"
+            },
+            {
+              "pergunta": "No ul-, o que cai?",
+              "opcoes": [
+                "o L",
+                "o U"
+              ],
+              "resposta": "o L"
+            },
+            {
+              "pergunta": "O ul- vale antes de…",
+              "opcoes": [
+                "vogal",
+                "consoante"
+              ],
+              "resposta": "consoante"
+            }
+          ]
+        },
+        {
+          "id": "X.05",
+          "tipo": "regra",
+          "titulo": "sub- = S",
+          "ensina": "sub",
+          "palavras": [
+            "subir",
+            "subida",
+            "subúrbio",
+            "subtil",
+            "substância",
+            "subjetivo"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O S do sub-",
+                "texto": "O prefixo sub- se escreve com o S. Antes de vogal o S fica separado do resto da palavra (a lista de sinais marca SEPARA): “subir” = S, SEPARA, I, R. Antes de consoante, “substância” = S, S, T, A, N, S, IA."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “subir”, o sub- vira…",
+              "opcoes": [
+                "S",
+                "S U B"
+              ],
+              "resposta": "S"
+            },
+            {
+              "pergunta": "Em “subida”, o S fica separado porque depois vem…",
+              "opcoes": [
+                "uma consoante",
+                "uma vogal"
+              ],
+              "resposta": "uma vogal"
+            },
+            {
+              "pergunta": "Em “subir”, a marca SEPARA mostra que o S…",
+              "opcoes": [
+                "fica separado do resto",
+                "liga ao resto"
+              ],
+              "resposta": "fica separado do resto"
+            }
+          ]
+        },
+        {
+          "id": "X.06",
+          "tipo": "regra",
+          "titulo": "des-, dis- = D S",
+          "ensina": "des",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "D e S",
+                "texto": "Antes de consoante, o des- e o dis- se escrevem com D e S, e “dez” e “diz” também. Exemplos: “desligar” = D, S, L, I, G, R; “distante” = D, S, T, A, ENT; “dez” = D, S."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “desligar”, o des- vira…",
+              "opcoes": [
+                "D E S",
+                "D S"
+              ],
+              "resposta": "D S"
+            },
+            {
+              "pergunta": "Em “distante”, o dis- vira…",
+              "opcoes": [
+                "D S",
+                "D I S"
+              ],
+              "resposta": "D S"
+            },
+            {
+              "pergunta": "A palavra “dez” se escreve…",
+              "opcoes": [
+                "D E Z",
+                "D S"
+              ],
+              "resposta": "D S"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "XI",
+      "nome": "Prefixos desunidos com TR",
+      "cap": 11,
+      "guia": "Prefixos longos se escrevem soltos, acima da linha; o resto da palavra vem embaixo, à direita.",
+      "modulos": [
+        {
+          "id": "XI.01",
+          "tipo": "regra",
+          "titulo": "Prefixo desunido: a ideia",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Acima da linha",
+                "texto": "Alguns prefixos longos se escrevem soltos: a letra do prefixo fica acima da linha e o resto da palavra começa embaixo e à direita, sem ligar. Na lista de sinais, a marca DESUNE mostra esse corte. Exemplo: “contrato” = K, DESUNE, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "No prefixo desunido, a letra do prefixo fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            },
+            {
+              "pergunta": "O resto da palavra começa…",
+              "opcoes": [
+                "no mesmo nível, ligado",
+                "embaixo e à direita"
+              ],
+              "resposta": "embaixo e à direita"
+            },
+            {
+              "pergunta": "Em “contrato”, o K do prefixo fica…",
+              "opcoes": [
+                "separado do T",
+                "ligado ao T"
+              ],
+              "resposta": "separado do T"
+            }
+          ]
+        },
+        {
+          "id": "XI.02",
+          "tipo": "regra",
+          "titulo": "contr- = K",
+          "ensina": "contr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O K no alto",
+                "texto": "O prefixo contra- (contri-, contro-) vira o K acima da linha, e o resto vem embaixo. A vogal depois do TR vai junto com o prefixo. Exemplos: “contrato” = K, DESUNE, T; “contramão” = K, DESUNE, M, ÃO."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “contrato”, o contra- vira…",
+              "opcoes": [
+                "K T R A",
+                "K"
+              ],
+              "resposta": "K"
+            },
+            {
+              "pergunta": "O K do contra- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            },
+            {
+              "pergunta": "Em “contramão”, depois do prefixo vem…",
+              "opcoes": [
+                "T, M, ÃO",
+                "M, ÃO"
+              ],
+              "resposta": "M, ÃO"
+            }
+          ]
+        },
+        {
+          "id": "XI.03",
+          "tipo": "regra",
+          "titulo": "constr- = K S",
+          "ensina": "constr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "K e S",
+                "texto": "O prefixo constru- vira K e S acima da linha: é o contr- com um S a mais. Exemplos: “construir” = K, S, DESUNE, I, R; “construção” = K, S, DESUNE, ÇÃO."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “construir”, o constru- vira…",
+              "opcoes": [
+                "K S",
+                "K"
+              ],
+              "resposta": "K S"
+            },
+            {
+              "pergunta": "O constr- tem a mais que o contr-…",
+              "opcoes": [
+                "um T",
+                "um S"
+              ],
+              "resposta": "um S"
+            },
+            {
+              "pergunta": "Em “construção”, depois do prefixo vem…",
+              "opcoes": [
+                "ÇÃO",
+                "T, ÇÃO"
+              ],
+              "resposta": "ÇÃO"
+            }
+          ]
+        },
+        {
+          "id": "XI.04",
+          "tipo": "regra",
+          "titulo": "intr-, inter-, entre- = N",
+          "ensina": "intr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O N no alto",
+                "texto": "Estes três prefixos se escrevem do mesmo jeito: um N acima da linha. Exemplos: “interno” = N, DESUNE, N; “entrega” = N, DESUNE, G, A; “entrevista” = N, DESUNE, V, I, S, T, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “interno”, o inter- vira…",
+              "opcoes": [
+                "N T",
+                "N"
+              ],
+              "resposta": "N"
+            },
+            {
+              "pergunta": "Em “entrevista”, o entre- vira…",
+              "opcoes": [
+                "N",
+                "N T R"
+              ],
+              "resposta": "N"
+            },
+            {
+              "pergunta": "Inter- e entre- se escrevem…",
+              "opcoes": [
+                "de jeitos diferentes",
+                "do mesmo jeito"
+              ],
+              "resposta": "do mesmo jeito"
+            }
+          ]
+        },
+        {
+          "id": "XI.05",
+          "tipo": "regra",
+          "titulo": "instr- = N S",
+          "ensina": "instr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "N e S",
+                "texto": "O prefixo instr- vira N e S acima da linha: o intr- com um S a mais. Exemplos: “instrução” = N, S, DESUNE, ÇÃO; “instrumento” = N, S, DESUNE, MEN, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “instrução”, o instru- vira…",
+              "opcoes": [
+                "N S",
+                "N"
+              ],
+              "resposta": "N S"
+            },
+            {
+              "pergunta": "O instr- tem a mais que o intr-…",
+              "opcoes": [
+                "um T",
+                "um S"
+              ],
+              "resposta": "um S"
+            },
+            {
+              "pergunta": "Em “instrumento”, depois do prefixo vem…",
+              "opcoes": [
+                "MEN, T",
+                "T, MEN"
+              ],
+              "resposta": "MEN, T"
+            }
+          ]
+        },
+        {
+          "id": "XI.06",
+          "tipo": "regra",
+          "titulo": "retr- = R",
+          "ensina": "retr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O R no alto",
+                "texto": "O prefixo retr- vira o R acima da linha. Exemplos: “retrato” = R, DESUNE, T; “retrocesso” = R, DESUNE, SES."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “retrato”, o retra- vira…",
+              "opcoes": [
+                "R T R",
+                "R"
+              ],
+              "resposta": "R"
+            },
+            {
+              "pergunta": "O R do retr- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            },
+            {
+              "pergunta": "Em “retrato”, depois do prefixo vem…",
+              "opcoes": [
+                "R, T",
+                "T"
+              ],
+              "resposta": "T"
+            }
+          ]
+        },
+        {
+          "id": "XI.07",
+          "tipo": "regra",
+          "titulo": "restr- = R S",
+          "ensina": "restr",
+          "palavras": [
+            "restringir",
+            "restringe",
+            "restrito",
+            "restrição"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "R e S",
+                "texto": "O prefixo restr- vira R e S acima da linha: o retr- com um S a mais. Exemplos: “restrição” = R, S, DESUNE, ÇÃO; “restrito” = R, S, DESUNE, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “restrito”, o restri- vira…",
+              "opcoes": [
+                "R S",
+                "R"
+              ],
+              "resposta": "R S"
+            },
+            {
+              "pergunta": "O restr- tem a mais que o retr-…",
+              "opcoes": [
+                "um T",
+                "um S"
+              ],
+              "resposta": "um S"
+            },
+            {
+              "pergunta": "Em “restrição”, depois do prefixo vem…",
+              "opcoes": [
+                "ÇÃO",
+                "T, ÇÃO"
+              ],
+              "resposta": "ÇÃO"
+            }
+          ]
+        },
+        {
+          "id": "XI.08",
+          "tipo": "regra",
+          "titulo": "detr- = D",
+          "ensina": "detr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O D no alto",
+                "texto": "O prefixo detr- vira o D acima da linha. Exemplo: “detrimento” = D, DESUNE, MEN, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “detrimento”, o detri- vira…",
+              "opcoes": [
+                "D T R",
+                "D"
+              ],
+              "resposta": "D"
+            },
+            {
+              "pergunta": "O D do detr- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            },
+            {
+              "pergunta": "Em “detrimento”, depois do prefixo vem…",
+              "opcoes": [
+                "D, MEN, T",
+                "MEN, T"
+              ],
+              "resposta": "MEN, T"
+            }
+          ]
+        },
+        {
+          "id": "XI.09",
+          "tipo": "regra",
+          "titulo": "destr-, distr- = D S",
+          "ensina": "destr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "D e S",
+                "texto": "Os prefixos destr- e distr- viram D e S acima da linha: o detr- com um S a mais. Exemplos: “destruir” = D, S, DESUNE, I, R; “distrito” = D, S, DESUNE, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “destruir”, o destru- vira…",
+              "opcoes": [
+                "D S",
+                "D"
+              ],
+              "resposta": "D S"
+            },
+            {
+              "pergunta": "Em “distrito”, o distri- vira…",
+              "opcoes": [
+                "D I S",
+                "D S"
+              ],
+              "resposta": "D S"
+            },
+            {
+              "pergunta": "O destr- tem a mais que o detr-…",
+              "opcoes": [
+                "um S",
+                "um T"
+              ],
+              "resposta": "um S"
+            }
+          ]
+        },
+        {
+          "id": "XI.10",
+          "tipo": "regra",
+          "titulo": "Com e sem S: contr × constr, intr × instr, retr × restr, detr × destr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Olhe o S",
+                "texto": "Estes pares só diferem pelo S: sem S (contr-, intr-, retr-, detr-) o prefixo é uma letra; com S (constr-, instr-, restr-, destr-) são duas. Compare “contrato” (K) com “construir” (K S), e “retrato” (R) com “restrito” (R S)."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“Contrato” leva…",
+              "opcoes": [
+                "K e S",
+                "só o K"
+              ],
+              "resposta": "só o K"
+            },
+            {
+              "pergunta": "“Construir” leva…",
+              "opcoes": [
+                "K e S",
+                "só o K"
+              ],
+              "resposta": "K e S"
+            },
+            {
+              "pergunta": "“Retrato” × “restrito”: qual tem o S?",
+              "opcoes": [
+                "retrato",
+                "restrito"
+              ],
+              "resposta": "restrito"
+            },
+            {
+              "pergunta": "“Interno” × “instrução”: qual começa com N S?",
+              "opcoes": [
+                "instrução",
+                "interno"
+              ],
+              "resposta": "instrução"
+            }
+          ]
+        },
+        {
+          "id": "XI.11",
+          "tipo": "regra",
+          "titulo": "extr-, excl- = E S",
+          "ensina": "extr",
+          "palavras": [
+            "extrato",
+            "extremo",
+            "exterior",
+            "excluir",
+            "exclusão",
+            "excluído"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "E e S",
+                "texto": "Os prefixos extra-, extre-, exter- e excl- viram E e S acima da linha. Exemplos: “extrato” = E, S, DESUNE, T; “exterior” = E, S, DESUNE, I, O, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “extrato”, o extra- vira…",
+              "opcoes": [
+                "E K S",
+                "E S"
+              ],
+              "resposta": "E S"
+            },
+            {
+              "pergunta": "Em “exterior”, o exter- vira…",
+              "opcoes": [
+                "E S",
+                "E K S T"
+              ],
+              "resposta": "E S"
+            },
+            {
+              "pergunta": "Depois do prefixo de “extrato” vem…",
+              "opcoes": [
+                "T R",
+                "T"
+              ],
+              "resposta": "T"
+            }
+          ]
+        },
+        {
+          "id": "XI.12",
+          "tipo": "regra",
+          "titulo": "eletr- = E L",
+          "ensina": "eletr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "E e L",
+                "texto": "O prefixo eletr- vira E e L acima da linha. Exemplos: “elétrico” = E, L, DESUNE, K; “eletrônico” = E, L, DESUNE, N, I, K."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “elétrico”, o elétri- vira…",
+              "opcoes": [
+                "E L",
+                "E L T"
+              ],
+              "resposta": "E L"
+            },
+            {
+              "pergunta": "Em “eletrônico”, depois do prefixo vem…",
+              "opcoes": [
+                "T, N, I, K",
+                "N, I, K"
+              ],
+              "resposta": "N, I, K"
+            },
+            {
+              "pergunta": "O eletr- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XI.13",
+          "tipo": "regra",
+          "titulo": "alter- = A L",
+          "ensina": "alter",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "A e L",
+                "texto": "O prefixo alter- vira A e L acima da linha. Exemplos: “alterar” = A, L, DESUNE, A, R; “alternativa” = A, L, DESUNE, N, A, DEF, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “alterar”, o alter- vira…",
+              "opcoes": [
+                "A L T",
+                "A L"
+              ],
+              "resposta": "A L"
+            },
+            {
+              "pergunta": "Em “alterar”, depois do prefixo vem…",
+              "opcoes": [
+                "A, R",
+                "E, R"
+              ],
+              "resposta": "A, R"
+            },
+            {
+              "pergunta": "O alter- fica…",
+              "opcoes": [
+                "na linha",
+                "acima da linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XI.14",
+          "tipo": "regra",
+          "titulo": "ultra- = U",
+          "ensina": "ultra",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O U no alto",
+                "texto": "O prefixo ultra- vira o U acima da linha. Exemplos: “ultrapassar” = U, DESUNE, P, A, S, R; “ultravioleta” = U, DESUNE, V, I, O, L, E, T, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “ultrapassar”, o ultra- vira…",
+              "opcoes": [
+                "U",
+                "U T R"
+              ],
+              "resposta": "U"
+            },
+            {
+              "pergunta": "Em “ultrapassar”, depois do prefixo vem…",
+              "opcoes": [
+                "T, R, A, P, A, S, R",
+                "P, A, S, R"
+              ],
+              "resposta": "P, A, S, R"
+            },
+            {
+              "pergunta": "O U do ultra- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XI.15",
+          "tipo": "regra",
+          "titulo": "centr- = S N",
+          "ensina": "centr",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "S e N",
+                "texto": "O prefixo centr- vira S e N acima da linha. Exemplos: “central” = S, N, DESUNE, L; “centrífuga” = S, N, DESUNE, F, U, G, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “central”, o centr- vira…",
+              "opcoes": [
+                "S ENT R",
+                "S N"
+              ],
+              "resposta": "S N"
+            },
+            {
+              "pergunta": "Em “central”, depois do prefixo vem…",
+              "opcoes": [
+                "L",
+                "R, L"
+              ],
+              "resposta": "L"
+            },
+            {
+              "pergunta": "O centr- fica…",
+              "opcoes": [
+                "na linha",
+                "acima da linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "XII",
+      "nome": "Mais prefixos desunidos",
+      "cap": 12,
+      "guia": "Mais prefixos escritos acima da linha, e um que fica na linha, ao lado do resto.",
+      "modulos": [
+        {
+          "id": "XII.01",
+          "tipo": "regra",
+          "titulo": "agr-, ant- = círculo grande",
+          "ensina": "agr-ant",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O A grande",
+                "texto": "Os prefixos agr- e ant- viram o círculo do A, acima da linha. Palavras como “antigo” e “antena” não são prefixo e ficam inteiras. Exemplos: “agradar” = A, DESUNE, A, D, A, R; “anterior” = A, DESUNE, E, R, I, O, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “agradar”, o agr- vira…",
+              "opcoes": [
+                "A",
+                "A G R"
+              ],
+              "resposta": "A"
+            },
+            {
+              "pergunta": "Em “anterior”, o ant- vira…",
+              "opcoes": [
+                "A N T",
+                "A"
+              ],
+              "resposta": "A"
+            },
+            {
+              "pergunta": "“Antigo” …",
+              "opcoes": [
+                "fica inteira",
+                "leva o prefixo ant-"
+              ],
+              "resposta": "fica inteira"
+            }
+          ]
+        },
+        {
+          "id": "XII.02",
+          "tipo": "regra",
+          "titulo": "incl- = círculo pequeno",
+          "ensina": "incl",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O I no alto",
+                "texto": "O prefixo incl- vira o círculo pequeno do I, acima da linha. Exemplos: “incluir” = I, DESUNE, U, I, R; “inclusão” = I, DESUNE, U, ÇÃO."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “incluir”, o incl- vira…",
+              "opcoes": [
+                "I N K L",
+                "I"
+              ],
+              "resposta": "I"
+            },
+            {
+              "pergunta": "Em “inclusão”, depois do prefixo vem…",
+              "opcoes": [
+                "U, ÇÃO",
+                "L, U, ÇÃO"
+              ],
+              "resposta": "U, ÇÃO"
+            },
+            {
+              "pergunta": "O I do incl- fica…",
+              "opcoes": [
+                "na linha",
+                "acima da linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XII.03",
+          "tipo": "regra",
+          "titulo": "multi- = M U",
+          "ensina": "multi",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "M e U",
+                "texto": "O prefixo multi- vira M e U acima da linha. Exemplos: “multidão” = M, U, DESUNE, D, ÃO; “multiplicar” = M, U, DESUNE, P, L, I, K, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “multidão”, o multi- vira…",
+              "opcoes": [
+                "M U",
+                "M"
+              ],
+              "resposta": "M U"
+            },
+            {
+              "pergunta": "Em “multiplicar”, depois do prefixo vem…",
+              "opcoes": [
+                "T, P, L, I, K, R",
+                "P, L, I, K, R"
+              ],
+              "resposta": "P, L, I, K, R"
+            },
+            {
+              "pergunta": "O multi- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XII.04",
+          "tipo": "regra",
+          "titulo": "magn- = M",
+          "ensina": "magn",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o M",
+                "texto": "O prefixo magn- vira só o M acima da linha. Exemplos: “magnético” = M, DESUNE, E, T, I, K; “magnitude” = M, DESUNE, I, T, U, D, I."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “magnético”, o magn- vira…",
+              "opcoes": [
+                "M G N",
+                "M"
+              ],
+              "resposta": "M"
+            },
+            {
+              "pergunta": "O M do magn- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            },
+            {
+              "pergunta": "Em “magnitude”, depois do prefixo vem…",
+              "opcoes": [
+                "N, I, T, U, D, I",
+                "I, T, U, D, I"
+              ],
+              "resposta": "I, T, U, D, I"
+            }
+          ]
+        },
+        {
+          "id": "XII.05",
+          "tipo": "regra",
+          "titulo": "decl- = D E",
+          "ensina": "decl",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "D e E",
+                "texto": "O prefixo decl- vira D e E acima da linha. Exemplos: “declarar” = D, E, DESUNE, A, R, A, R; “declinar” = D, E, DESUNE, I, N, A, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “declarar”, o decl- vira…",
+              "opcoes": [
+                "D E",
+                "D K L"
+              ],
+              "resposta": "D E"
+            },
+            {
+              "pergunta": "Em “declinar”, depois do prefixo vem…",
+              "opcoes": [
+                "L, I, N, A, R",
+                "I, N, A, R"
+              ],
+              "resposta": "I, N, A, R"
+            },
+            {
+              "pergunta": "O decl- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XII.06",
+          "tipo": "regra",
+          "titulo": "recl- = R E",
+          "ensina": "recl",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "R e E",
+                "texto": "O prefixo recl- vira R e E acima da linha. Exemplos: “reclamar” = R, E, DESUNE, A, M, A, R; “reclinar” = R, E, DESUNE, I, N, A, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “reclamar”, o recl- vira…",
+              "opcoes": [
+                "R K L",
+                "R E"
+              ],
+              "resposta": "R E"
+            },
+            {
+              "pergunta": "Em “reclinar”, depois do prefixo vem…",
+              "opcoes": [
+                "I, N, A, R",
+                "L, I, N, A, R"
+              ],
+              "resposta": "I, N, A, R"
+            },
+            {
+              "pergunta": "O recl- fica…",
+              "opcoes": [
+                "na linha",
+                "acima da linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XII.07",
+          "tipo": "regra",
+          "titulo": "para- = P",
+          "ensina": "para",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O P no alto",
+                "texto": "O prefixo para- vira o P acima da linha. Palavras como “parar” e “paraíso” ficam inteiras. Exemplos: “paralelo” = P, DESUNE, L, E, L; “parafuso” = P, DESUNE, F, US."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “paralelo”, o para- vira…",
+              "opcoes": [
+                "P",
+                "P R"
+              ],
+              "resposta": "P"
+            },
+            {
+              "pergunta": "O P do para- fica…",
+              "opcoes": [
+                "na linha",
+                "acima da linha"
+              ],
+              "resposta": "acima da linha"
+            },
+            {
+              "pergunta": "“Parar” …",
+              "opcoes": [
+                "fica inteira",
+                "leva o prefixo para-"
+              ],
+              "resposta": "fica inteira"
+            }
+          ]
+        },
+        {
+          "id": "XII.08",
+          "tipo": "regra",
+          "titulo": "pos-, post- = P na linha",
+          "ensina": "pos",
+          "palavras": ["postergar", "postergado", "postergam", "posterior"],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O P na linha",
+                "texto": "Diferente dos outros, o pos- e o post- têm o P na linha, ao lado do resto da palavra (a lista de sinais marca SEPARA). Exemplos: “posterior” = P, SEPARA, E, R, I, O, R; “postura” = P, SEPARA, U, R, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “posterior”, o post- vira…",
+              "opcoes": [
+                "P S T",
+                "P"
+              ],
+              "resposta": "P"
+            },
+            {
+              "pergunta": "O P do pos- e do post- fica…",
+              "opcoes": [
+                "na linha, ao lado do resto",
+                "acima da linha"
+              ],
+              "resposta": "na linha, ao lado do resto"
+            },
+            {
+              "pergunta": "Em “postura”, depois do P vem…",
+              "opcoes": [
+                "T, U, R, A",
+                "U, R, A"
+              ],
+              "resposta": "U, R, A"
+            }
+          ]
+        },
+        {
+          "id": "XII.09",
+          "tipo": "regra",
+          "titulo": "para- × pos-: acima da linha × na linha",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Onde fica o P",
+                "texto": "Os dois prefixos são um P, mas em lugares diferentes: no para- o P fica acima da linha (DESUNE); no pos- e no post- fica na linha (SEPARA). Compare “paralelo” com “posterior”."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "“Paralelo” tem o P…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            },
+            {
+              "pergunta": "“Posterior” tem o P…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "na linha"
+            },
+            {
+              "pergunta": "A marca SEPARA aparece em…",
+              "opcoes": [
+                "posterior",
+                "paralelo"
+              ],
+              "resposta": "posterior"
+            },
+            {
+              "pergunta": "A marca DESUNE aparece em…",
+              "opcoes": [
+                "posterior",
+                "paralelo"
+              ],
+              "resposta": "paralelo"
+            }
+          ]
+        },
+        {
+          "id": "XII.10",
+          "tipo": "regra",
+          "titulo": "circu-, circum- = S ao contrário",
+          "ensina": "circu",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O S esquerdo",
+                "texto": "Os prefixos circu- e circum- se escrevem com o S esquerdo (o da unidade IV), acima da linha. Exemplos: “circular” = S, DESUNE, L, A, R; “circuito” = S, DESUNE, I, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “circular”, o circu- vira…",
+              "opcoes": [
+                "S",
+                "S R K"
+              ],
+              "resposta": "S"
+            },
+            {
+              "pergunta": "Em “circuito”, depois do prefixo vem…",
+              "opcoes": [
+                "K, I, T",
+                "I, T"
+              ],
+              "resposta": "I, T"
+            },
+            {
+              "pergunta": "O S do circu- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XII.11",
+          "tipo": "regra",
+          "titulo": "sobre- = S O",
+          "ensina": "sobre",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "S e O",
+                "texto": "O prefixo sobre- vira S e O acima da linha. Exemplos: “sobremesa” = S, O, DESUNE, M, E, S, A; “sobrecarga” = S, O, DESUNE, K, A, G, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “sobremesa”, o sobre- vira…",
+              "opcoes": [
+                "S O B R",
+                "S O"
+              ],
+              "resposta": "S O"
+            },
+            {
+              "pergunta": "Em “sobrecarga”, depois do prefixo vem…",
+              "opcoes": [
+                "K, A, G, A",
+                "R, K, A, G, A"
+              ],
+              "resposta": "K, A, G, A"
+            },
+            {
+              "pergunta": "O sobre- fica…",
+              "opcoes": [
+                "na linha",
+                "acima da linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XII.12",
+          "tipo": "regra",
+          "titulo": "super-, supr- = S vírgula",
+          "ensina": "super",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O S vírgula",
+                "texto": "Os prefixos super- e supr- viram o S vírgula (o F pequeno da unidade IV), acima da linha. Exemplos: “superar” = S, DESUNE, A, R; “supremo” = S, DESUNE, E, M."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “superar”, o super- vira…",
+              "opcoes": [
+                "S",
+                "S P R"
+              ],
+              "resposta": "S"
+            },
+            {
+              "pergunta": "Em “supremo”, depois do prefixo vem…",
+              "opcoes": [
+                "R, E, M",
+                "E, M"
+              ],
+              "resposta": "E, M"
+            },
+            {
+              "pergunta": "O S do super- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XII.13",
+          "tipo": "regra",
+          "titulo": "susp- = dois S",
+          "ensina": "susp",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Dois S",
+                "texto": "O prefixo susp- vira dois S, acima da linha. Exemplos: “suspeita” = S, S, DESUNE, EI, T, A; “suspirar” = S, S, DESUNE, I, R, A, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “suspeita”, o susp- vira…",
+              "opcoes": [
+                "S",
+                "S S"
+              ],
+              "resposta": "S S"
+            },
+            {
+              "pergunta": "Em “suspirar”, depois do prefixo vem…",
+              "opcoes": [
+                "I, R, A, R",
+                "P, I, R, A, R"
+              ],
+              "resposta": "I, R, A, R"
+            },
+            {
+              "pergunta": "Os dois S do susp- ficam…",
+              "opcoes": [
+                "na linha",
+                "acima da linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        },
+        {
+          "id": "XII.14",
+          "tipo": "regra",
+          "titulo": "trans-, tras- = T",
+          "ensina": "trans",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O T no alto",
+                "texto": "Os prefixos trans- e tras- viram o T acima da linha. Exemplos: “transporte” = T, DESUNE, P, O, T, I; “transição” = T, DESUNE, I, ÇÃO."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “transporte”, o trans- vira…",
+              "opcoes": [
+                "T",
+                "T R N S"
+              ],
+              "resposta": "T"
+            },
+            {
+              "pergunta": "Em “transição”, depois do prefixo vem…",
+              "opcoes": [
+                "S, I, ÇÃO",
+                "I, ÇÃO"
+              ],
+              "resposta": "I, ÇÃO"
+            },
+            {
+              "pergunta": "O T do trans- fica…",
+              "opcoes": [
+                "acima da linha",
+                "na linha"
+              ],
+              "resposta": "acima da linha"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

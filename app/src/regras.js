@@ -66,6 +66,73 @@ export const REGRAS = {
   ava: { cap: 9, casa: w => /av(?:a|as|am)$/u.test(w) },
   // dizer, fazer, poder: o radical encurta (fazer, pude, podem)
   radical: { cap: 9, casa: w => /^(?:faz|faç|diz|diss|pod|pud|pos)/u.test(w) },
+  // --- cap. 10: prefixos unidos ---
+  // com-, con- antes de vogal, R ou L (o O cai: comer, conectar); can- antes de D (candidato)
+  "con-km": { cap: 10, casa: w => /^(?:co[mn](?=[aeiouáéíóúâêôãõrl])|cand)/u.test(w) },
+  // for- antes de consoante = F (forma, forte)
+  for: { cap: 10, casa: w => /^f[oó]r(?![aeiouáéíóúâêôãõ])/u.test(w) },
+  // ox-, aux- = O S (auxiliar, oxigênio)
+  "ox-aux": { cap: 10, casa: w => /^(?:ox|aux)/u.test(w) },
+  // ul- antes de consoante = U (ultimo, ultrapassar)
+  ul: { cap: 10, casa: w => /^ul(?![aeiouáéíóúâêôãõ])/u.test(w) },
+  // sub- = S (subir, substância)
+  sub: { cap: 10, casa: w => /^sub/u.test(w) },
+  // des-, dis- (e dez, diz) antes de consoante = D S (desligar, distante); "decido": o motor lê dec + -ido como des + D
+  des: { cap: 10, casa: w => /^d[ei][sz](?![aeiouáéíóúâêôãõ])|^decid[oa]s?$/u.test(w) },
+  // --- cap. 11: prefixos desunidos com TR ---
+  // contr- (e contér) = K
+  contr: { cap: 11, casa: w => /^(?:contr[aeiouáéíóúâêô]|cont[eé]r)/u.test(w) },
+  // constr- = K S
+  constr: { cap: 11, casa: w => /^constr[aeiouáéíóúâêô]/u.test(w) },
+  // intr-, inter-, entre- (e intel-) = N
+  intr: { cap: 11, casa: w => /^(?:intr[aeiouáéíóúâêô]|int[eé]r|entre|ent[eé]r|intel)/u.test(w) },
+  // instr- = N S
+  instr: { cap: 11, casa: w => /^instr[aeiouáéíóúâêô]/u.test(w) },
+  // retr- = R
+  retr: { cap: 11, casa: w => /^retr[aeiouáéíóúâêô]/u.test(w) },
+  // restr- = R S
+  restr: { cap: 11, casa: w => /^restr[aeiouáéíóúâêô]/u.test(w) },
+  // detr- = D
+  detr: { cap: 11, casa: w => /^detr[aeiouáéíóúâêô]/u.test(w) },
+  // destr-, distr- = D S
+  destr: { cap: 11, casa: w => /^(?:destr|distr)[aeiouáéíóúâêô]/u.test(w) },
+  // extr-, excl- (e exter-) = E S
+  extr: { cap: 11, casa: w => /^(?:extr[aeiouáéíóúâêô]|excl[aeiouáéíóúâêô]|ext[eé]r)/u.test(w) },
+  // eletr- = E L
+  eletr: { cap: 11, casa: w => /^el[eé]tr[aeiouáéíóúâêô]/u.test(w) },
+  // alter- = A L
+  alter: { cap: 11, casa: w => /^alt[eé]r/u.test(w) },
+  // ultra- = U
+  ultra: { cap: 11, casa: w => /^ultra/u.test(w) },
+  // centr- = S N
+  centr: { cap: 11, casa: w => /^centr[aeiouáéíóúâêô]/u.test(w) },
+  // --- prefixos do cap. XII do livro: o motor os desune junto com os do XI, então a regra vale no cap. 11 do motor ---
+  // agr-, ant- (antigo, antena e parentes ficam inteiros) = círculo grande
+  "agr-ant": { cap: 11, casa: w => /^agr|^ant(?=.{3})/u.test(w) && !/^(?:antig[oa]s?|anten[as]?|antílopes?|antologias?|antártida|antônio|antonieta)$/u.test(w) },
+  // incl- = I
+  incl: { cap: 11, casa: w => /^incl/u.test(w) },
+  // multi- = M U
+  multi: { cap: 11, casa: w => /^multi/u.test(w) },
+  // magn- = M
+  magn: { cap: 11, casa: w => /^magn/u.test(w) },
+  // decl- = D E
+  decl: { cap: 11, casa: w => /^decl/u.test(w) },
+  // recl- = R E
+  recl: { cap: 11, casa: w => /^recl/u.test(w) },
+  // para- = P acima da linha; o verbo parar, "paraíso", "parabéns", "paraguai" não são prefixo
+  para: { cap: 11, casa: w => /^para(?=.{3})/u.test(w) && !/^(?:parab[eé]ns|paraguai\p{L}*|paraís\p{L}*|(?:parar|pararam|pararia|pararão|pararei|parará|paramos|parando|parava|paravam|paravas|parasse|parou|parado|parada|parados|paradas))$/u.test(w) },
+  // pos-, post- = P na linha (posterior, postura, postergar); poste, posto, posta, postal e o verbo postar são a palavra inteira
+  pos: { cap: 11, casa: w => /^(?:poster[ig]|post(?![aeo])|pos(?=[pc]))(?=.{2})/u.test(w) },
+  // circu-, circum- = S ao contrário
+  circu: { cap: 11, casa: w => /^circu/u.test(w) },
+  // sobre- = S O
+  sobre: { cap: 11, casa: w => /^sobre(?=.{2})/u.test(w) },
+  // super-, supr- = S vírgula
+  super: { cap: 11, casa: w => /^(?:super|supr)/u.test(w) },
+  // susp- = dois S
+  susp: { cap: 11, casa: w => /^susp/u.test(w) },
+  // trans-, tras- = T
+  trans: { cap: 11, casa: w => /^tran?s(?=.{2})/u.test(w) },
   // --- cap. 13 ---
   // per-, pro-, por- no começo = P R (permitir, produto)
   "per-pro": { cap: 13, casa: w => /^(?:p[eéoóô]r|pr[oóô])/u.test(w) },
