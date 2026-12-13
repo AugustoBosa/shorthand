@@ -41,6 +41,8 @@ export function contexto(m) {
     daUnidade: [...new Set(a.unidade.modulos.flatMap(x => [...(x.sinais ?? []), ...(x.par ?? [])]))],
     cap: a.unidade.cap ?? 99,
     foco: m.par ?? m.sinais ?? [],
+    regras: ate.map(x => x.ensina).filter(Boolean),
+    ensina: m.ensina ?? null,
   };
 }
 export const SINAIS_DO_CURSO = new Set(curso.unidades.flatMap(u => u.modulos.flatMap(m => [...(m.sinais ?? []), ...(m.par ?? [])])));

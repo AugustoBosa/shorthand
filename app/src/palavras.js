@@ -24,9 +24,14 @@ export function sinaisDe(palavra, cap) {
 }
 
 // palavras que só usam sinais já ensinados (e, se houver foco, ao menos um sinal do foco); curtas primeiro
-export function palavrasCom(ensinados, cap, { foco = [], max = 40 } = {}) {
+// vogal nasal na grafia: til, ou vogal + m/n que não abre sílaba (manga, amam, além)
+export const nasal = w => /[ãõ]|[aeiouáéíóúâêô][mn](?![aeiouáéíóúâêôãõ])/u.test(w);
+
+// regras: só entram palavras com nasal depois de "nasal" ensinada; so: "nasal" pede só essas
+export function palavrasCom(ensinados, cap, { foco = [], max = 40, regras = [], so = null } = {}) {
   const ok = new Set(ensinados.map(S)), f = foco.map(S);
   return CANDIDATAS.filter(w => {
+    if (nasal(w) ? !regras.includes("nasal") : so === "nasal") return false;
     const s = sinaisDe(w, cap).map(S);
     return s.length > 0 && s.every(x => ok.has(x)) && (!f.length || s.some(x => f.includes(x)));
   }).sort((a, b) => a.length - b.length || a.localeCompare(b)).slice(0, max);

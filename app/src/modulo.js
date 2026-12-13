@@ -27,14 +27,14 @@ const ouvir2 = (id, rng) => { const q = qOuvir(id, rng); return ouvirEntre(id, S
 
 // Gregg: sinal sozinho → palavra curta. Palavras só com sinais já ensinados (palavras.js)
 function geradoresGregg(m, passo, rng) {
-  const { ensinados, daUnidade, cap, foco } = contexto(m);
+  const { ensinados, daUnidade, cap, foco, regras, ensina } = contexto(m);
   const saber = [...new Set([...ensinados, ...daUnidade])];
-  const ws = palavrasCom(ensinados, cap, { foco }), pool = palavrasCom(ensinados, cap);
+  const ws = palavrasCom(ensinados, cap, { foco: ensina ? [] : foco, regras, so: ensina }), pool = palavrasCom(ensinados, cap, { regras });
   const item = () => ws.length ? { palavra: ws[Math.floor(rng() * ws.length)], cap, estrito: true } : null;
   const comItem = fazer => () => { const it = item(); return it && fazer(it); };
   const ps = (m.perguntas ?? []).map(p => () => escolha(p, rng));
   const modo = () => (rng() < 0.5 ? "nome" : "desenho");
-  const ver = s => () => { const q = perguntaSinal(s, modo(), saber, rng); return { ...q, opcoes: embaralhar([s, q.opcoes.find(o => o !== s)], rng) }; };
+  const ver = s => () => { const q = perguntaSinal(s, modo(), saber, rng); return { ...q, opcoes: embaralhar([s, q.opcoes.find(o => o !== s && ensinados.includes(o)) ?? q.opcoes.find(o => o !== s)], rng) }; };
   const reconhecer = s => () => perguntaSinal(s, modo(), saber, rng);
   const ler = comItem(it => (pool.length >= 2 ? perguntaPalavra(it, "ler", pool, ensinados, rng) : null));
   const montar = comItem(it => { const q = perguntaPalavra(it, "montar", pool, ensinados, rng); return q.pecas ? q : null; });
@@ -46,7 +46,7 @@ function geradoresGregg(m, passo, rng) {
   if (passo === "ver") return [...foco.map(ver), ...ps.slice(0, 2)];
   if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...ps];
   if (passo === "montar") return [...foco.map(contornar), montar];
-  if (passo === "escrever") return [tela, digitar, tela, ...(ws.length ? [] : [...foco.map(contornar), ...ps])];
+  if (passo === "escrever") return [tela, digitar, tela, ...(ws.length ? [] : [...foco.map(reconhecer), ...ps])];
   if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...ps];
   return [];
 }
@@ -65,11 +65,13 @@ function geradores(m, passo, rng) {
 }
 // roda os geradores em ordem até ter n questões (desiste depois de 30 nulos seguidos)
 function colher(gs, n) {
-  const qs = [];
+  const qs = [], vistas = new Set();
   for (let k = 0, nulos = 0; qs.length < n && gs.length && nulos < 30; k++) {
-    const q = gs[k % gs.length]();
-    if (q) { qs.push(q); nulos = 0; } else nulos++;
+    const q = gs[k % gs.length](), c = q && JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais]);
+    if (q && !vistas.has(c)) { vistas.add(c); qs.push(q); nulos = 0; } else nulos++;
   }
+  // sem variedade suficiente: completa com repetidas, o passo sempre tem 3+
+  for (let k = 0; qs.length < Math.min(n, 3) && qs.length && k < 30; k++) { const q = gs[k % gs.length](); if (q) qs.push(q); }
   return qs;
 }
 
@@ -77,10 +79,10 @@ export function montarPasso(m, passo, { rng = Math.random, reforco = [], limiteM
   const n = TAMANHO[passo];
   if (!n) return []; // guia não tem questões
   let qs = colher(geradores(m, passo, rng), n);
-  if (qs.length < n) qs = [...qs, ...colher(geradores(m, "distinguir", rng), n - qs.length)]; // som sem "como soa" nem "letras" (a, i, u)
+  if (qs.length < (m.tipo === "som" && passo !== "ver" ? n : 3)) qs = [...qs, ...colher(geradores(m, "distinguir", rng), n - qs.length)]; // som sem "como soa" nem "letras" (a, i, u)
   if (passo === "ritmo") return embaralhar(qs, rng).map(q => ({ ...q, limiteMs }));
   const ens = m.tipo !== "som" ? contexto(m).ensinados : [];
-  const extra = reforco.slice(0, 2).map(id =>
+  const extra = reforco.filter(id => SONS[id] || ens.includes(id)).slice(0, 2).map(id =>
     SONS[id] ? (passo === "ver" ? ouvir2(id, rng) : qOuvir(id, rng))
     : ens.includes(id) ? perguntaSinal(id, "nome", ens, rng)
     : null).filter(Boolean).map(q => ({ ...q, reforco: true }));

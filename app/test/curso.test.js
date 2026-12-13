@@ -45,15 +45,15 @@ describe("curso", () => {
 describe("contexto do módulo", () => {
   it("acumula os sinais ensinados até o módulo, inclusive", () => {
     const u = curso.unidades.find(x => x.id === "I");
-    if (!u) return; // a Unidade I entra na Task 3
     const c = contexto(u.modulos.find(m => m.id === "I.04"));
     expect(c.ensinados).toEqual(expect.arrayContaining(["A", "K", "M"]));
     expect(c.ensinados).not.toContain("G");
     expect(c.cap).toBe(1);
     expect(c.foco).toEqual(["M"]);
   });
-  it("SINAIS_DO_CURSO junta os sinais de todos os módulos", () => {
-    curso.unidades.flatMap(u => u.modulos).forEach(m => (m.sinais ?? []).forEach(s => expect(SINAIS_DO_CURSO.has(s)).toBe(true)));
+  it("SINAIS_DO_CURSO tem os sinais ensinados e só eles", () => {
+    expect(SINAIS_DO_CURSO.has("K")).toBe(true);
+    expect(SINAIS_DO_CURSO.has("P")).toBe(false);
   });
 });
 

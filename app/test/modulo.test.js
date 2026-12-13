@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { curso, contexto } from "../src/curso.js";
 import { montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
-import { sinaisDe } from "../src/palavras.js";
+import { sinaisDe, nasal } from "../src/palavras.js";
 
 const rng = (s = 1) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
 const TIPOS = ["som", "escolha"];
@@ -73,20 +73,36 @@ describe("passos por tipo", () => {
 const TIPOS_G = ["sinal", "parear", "ler", "contornar", "montar", "tela", "digitar", "escolha", "som"];
 describe("módulos do Gregg", () => {
   const ms = curso.unidades.filter(u => !u.fonetica).flatMap(u => u.modulos.map(m => [m.id, m, u]));
-  it.each(ms.length ? ms : [["(nenhum ainda)", null, null]])("%s: passos com 3+ questões e só sinais ensinados", (_, m) => {
-    if (!m) return;
-    const { ensinados, cap } = contexto(m);
+  it.each(ms)("%s: passos com 3+ questões e só sinais ensinados", (_, m) => {
+    const { ensinados, cap, regras } = contexto(m);
     for (const passo of passosDe(m).slice(1)) {
       const qs = montarPasso(m, passo, { rng: rng(), limiteMs: 9000 });
       expect(qs.length, `${m.id} ${passo}`).toBeGreaterThanOrEqual(3);
       qs.forEach(q => expect(TIPOS_G, `${m.id} ${passo} ${q.tipo}`).toContain(q.tipo));
       qs.filter(q => q.item).forEach(q => sinaisDe(q.item.palavra, cap).forEach(s =>
         expect(ensinados.map(x => (x.startsWith("S (") ? "S" : x)), `${m.id}: ${q.item.palavra}`).toContain(s.startsWith("S (") ? "S" : s)));
+      const chaves = qs.map(q => JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais]));
+      if (m.id >= "I.04" && ["distinguir", "escrever", "ritmo"].includes(passo)) expect(new Set(chaves).size, `${m.id} ${passo} repete questão`).toBe(chaves.length);
+      if (!regras.includes("nasal")) qs.forEach(q => [q.item?.palavra, ...(q.opcoes ?? []).filter(o => typeof o === "string")].filter(Boolean)
+        .forEach(w => { if (q.tipo === "ler") expect(nasal(w), `${m.id}: ${w} nasal`).toBe(false); }));
+      if (m.id === "I.21" && passo === "escrever") expect(qs.some(q => q.item && nasal(q.item.palavra))).toBe(true);
       qs.filter(q => q.tipo === "montar").forEach(q => expect(q.pecas, `${m.id} montar sem peças`).toBeTruthy());
       // em movimento, sinal e contornar viram Reconhecer: precisam de opções
       qs.filter(q => ["sinal", "contornar"].includes(q.tipo)).forEach(q => expect(q.opcoes?.length, `${m.id} ${q.tipo} sem opções`).toBeGreaterThanOrEqual(2));
       if (passo === "ver") qs.filter(q => q.tipo === "sinal").forEach(q => expect(q.opcoes).toHaveLength(2));
     }
+  });
+});
+
+describe("nasal e reforço de som", () => {
+  it("nasal(): grafia com vogal nasal", () => {
+    ["manga", "canga", "amam", "lã", "além"].forEach(w => expect(nasal(w), w).toBe(true));
+    ["cana", "nana", "mama"].forEach(w => expect(nasal(w), w).toBe(false));
+  });
+  it("reforço inválido não gasta vaga: F.04 com [K, G, p] recebe 1 extra de som", () => {
+    const m = curso.unidades[0].modulos.find(x => x.id === "F.04");
+    const qs = montarPasso(m, "distinguir", { rng: rng(), reforco: ["K", "G", "p"] });
+    expect(qs.filter(q => q.reforco)).toHaveLength(1);
   });
 });
 

@@ -109,7 +109,7 @@
           ] } },
         { "id": "I.07", "tipo": "par", "titulo": "K × G", "par": ["K", "G"],
           "guia": { "textos": [{ "titulo": "Curto ou longo?", "texto": "K e G têm a mesma curva; o K é curto e o G é longo. Olhe o tamanho antes de responder." }] } },
-        { "id": "I.08", "palavras": ["cana", "nana", "mana", "manga", "canga", "ganga"], "tipo": "sinal", "titulo": "N", "sinais": ["N"],
+        { "id": "I.08", "palavras": ["cana", "nana", "mana"], "tipo": "sinal", "titulo": "N", "sinais": ["N"],
           "guia": { "textos": [{ "titulo": "O N", "texto": "O N é uma reta curta para a direita: o M curto." }] } },
         { "id": "I.09", "tipo": "par", "titulo": "M × N", "par": ["M", "N"],
           "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "M e N são a mesma reta; o N é curto e o M é longo." }] } },
@@ -126,7 +126,7 @@
         { "id": "I.15", "tipo": "par", "titulo": "T × D", "par": ["T", "D"],
           "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "T e D sobem pela mesma reta; o T é curto e o D é longo." }] } },
         { "id": "I.16", "tipo": "regra", "titulo": "O círculo junto de reta",
-          "guia": { "textos": [{ "titulo": "Junto de reta", "texto": "Junto de uma reta, o círculo da vogal gira no sentido do relógio. Entre duas curvas que se dobram para lados contrários, observe nos exemplos de que lado ele fica: o app desenha a forma certa." }] },
+          "guia": { "textos": [{ "titulo": "Junto de reta", "texto": "Junto de uma reta, o círculo da vogal gira no sentido do relógio. Entre duas curvas que se dobram para lados contrários, o círculo fica do lado de fora de uma delas; o app desenha a forma certa nos exercícios." }] },
           "perguntas": [
             { "pergunta": "Junto de uma reta, o círculo gira…", "opcoes": ["no sentido do relógio", "contra o relógio"], "resposta": "no sentido do relógio" },
             { "pergunta": "Em “data”, o A fica junto de…", "opcoes": ["retas", "curvas"], "resposta": "retas", "explica": "D e T são retas que sobem." },
@@ -140,7 +140,7 @@
           "guia": { "textos": [{ "titulo": "O I", "texto": "O I é o círculo pequeno com um risquinho." }] } },
         { "id": "I.20", "tipo": "par", "titulo": "A × Ê × É × I", "par": ["A", "Ê", "É", "I"],
           "guia": { "textos": [{ "titulo": "Quatro círculos", "texto": "Grande é A; pequeno é Ê; pequeno com ponto é É; pequeno com risquinho é I. Olhe primeiro o tamanho, depois a marca." }] } },
-        { "id": "I.21", "tipo": "regra", "titulo": "Vogal nasal: a vogal e o N",
+        { "id": "I.21", "tipo": "regra", "ensina": "nasal", "titulo": "Vogal nasal: a vogal e o N",
           "guia": { "textos": [{ "titulo": "O som pelo nariz", "texto": "Por enquanto, a vogal nasal se escreve com o círculo da vogal e depois o N, como se ouve: vogal e um n fraco no fim." }] },
           "perguntas": [
             { "pergunta": "A vogal nasal se escreve com…", "opcoes": ["a vogal e o N", "só a vogal"], "resposta": "a vogal e o N" },

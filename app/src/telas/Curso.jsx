@@ -2,15 +2,16 @@ import { curso, estado, estadoUnidade, moduloLiberado, unidadeLiberada, unidadeF
 import { confusoes, fracos } from "../historico.js";
 import { SONS, rotulo } from "../fonetica/sons.js";
 
-const nomeDe = x => (Object.hasOwn(SONS, x) ? rotulo(x) : x);
 import Fon from "../Fon.jsx";
+
+const nomeDe = x => (Object.hasOwn(SONS, x) ? rotulo(x) : x);
 
 export default function Curso({ progresso, eventos }) {
   const [conf] = confusoes(eventos), fr = fracos(eventos);
   return (
     <main>
       <header className="topo"><a href="#/" aria-label="Voltar">←</a><h1>{curso.nome}</h1><a href="#/historico">Histórico</a></header>
-      <p className="aviso">Curso novo, em construção: por enquanto só o bloco de sons. A trilha antiga continua no Início.</p>
+      <p className="aviso">Curso novo, em construção: sons e a Unidade I do Gregg. A trilha antiga continua no Início.</p>
       {conf && <a className="cartao" href={`#/reforco/${conf.par[0]}/${conf.par[1]}`}><h2>Reforço sugerido</h2><p>Você trocou <Fon>{nomeDe(conf.par[0])}</Fon> e <Fon>{nomeDe(conf.par[1])}</Fon> {conf.vezes} vezes. Treine só esse par.</p></a>}
       {fr.length > 0 && <a className="botao principal" href="#/praticar">Praticar meus erros ({fr.length})</a>}
       {curso.unidades.map((u, iu) => (
