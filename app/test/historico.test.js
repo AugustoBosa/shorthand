@@ -37,6 +37,11 @@ describe("histórico", () => {
     expect(confusoes(l)).toEqual([]);
   });
 
+  it("confusoes: timeout com a resposta certa não conta como troca", () => {
+    const l = [ev("p", "p", false, { estourou: true }), ev("p", "p", false, { estourou: true }), ev("p", "p", false, { estourou: true }), ev("p", "b", false)];
+    expect(confusoes(l)).toEqual([]);
+  });
+
   it("fracos: 2 erros nas 5 últimas 1ªs tentativas; repetições não contam", () => {
     const l = [ev("p", "b", false), ev("p", "b", false), ev("t", "d", false), ev("t", "t", false, { tentativa: 2 }), ev("t", "t", true)];
     expect(fracos(l)).toEqual(["p"]);

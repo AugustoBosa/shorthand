@@ -35,7 +35,7 @@ export function confusoes(eventos) {
     }
   }
   return [...pares.values()]
-    .map(par => ({ par, vezes: primeiras.filter(e => par.includes(e.gabarito)).slice(-10).filter(e => !e.certo && par.includes(e.dada)).length }))
+    .map(par => ({ par, vezes: primeiras.filter(e => par.includes(e.gabarito)).slice(-10).filter(e => !e.certo && e.dada !== e.gabarito && par.includes(e.dada)).length }))
     .filter(c => c.vezes >= 3)
     .sort((a, b) => b.vezes - a.vezes);
 }
@@ -64,8 +64,9 @@ async function transacao(modo, fazer) {
   const db = await abrir();
   return new Promise((ok, falha) => {
     const t = db.transaction(LOJA, modo), pedido = fazer(t.objectStore(LOJA));
-    t.oncomplete = () => ok(pedido?.result);
-    t.onerror = () => falha(t.error);
+    t.oncomplete = () => { db.close(); ok(pedido?.result); };
+    t.onerror = () => { db.close(); falha(t.error); };
+    t.onabort = () => { db.close(); falha(t.error); };
   });
 }
 export const gravar = e => transacao("readwrite", s => s.add(e));
