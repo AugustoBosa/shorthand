@@ -17,12 +17,26 @@ import Curso from "./telas/Curso.jsx";
 import Modulo from "./telas/Modulo.jsx";
 import Rodada from "./telas/Rodada.jsx";
 import Historico from "./telas/Historico.jsx";
-import { curso, acharModulo, moduloLiberado, unidadeLiberada, marcarModulo, marcarUnidade, limiteMs } from "./curso.js";
+import { curso, acharModulo, moduloLiberado, unidadeLiberada, marcarModulo, marcarUnidade, limiteMs, unidadeFeita } from "./curso.js";
 import { montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, META } from "./modulo.js";
+import { SONS } from "./fonetica/sons.js";
 import { eventoDe, fracos, gravar, listar } from "./historico.js";
 
 const decod = s => { try { return decodeURIComponent(s); } catch { return s; } }; // sons com acento podem vir codificados no hash
 const rota = () => location.hash.replace(/^#\/?/, "").split("/").map(decod);
+
+// questões e sessão nascem uma vez por montagem (App re-renderiza a cada resposta)
+function RodadaRota({ montar, titulo, ctx, aoAcabar, anotar, atualizar, fim }) {
+  const [questoes] = useState(montar);
+  const [sessao] = useState(() => `${ctx.modulo ?? ctx.unidade}-${Date.now()}`);
+  return (
+    <Rodada questoes={questoes} sair="#/curso" titulo={<p className="passo"><strong>{titulo}</strong></p>}
+      aoResponder={anotar({ sessao, passo: null, viuGuia: false, ...ctx })}
+      aoTerminar={res => { const n = res.filter(x => x.certo).length;
+        atualizar(ant => concluirLicao(aoAcabar(ant, res), null, n).progresso);
+        fim({ titulo, cabecalho: `${Math.round(taxa(res) * 100)}% de acertos`, acertos: n, total: res.length, xpGanho: 10 + n, voltar: "#/curso" }); }} />
+  );
+}
 
 export default function App() {
   const [[tela, id, nv], setRota] = useState(rota);
@@ -38,7 +52,8 @@ export default function App() {
   // por função: várias atualizações no mesmo instante (resposta + fim do passo) não se sobrescrevem
   const atualizar = f => setProgresso(ant => { const p = typeof f === "function" ? f(ant) : f; salvar(p); return p; });
   const [eventos, setEventos] = useState([]);
-  useEffect(() => { listar().then(setEventos).catch(() => {}); }, []);
+  const [carregado, setCarregado] = useState(false);
+  useEffect(() => { listar().then(setEventos).catch(() => {}).finally(() => setCarregado(true)); }, []);
   // cada resposta vira um evento no histórico; as de som também contam na revisão espaçada dos sons
   const anotar = ctx => (q, r) => {
     const e = eventoDe(q, r, { ...ctx, modulo: ctx.modulo ?? q.modulo ?? null }); // no nivelamento o módulo vem na questão
@@ -47,12 +62,8 @@ export default function App() {
     if (r.tentativa === 1 && q.tipo === "som") atualizar(ant => registrarSinais(ant, r.certo ? [...q.sons, ...(q.bonus ?? [])] : q.sons, "som", r.certo));
   };
   const fim = r => { setResultado(r); location.hash = "#/fim"; };
-  const rodadaDo = (questoes, titulo, ctx, aoAcabar) => (
-    <Rodada key={location.hash} questoes={questoes} sair="#/curso" titulo={<p className="passo"><strong>{titulo}</strong></p>}
-      aoResponder={anotar({ sessao: `${ctx.modulo ?? ctx.unidade}-${Date.now()}`, passo: null, viuGuia: false, ...ctx })}
-      aoTerminar={res => { const n = res.filter(x => x.certo).length;
-        atualizar(ant => concluirLicao(aoAcabar(ant, res), null, n).progresso);
-        fim({ titulo, cabecalho: `${Math.round(taxa(res) * 100)}% de acertos`, acertos: n, total: res.length, xpGanho: 10 + n, voltar: "#/curso" }); }} />
+  const rodadaDo = (montar, titulo, ctx, aoAcabar) => (
+    <RodadaRota key={location.hash} {...{ montar, titulo, ctx, aoAcabar, anotar, atualizar, fim }} />
   );
 
   if (tela === "trilha" && trilhas[id]) return <Mapa trilha={trilhas[id]} progresso={progresso} />;
@@ -91,18 +102,18 @@ export default function App() {
       return <Modulo key={id} achado={a} progresso={progresso} atualizar={atualizar} eventos={eventos} anotar={anotar} aoTerminar={fim} />;
   }
   const unidade = curso.unidades.find(u => u.id === id);
-  if (tela === "curso-desafio" && unidade) {
+  if (tela === "curso-desafio" && unidade && unidadeFeita(unidade, progresso)) {
     const indice = curso.unidades.slice(0, curso.unidades.indexOf(unidade) + 1).flatMap(u => u.modulos).length - 1;
-    return rodadaDo(montarDesafioUnidade(unidade, { limiteMs: limiteMs(indice) }), `Desafio: ${unidade.nome}`, { unidade: unidade.id, modulo: null, passo: "desafio" },
+    return rodadaDo(() => montarDesafioUnidade(unidade, { limiteMs: limiteMs(indice) }), `Desafio: ${unidade.nome}`, { unidade: unidade.id, modulo: null, passo: "desafio" },
       (p, res) => (taxa(res) >= META ? marcarUnidade(p, unidade.id, { desafio: true }) : p));
   }
   if (tela === "nivelamento" && unidade) {
-    return rodadaDo(montarNivelamento(unidade), `Nivelamento: ${unidade.nome}`, { unidade: unidade.id, modulo: null, passo: "nivelamento" },
+    return rodadaDo(() => montarNivelamento(unidade), `Nivelamento: ${unidade.nome}`, { unidade: unidade.id, modulo: null, passo: "nivelamento" },
       (p, res) => unidade.modulos.filter(m => { const r = res.filter(x => x.q.modulo === m.id); return r.length && r.every(x => x.certo); })
         .reduce((acc, m) => marcarModulo(acc, m.id, { concluido: true, guiaVista: true, nivelamento: true }), p));
   }
-  if (tela === "reforco" && id && nv) return rodadaDo(montarReforco([id, nv]), `Reforço: ${id} × ${nv}`, { unidade: null, modulo: "reforco", passo: "reforco" }, p => p);
-  if (tela === "praticar") return rodadaDo(montarPraticar(fracos(eventos)), "Praticar meus erros", { unidade: null, modulo: "praticar", passo: "praticar" }, p => p);
+  if (tela === "reforco" && SONS[id] && SONS[nv]) return rodadaDo(() => montarReforco([id, nv]), `Reforço: ${id} × ${nv}`, { unidade: null, modulo: "reforco", passo: "reforco" }, p => p);
+  if (tela === "praticar") return !carregado ? null : rodadaDo(() => montarPraticar(fracos(eventos)), "Praticar meus erros", { unidade: null, modulo: "praticar", passo: "praticar" }, p => p);
   if (tela === "fim" && resultado) return <Fim resultado={resultado} progresso={progresso} />;
   if (tela === "perfil") return <Perfil progresso={progresso} atualizar={atualizar} />;
   if (tela === "sinais" && trilhas[id]) return <Sinais sistema={id} progresso={progresso} />;
