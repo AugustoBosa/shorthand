@@ -1087,6 +1087,526 @@
           }
         }
       ]
+    },
+    {
+      "id": "VIII",
+      "nome": "Regras do R",
+      "cap": 7,
+      "guia": "O R tem um comportamento próprio: ora vira um círculo ao contrário, ora some. Aqui você aprende quando cada coisa acontece.",
+      "modulos": [
+        {
+          "id": "VIII.01",
+          "tipo": "regra",
+          "titulo": "Círculo ao contrário = vogal + R",
+          "ensina": "r-circulo",
+          "sinais": [
+            "R (círculo)"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O círculo girado",
+                "texto": "Quando A, E ou I vêm seguidos de R, o círculo da vogal gira ao contrário e o R não se escreve à parte. Na lista de sinais, o R (círculo) marca esse giro. Exemplos: “cata” = K, A, T, A; “carta” = K, A, R (círculo), T, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “carta”, o R aparece como…",
+              "opcoes": [
+                "o círculo da vogal ao contrário",
+                "um traço R separado"
+              ],
+              "resposta": "o círculo da vogal ao contrário"
+            },
+            {
+              "pergunta": "O círculo ao contrário vale…",
+              "opcoes": [
+                "vogal + R",
+                "vogal + N"
+              ],
+              "resposta": "vogal + R"
+            },
+            {
+              "pergunta": "Qual palavra leva o círculo ao contrário?",
+              "opcoes": [
+                "parta",
+                "pata"
+              ],
+              "resposta": "parta"
+            }
+          ]
+        },
+        {
+          "id": "VIII.02",
+          "tipo": "regra",
+          "titulo": "Onde o círculo ao contrário vale",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Nem sempre que há vogal e R",
+                "texto": "O círculo ao contrário vale no começo ou no fim da palavra junto a uma reta, entre duas retas no mesmo sentido, entre um traço horizontal e um que sobe, e entre um traço que desce e T, D, N ou M. Exemplos: “mar” = M, A, R (círculo); “verde” = V, Ê, R (círculo), D, I."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “mar”, o círculo ao contrário vem depois de…",
+              "opcoes": [
+                "uma reta, o M",
+                "uma curva"
+              ],
+              "resposta": "uma reta, o M"
+            },
+            {
+              "pergunta": "No fim da palavra, depois de uma reta, o A com R é escrito…",
+              "opcoes": [
+                "com o círculo ao contrário",
+                "com um R separado"
+              ],
+              "resposta": "com o círculo ao contrário"
+            },
+            {
+              "pergunta": "Entre um traço que desce e T, D, N ou M, o círculo ao contrário…",
+              "opcoes": [
+                "vale",
+                "não vale"
+              ],
+              "resposta": "vale"
+            }
+          ]
+        },
+        {
+          "id": "VIII.03",
+          "tipo": "par",
+          "titulo": "Normal × ao contrário",
+          "par": [
+            "R",
+            "R (círculo)"
+          ],
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Cata × carta",
+                "texto": "Olhe o círculo da vogal. Normal: não há R (cata, pata). Ao contrário: há R depois da vogal (carta, parta)."
+              }
+            ]
+          }
+        },
+        {
+          "id": "VIII.04",
+          "tipo": "regra",
+          "titulo": "Sar, ser, sir: o S do outro lado",
+          "ensina": "s-ser",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "S mais reta",
+                "texto": "Quando S (ou c, ç, z) + A, E ou I + R vêm antes de uma reta, escreve-se só o S, do lado contrário; a vogal e o R não se escrevem. Exemplo: “sarda” = S, D, A, e não S, A, R, D, A."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “sarda”, o que se escreve depois do S?",
+              "opcoes": [
+                "a reta D, sem A nem R",
+                "o A e o R"
+              ],
+              "resposta": "a reta D, sem A nem R"
+            },
+            {
+              "pergunta": "Em sar, ser, sir, o S fica…",
+              "opcoes": [
+                "do lado contrário",
+                "do lado de sempre"
+              ],
+              "resposta": "do lado contrário"
+            },
+            {
+              "pergunta": "Isso vale antes de…",
+              "opcoes": [
+                "uma reta",
+                "qualquer curva"
+              ],
+              "resposta": "uma reta"
+            }
+          ]
+        },
+        {
+          "id": "VIII.05",
+          "tipo": "regra",
+          "titulo": "R que não se escreve depois de círculo, O ou U",
+          "ensina": "r-cai",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O R que cai",
+                "texto": "Depois de O ou U, o R antes de consoante não se escreve. Depois de um círculo, no meio da palavra, o R também cai quando o círculo ao contrário não vale. Exemplos: “porta” = P, O, T, A; “curto” = K, U, T."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “porta”, o R depois do O…",
+              "opcoes": [
+                "não se escreve",
+                "vira círculo ao contrário"
+              ],
+              "resposta": "não se escreve"
+            },
+            {
+              "pergunta": "“Curto” = K, U e…",
+              "opcoes": [
+                "T",
+                "R, T"
+              ],
+              "resposta": "T"
+            },
+            {
+              "pergunta": "O R cai depois de…",
+              "opcoes": [
+                "O ou U, antes de consoante",
+                "qualquer consoante"
+              ],
+              "resposta": "O ou U, antes de consoante"
+            }
+          ]
+        },
+        {
+          "id": "VIII.06",
+          "tipo": "regra",
+          "titulo": "R que fica × R que cai",
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Duas respostas para o R",
+                "texto": "Depois de A, E ou I, o R fica como círculo ao contrário (carta, parte). Depois de O ou U, antes de consoante, o R cai (porta, curto). Olhe a vogal antes do R para decidir."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “parte”, o R…",
+              "opcoes": [
+                "fica, no círculo ao contrário",
+                "cai"
+              ],
+              "resposta": "fica, no círculo ao contrário"
+            },
+            {
+              "pergunta": "Em “forte”, o R…",
+              "opcoes": [
+                "cai",
+                "fica, no círculo ao contrário"
+              ],
+              "resposta": "cai"
+            },
+            {
+              "pergunta": "Para decidir, olhe…",
+              "opcoes": [
+                "a vogal antes do R",
+                "a última letra"
+              ],
+              "resposta": "a vogal antes do R"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "IX",
+      "nome": "Abreviar",
+      "cap": 9,
+      "guia": "Verbos e começos de palavra ganham formas curtas. É o primeiro passo para escrever depressa de verdade.",
+      "modulos": [
+        {
+          "id": "IX.01",
+          "tipo": "regra",
+          "titulo": "Por que abreviar e quando começar",
+          "cap": 9,
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Escrever menos, ler igual",
+                "texto": "Abreviar é tirar o que não faz falta, para escrever mais depressa sem perder a leitura. Comece só depois de ler e escrever os sinais e as regras anteriores com firmeza: abreviar antes de saber o alfabeto só atrapalha."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Para que serve abreviar?",
+              "opcoes": [
+                "escrever mais depressa",
+                "escrever com mais traços"
+              ],
+              "resposta": "escrever mais depressa"
+            },
+            {
+              "pergunta": "Quando começar a abreviar?",
+              "opcoes": [
+                "depois de dominar os sinais",
+                "antes de aprender o alfabeto"
+              ],
+              "resposta": "depois de dominar os sinais"
+            },
+            {
+              "pergunta": "Uma boa abreviação é aquela que…",
+              "opcoes": [
+                "continua fácil de ler",
+                "só quem escreveu entende"
+              ],
+              "resposta": "continua fácil de ler"
+            }
+          ]
+        },
+        {
+          "id": "IX.02",
+          "tipo": "regra",
+          "titulo": "-ar = R",
+          "ensina": "ar",
+          "cap": 9,
+          "guia": {
+            "textos": [
+              {
+                "titulo": "O A cai",
+                "texto": "No fim do verbo, o -ar se escreve só com o R: o A cai. Palavras de raiz curta como “mar” e “amar” mantêm o A. Exemplos: “cantar” = K, A, ENT, R; “tomar” = T, O, M, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “cantar”, o final -ar vira…",
+              "opcoes": [
+                "R",
+                "A, R"
+              ],
+              "resposta": "R"
+            },
+            {
+              "pergunta": "No -ar do verbo, o que cai?",
+              "opcoes": [
+                "o A",
+                "o R"
+              ],
+              "resposta": "o A"
+            },
+            {
+              "pergunta": "“Mar” mantém o A porque…",
+              "opcoes": [
+                "a raiz é curta demais",
+                "é um verbo em -ar"
+              ],
+              "resposta": "a raiz é curta demais"
+            }
+          ]
+        },
+        {
+          "id": "IX.03",
+          "tipo": "regra",
+          "titulo": "-amos = M",
+          "ensina": "amos",
+          "cap": 9,
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Só o M",
+                "texto": "No fim do verbo, o -amos se escreve só com o M. Exemplo: “cantamos” = K, A, ENT, M."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “cantamos”, o final -amos vira…",
+              "opcoes": [
+                "M",
+                "A, M, O, S"
+              ],
+              "resposta": "M"
+            },
+            {
+              "pergunta": "Em -amos, cai o…",
+              "opcoes": [
+                "A, o O e o S",
+                "só o S"
+              ],
+              "resposta": "A, o O e o S"
+            },
+            {
+              "pergunta": "“Cantar” termina em R; “cantamos” termina em…",
+              "opcoes": [
+                "M",
+                "N"
+              ],
+              "resposta": "M"
+            }
+          ]
+        },
+        {
+          "id": "IX.04",
+          "tipo": "regra",
+          "titulo": "-ava, -avam = V, V N",
+          "ensina": "ava",
+          "cap": 9,
+          "guia": {
+            "textos": [
+              {
+                "titulo": "V no lugar do final",
+                "texto": "O -ava se escreve só com o V, e o -avam com V e N, como no -am átono. Exemplos: “cantava” = K, A, ENT, V; “cantavam” = K, A, ENT, V, N."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “cantava”, o final -ava vira…",
+              "opcoes": [
+                "V",
+                "A, V, A"
+              ],
+              "resposta": "V"
+            },
+            {
+              "pergunta": "Em “cantavam”, o final vira…",
+              "opcoes": [
+                "V, N",
+                "V, M"
+              ],
+              "resposta": "V, N"
+            },
+            {
+              "pergunta": "O N do -avam vem da regra do…",
+              "opcoes": [
+                "-am átono",
+                "-ão tônico"
+              ],
+              "resposta": "-am átono"
+            }
+          ]
+        },
+        {
+          "id": "IX.05",
+          "tipo": "regra",
+          "titulo": "Dizer, fazer, poder: o radical encurta",
+          "ensina": "radical",
+          "cap": 9,
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Três verbos curtos",
+                "texto": "Nas formas do verbo, dizer perde o IZ, fazer perde o ZE e poder perde o OD (ou UD). Exemplo: “fazer” = F, A, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “fazer”, o que cai do radical?",
+              "opcoes": [
+                "o ZE",
+                "o F"
+              ],
+              "resposta": "o ZE"
+            },
+            {
+              "pergunta": "“Dizer” perde…",
+              "opcoes": [
+                "o IZ",
+                "o D"
+              ],
+              "resposta": "o IZ"
+            },
+            {
+              "pergunta": "“Poder” perde…",
+              "opcoes": [
+                "o OD",
+                "o PO"
+              ],
+              "resposta": "o OD"
+            }
+          ]
+        },
+        {
+          "id": "IX.06",
+          "tipo": "regra",
+          "titulo": "per-, pro-, por- = P R",
+          "ensina": "per-pro",
+          "cap": 13,
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Três começos, um sinal",
+                "texto": "No começo da palavra, per-, pro- e por- se escrevem P, R. Só vale se o resto da palavra tiver quatro sons ou mais: “porta” e “perto” ficam inteiras. Exemplos: “produto” = P, R, D, U, T; “perfume” = P, R, F, U, M, I."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “produto”, o pro- vira…",
+              "opcoes": [
+                "P, R",
+                "P, O"
+              ],
+              "resposta": "P, R"
+            },
+            {
+              "pergunta": "O mesmo sinal vale para…",
+              "opcoes": [
+                "per, pro e por",
+                "só pro"
+              ],
+              "resposta": "per, pro e por"
+            },
+            {
+              "pergunta": "Em “porta”, o por- se abrevia?",
+              "opcoes": [
+                "não, o resto é curto",
+                "sim, sempre"
+              ],
+              "resposta": "não, o resto é curto"
+            }
+          ]
+        },
+        {
+          "id": "IX.07",
+          "tipo": "regra",
+          "titulo": "Consoantes leves",
+          "ensina": "leves",
+          "cap": 13,
+          "guia": {
+            "textos": [
+              {
+                "titulo": "Consoante que não se ouve",
+                "texto": "D antes de M, V ou J, G antes de N e P antes de T são leves na fala e não se escrevem. Exemplos: “admirar” = A, M, I, R; “digno” = D, I, N; “adaptar” = A, D, A, T, R."
+              }
+            ]
+          },
+          "perguntas": [
+            {
+              "pergunta": "Em “admirar”, o que cai?",
+              "opcoes": [
+                "o D",
+                "o M"
+              ],
+              "resposta": "o D"
+            },
+            {
+              "pergunta": "Em “digno”, o G antes do N…",
+              "opcoes": [
+                "não se escreve",
+                "vira N"
+              ],
+              "resposta": "não se escreve"
+            },
+            {
+              "pergunta": "Em “adaptar”, o que cai?",
+              "opcoes": [
+                "o P",
+                "o T"
+              ],
+              "resposta": "o P"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

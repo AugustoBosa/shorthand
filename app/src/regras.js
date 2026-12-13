@@ -50,4 +50,25 @@ export const REGRAS = {
   hiato: { cap: 5, casa: w => /a[íé]/u.test(w) },
   // u átono antes de outra vogal, no meio da palavra (água, suar)
   "u-atono": { cap: 5, casa: w => /.u[aeiouáéíóúâêôãõ]/u.test(w) },
+  // --- cap. 7 ---
+  // a, e ou i + r antes de consoante, no fim ou antes de -ado, -indo, -agem: o círculo gira ao contrário (carta, tomar, parado)
+  "r-circulo": { cap: 7, casa: w => /[aeiáéíâê]r(?:(?![aeiouáéíóúâêôãõ])|(?=(?:[aeií]ndo|[aií]do|agem)$))/u.test(w) },
+  // s (ou c, ç, z) + a, e, i + r + consoante: o S fica do lado contrário (cerca, sarda)
+  "s-ser": { cap: 7, casa: w => /(?:[sçz]|c(?=[eiéíê]))[aeiáéíâê]r(?![aeiouáéíóúâêôãõ])/u.test(w) },
+  // r depois de o ou u antes de consoante (ou de -ado, -indo): não se escreve (porta, curto, curado)
+  "r-cai": { cap: 7, casa: w => /[ouóúôû]r(?:(?![aeiouáéíóúâêôãõ])|(?=(?:[aeií]ndo|[aií]do|agem)$))/u.test(w) },
+  // --- cap. 9 ---
+  // -ar de verbo: o A cai e fica o R (cantar)
+  ar: { cap: 9, casa: w => /ar$/u.test(w) },
+  // -amos: o A cai e fica o M (cantamos)
+  amos: { cap: 9, casa: w => /amos$/u.test(w) },
+  // -ava, -avas, -avam: V (e N no -avam) (cantava)
+  ava: { cap: 9, casa: w => /av(?:a|as|am)$/u.test(w) },
+  // dizer, fazer, poder: o radical encurta (fazer, pude, podem)
+  radical: { cap: 9, casa: w => /^(?:faz|faç|diz|diss|pod|pud|pos)/u.test(w) },
+  // --- cap. 13 ---
+  // per-, pro-, por- no começo = P R (permitir, produto)
+  "per-pro": { cap: 13, casa: w => /^(?:p[eéoóô]r|pr[oóô])/u.test(w) },
+  // consoante leve: d antes de m, v, j; g antes de n; p antes de t (admirar, ignorar, adaptar)
+  leves: { cap: 13, casa: w => /d[mvj]|gn|pt/u.test(w) },
 };
