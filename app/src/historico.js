@@ -26,10 +26,11 @@ export const eventoDe = (q, r, ctx) => ({
 
 // pares que a pessoa troca (deu b quando era p). Ativo = 3+ trocas entre as 10 últimas 1ªs tentativas daquele par
 export function confusoes(eventos) {
-  const primeiras = eventos.filter(e => e.tentativa === 1);
+  // só perguntas cujo gabarito é o próprio som (nas de armadilha o gabarito é um símbolo IPA, não um id)
+  const primeiras = eventos.filter(e => e.tentativa === 1 && e.conceitos?.length === 1 && e.conceitos[0] === e.gabarito);
   const pares = new Map();
   for (const e of primeiras) {
-    if (!e.certo && typeof e.gabarito === "string" && typeof e.dada === "string" && e.dada !== e.gabarito && e.conceitos?.length === 1) {
+    if (!e.certo && typeof e.gabarito === "string" && typeof e.dada === "string" && e.dada !== e.gabarito) {
       const par = [e.gabarito, e.dada].sort();
       pares.set(par.join("|"), par);
     }
@@ -48,7 +49,7 @@ export function fracos(eventos, min = 2) {
 }
 
 // o arquivo importado vem de fora: confere a forma antes de aceitar
-export const historicoValido = l => Array.isArray(l) && l.every(e => !!e && Number.isFinite(e.ts) && typeof e.certo === "boolean" && Number.isInteger(e.tentativa));
+export const historicoValido = l => Array.isArray(l) && l.every(e => !!e && Number.isFinite(e.ts) && typeof e.certo === "boolean" && Number.isInteger(e.tentativa) && Array.isArray(e.conceitos ?? []) && (e.pergunta == null || typeof e.pergunta === "string"));
 
 // IndexedDB: um banco, uma loja, chave automática
 const BANCO = "taquigrafia-historico", LOJA = "eventos";

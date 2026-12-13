@@ -19,7 +19,7 @@ import Rodada from "./telas/Rodada.jsx";
 import Historico from "./telas/Historico.jsx";
 import { curso, acharModulo, moduloLiberado, unidadeLiberada, marcarModulo, marcarUnidade, limiteMs, unidadeFeita } from "./curso.js";
 import { montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, META } from "./modulo.js";
-import { SONS } from "./fonetica/sons.js";
+import { SONS, rotulo } from "./fonetica/sons.js";
 import { eventoDe, fracos, gravar, listar } from "./historico.js";
 
 const decod = s => { try { return decodeURIComponent(s); } catch { return s; } }; // sons com acento podem vir codificados no hash
@@ -112,7 +112,7 @@ export default function App() {
       (p, res) => unidade.modulos.filter(m => { const r = res.filter(x => x.q.modulo === m.id); return r.length && r.every(x => x.certo); })
         .reduce((acc, m) => marcarModulo(acc, m.id, { concluido: true, guiaVista: true, nivelamento: true }), p));
   }
-  if (tela === "reforco" && SONS[id] && SONS[nv]) return rodadaDo(() => montarReforco([id, nv]), `Reforço: ${id} × ${nv}`, { unidade: null, modulo: "reforco", passo: "reforco" }, p => p);
+  if (tela === "reforco" && Object.hasOwn(SONS, id) && Object.hasOwn(SONS, nv)) return rodadaDo(() => montarReforco([id, nv]), `Reforço: ${rotulo(id)} × ${rotulo(nv)}`, { unidade: null, modulo: "reforco", passo: "reforco" }, p => p);
   if (tela === "praticar") return !carregado ? null : rodadaDo(() => montarPraticar(fracos(eventos)), "Praticar meus erros", { unidade: null, modulo: "praticar", passo: "praticar" }, p => p);
   if (tela === "fim" && resultado) return <Fim resultado={resultado} progresso={progresso} />;
   if (tela === "perfil") return <Perfil progresso={progresso} atualizar={atualizar} />;

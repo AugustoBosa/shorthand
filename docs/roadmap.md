@@ -28,9 +28,10 @@ atualizado: 2026-12-13
 - [x] Fase 2 (branch `nova-trilha-fase-2`, não mesclada nem enviada): motor de módulos, histórico (IndexedDB), Fonética, regras travadas por capítulo. Plano: [2026-12-13-nova-trilha-fase-2.md](superpowers/plans/2026-12-13-nova-trilha-fase-2.md) (10 tarefas).
   - [ ] Módulos F.01, F.04 e F.11 repetem perguntas dentro de um passo (pouco conteúdo).
   - [ ] Estilo do botão "rever explicação".
-  - [ ] Título do reforço mostra ids crus ("i × ê") em vez de /i/ × /e/.
   - [ ] Reabrir o guia no meio de um passo deixa o cronômetro rodando.
   - [ ] Importação do histórico valida só ts/certo/tentativa.
+  - [ ] Travar plural -ão, ditongos e ent/end no modo estrito antes da 1ª unidade do Gregg.
+  - [ ] Histórico: filtro por sinal (spec, seção 4).
 - [ ] Fase 3: unidades do Gregg, uma por vez; depois retirar a trilha antiga.
 
 ## Pendente: conteúdo

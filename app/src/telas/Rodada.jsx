@@ -24,7 +24,7 @@ export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoT
     const tempoMs = Math.round((verificado.current ?? performance.now()) - inicio.current);
     const estourou = !!q.limiteMs && tempoMs > q.limiteMs;
     const primeira = !q.repeticao;
-    aoResponder(q, { certo, dada: extra.dada, falhas: extra.falhas, tempoMs, estourou, tentativa: primeira ? 1 : 2 });
+    aoResponder(q, { certo, dada: extra.dada, falhas: extra.falhas, tempoMs, estourou, tentativa: q.repeticao || q.refazer ? 2 : 1 });
     if (primeira && !q.facil) resultados.current.push({ q, certo: certo && !estourou });
     let nova = !certo && primeira ? [...fila, { ...q, repeticao: true }] : fila;
     const s = primeira && !certo ? seguidos + 1 : 0;

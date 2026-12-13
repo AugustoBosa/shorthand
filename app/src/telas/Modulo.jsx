@@ -56,10 +56,10 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
     const t = taxa(res), soma = acertos + res.filter(r => r.certo).length;
     setAcertos(soma);
     if (passo === PASSO_META && !refazer) setMetaTaxa(t);
-    if (res.filter(r => !r.certo).length >= 3) { setGuia(true); setViuGuia(true); remontar.current = true; } // muitos erros: a explicação volta
+    if (res.filter(r => !r.certo && !r.q.reforco).length >= 3) { setGuia(true); setViuGuia(true); remontar.current = true; } // muitos erros: a explicação volta
     // passo de meta abaixo de 80%: refaz só os itens errados, uma vez, antes de seguir
     if (passo === PASSO_META && !refazer && t < META) {
-      setRefazer(res.filter(r => !r.certo).map(r => ({ ...r.q, repeticao: false })));
+      setRefazer(res.filter(r => !r.certo).map(r => ({ ...r.q, repeticao: false, refazer: true })));
       setRodada(x => x + 1);
       setAviso(`Você acertou ${Math.round(t * 100)}%. A meta é 80%: refaça os itens que errou.`);
       return;
@@ -75,7 +75,7 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
   return (
     <>
       {guia && <Guia modulo={modulo} primeira={primeira} aoFechar={fecharGuia} />}
-      {comecou && (
+      {comecou && !(guia && remontar.current) && (
         <div hidden={guia}>
           <Rodada key={`${p}-${rodada}`} questoes={questoes} sair="#/curso"
             titulo={<p className="passo"><strong>{modulo.titulo}</strong> · passo {p} de {PASSOS.length - 1}: {NOME[passo]} {aviso && <span className="aviso">{aviso}</span>} <button className="link" onClick={() => { setGuia(true); setViuGuia(true); }}>rever explicação</button></p>}

@@ -42,6 +42,11 @@ describe("histórico", () => {
     expect(confusoes(l)).toEqual([]);
   });
 
+  it("confusoes: questão de armadilha (gabarito em IPA) não forma par", () => {
+    const l = Array.from({ length: 4 }, () => ev("/z/", "/s/", false, { conceitos: ["z"] }));
+    expect(confusoes(l)).toEqual([]);
+  });
+
   it("fracos: 2 erros nas 5 últimas 1ªs tentativas; repetições não contam", () => {
     const l = [ev("p", "b", false), ev("p", "b", false), ev("t", "d", false), ev("t", "t", false, { tentativa: 2 }), ev("t", "t", true)];
     expect(fracos(l)).toEqual(["p"]);
@@ -51,5 +56,8 @@ describe("histórico", () => {
     expect(historicoValido([ev("p", "p", true)])).toBe(true);
     expect(historicoValido([{ ts: "x" }])).toBe(false);
     expect(historicoValido({})).toBe(false);
+    expect(historicoValido([ev("p", "p", true, { conceitos: "p" })])).toBe(false);
+    expect(historicoValido([ev("p", "p", true, { pergunta: 3 })])).toBe(false);
+    expect(historicoValido([ev("p", "p", true, { pergunta: "pato" })])).toBe(true);
   });
 });
