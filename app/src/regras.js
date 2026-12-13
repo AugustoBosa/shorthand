@@ -6,4 +6,14 @@ export const nasal = w => /[ãõ]|[aeiouáéíóúâêô][mn](?![aeiouáéíóú
 
 export const REGRAS = {
   nasal: { cap: 1, motor: false, casa: nasal },
+  // -o final sem acento depois de consoante (gato, campo)
+  "o-final": { cap: 3, casa: w => /[^aeiouáéíóúâêôãõ]o$/u.test(w) },
+  // o antes de n/m, ou de r/l sem círculo antes; não depois de traço que desce (p b f v x j s z ç ch)
+  "o-deitado": { cap: 3, casa: w => /(?<![pbfvjxszç]|ch)[oóô](?=[nm])|(?<![pbfvjxszçaeiáéíê]|ch)[oóô](?=[rl])/u.test(w) },
+  // u depois de n/m, ou entre c/g e r/l (muda, cura)
+  "u-deitado": { cap: 3, casa: w => /[nm][uú]|[cg][uú](?=[rl])/u.test(w) },
+  // l seguido de d (calda)
+  ld: { cap: 3, casa: w => /ld/u.test(w) },
+  // nasal com M antes de p/b (campo, samba); o motor faz isso desde o cap. 1
+  "m-pb": { cap: 1, motor: false, casa: w => /[aeiouáéíóúâêô]m[pb]/u.test(w) },
 };

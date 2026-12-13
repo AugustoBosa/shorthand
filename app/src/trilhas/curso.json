@@ -168,6 +168,121 @@
             { "pergunta": "O que vale para escrever: a letra ou o som?", "opcoes": ["o som", "a letra"], "resposta": "o som" }
           ] }
       ]
+    },
+    {
+      "id": "II",
+      "nome": "P, B, F, V, X e J: os traços que descem",
+      "cap": 2,
+      "guia": "Seis consoantes novas, todas traçadas de cima para baixo, em três pares pelo comprimento. No fim, três detalhes de desenho que o app já faz por você.",
+      "modulos": [
+        { "id": "II.01", "tipo": "sinal", "titulo": "P: o primeiro que desce", "sinais": ["P"],
+          "guia": { "textos": [{ "titulo": "O P", "texto": "O P é uma curva curta traçada de cima para baixo, com a barriga para a esquerda. Até aqui os traços iam para a direita ou subiam; o P é o primeiro que desce. Escreve o p de “pato” e “capa”." }] } },
+        { "id": "II.02", "tipo": "sinal", "titulo": "B: o P longo", "sinais": ["B"],
+          "guia": { "textos": [{ "titulo": "O B", "texto": "O B tem o jeito do P, só que longo. Como no K e no G, o comprimento separa o par." }] } },
+        { "id": "II.03", "tipo": "par", "titulo": "P × B", "par": ["P", "B"],
+          "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "P e B descem pela mesma curva; o P é curto e o B é longo." }] } },
+        { "id": "II.04", "tipo": "sinal", "titulo": "F", "sinais": ["F"],
+          "guia": { "textos": [{ "titulo": "O F", "texto": "O F também desce, mas com a barriga para a direita: é o P ao contrário. Escreve o f de “faca”." }] } },
+        { "id": "II.05", "tipo": "sinal", "titulo": "V: o F longo", "sinais": ["V"],
+          "guia": { "textos": [{ "titulo": "O V", "texto": "O V tem o jeito do F, só que longo." }] } },
+        { "id": "II.06", "tipo": "par", "titulo": "F × V", "par": ["F", "V"],
+          "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "F e V são a mesma curva; o F é curto e o V é longo." }] } },
+        { "id": "II.07", "tipo": "sinal", "titulo": "X: o som de ch", "sinais": ["X (som de ch)"],
+          "guia": { "textos": [{ "titulo": "O X", "texto": "O X é uma reta curta, quase em pé, traçada de cima para baixo. Escreve o som de ch: “chá”, “xale”, “acha”. O x de “táxi” não é esse som." }] } },
+        { "id": "II.08", "tipo": "sinal", "titulo": "J: o X longo", "sinais": ["J"],
+          "guia": { "textos": [{ "titulo": "O J", "texto": "O J tem o jeito do X, só que longo. Escreve o som de “já” e também o do g de “gelo” e “gira”: vale o som." }] } },
+        { "id": "II.09", "tipo": "par", "titulo": "X × J", "par": ["X (som de ch)", "J"],
+          "guia": { "textos": [{ "titulo": "Curta ou longa?", "texto": "X e J descem pela mesma reta; o X é curto e o J é longo." }] } },
+        { "id": "II.10", "tipo": "par", "titulo": "P × F × X: as três descidas", "par": ["P", "F", "X (som de ch)"],
+          "guia": { "textos": [{ "titulo": "Três jeitos de descer", "texto": "Os três curtos que descem: barriga para a esquerda é P, barriga para a direita é F, reta é X. Olhe primeiro se é curva ou reta, depois para que lado a curva se abre." }] } },
+        { "id": "II.11", "tipo": "par", "titulo": "Desce × vai para a direita", "par": ["P", "K", "F", "R"],
+          "guia": { "textos": [{ "titulo": "Olhe a direção", "texto": "O P parece o K de pé, e o F parece o R de pé. O que separa é a direção: K e R correm para a direita, P e F descem. O mesmo vale para os longos: B × G e V × L." }] } },
+        { "id": "II.12", "tipo": "regra", "titulo": "FR e FL sem ângulo",
+          "guia": { "textos": [{ "titulo": "Uma onda só", "texto": "Quando o F vem antes de R ou de L, a mão não para no encontro: as duas curvas viram uma onda só, sem ângulo. Veja “fraca” e “flama”. O mesmo vale para o V." }] },
+          "perguntas": [
+            { "pergunta": "Em “fraca”, entre o F e o R há…", "opcoes": ["uma curva só, sem ângulo", "um ângulo marcado"], "resposta": "uma curva só, sem ângulo" },
+            { "pergunta": "Por que o F e o R se juntam sem ângulo?", "opcoes": ["a mão não precisa parar", "para mudar o som"], "resposta": "a mão não precisa parar" },
+            { "pergunta": "A regra vale também para FL, como em “flama”?", "opcoes": ["sim", "não"], "resposta": "sim" }
+          ] },
+        { "id": "II.13", "tipo": "regra", "titulo": "O círculo que vira oval",
+          "guia": { "textos": [{ "titulo": "Esticar sem mudar", "texto": "Para ligar bem com o traço vizinho, o círculo da vogal pode se esticar e virar uma oval. Continua sendo a mesma vogal: o que conta é o tamanho e a marca, não a forma exata." }] },
+          "perguntas": [
+            { "pergunta": "Um círculo esticado em oval muda a vogal?", "opcoes": ["não", "sim"], "resposta": "não" },
+            { "pergunta": "O que separa o A do Ê?", "opcoes": ["o tamanho", "ser redondo ou oval"], "resposta": "o tamanho" },
+            { "pergunta": "Por que o círculo estica?", "opcoes": ["para ligar melhor com o traço vizinho", "para marcar acento"], "resposta": "para ligar melhor com o traço vizinho" }
+          ] },
+        { "id": "II.14", "tipo": "regra", "titulo": "A primeira consoante se apoia na pauta",
+          "guia": { "textos": [{ "titulo": "Onde a palavra começa", "texto": "Com os traços que descem, a palavra pode ficar acima ou abaixo da linha. A regra: a base da primeira consoante fica na pauta. Em “pata”, o P desce até a linha e o resto segue dali; em “tapa”, o T está na linha e o P desce abaixo dela." }] },
+          "perguntas": [
+            { "pergunta": "O que se apoia na pauta?", "opcoes": ["a base da primeira consoante", "a última letra"], "resposta": "a base da primeira consoante" },
+            { "pergunta": "Em “pata”, o P…", "opcoes": ["termina na linha", "começa na linha e desce abaixo dela"], "resposta": "termina na linha" },
+            { "pergunta": "Em “apara”, quem se apoia na linha?", "opcoes": ["o P, primeira consoante", "o A, primeira letra"], "resposta": "o P, primeira consoante" }
+          ] }
+      ]
+    },
+    {
+      "id": "III",
+      "nome": "Ganchos O e U",
+      "cap": 3,
+      "guia": "O e U são ganchos, não círculos. Depois vêm as primeiras regras que mudam a forma da palavra: o gancho que deita e o -o final que cai.",
+      "modulos": [
+        { "id": "III.01", "tipo": "sinal", "titulo": "O: o gancho", "sinais": ["O"],
+          "guia": { "textos": [{ "titulo": "O O", "texto": "O O é um gancho pequeno, aberto para cima, como um u estreito. Sem marca, vale o o de sílaba fraca, em que o timbre não importa: o primeiro o de “boneca”." }] } },
+        { "id": "III.02", "tipo": "sinal", "titulo": "Ó: gancho com ponto", "sinais": ["Ó"],
+          "guia": { "textos": [{ "titulo": "O Ó", "texto": "O o aberto, de “avó” e “bola”, é o gancho com um ponto embaixo, como o É." }] } },
+        { "id": "III.03", "tipo": "sinal", "titulo": "Ô: gancho com risquinho", "sinais": ["Ô"],
+          "guia": { "textos": [{ "titulo": "O Ô", "texto": "O o fechado, de “avô” e “fome”, é o gancho com um risquinho embaixo." }] } },
+        { "id": "III.04", "tipo": "par", "titulo": "Ó × Ô", "par": ["Ó", "Ô"],
+          "guia": { "textos": [{ "titulo": "Aberto ou fechado?", "texto": "Ponto é o o aberto (avó); risquinho é o o fechado (avô). Diga a palavra em voz alta antes de escolher; o bloco de sons (F.03) treina esse ouvido." }] } },
+        { "id": "III.05", "tipo": "sinal", "titulo": "U: o gancho virado", "sinais": ["U"],
+          "guia": { "textos": [{ "titulo": "O U", "texto": "O U é o gancho virado ao contrário: um arquinho aberto para baixo. Escreve o u de “lua” e “uva”." }] } },
+        { "id": "III.06", "tipo": "par", "titulo": "O × U", "par": ["O", "U"],
+          "guia": { "textos": [{ "titulo": "Para cima ou para baixo?", "texto": "Gancho aberto para cima é O; aberto para baixo é U. E não confunda gancho com círculo: círculo é A, E ou I; gancho é O ou U." }] } },
+        { "id": "III.07", "tipo": "regra", "ensina": "o-deitado", "titulo": "O deitado antes de N, M, R e L", "sinais": ["O (deitado)", "Ó (deitado)", "Ô (deitado)"],
+          "guia": { "textos": [
+            { "titulo": "O gancho deita", "texto": "Antes de N, M, R ou L, o gancho O deita: abre para a direita e sai direto para a consoante. Assim a mão não faz volta. Exemplo: “tomar” = T, O deitado, M, A, R." },
+            { "titulo": "Quando não deita", "texto": "Depois de um traço que desce (P, B, F, V, X, J), o O fica em pé: “bola”, “fome”. Também fica em pé antes de R ou L quando vem logo depois de um círculo. As marcas de Ó e Ô continuam embaixo." }
+          ] },
+          "perguntas": [
+            { "pergunta": "Em “tomar”, o O fica…", "opcoes": ["deitado", "em pé"], "resposta": "deitado" },
+            { "pergunta": "Em “fome”, o O fica…", "opcoes": ["em pé: vem depois do F, que desce", "deitado"], "resposta": "em pé: vem depois do F, que desce" },
+            { "pergunta": "O O deita antes de…", "opcoes": ["N, M, R e L", "P, B, F e V"], "resposta": "N, M, R e L" },
+            { "pergunta": "Deitar o gancho muda o som do O?", "opcoes": ["não", "sim"], "resposta": "não" }
+          ] },
+        { "id": "III.08", "tipo": "regra", "ensina": "u-deitado", "titulo": "U deitado depois de N e M", "sinais": ["U (deitado)"],
+          "guia": { "textos": [{ "titulo": "O U também deita", "texto": "Depois de N ou M, e entre K ou G e R ou L, o U deita, aberto para a esquerda: a reta ou a curva entra nele sem ângulo. Exemplo: “muda” = M, U deitado, D, A. Em “luta” o U fica como sempre." }] },
+          "perguntas": [
+            { "pergunta": "Em “muda”, o U fica…", "opcoes": ["deitado", "como sempre"], "resposta": "deitado" },
+            { "pergunta": "Em “cura”, o U fica…", "opcoes": ["deitado: está entre K e R", "como sempre"], "resposta": "deitado: está entre K e R" },
+            { "pergunta": "Em “luta”, o U fica…", "opcoes": ["como sempre", "deitado"], "resposta": "como sempre" }
+          ] },
+        { "id": "III.09", "tipo": "par", "titulo": "Deitado × em pé", "par": ["O", "O (deitado)", "U", "U (deitado)"],
+          "guia": { "textos": [{ "titulo": "Qual segue a regra?", "texto": "Antes de responder, olhe o vizinho: O antes de N, M, R ou L deita (se não vier de um traço que desce); U deita depois de N ou M, e entre K ou G e R ou L." }] } },
+        { "id": "III.10", "tipo": "regra", "ensina": "o-final", "titulo": "O -o final cai",
+          "guia": { "textos": [{ "titulo": "Menos um traço", "texto": "O -o do fim da palavra, sem acento e depois de consoante, não se escreve: quem lê completa sem esforço. Exemplo: “gato” = G, A, T. “Como” perde o -o e ainda deita o primeiro O: K, O deitado, M." }] },
+          "perguntas": [
+            { "pergunta": "Em “gato”, o -o final…", "opcoes": ["cai", "fica"], "resposta": "cai" },
+            { "pergunta": "E em “avó”, com acento?", "opcoes": ["fica", "cai"], "resposta": "fica" },
+            { "pergunta": "Por que o -o pode cair?", "opcoes": ["quem lê completa sem esforço", "porque não tem som"], "resposta": "quem lê completa sem esforço" }
+          ] },
+        { "id": "III.11", "tipo": "regra", "titulo": "Quando o -o fica",
+          "guia": { "textos": [{ "titulo": "Solo × sol", "texto": "O -o fica quando, sem ele, a palavra viraria outra: “solo” sem o -o se leria “sol”, e “coro” se leria “cor”. Fica também quando tem acento (avó, avô) e quando vem depois de outra vogal (rio, meio)." }] },
+          "perguntas": [
+            { "pergunta": "Sem o -o, “solo” se leria…", "opcoes": ["sol: por isso o -o fica", "solo do mesmo jeito"], "resposta": "sol: por isso o -o fica" },
+            { "pergunta": "“Coro” escreve o -o final?", "opcoes": ["sim, para não ler “cor”", "não"], "resposta": "sim, para não ler “cor”" },
+            { "pergunta": "Em “rio”, o -o vem depois de vogal. Ele…", "opcoes": ["fica", "cai"], "resposta": "fica" },
+            { "pergunta": "Em “pato”, o -o…", "opcoes": ["cai", "fica"], "resposta": "cai" }
+          ] },
+        { "id": "III.12", "tipo": "sinal", "ensina": "ld", "titulo": "LD: um traço só", "sinais": ["LD"], "palavras": ["caldo", "maldade", "molde"],
+          "guia": { "textos": [{ "titulo": "O LD", "texto": "L seguido de D vira um traço só: o L termina virando para cima, no lugar do D. Exemplo: “calda” = K, A, LD, A." }] } },
+        { "id": "III.13", "tipo": "regra", "ensina": "m-pb", "titulo": "Nasal com M antes de P e B",
+          "guia": { "textos": [{ "titulo": "M antes de P e B", "texto": "A vogal nasal se escreve com N, menos antes de P ou B: aí vai o M, como na escrita comum. Exemplo: “tampa” = T, A, M, P, A; mas “manga” = M, A, N, G, A." }] },
+          "perguntas": [
+            { "pergunta": "Em “tampa”, a nasal antes do P se escreve com…", "opcoes": ["M", "N"], "resposta": "M" },
+            { "pergunta": "Em “manga”, a nasal antes do G se escreve com…", "opcoes": ["N", "M"], "resposta": "N" },
+            { "pergunta": "O M da nasal vem antes de…", "opcoes": ["P e B", "T e D"], "resposta": "P e B" }
+          ] }
+      ]
     }
   ]
 }

@@ -13,6 +13,14 @@ describe("regras do motor por capítulo", () => {
     expect(regrasOk("manga", 1, [])).toBe(false);
     expect(regrasOk("manga", 1, ["nasal"])).toBe(true);
     expect(regrasOk("gato", 3, ["nasal"])).toBe(false);
+    expect(regrasOk("gato", 3, ["o-final"])).toBe(true);
+    // "como" usa duas regras do cap. 3: espera as duas
+    expect(regrasOk("como", 3, ["o-final"])).toBe(false);
+    expect(regrasOk("como", 3, ["o-deitado"])).toBe(false);
+    expect(regrasOk("como", 3, ["o-final", "o-deitado"])).toBe(true);
+    // M antes de P/B é regra só de grafia: "tampa" espera o m-pb
+    expect(regrasOk("tampa", 3, ["nasal"])).toBe(false);
+    expect(regrasOk("tampa", 3, ["nasal", "m-pb"])).toBe(true);
   });
   it("palavrasCom: so pede só palavras em que a regra se aplica", () => {
     const ws = palavrasCom(["A", "M", "N", "K", "G"], 1, { regras: ["nasal"], so: "nasal", max: 200 });

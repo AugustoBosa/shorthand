@@ -82,7 +82,7 @@ describe("módulos do Gregg", () => {
       qs.filter(q => q.item).forEach(q => sinaisDe(q.item.palavra, cap).forEach(s =>
         expect(ensinados.map(x => (x.startsWith("S (") ? "S" : x)), `${m.id}: ${q.item.palavra}`).toContain(s.startsWith("S (") ? "S" : s)));
       const chaves = qs.map(q => JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais]));
-      if (m.id >= "I.04" && ["distinguir", "escrever", "ritmo"].includes(passo)) expect(new Set(chaves).size, `${m.id} ${passo} repete questão`).toBe(chaves.length);
+      if (!["I.01", "I.02", "I.03"].includes(m.id) && ["distinguir", "escrever", "ritmo"].includes(passo)) expect(new Set(chaves).size, `${m.id} ${passo} repete questão`).toBe(chaves.length);
       // palavra de toda questão e opções do ler (as de escolha são frases, não palavras do Gregg)
       qs.forEach(q => [q.item?.palavra, ...(q.tipo === "ler" ? q.opcoes : [])].filter(Boolean)
         .forEach(w => expect(regrasOk(w, cap, regras), `${m.id} ${q.tipo}: ${w} usa regra não ensinada`).toBe(true)));
