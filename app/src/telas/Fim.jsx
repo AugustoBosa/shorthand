@@ -8,11 +8,11 @@ export default function Fim({ resultado, progresso }) {
       <p>{titulo}</p>
       <ul className="numeros">
         <li><strong>+{xpGanho}</strong> XP</li>
-        <li><strong>{acertos}/{total}</strong> acertos</li>
+        <li><strong>{total ? `${acertos}/${total}` : acertos}</strong> acertos</li>
         <li><strong>{Math.min(xpHoje(progresso), metaDe(progresso))}/{metaDe(progresso)}</strong> XP da meta de hoje{xpHoje(progresso) >= metaDe(progresso) ? " ✓" : ""}</li>
         <li><strong>🔥 {sequenciaAtual(progresso)}</strong> dias seguidos</li>
       </ul>
-      <a className="botao principal" href={`#/trilha/${trilhaId}`}>Continuar</a>
+      <a className="botao principal" href={resultado.voltar ?? `#/trilha/${trilhaId}`}>Continuar</a>
     </main>
   );
 }

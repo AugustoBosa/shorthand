@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { trilhas, acharLicao } from "./trilhas/index.js";
-import { carregar, salvar, liberada, pendentes, pendentesSinais, nivelLiberado, nivelDe } from "./progresso.js";
+import { carregar, salvar, registrarSinais, concluirLicao, liberada, pendentes, pendentesSinais, nivelLiberado, nivelDe } from "./progresso.js";
 import { montarRevisao, montarDesafio } from "./sessao.js";
 import { secoesDe } from "./telas/Mapa.jsx";
 const faixaDaSecao = (trilha, n) => { const sec = n === undefined ? null : secoesDe(trilha)[Number(n)]; return sec ? [sec.licoes[0][1], sec.licoes.at(-1)[1]] : null; };
@@ -13,8 +13,16 @@ import Sinais from "./telas/Sinais.jsx";
 import Escrever from "./telas/Escrever.jsx";
 import Treino from "./telas/Treino.jsx";
 import Ditado from "./telas/Ditado.jsx";
+import Curso from "./telas/Curso.jsx";
+import Modulo from "./telas/Modulo.jsx";
+import Rodada from "./telas/Rodada.jsx";
+import Historico from "./telas/Historico.jsx";
+import { curso, acharModulo, moduloLiberado, unidadeLiberada, marcarModulo, marcarUnidade, limiteMs } from "./curso.js";
+import { montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, META } from "./modulo.js";
+import { eventoDe, fracos, gravar, listar } from "./historico.js";
 
-const rota = () => location.hash.replace(/^#\/?/, "").split("/");
+const decod = s => { try { return decodeURIComponent(s); } catch { return s; } }; // sons com acento podem vir codificados no hash
+const rota = () => location.hash.replace(/^#\/?/, "").split("/").map(decod);
 
 export default function App() {
   const [[tela, id, nv], setRota] = useState(rota);
@@ -27,7 +35,25 @@ export default function App() {
     return () => removeEventListener("hashchange", mudou);
   }, []);
 
-  const atualizar = p => { salvar(p); setProgresso(p); };
+  // por função: várias atualizações no mesmo instante (resposta + fim do passo) não se sobrescrevem
+  const atualizar = f => setProgresso(ant => { const p = typeof f === "function" ? f(ant) : f; salvar(p); return p; });
+  const [eventos, setEventos] = useState([]);
+  useEffect(() => { listar().then(setEventos).catch(() => {}); }, []);
+  // cada resposta vira um evento no histórico; as de som também contam na revisão espaçada dos sons
+  const anotar = ctx => (q, r) => {
+    const e = eventoDe(q, r, { ...ctx, modulo: ctx.modulo ?? q.modulo ?? null }); // no nivelamento o módulo vem na questão
+    setEventos(l => [...l, e]);
+    gravar(e).catch(() => {});
+    if (r.tentativa === 1 && q.tipo === "som") atualizar(ant => registrarSinais(ant, r.certo ? [...q.sons, ...(q.bonus ?? [])] : q.sons, "som", r.certo));
+  };
+  const fim = r => { setResultado(r); location.hash = "#/fim"; };
+  const rodadaDo = (questoes, titulo, ctx, aoAcabar) => (
+    <Rodada key={location.hash} questoes={questoes} sair="#/curso" titulo={<p className="passo"><strong>{titulo}</strong></p>}
+      aoResponder={anotar({ sessao: `${ctx.modulo ?? ctx.unidade}-${Date.now()}`, passo: null, viuGuia: false, ...ctx })}
+      aoTerminar={res => { const n = res.filter(x => x.certo).length;
+        atualizar(ant => concluirLicao(aoAcabar(ant, res), null, n).progresso);
+        fim({ titulo, cabecalho: `${Math.round(taxa(res) * 100)}% de acertos`, acertos: n, total: res.length, xpGanho: 10 + n, voltar: "#/curso" }); }} />
+  );
 
   if (tela === "trilha" && trilhas[id]) return <Mapa trilha={trilhas[id]} progresso={progresso} />;
   if (tela === "licao") {
@@ -57,6 +83,26 @@ export default function App() {
   }
   if (tela === "ditado" && trilhas[id]) return <Ditado key={`ditado-${id}-${nv ?? ""}`} faixa={faixaDaSecao(trilhas[id], nv)} trilha={trilhas[id]} progresso={progresso} atualizar={atualizar}
     aoTerminar={r => { setResultado(r); location.hash = "#/fim"; }} />;
+  if (tela === "curso") return <Curso progresso={progresso} eventos={eventos} />;
+  if (tela === "historico") return <Historico eventos={eventos} setEventos={setEventos} />;
+  if (tela === "modulo") {
+    const a = acharModulo(id);
+    if (a && unidadeLiberada(progresso, a.iu) && moduloLiberado(a.unidade, progresso, a.j))
+      return <Modulo key={id} achado={a} progresso={progresso} atualizar={atualizar} eventos={eventos} anotar={anotar} aoTerminar={fim} />;
+  }
+  const unidade = curso.unidades.find(u => u.id === id);
+  if (tela === "curso-desafio" && unidade) {
+    const indice = curso.unidades.slice(0, curso.unidades.indexOf(unidade) + 1).flatMap(u => u.modulos).length - 1;
+    return rodadaDo(montarDesafioUnidade(unidade, { limiteMs: limiteMs(indice) }), `Desafio: ${unidade.nome}`, { unidade: unidade.id, modulo: null, passo: "desafio" },
+      (p, res) => (taxa(res) >= META ? marcarUnidade(p, unidade.id, { desafio: true }) : p));
+  }
+  if (tela === "nivelamento" && unidade) {
+    return rodadaDo(montarNivelamento(unidade), `Nivelamento: ${unidade.nome}`, { unidade: unidade.id, modulo: null, passo: "nivelamento" },
+      (p, res) => unidade.modulos.filter(m => { const r = res.filter(x => x.q.modulo === m.id); return r.length && r.every(x => x.certo); })
+        .reduce((acc, m) => marcarModulo(acc, m.id, { concluido: true, guiaVista: true, nivelamento: true }), p));
+  }
+  if (tela === "reforco" && id && nv) return rodadaDo(montarReforco([id, nv]), `Reforço: ${id} × ${nv}`, { unidade: null, modulo: "reforco", passo: "reforco" }, p => p);
+  if (tela === "praticar") return rodadaDo(montarPraticar(fracos(eventos)), "Praticar meus erros", { unidade: null, modulo: "praticar", passo: "praticar" }, p => p);
   if (tela === "fim" && resultado) return <Fim resultado={resultado} progresso={progresso} />;
   if (tela === "perfil") return <Perfil progresso={progresso} atualizar={atualizar} />;
   if (tela === "sinais" && trilhas[id]) return <Sinais sistema={id} progresso={progresso} />;

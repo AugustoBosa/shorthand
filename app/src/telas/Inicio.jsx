@@ -33,6 +33,7 @@ export default function Inicio({ progresso }) {
           </div>
         );
       })}
+      <a className="cartao" href="#/curso"><h2>Curso novo (em construção)</h2><p>Módulos curtos, uma coisa por vez, com explicação antes. Começa pelos sons.</p></a>
       <a className="cartao" href="#/treino"><h2>Escrita livre</h2><p>Desenhe um sinal ou palavra e o app reconhece e limpa o traço.</p></a>
       <a className="cartao" href="#/escrever"><h2>Escrever</h2><p>Digite um texto e veja em Gregg.</p></a>
       <p>Consultar sinais: {Object.values(trilhas).map(t => <a key={t.id} className="link" href={`#/sinais/${t.id}`}>{t.nome}</a>)}</p>
