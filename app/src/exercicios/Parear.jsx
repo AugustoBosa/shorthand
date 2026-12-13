@@ -44,7 +44,7 @@ export default function Parear({ questao, sistema, aoResponder }) {
           ))}
         </div>
       </div>
-      {pronto && <Retorno certo={erros === 0} resposta={`${erros} ${erros === 1 ? "erro" : "erros"}`} aoContinuar={() => aoResponder(erros === 0, falhas)} />}
+      {pronto && <Retorno certo={erros === 0} resposta={`${erros} ${erros === 1 ? "erro" : "erros"}`} aoContinuar={() => aoResponder(erros === 0, { falhas, dada: falhas })} />}
     </section>
   );
 }

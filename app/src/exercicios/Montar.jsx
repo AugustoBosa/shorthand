@@ -48,7 +48,7 @@ export default function Montar({ questao, sistema, aoResponder }) {
         {pecas.map(p => <Peca key={p.id} nome={p.nome} comSom={comSom} usada={verificado || escolhidas.includes(p.id)} onClick={() => setEscolhidas(e => [...e, p.id])} />)}
       </div>
       {verificado
-        ? <Retorno certo={certo} nota={<Nota ad={ad} usouCurta={!!curta} />} resposta={rotulos.every(somDoSinal) ? rotulos.map(somDoSinal).join(" · ") : "veja o desenho acima"} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} nota={<Nota ad={ad} usouCurta={!!curta} />} resposta={rotulos.every(somDoSinal) ? rotulos.map(somDoSinal).join(" · ") : "veja o desenho acima"} aoContinuar={() => aoResponder(certo, { dada: nomes })} />
         : <footer className="retorno"><button className="principal" disabled={!escolhidas.length} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

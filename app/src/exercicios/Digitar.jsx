@@ -20,7 +20,7 @@ export default function Digitar({ questao, sistema, aoResponder }) {
       <input className="digitar" value={texto} disabled={verificado} autoCapitalize="none" autoComplete="off" spellCheck={false} aria-label="Palavra"
         onChange={e => setTexto(e.target.value)} onKeyDown={e => e.key === "Enter" && texto.trim() && !verificado && setVerificado(true)} />
       {verificado
-        ? <Retorno certo={certo} resposta={item.palavra} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} resposta={item.palavra} aoContinuar={() => aoResponder(certo, { dada: texto.trim() })} />
         : <footer className="retorno"><button className="principal" disabled={!texto.trim()} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

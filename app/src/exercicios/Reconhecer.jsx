@@ -30,7 +30,7 @@ export default function Reconhecer({ questao, sistema, aoResponder }) {
         ))}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta={sinal} motivo={motivo} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} resposta={sinal} motivo={motivo} aoContinuar={() => aoResponder(certo, { dada: escolha })} />
         : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

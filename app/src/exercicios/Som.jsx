@@ -57,7 +57,7 @@ export default function Som({ questao, sistema, aoResponder }) {
         ))}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta={multi ? resposta.join("; ") : modo === "som" ? rotulo(resposta) : resposta} motivo={motivo} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} resposta={multi ? resposta.join("; ") : modo === "som" ? rotulo(resposta) : resposta} motivo={motivo} aoContinuar={() => aoResponder(certo, { dada: multi ? [...marcadas].sort() : marcadas[0] })} />
         : <footer className="retorno"><button className="principal" disabled={!marcadas.length} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

@@ -1,9 +1,11 @@
-import { useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { tracar, adiantadas } from "../motor/index.js";
 import Nota from "./Nota.jsx";
 import { comparar, LIMITE } from "../correcao.js";
 import { linhasDe, semPontos, reconhecer, encaixar, todosSinais, candidatoPalavra } from "../reconhecer.js";
 import { usePref } from "../prefs.js";
+import { reduzirTracos } from "../historico.js";
+import { Cronometro } from "./cronometro.js";
 import Quadro from "../Quadro.jsx";
 import Sinal from "../Sinal.jsx";
 
@@ -13,6 +15,8 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
   const ad = useMemo(() => adiantadas(sistema, questao.item), [sistema, questao.item]);
   const [tracos, setTracos] = useState([]);
   const [resultado, setResultado] = useState(null);
+  const marcar = useContext(Cronometro);
+  useEffect(() => { if (resultado) marcar?.(); }, [resultado]); // eslint-disable-line react-hooks/exhaustive-deps
   const [ajustado, setAjustado] = useState(null);
   const [autoajuste, setAutoajuste] = usePref("autoajuste", true);
 
@@ -49,10 +53,10 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
               : resultado.invertido ? "Parece que você traçou no sentido contrário." : "Ficou diferente do modelo."}</strong>
             <Nota ad={ad} usouCurta={resultado.usouCurta} />
             {resultado.certo
-              ? <button className="principal" onClick={() => aoResponder(true)} autoFocus>Continuar</button>
+              ? <button className="principal" onClick={() => aoResponder(true, { dada: reduzirTracos(tracos) })} autoFocus>Continuar</button>
               : <div className="duplo">
-                  <button onClick={() => aoResponder(true)}>Contar como certo</button>
-                  <button className="principal" onClick={() => aoResponder(false)} autoFocus>Continuar</button>
+                  <button onClick={() => aoResponder(true, { dada: reduzirTracos(tracos) })}>Contar como certo</button>
+                  <button className="principal" onClick={() => aoResponder(false, { dada: reduzirTracos(tracos) })} autoFocus>Continuar</button>
                 </div>}
           </footer>
         </>

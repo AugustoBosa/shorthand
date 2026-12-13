@@ -1,7 +1,9 @@
-import { useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { tracarSinal } from "../motor/index.js";
 import { comparar } from "../correcao.js";
 import { linhasDe, semPontos } from "../reconhecer.js";
+import { reduzirTracos } from "../historico.js";
+import { Cronometro } from "./cronometro.js";
 import Quadro, { L, A } from "../Quadro.jsx";
 import Retorno from "./Retorno.jsx";
 
@@ -21,6 +23,8 @@ export default function Contornar({ questao, sistema, aoResponder }) {
   }, [montado]);
   const [tracos, setTracos] = useState([]);
   const [resultado, setResultado] = useState(null);
+  const marcar = useContext(Cronometro);
+  useEffect(() => { if (resultado) marcar?.(); }, [resultado]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function conferir() {
     setResultado(comparar(semPontos(tracos), linhasDe(montado)));
@@ -35,10 +39,10 @@ export default function Contornar({ questao, sistema, aoResponder }) {
         <footer className={`retorno ${resultado.certo ? "ok" : "erro"}`} role="status">
           <strong>{resultado.certo ? "Correto!" : resultado.invertido ? "Você traçou no sentido contrário." : "Ficou diferente do modelo."}</strong>
           {resultado.certo
-            ? <button className="principal" onClick={() => aoResponder(true)} autoFocus>Continuar</button>
+            ? <button className="principal" onClick={() => aoResponder(true, { dada: reduzirTracos(tracos) })} autoFocus>Continuar</button>
             : <div className="duplo">
-                <button onClick={() => aoResponder(true)}>Contar como certo</button>
-                <button className="principal" onClick={() => aoResponder(false)} autoFocus>Continuar</button>
+                <button onClick={() => aoResponder(true, { dada: reduzirTracos(tracos) })}>Contar como certo</button>
+                <button className="principal" onClick={() => aoResponder(false, { dada: reduzirTracos(tracos) })} autoFocus>Continuar</button>
               </div>}
         </footer>
       ) : (

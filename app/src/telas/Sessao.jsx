@@ -2,22 +2,12 @@ import { useState } from "react";
 import { montarSessao, revisaveis } from "../sessao.js";
 import { registrarResposta, registrarSinais, concluirLicao, pendentes } from "../progresso.js";
 import { tracar } from "../motor/index.js";
-import Ler from "../exercicios/Ler.jsx";
-import Papel from "../exercicios/Papel.jsx";
-import Tela from "../exercicios/Tela.jsx";
-import Montar from "../exercicios/Montar.jsx";
-import Reconhecer from "../exercicios/Reconhecer.jsx";
-import Regra from "../exercicios/Regra.jsx";
-import Parear from "../exercicios/Parear.jsx";
-import Contornar from "../exercicios/Contornar.jsx";
+import { EXERCICIOS, tipoDe } from "../exercicios/index.js";
 import Fon from "../Fon.jsx";
-import Completar from "../exercicios/Completar.jsx";
-import Digitar from "../exercicios/Digitar.jsx";
 import { usePref } from "../prefs.js";
 import { dizer } from "../dizer.js";
 import CartaoSinal from "../CartaoSinal.jsx";
 import CartaoSom from "../CartaoSom.jsx";
-import Som from "../exercicios/Som.jsx";
 
 export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progresso, atualizar, aoTerminar }) {
   // antigas: palavras de lições anteriores que já pedem revisão; uma entra no meio da lição
@@ -32,7 +22,7 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
 
   // a 1ª tentativa vale para o progresso; o erro volta no fim da lição, sem contar de novo
   // falhas (só no parear): os sinais em que o aluno errou; os outros do par contam como acerto
-  function responder(acertou, falhas) {
+  function responder(acertou, { falhas } = {}) {
     const primeira = !q.repeticao;
     let p = primeira && q.item ? registrarResposta(progresso, { palavra: q.item.palavra, sistema: trilha.id, acertou }) : progresso;
     // sons: errar culpa só o som da questão; acertar soma também os sons da palavra (modo "sons")
@@ -107,10 +97,8 @@ export default function Sessao({ trilha, licao, indice, nivel = 1, criar, progre
     );
   }
 
-  // em movimento não dá para desenhar: tela e papel viram montar
-  // contornar também precisa desenhar: em movimento vira "qual sinal é este?"
-  const tipo = q.tipo === "contornar" ? (movimento ? "sinal" : "contornar") : ["sinal", "regra", "parear", "completar", "digitar", "som"].includes(q.tipo) ? q.tipo : movimento && q.pecas ? "montar" : q.tipo === "montar" && !q.pecas ? "papel" : q.tipo;
-  const Exercicio = { ler: Ler, tela: Tela, papel: Papel, montar: Montar, sinal: Reconhecer, regra: Regra, parear: Parear, contornar: Contornar, completar: Completar, digitar: Digitar, som: Som }[tipo];
+  const tipo = tipoDe(q, movimento);
+  const Exercicio = EXERCICIOS[tipo];
   return (
     <main className="sessao">
       <header className="topo">

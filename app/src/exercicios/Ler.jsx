@@ -22,7 +22,7 @@ export default function Ler({ questao, sistema, aoResponder }) {
         ))}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta={item.palavra} motivo={motivo} aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} resposta={item.palavra} motivo={motivo} aoContinuar={() => aoResponder(certo, { dada: escolha })} />
         : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

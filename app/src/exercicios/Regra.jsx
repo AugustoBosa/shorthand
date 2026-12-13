@@ -24,7 +24,7 @@ export default function Regra({ questao, sistema, aoResponder }) {
         ))}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta="a forma com a regra" aoContinuar={() => aoResponder(certo)} />
+        ? <Retorno certo={certo} resposta="a forma com a regra" aoContinuar={() => aoResponder(certo, { dada: escolha === 0 ? "com a regra" : "sem a regra" })} />
         : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );
