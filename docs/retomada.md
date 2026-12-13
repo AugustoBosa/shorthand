@@ -16,7 +16,7 @@ Fases 1–5 do plano no ar, mais 76 palavras novas, "Etapa X de Y" no cartão e 
 
 ### Fonética e sons (2026-12-12)
 - **Feito (não commitado):** tabela de sons em `app/src/fonetica/sons.js` (símbolo próprio + IPA, grafias, armadilhas, sinal→som), questões em `fonetica/questoes.js`, exercício `Som` (ouvir→som, ouvir→sinal, palavra→sons, marcar letras, letra com vários sons), `CartaoSom` antes de cada sinal novo, 3 cartões "Pense em sons" na lição 1 do Gregg, campo `sons` por lição e revisão de sons (`progresso.sinais` com a chave `som:<id>`). Página [sons do português](fundamentos/fonetica-do-portugues.md). 163 testes.
-- **Em aberto:** cruzar a tabela com uma fonte; voz do navegador só lê palavras; ligar à fonética do Maron quando for reativado; revisão visual por quem estuda.
+- **Em aberto:** cruzar a tabela com uma fonte; voz do navegador só lê palavras; ligar à fonética do Maron quando for reativado.
 
 ### Bloco de sons antes dos sinais (2026-12-12, pedido do dono)
 - Nova 1ª seção "Sons: antes dos sinais" (lições `gregg-som-1` a `-4`, `fonetica: true`, sem sinais nem palavras): cartões "Pense em sons" (os 3 da lição 1 foram para cá), um cartão por som e só questões de som; níveis 2/3 e desafio sem cartões; sem ditado na seção. Lição já começada continua liberada (`liberada` em `progresso.js`), então quem já fez a lição 1 não fica trancado.
@@ -41,8 +41,18 @@ O scan está em `docs/material/gregg/estenografia-gregg.pdf` (fora do git, sem c
 - **Conferido:** indicações ao estudante (cartão "Como estudar") e ditado por seção já existiam; a tabela de cobertura estava desatualizada.
 - **Decisões do dono (2026-12-12):** wiki toda `revisado`; descrição do GitHub só com Gregg (Maron desativado por enquanto).
 
-### Abreviaturas, frases, estados, dias e meses (decisão 2026-12-12)
-O dono reverteu "listas ficam fora": haverá capítulos de **material adicional nosso** (fora do original) com abreviaturas frequentes, §81 (coerência) e §82 (plural), frases comerciais, estados, dias e meses, e "Crie as suas". Lista própria por frequência do português, sinais pelo motor; nada copiado do Harter. Estudo da lógica em [abreviaturas-logica-gregg](tecnicas/abreviaturas-logica-gregg.md). Domínio público do livro **não confirmado** (morte de Harter não achada; seguimos como se tivesse copyright). **Próximo:** escolher a fonte da tabela de frequência e desenhar o plano das lições.
+### Abreviaturas, frases, estados, dias e meses (decisão 2026-12-12) — PRÓXIMO TRABALHO
+**Decisão do dono:** reverter "listas do Harter ficam fora". Haverá capítulos de **material adicional nosso** (fora do original, marcados como tal na trilha), com: (1) princípio da abreviatura e lotes de palavras frequentes; (2) §81 coerência de formas e §82 plural; (3) frases comerciais (frases nossas); (4) estados, dias e meses; (5) "Crie as suas" (regra + exercício na tela Escrever). Lista própria por frequência do português, sinais gerados pelo motor (desenho à mão só onde preciso); **nada copiado** do Harter. O §83 já está feito.
+
+**O que o scan mostra** (`docs/material/gregg/estenografia-gregg.pdf`; PDF = livro + 6): cap. VIII nas p. 48–53 do livro (PDF 54–59). Lista de ~230 palavras gerais/comerciais (não jurídicas) nas p. 43–51, §79 chave de leitura (p. 47), §80 lista adicional (p. 48), §81 coerência (p. 51), §82 plural (p. 52), §84 exercício, §85 exercício para escrever (p. 54). Lógica deduzida em [abreviaturas-logica-gregg](tecnicas/abreviaturas-logica-gregg.md) (frequência; forma encurtada com consoantes marcantes; homófonas dividem sinal; família mantém a abreviatura; S ligado no plural; diferenciação por tamanho/posição/pontos).
+
+**As 4 pontas em aberto (começar por aqui):**
+1. **Fonte da tabela de frequência** do português com licença aberta (a pesquisar).
+2. **Como o motor gera a forma abreviada:** regra por palavra ou lista manual de exceções (`app/src/motor/gregg.js`, `app/src/trilhas/gregg.json`, motor com nível por capítulo `cap`).
+3. **Como marcar na trilha** que o conteúdo é "adicional, nosso, fora do original" (seção/etiqueta no mapa).
+4. **Direitos:** domínio público do livro de Harter **não confirmado** (data de morte não achada; Lei 9.610: 70 anos após a morte, ou seja, só se morreu até 1955; o sistema de J. R. Gregg, morto em 1948, é livre desde 2019). Seguimos como se houvesse copyright; a lista própria é segura nos dois casos.
+
+**Retirados da lista de pendências por decisão do dono (2026-12-12):** revisão visual por quem estuda; revisão humana do banco de 7.707 palavras e verbos irregulares só no infinitivo. Não vão acontecer.
 
 ## O que existe
 - **Wiki** em `docs/` (páginas `revisado` desde 2026-12-12, por decisão do dono: guiam o projeto e a pesquisa). Índice: [index.md](index.md).
