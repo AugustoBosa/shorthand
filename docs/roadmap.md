@@ -34,21 +34,18 @@ atualizado: 2026-12-13
   - [x] Histórico: filtro por sinal (Fase 3b).
 - [x] Fase 3a (mesclada na main local em 2026-12-13, não enviada): módulos do Gregg (sinal, par, regra) e Unidade I (21 módulos). Plano: [2026-12-13-nova-trilha-fase-3a.md](superpowers/plans/2026-12-13-nova-trilha-fase-3a.md).
   - [x] Figura da elipse no I.01 (Fase 3b).
-  - [ ] Traço animado na guia.
+  - [x] Traço animado na guia: o sinal e até 2 palavras de exemplo do módulo, tocando para repetir.
   - [ ] Dono revisa os textos das guias de I.05, I.16 e I.21 (rascunho nosso).
   - [x] Exercício "com e sem a regra" nos módulos de regra do motor (Fase 3b).
-  - [ ] I.02 e I.03 não têm palavras: o passo Escrever usa reconhecer o sinal.
+  - [x] I.02 e I.03 ganharam palavras (a, à, há; cá, caca).
 - [x] Fase 3b (branch `nova-trilha-fase-3b`, 2026-12-13): Unidades II a XX (238 módulos no curso todo), regras ensinadas por módulo (`app/src/regras.js`: palavra só entra se cada mudança do motor até o capítulo tem regra ensinada), frases, números, iniciais e abreviaturas com itens explícitos; XVIII–XX com o selo "fora do livro"; a trilha antiga saiu do Início. Plano: [2026-12-13-nova-trilha-fase-3b.md](superpowers/plans/2026-12-13-nova-trilha-fase-3b.md).
   - [ ] Dono revisa os textos das guias novas (II a XX; atenção a XVII–XX, que são nossos).
-  - [ ] Algarismos 7–9 não são ensinados (a spec diz 0–6); decidir se entram.
-  - [ ] XVIII–XX têm 6 itens por módulo (a spec diz ~8).
-  - [ ] F.02, F.07 e F.12 ainda repetem perguntas em alguns passos (pouca variedade).
-  - [ ] Retirar o código da trilha antiga (`gregg.json`, partes sem uso de `sessao.js`, telas de trilha); hoje só saiu do mapa.
-- [ ] Motor do Gregg: palavras que ele lê errado (ficam fora do curso até corrigir; conferir no livro):
-  - [ ] Cap. 5: -sam/-zam/-çam átono sai como ÇÃO (casam, avisam).
-  - [ ] Prefixos falsos: parar/parando/paramos como para-; posta/poste/posto como pos-; decido como des-.
-  - [ ] Sufixos falsos: -ouro/-oura como -uro/-ura (ouro, tesoura); -ansa/-ensa como -ança/-ença; melancia, influencia como -ância/-ência; jaula, pular, Paulo como -ula/-ular/-ulo; pratica/pratico (verbo) como -tica; vinte como -inte.
-  - [ ] caríssimo perde o R.
+  - [x] Algarismos 7–9 entram no XVI.02 (decisão do dono, 2026-12-13).
+  - [x] XVIII e XIX com 8 itens por módulo.
+  - [x] F.02, F.07 e F.12 com perguntas novas: nenhum passo repete.
+  - [x] Trilha antiga removida: telas Mapa e Sessão, rotas `#/trilha`, `#/licao`, `#/revisao`, `#/desafio`, `trilhas/index.js` e o banco. As palavras viraram `app/src/trilhas/palavras.json`; as lições antigas ficaram só como corpus de teste do motor (`app/test/fixtures/gregg-licoes.json`). Ditado e escrita livre usam o vocabulário do último módulo concluído.
+- [x] Motor do Gregg: leituras falsas corrigidas (2026-12-13): -am átono (casam), parar e posto sem prefixo, decido sem des-, ouro/jaula/Paulo/pular sem sufixo, cansa/melancia/influencia sem -ança/-ância, pratica (verbo) sem -tica, vinte sem -inte.
+  - [ ] caríssimo: o R some pela regra do §73a (R depois do círculo, antes de consoante) depois de o -íssimo encolher. Conferir no livro se é isso mesmo.
 
 ## Pendente: conteúdo
 - Nenhum item aberto no Gregg.

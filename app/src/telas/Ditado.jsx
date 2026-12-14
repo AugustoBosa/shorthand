@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { palavrasDoDitado } from "../sessao.js";
-import { registrarResposta, registrarDitado, concluirLicao } from "../progresso.js";
+import { registrarDitado, concluirLicao } from "../progresso.js";
+import { vocabulario } from "../curso.js";
+import { embaralhar } from "../util.js";
 import { tracar } from "../motor/index.js";
 import Sinal from "../Sinal.jsx";
 import { dizer, fala } from "../dizer.js";
@@ -20,8 +21,8 @@ function Conferir({ sistema, item, marcado, aoMarcar }) {
   );
 }
 
-export default function Ditado({ trilha, progresso, atualizar, aoTerminar, faixa = null }) {
-  const [itens] = useState(() => palavrasDoDitado(trilha, progresso, 10, Math.random, faixa));
+export default function Ditado({ progresso, atualizar, aoTerminar }) {
+  const [itens] = useState(() => embaralhar(vocabulario(progresso)).slice(0, 10));
   const [ppm, setPpm] = useState(10);
   const [fase, setFase] = useState("config"); // config → ditando → conferir
   const [i, setI] = useState(0);
@@ -38,20 +39,20 @@ export default function Ditado({ trilha, progresso, atualizar, aoTerminar, faixa
 
   function salvar() {
     let p = progresso;
-    for (const it of itens) p = registrarResposta(p, { palavra: it.palavra, sistema: trilha.id, acertou: !!certos[it.palavra] });
     const n = itens.filter(it => certos[it.palavra]).length;
-    p = registrarDitado(p, { sistema: trilha.id, ppm, acertos: n, total: itens.length });
+    p = registrarDitado(p, { sistema: "gregg", ppm, acertos: n, total: itens.length });
     const { progresso: final, xpGanho } = concluirLicao(p, null, n);
     atualizar(final);
-    aoTerminar({ trilhaId: trilha.id, titulo: `Ditado: ${trilha.nome}, ${ppm} palavras por minuto`, cabecalho: "Ditado concluído!", acertos: n, total: itens.length, xpGanho });
+    aoTerminar({ titulo: `Ditado: ${ppm} palavras por minuto`, voltar: "#/treino", cabecalho: "Ditado concluído!", acertos: n, total: itens.length, xpGanho });
   }
 
-  const topo = <header className="topo"><a href={`#/trilha/${trilha.id}`} aria-label="Sair do ditado">✕</a><h1>Ditado: {trilha.nome}</h1></header>;
+  const topo = <header className="topo"><a href="#/treino" aria-label="Sair do ditado">✕</a><h1>Ditado</h1></header>;
 
+  if (!itens.length) return <main>{topo}<p>Conclua um módulo do Gregg no <a className="link" href="#/curso">curso</a> para liberar o ditado.</p></main>;
   if (fase === "config") return (
     <main>
       {topo}
-      <p>Ouça {itens.length} palavras das lições já liberadas e escreva cada uma no papel, no ritmo escolhido.</p>
+      <p>Ouça {itens.length} palavras do que você já estudou no curso e escreva cada uma no papel, no ritmo escolhido.</p>
       {!fala && <p className="aviso">Este navegador não fala: as palavras vão aparecer na tela.</p>}
       <p>Velocidade:</p>
       <div className="duplo tres" role="group" aria-label="Velocidade">
@@ -78,7 +79,7 @@ export default function Ditado({ trilha, progresso, atualizar, aoTerminar, faixa
       {topo}
       <p>Compare com o seu papel e marque as que você acertou.</p>
       <div className="grade">
-        {itens.map(it => <Conferir key={it.palavra} sistema={trilha.id} item={it} marcado={!!certos[it.palavra]}
+        {itens.map(it => <Conferir key={it.palavra} sistema="gregg" item={it} marcado={!!certos[it.palavra]}
           aoMarcar={v => setCertos(c => ({ ...c, [it.palavra]: v }))} />)}
       </div>
       <footer className="retorno"><button className="principal" onClick={salvar}>Salvar</button></footer>

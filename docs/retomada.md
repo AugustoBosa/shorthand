@@ -24,7 +24,9 @@ A trilha será **refeita do zero** em módulos de 1 conceito (guia antes, passos
 - **Verificado no navegador a 375 px:** Início, elipse, I.07 (par), III.10 (regra "com e sem"), XV.01 (frases), XVI.02 (números), desafio da Unidade I.
 - **Não verificado no navegador:** as demais unidades uma a uma (cobertas pelos testes: 490).
 - **Palavras que o motor lê errado** ficam fora do curso; lista no [roadmap](roadmap.md).
-- **Próximo passo:** dono revisa os textos das guias novas; mesclar a branch na main.
+- **Próximo passo:** dono revisa os textos das guias novas.
+
+**Trilha antiga removida e pendências fechadas (2026-12-13, na main, enviada ao GitHub).** Algarismos 7–9 no XVI.02; palavras em I.02/I.03; mais perguntas em F.02/F.07/F.12; 8 itens em XVIII/XIX; a guia mostra o traço animado de até 2 palavras do módulo; motor sem as leituras falsas listadas no roadmap. A trilha antiga saiu do código: palavras em `app/src/trilhas/palavras.json`, lições antigas só como corpus de teste (`app/test/fixtures/gregg-licoes.json`); ditado e escrita livre usam o vocabulário do último módulo concluído.
 
 ## Estado atual (2026-12-13)
 App no ar com o **Gregg completo** (26 lições de sinais e regras + 4 de sons + 7 de material adicional, 189 testes). Trilha no método Duolingo, fases 1–5 do [plano](metodologia/plano-para-o-app.md): etapas de 3 sinais, rampa ler → montar → escrever, erro volta no fim, 3 níveis por lição, mapa em seções, desafio e ditado por seção, domínio por sinal, meta diária, proteção da sequência, registro semanal de velocidade. Sem vidas e sem ligas (decisão do dono). Pesquisa em [metodologia](metodologia/index.md); o [brainstorm de exercícios](metodologia/brainstorm-exercicios.md) tem a rodada 2 a triar. **Próximo passo: re-planejar a trilha** a partir de [metodologia/resumo-e-retomada-trilha.md](metodologia/resumo-e-retomada-trilha.md). Limites conhecidos: distratores do "ler" vêm das lições já vistas; limiares de domínio são escolha nossa; fichas dos sinais conferidas por amostra no scan.

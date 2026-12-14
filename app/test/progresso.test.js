@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { vazio, hoje, carregar, salvar, registrarResposta, concluirLicao, sequenciaAtual, liberada, exportar, importar } from "../src/progresso.js";
+import { vazio, hoje, carregar, salvar, concluirLicao, sequenciaAtual, exportar, importar } from "../src/progresso.js";
 
 const armazem = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
 
@@ -42,19 +42,6 @@ describe("progresso", () => {
     const p = concluirLicao(vazio(), "a", 0, "2026-12-01").progresso;
     expect(sequenciaAtual(p, "2026-12-02")).toBe(1);
     expect(sequenciaAtual(p, "2026-12-03")).toBe(0);
-  });
-
-  it("registrarResposta guarda a resposta e não muda o original", () => {
-    const p = vazio(), q = registrarResposta(p, { palavra: "pato", sistema: "maron", acertou: true }, "2026-12-10");
-    expect(q.respostas).toEqual([{ palavra: "pato", sistema: "maron", acertou: true, data: "2026-12-10" }]);
-    expect(p.respostas).toEqual([]);
-  });
-
-  it("liberada: a primeira sempre; as outras depois da anterior concluída", () => {
-    const trilha = { licoes: [{ id: "x-1" }, { id: "x-2" }] };
-    expect(liberada(trilha, vazio(), 0)).toBe(true);
-    expect(liberada(trilha, vazio(), 1)).toBe(false);
-    expect(liberada(trilha, concluirLicao(vazio(), "x-1", 0).progresso, 1)).toBe(true);
   });
 
   it("exportar e importar ida e volta; importar recusa forma errada", () => {

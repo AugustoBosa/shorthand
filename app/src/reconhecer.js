@@ -1,7 +1,6 @@
 // reconhece o que foi desenhado: compara com cada sinal e palavra conhecidos e devolve os mais parecidos
 import { comparar } from "./correcao.js";
 import { tabelas, tracar, tracarSinal } from "./motor/index.js";
-import { itensDa } from "./sessao.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const PESO_TAMANHO = 0.1; // sinais soltos só diferem no tamanho (N × M, T × D, K × G): peso pequeno, só desempata
@@ -69,4 +68,4 @@ const candidato = (nome, montado, sinal) => {
 export const candidatoSinal = nome => guardar(`s:${nome}`, () => candidato(nome, tracarSinal("gregg", nome).montado, true));
 export const candidatoPalavra = (item, sistema = "gregg") => guardar(`p:${item.palavra}:${item.cap ?? ""}`, () => candidato(item.palavra, tracar(sistema, item).montado, false));
 export const todosSinais = () => tabelas.gregg.flatMap(g => g[2]).map(s => candidatoSinal(s[0])).filter(Boolean);
-export const palavrasDas = (licoes, sistema) => licoes.flatMap(itensDa).map(i => candidatoPalavra(i, sistema)).filter(Boolean);
+export const palavrasDas = itens => itens.map(i => candidatoPalavra(i)).filter(Boolean);

@@ -1,7 +1,7 @@
 import { sequenciaAtual, metaDe, xpHoje } from "../progresso.js";
 
 export default function Fim({ resultado, progresso }) {
-  const { trilhaId, titulo, cabecalho = "Lição concluída!", acertos, total, xpGanho } = resultado;
+  const { titulo, cabecalho = "Lição concluída!", acertos, total, xpGanho } = resultado;
   return (
     <main className="fim">
       <h1>{cabecalho}</h1>
@@ -12,7 +12,7 @@ export default function Fim({ resultado, progresso }) {
         <li><strong>{Math.min(xpHoje(progresso), metaDe(progresso))}/{metaDe(progresso)}</strong> XP da meta de hoje{xpHoje(progresso) >= metaDe(progresso) ? " ✓" : ""}</li>
         <li><strong>🔥 {sequenciaAtual(progresso)}</strong> dias seguidos</li>
       </ul>
-      <a className="botao principal" href={resultado.voltar ?? `#/trilha/${trilhaId}`}>Continuar</a>
+      <a className="botao principal" href={resultado.voltar ?? "#/curso"}>Continuar</a>
     </main>
   );
 }

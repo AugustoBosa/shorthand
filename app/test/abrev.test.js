@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { abreviar, esqueleto } from "../src/motor/abrev.js";
-import { trilhas } from "../src/trilhas/index.js";
+import licoes from "./fixtures/gregg-licoes.json"; // lições da 1ª trilha: corpus de regressão do motor
+const trilhas = { gregg: licoes };
 import { tracar } from "../src/motor/index.js";
 
 const adicionais = trilhas.gregg.licoes.filter(l => l.adicional);

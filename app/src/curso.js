@@ -1,4 +1,5 @@
 import curso from "./trilhas/curso.json";
+import { palavrasCom } from "./palavras.js";
 export { curso };
 
 const todos = curso.unidades.flatMap(u => u.modulos);
@@ -45,4 +46,12 @@ export function contexto(m) {
     ensina: m.ensina ?? null,
   };
 }
+// vocabulário de quem estudou: palavras com os sinais e as regras ensinados até o último módulo do Gregg concluído
+export function vocabulario(p, max = 400) {
+  const m = curso.unidades.filter(u => !u.fonetica).flatMap(u => u.modulos).filter(x => estado(p, x.id).concluido).at(-1);
+  if (!m) return [];
+  const { ensinados, cap, regras } = contexto(m);
+  return palavrasCom(ensinados, cap, { regras, max }).map(palavra => ({ palavra, cap, estrito: true }));
+}
+
 export const SINAIS_DO_CURSO = new Set(curso.unidades.flatMap(u => u.modulos.flatMap(m => [...(m.sinais ?? []), ...(m.par ?? [])])));

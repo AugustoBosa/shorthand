@@ -1,12 +1,6 @@
 import { useEffect, useState } from "react";
-import { trilhas, acharLicao } from "./trilhas/index.js";
-import { carregar, salvar, registrarSinais, concluirLicao, liberada, pendentes, pendentesSinais, nivelLiberado, nivelDe } from "./progresso.js";
-import { montarRevisao, montarDesafio } from "./sessao.js";
-import { secoesDe } from "./telas/Mapa.jsx";
-const faixaDaSecao = (trilha, n) => { const sec = n === undefined ? null : secoesDe(trilha)[Number(n)]; return sec ? [sec.licoes[0][1], sec.licoes.at(-1)[1]] : null; };
+import { carregar, salvar, registrarSinais, concluirLicao } from "./progresso.js";
 import Inicio from "./telas/Inicio.jsx";
-import Mapa from "./telas/Mapa.jsx";
-import Sessao from "./telas/Sessao.jsx";
 import Fim from "./telas/Fim.jsx";
 import Perfil from "./telas/Perfil.jsx";
 import Sinais from "./telas/Sinais.jsx";
@@ -68,34 +62,7 @@ export default function App() {
     <RodadaRota key={location.hash} {...{ montar, titulo, ctx, aoAcabar, anotar, atualizar, fim }} />
   );
 
-  if (tela === "trilha" && trilhas[id]) return <Mapa trilha={trilhas[id]} progresso={progresso} />;
-  if (tela === "licao") {
-    const achado = acharLicao(id);
-    const nivel = Math.min(3, Math.max(1, Number(nv) || 1));
-    if (achado && liberada(achado.trilha, progresso, achado.indice) && nivel <= nivelLiberado(progresso, id)) {
-      return <Sessao key={`${id}-${nivel}`} {...achado} nivel={nivel} progresso={progresso} atualizar={atualizar}
-        aoTerminar={r => { setResultado(r); location.hash = "#/fim"; }} />;
-    }
-  }
-  if (tela === "revisao" && trilhas[id]) {
-    const trilha = trilhas[id];
-    return <Sessao key={`revisao-${id}`} trilha={trilha} progresso={progresso} atualizar={atualizar}
-      licao={{ id: null, titulo: `Revisão: ${trilha.nome}`, regra: "Palavras que estão na hora de rever.", sinaisNovos: [] }}
-      criar={() => montarRevisao(trilha, pendentes(progresso, id), Math.random, 10, pendentesSinais(progresso, id), pendentesSinais(progresso, "som"))}
-      aoTerminar={r => { setResultado({ ...r, cabecalho: "Revisão concluída!" }); location.hash = "#/fim"; }} />;
-  }
-  if (tela === "desafio" && trilhas[id]) {
-    const trilha = trilhas[id], sec = secoesDe(trilha)[Number(nv)];
-    if (sec && sec.licoes.every(([l]) => nivelDe(progresso.licoes[l.id]) >= 1)) {
-      const [de, ate] = [sec.licoes[0][1], sec.licoes.at(-1)[1]];
-      return <Sessao key={`desafio-${id}-${nv}`} trilha={trilha} progresso={progresso} atualizar={atualizar}
-        licao={{ id: null, titulo: `Desafio: ${sec.nome}`, regra: "Palavras de toda a seção, misturadas.", sinaisNovos: [] }}
-        criar={() => montarDesafio(trilha, de, ate)}
-        aoTerminar={r => { setResultado({ ...r, cabecalho: "Desafio concluído!" }); location.hash = "#/fim"; }} />;
-    }
-  }
-  if (tela === "ditado" && trilhas[id]) return <Ditado key={`ditado-${id}-${nv ?? ""}`} faixa={faixaDaSecao(trilhas[id], nv)} trilha={trilhas[id]} progresso={progresso} atualizar={atualizar}
-    aoTerminar={r => { setResultado(r); location.hash = "#/fim"; }} />;
+  if (tela === "ditado") return <Ditado key={location.hash} progresso={progresso} atualizar={atualizar} aoTerminar={fim} />;
   if (tela === "curso") return <Curso progresso={progresso} eventos={eventos} />;
   if (tela === "historico") return <Historico eventos={eventos} setEventos={setEventos} />;
   if (tela === "modulo") {
@@ -118,7 +85,7 @@ export default function App() {
   if (tela === "praticar") return !carregado ? null : rodadaDo(() => montarPraticar(fracos(eventos)), "Praticar meus erros", { unidade: null, modulo: "praticar", passo: "praticar" }, p => p);
   if (tela === "fim" && resultado) return <Fim resultado={resultado} progresso={progresso} />;
   if (tela === "perfil") return <Perfil progresso={progresso} atualizar={atualizar} />;
-  if (tela === "sinais" && trilhas[id]) return <Sinais sistema={id} progresso={progresso} />;
+  if (tela === "sinais") return <Sinais sistema="gregg" progresso={progresso} />;
   if (tela === "escrever") return <Escrever />;
   if (tela === "treino") return <Treino progresso={progresso} />;
   return <Inicio progresso={progresso} />;

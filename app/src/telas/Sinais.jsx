@@ -1,5 +1,4 @@
 import { tabelas } from "../motor/index.js";
-import { trilhas } from "../trilhas/index.js";
 import CartaoSinal from "../CartaoSinal.jsx";
 import { dominio } from "../progresso.js";
 
@@ -8,7 +7,7 @@ const ROTULO = { novo: "ainda não visto", fraco: "precisa rever", aprendendo: "
 export default function Sinais({ sistema, progresso }) {
   return (
     <main>
-      <header className="topo"><a href={`#/trilha/${sistema}`} aria-label="Voltar">←</a><h1>Sinais: {trilhas[sistema].nome}</h1></header>
+      <header className="topo"><a href="#/" aria-label="Voltar">←</a><h1>Sinais do Gregg</h1></header>
       <p className="aviso">Sinais desenhados por nós a partir das regras. Toque para repetir o traçado. A cor mostra o quanto você domina cada sinal.</p>
       {tabelas[sistema].map(([titulo, sub, sinais]) => (
         <section key={titulo}>

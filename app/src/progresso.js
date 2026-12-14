@@ -1,5 +1,4 @@
 const CHAVE = "taquigrafia:v1";
-const LIMITE = 2000; // ponytail: guarda só as últimas respostas; a revisão espaçada resume por palavra em `revisao`
 
 export const vazio = () => ({ xp: 0, sequencia: { dias: 0, ultimoDia: null }, licoes: {}, respostas: [], revisao: {} });
 
@@ -19,11 +18,6 @@ function revisar(revisao = {}, chave, acertou, dia) {
   const caixa = acertou ? Math.min((revisao[chave]?.caixa ?? 0) + 1, INTERVALOS.length) : 0;
   return { ...revisao, [chave]: { caixa, proxima: acertou ? somaDias(dia, INTERVALOS[caixa - 1]) : dia } };
 }
-export const pendentes = (p, sistema, dia = hoje()) => Object.entries(p.revisao ?? {})
-  .filter(([k, r]) => k.startsWith(sistema + ":") && r.proxima <= dia)
-  .sort((a, b) => a[1].proxima.localeCompare(b[1].proxima))
-  .map(([k]) => k.slice(sistema.length + 1));
-
 // o arquivo importado vem de fora: confere a forma antes de aceitar
 export function valido(p) {
   return !!p && typeof p === "object" && !Array.isArray(p)
@@ -74,13 +68,8 @@ export const dominio = (p, sistema, nome) => {
   return !r ? "novo" : r.caixa === 0 ? "fraco" : r.caixa < CAIXA_DOMINADO ? "aprendendo" : "dominado";
 };
 
-export function registrarResposta(p, { palavra, sistema, acertou }, dia = hoje()) {
-  return { ...p, respostas: [...p.respostas, { palavra, sistema, acertou, data: dia }].slice(-LIMITE),
-    revisao: revisar(p.revisao, `${sistema}:${palavra}`, acertou, dia) };
-}
 
 // níveis da lição: 1 reconhecer, 2 montar e traçar, 3 de memória. Entradas antigas (só `concluida`) valem nível 1.
-export const NIVEIS_PARA_LIBERAR = 1; // quantos níveis liberam a próxima lição (sugestão do plano: 2; 1 não trava quem já tinha progresso)
 export const nivelDe = p => p?.nivel ?? (p?.concluida ? 1 : 0);
 
 export function concluirLicao(p, licaoId, acertos, dia = hoje(), nivel = 1) {
@@ -131,11 +120,6 @@ export function semanasDeDitado(p, sistema) {
 }
 // a maior velocidade em que acertou pelo menos 80%
 export const melhorVelocidade = (p, sistema) => Math.max(0, ...(p.ditados ?? []).filter(d => d.sistema === sistema && d.acertos / d.total >= 0.8).map(d => d.ppm));
-
-// lição já começada continua livre (quem fez a lição 1 antes do bloco de sons entrar não fica trancado)
-export const liberada = (trilha, p, indice) => indice === 0 || nivelDe(p.licoes[trilha.licoes[indice - 1].id]) >= NIVEIS_PARA_LIBERAR || nivelDe(p.licoes[trilha.licoes[indice].id]) >= 1;
-// o nível que a lição pode abrir agora: no máximo o seguinte ao feito, até 3
-export const nivelLiberado = (p, licaoId) => Math.min(3, nivelDe(p.licoes[licaoId]) + 1);
 
 export const exportar = p => JSON.stringify(p, null, 2);
 export function importar(texto) {
