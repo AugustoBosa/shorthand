@@ -1,7 +1,8 @@
 import { INCLINACAO } from "./motor/gregg.js";
 
 // Figura do I.01: a elipse inclinada de onde saem os sinais. Desenho nosso (não copia figura de livro).
-// Em cima ficam os arcos do K (curto) e do G (longo); embaixo, o R (curto) e o L (longo). O círculo inteiro são as vogais.
+// Em cima ficam os arcos do K (curto) e do G (longo); embaixo, o R (curto) e o L (longo). As retas que a cortam são N/M (deitada)
+// e T/D (subindo). As vogais não saem da elipse (Harter, §2 e §5–6): são círculos.
 const C = [160, 100], A = 80, B = 42, TH = INCLINACAO * Math.PI / 180;
 const ponto = (t, e = 1) => {
   const r = t * Math.PI / 180, x = A * e * Math.cos(r), y = B * e * Math.sin(r);
@@ -17,10 +18,16 @@ const ARCOS = [
   { id: "L", t0: 20, t1: 160, e: 1.2, cor: "#8a4f9e" },
 ];
 
+// retas que cortam a elipse: N/M deitada (pela largura), T/D subindo (inclinação da escrita, ~60°)
+const RETAS = [
+  { id: "N, M", de: [52, 100], ate: [268, 100], rot: [292, 100], cor: "#555" },
+  { id: "T, D", de: [125, 165], ate: [195, 35], rot: [205, 22], cor: "#9a6a00" },
+];
+
 export default function Elipse() {
   return (
     <figure className="elipse">
-      <svg viewBox="0 0 320 200" role="img" aria-label="Elipse inclinada: os arcos de cima são o K e o G, os de baixo são o R e o L; o círculo inteiro é a vogal." style={{ width: "100%", maxWidth: 360, height: "auto" }}>
+      <svg viewBox="0 0 320 200" role="img" aria-label="Elipse inclinada: os arcos de cima são o K e o G, os de baixo são o R e o L; a reta deitada que a corta é o N e o M, a que sobe é o T e o D." style={{ width: "100%", maxWidth: 360, height: "auto" }}>
         <ellipse cx={C[0]} cy={C[1]} rx={A} ry={B} transform={`rotate(${INCLINACAO} ${C[0]} ${C[1]})`} fill="none" stroke="var(--borda)" strokeWidth="2" />
         {ARCOS.map(a => <path key={a.id} d={arco(a.t0, a.t1, a.e)} fill="none" stroke={a.cor} strokeWidth="4" strokeLinecap="round" />)}
         {ARCOS.map(a => {
@@ -28,9 +35,10 @@ export default function Elipse() {
           const [x, y] = ponto((a.t0 + a.t1) / 2, a.e === 1 ? 0.7 : a.e + 0.22);
           return <text key={a.id} x={x} y={y} fill={a.cor} fontWeight="700" fontSize="16" textAnchor="middle" dominantBaseline="middle">{a.id}</text>;
         })}
-        <text x={C[0]} y={C[1]} fill="var(--suave)" fontSize="14" textAnchor="middle" dominantBaseline="middle">vogais</text>
+        {RETAS.map(r => <g key={r.id}><line x1={r.de[0]} y1={r.de[1]} x2={r.ate[0]} y2={r.ate[1]} stroke={r.cor} strokeWidth="3" strokeLinecap="round" />
+          <text x={r.rot[0]} y={r.rot[1]} fill={r.cor} fontWeight="700" fontSize="14" textAnchor="middle" dominantBaseline="middle">{r.id}</text></g>)}
       </svg>
-      <figcaption><small>A elipse inteira, como círculo, é a vogal. Pedaços dela são as consoantes.</small></figcaption>
+      <figcaption><small>As curvas são arcos da elipse; as retas seguem as linhas que a cortam. As vogais são círculos à parte.</small></figcaption>
     </figure>
   );
 }

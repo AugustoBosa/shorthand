@@ -37,7 +37,9 @@ atualizado: 2026-12-13
   - [x] Traço animado na guia: o sinal e até 2 palavras de exemplo do módulo, tocando para repetir.
   - [ ] Dono revisa os textos das guias de I.05, I.16 e I.21 (rascunho nosso).
   - [x] Exercício "com e sem a regra" nos módulos de regra do motor (Fase 3b).
-  - [x] I.02 e I.03 ganharam palavras (a, à, há; cá, caca).
+  - [x] I.02 e I.03 sem palavras inventadas: escrevem o próprio sinal. O "ler" não oferece opção com a mesma forma escrita (a, à, há).
+  - [x] O módulo é montado inteiro de uma vez: nenhuma pergunta se repete entre passos; passo sem material sai; distratores só de sinais já apresentados; reforço não repete.
+  - [x] I.01 corrigido pelo §2 do Harter: só as consoantes saem da elipse (curvas = arcos, retas = linhas que a cortam); as vogais são círculos à parte.
 - [x] Fase 3b (branch `nova-trilha-fase-3b`, 2026-12-13): Unidades II a XX (238 módulos no curso todo), regras ensinadas por módulo (`app/src/regras.js`: palavra só entra se cada mudança do motor até o capítulo tem regra ensinada), frases, números, iniciais e abreviaturas com itens explícitos; XVIII–XX com o selo "fora do livro"; a trilha antiga saiu do Início. Plano: [2026-12-13-nova-trilha-fase-3b.md](superpowers/plans/2026-12-13-nova-trilha-fase-3b.md).
   - [ ] Dono revisa os textos das guias novas (II a XX; atenção a XVII–XX, que são nossos).
   - [x] Algarismos 7–9 entram no XVI.02 (decisão do dono, 2026-12-13).

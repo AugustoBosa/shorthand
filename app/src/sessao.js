@@ -31,7 +31,9 @@ export const perguntaPalavra = (item, tipo, pool, aprendidos, rng) => {
   if (tipo === "ler") {
     // alternativas da mesma forma (número com número, frase com frase) confundem de verdade
     // e, dentro da mesma forma, as mais parecidas (tamanho, começo e fim) primeiro: sorteia, depois ordena sem trocar a ordem dos empates
-    const outras = embaralhar([...new Set(pool.filter(w => w !== item.palavra))], rng);
+    // opção com a mesma forma escrita (a, à, há) não é distrator: teria duas respostas certas
+    const forma1 = w => item.abrev ? w : tracar("gregg", { palavra: w, cap: item.cap, estrito: item.estrito }).rotulos.join(" ");
+    const outras = embaralhar([...new Set(pool.filter(w => w !== item.palavra && (item.abrev || forma1(w) !== forma1(item.palavra))))], rng);
     const iguais = outras.filter(w => forma(w) === forma(item.palavra)).sort((a, b) => semelhanca(item.palavra, b) - semelhanca(item.palavra, a));
     return { tipo, item, opcoes: embaralhar([item.palavra, ...[...iguais, ...outras.filter(w => !iguais.includes(w))].slice(0, 3)], rng) };
   }

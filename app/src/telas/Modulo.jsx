@@ -8,7 +8,7 @@ import Sinal from "../Sinal.jsx";
 import { tracar } from "../motor/index.js";
 import { dizer } from "../dizer.js";
 import { estado, marcarModulo, limiteMs } from "../curso.js";
-import { exemplosDe, montarPasso, passosDe, passoMeta, META, taxa } from "../modulo.js";
+import { exemplosDe, montarModulo, passoMeta, META, taxa } from "../modulo.js";
 import { fracos } from "../historico.js";
 import { concluirLicao } from "../progresso.js";
 import { embaralhar } from "../util.js";
@@ -52,9 +52,11 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
   const [aviso, setAviso] = useState("");
   const [sessao] = useState(() => `${modulo.id}-${Date.now()}`);
   const reforco = useMemo(() => fracos(eventos), []); // eslint-disable-line react-hooks/exhaustive-deps
-  const passos = passosDe(modulo), meta = passoMeta(modulo);
+  // o módulo é montado uma vez: nenhuma pergunta se repete entre os passos, e passo sem material sai
+  const plano = useMemo(() => montarModulo(modulo, { reforco, limiteMs: limiteMs(indice) }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const passos = plano.passos, meta = passoMeta(modulo);
   const passo = passos[p];
-  const questoes = useMemo(() => refazer ?? montarPasso(modulo, passo, { reforco, limiteMs: limiteMs(indice) }), [p, rodada]); // eslint-disable-line react-hooks/exhaustive-deps
+  const questoes = refazer ?? plano.questoes[passo];
 
   function fecharGuia() {
     if (primeira) atualizar(ant => marcarModulo(ant, modulo.id, { guiaVista: true }));
@@ -90,7 +92,7 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
           <Rodada key={`${p}-${rodada}`} questoes={questoes} sair="#/curso" pausada={guia}
             titulo={<p className="passo"><strong>{modulo.titulo}</strong> · passo {p} de {passos.length - 1}: {NOME[passo]} {aviso && <span className="aviso">{aviso}</span>} <button className="rever" onClick={() => { setGuia(true); setViuGuia(true); }}>rever explicação</button></p>}
             aoResponder={anotar({ sessao, unidade: unidade.id, modulo: modulo.id, passo, viuGuia })}
-            facil={p > 1 ? () => embaralhar(montarPasso(modulo, passos[p - 1]))[0] ?? null : null}
+            facil={p > 1 ? () => embaralhar(plano.questoes[passos[p - 1]])[0] ?? null : null}
             aoTerminar={terminouPasso} />
         </div>
       )}

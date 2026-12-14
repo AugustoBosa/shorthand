@@ -116,19 +116,19 @@
       "modulos": [
         { "id": "I.01", "tipo": "regra", "titulo": "Por quê: a elipse e o som",
           "guia": { "textos": [
-            { "titulo": "De onde vêm os sinais", "figura": "elipse", "texto": "Os sinais do Gregg são pedaços de uma elipse inclinada, com a mesma inclinação da letra cursiva. As consoantes são arcos e retas tirados dessa figura; as vogais são a figura fechada, em círculos." },
+            { "titulo": "De onde vêm os sinais", "figura": "elipse", "texto": "As consoantes do começo do Gregg saem de uma elipse inclinada, com a mesma inclinação da letra cursiva. As curvas (K, G, R, L) são arcos dela; as retas (N, M, T, D) seguem as linhas que a cortam. As vogais são outra coisa: círculos, um grande e um pequeno." },
             { "titulo": "Escreve-se o som", "texto": "Como no bloco de sons, vale o que se ouve. “Queijo” começa com o sinal do K, porque o qu soa /k/. Duas palavras que soam igual são escritas igual." }
           ] },
           "perguntas": [
-            { "pergunta": "Os sinais do Gregg vêm de…", "opcoes": ["uma elipse inclinada", "um quadrado"], "resposta": "uma elipse inclinada" },
+            { "pergunta": "As consoantes K, G, R e L são…", "opcoes": ["arcos de uma elipse inclinada", "pedaços de um quadrado"], "resposta": "arcos de uma elipse inclinada" },
             { "pergunta": "As vogais do Gregg têm forma de…", "opcoes": ["círculo", "traço reto"], "resposta": "círculo" },
             { "pergunta": "“Queijo” começa com o sinal de…", "opcoes": ["K", "Q"], "resposta": "K", "ouvir": "queijo", "explica": "O qu soa /k/." },
             { "pergunta": "Duas palavras que soam igual se escrevem…", "opcoes": ["igual", "diferente, pela letra"], "resposta": "igual" }
           ] },
-        { "id": "I.02", "tipo": "sinal", "titulo": "A: o círculo grande", "sinais": ["A"], "palavras": ["a", "à", "há"],
-          "guia": { "textos": [{ "titulo": "O A", "texto": "A vogal A é um círculo grande. Sozinho, ele já escreve “a”, “à” e “há” (o h não tem som)." }] } },
+        { "id": "I.02", "tipo": "sinal", "titulo": "A: o círculo grande", "sinais": ["A"],
+          "guia": { "textos": [{ "titulo": "O A", "texto": "A vogal A é um círculo grande. Quase sempre fica entre consoantes; por enquanto, só reconheça o desenho." }] } },
         { "id": "I.03", "tipo": "sinal", "titulo": "K", "sinais": ["K"],
-          "guia": { "textos": [{ "titulo": "O K", "texto": "O K é uma curva curta que vai da esquerda para a direita. Ele escreve o som /k/: c de “casa”, qu de “queijo”. Com o A: “cá” = K, A." }] }, "palavras": ["cá", "caca"] },
+          "guia": { "textos": [{ "titulo": "O K", "texto": "O K é uma curva curta que vai da esquerda para a direita. Ele escreve o som /k/: c de “casa”, qu de “queijo”." }] } },
         { "id": "I.04", "tipo": "sinal", "titulo": "M", "sinais": ["M"],
           "guia": { "textos": [{ "titulo": "O M", "texto": "O M é uma reta longa para a direita. Com A e K você já escreve “cama” e “maca”." }] } },
         { "id": "I.05", "tipo": "regra", "titulo": "O círculo dentro da curva",

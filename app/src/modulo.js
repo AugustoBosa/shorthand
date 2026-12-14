@@ -35,8 +35,9 @@ export function exemplosDe(m, n = 2) {
 }
 
 function geradoresGregg(m, passo, rng) {
-  const { ensinados, daUnidade, cap, foco, regras, ensina } = contexto(m);
-  const saber = [...new Set([...ensinados, ...daUnidade])];
+  const { ensinados, cap, foco, regras, ensina } = contexto(m);
+  // distratores só do que já foi apresentado; com 1 sinal só, não há o que distinguir (a questão fica de fora)
+  const saber = ensinados, umSo = saber.length < 2;
   // itens explícitos (frases, números, iniciais, pontuação) são o conteúdo do módulo e as opções do ler
   const ws = m.itens ? m.itens.map(i => i.palavra) : palavrasCom(ensinados, cap, { foco: ensina ? [] : foco, regras, so: ensina });
   const pool = m.itens ? ws : palavrasCom(ensinados, cap, { regras });
@@ -45,8 +46,8 @@ function geradoresGregg(m, passo, rng) {
   const comItem = fazer => () => { const it = item(); return it && fazer(it); };
   const ps = (m.perguntas ?? []).map(p => () => escolha(p, rng));
   const modo = () => (rng() < 0.5 ? "nome" : "desenho");
-  const ver = s => () => { const q = perguntaSinal(s, modo(), saber, rng); return { ...q, opcoes: embaralhar([s, q.opcoes.find(o => o !== s && ensinados.includes(o)) ?? q.opcoes.find(o => o !== s)], rng) }; };
-  const reconhecer = s => () => perguntaSinal(s, modo(), saber, rng);
+  const ver = s => () => { if (umSo) return null; const q = perguntaSinal(s, modo(), saber, rng); return { ...q, opcoes: embaralhar([s, q.opcoes.find(o => o !== s && ensinados.includes(o)) ?? q.opcoes.find(o => o !== s)], rng) }; };
+  const reconhecer = s => () => (umSo ? null : perguntaSinal(s, modo(), saber, rng));
   const ler = comItem(it => (pool.length >= 2 ? perguntaPalavra(it, "ler", pool, ensinados, rng) : null));
   const montar = comItem(it => { const q = perguntaPalavra(it, "montar", pool, ensinados, rng); return q.pecas ? q : null; });
   const tela = comItem(it => { const q = perguntaPalavra(it, "tela", pool, ensinados, rng); return q.pecas ? q : null; });
@@ -55,12 +56,14 @@ function geradoresGregg(m, passo, rng) {
   // pontuação (¶, —) não se digita: sem letra nem algarismo, o item fica fora do digitar
   const digitar = comItem(it => (/[\p{L}\d]/u.test(it.palavra) ? { tipo: "digitar", item: it } : null));
   // em movimento, contornar vira "que sinal é este?": precisa das opções
-  const contornar = s => () => ({ ...perguntaSinal(s, "nome", saber, rng), tipo: "contornar" });
+  // sem palavra: escrever o próprio sinal
+  const desenhar = s => () => { const q = perguntaPalavra({ palavra: s, sinais: [s], cap, estrito: true }, "tela", [], ensinados, rng); return q.pecas ? q : null; };
+  const contornar = s => () => (umSo ? null : { ...perguntaSinal(s, "nome", saber, rng), tipo: "contornar" });
   const parear = () => (foco.length && saber.length >= 4 ? perguntaParear(foco, saber, rng) : null);
   if (passo === "ver") return [...foco.map(ver), ...ps.slice(0, 2)];
   if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...(regra ? [regra] : []), ...ps];
   if (passo === "montar") return [...foco.map(contornar), montar];
-  if (passo === "escrever") return [tela, digitar, tela, ...(ws.length ? [] : [...foco.map(reconhecer), ...ps])];
+  if (passo === "escrever") return [tela, digitar, tela, ...(ws.length ? [] : [...foco.map(desenhar), ...foco.map(reconhecer), ...ps])];
   if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...(regra ? [regra] : []), ...ps];
   return [];
 }
@@ -78,28 +81,36 @@ function geradores(m, passo, rng) {
   return [];
 }
 // roda os geradores em ordem até ter n questões (desiste depois de 30 nulos seguidos)
-function colher(gs, n) {
-  const qs = [], vistas = new Set();
+// vistas: chaves já usadas no módulo (passos anteriores); a mesma pergunta não volta. Sem material, o passo fica curto
+const chave = q => JSON.stringify([q.tipo, q.sinal, q.modo, q.item?.palavra, q.pergunta, q.sinais, q.tipo === "som" && [q.modo, q.sons, q.alvo, q.palavra, q.ex]]);
+function colher(gs, n, vistas = new Set()) {
+  const qs = [];
   for (let k = 0, nulos = 0; qs.length < n && gs.length && nulos < 30; k++) {
-    const q = gs[k % gs.length](), c = q && JSON.stringify([q.tipo, q.sinal, q.item?.palavra, q.pergunta, q.sinais, q.tipo === "som" && [q.modo, q.sons, q.alvo, q.palavra, q.ex]]);
+    const q = gs[k % gs.length](), c = q && chave(q);
     if (q && !vistas.has(c)) { vistas.add(c); qs.push(q); nulos = 0; } else nulos++;
   }
-  // sem variedade suficiente: completa com repetidas, o passo sempre tem 3+
-  for (let k = 0; qs.length < Math.min(n, 3) && qs.length && k < 30; k++) { const q = gs[k % gs.length](); if (q) qs.push(q); }
   return qs;
 }
 
-export function montarPasso(m, passo, { rng = Math.random, reforco = [], limiteMs = null } = {}) {
+// o módulo inteiro de uma vez: nenhuma pergunta se repete entre os passos; passo que ficou sem questão sai
+export function montarModulo(m, opts = {}) {
+  const vistas = new Set(), questoes = {};
+  for (const passo of passosDe(m).slice(1)) questoes[passo] = montarPasso(m, passo, { ...opts, vistas });
+  return { passos: passosDe(m).filter(p => p === "guia" || questoes[p].length), questoes };
+}
+
+export function montarPasso(m, passo, { rng = Math.random, reforco = [], limiteMs = null, vistas = new Set() } = {}) {
   const n = TAMANHO[passo];
   if (!n) return []; // guia não tem questões
-  let qs = colher(geradores(m, passo, rng), n);
-  if (qs.length < (m.tipo === "som" && passo !== "ver" ? n : 3)) qs = [...qs, ...colher(geradores(m, "distinguir", rng), n - qs.length)]; // som sem "como soa" nem "letras" (a, i, u)
+  let qs = colher(geradores(m, passo, rng), n, vistas);
+  if (qs.length < (m.tipo === "som" && passo !== "ver" ? n : 3)) qs = [...qs, ...colher(geradores(m, "distinguir", rng), n - qs.length, vistas)]; // som sem "como soa" nem "letras" (a, i, u)
+  if (!qs.length) return []; // passo sem material: o reforço não o sustenta sozinho
   if (passo === "ritmo") return embaralhar(qs, rng).map(q => ({ ...q, limiteMs }));
   const ens = m.tipo !== "som" ? contexto(m).ensinados : [];
   const extra = reforco.filter(id => SONS[id] || ens.includes(id)).slice(0, 2).map(id =>
     SONS[id] ? (passo === "ver" ? ouvir2(id, rng) : qOuvir(id, rng))
     : ens.includes(id) ? perguntaSinal(id, "nome", ens, rng)
-    : null).filter(Boolean).map(q => ({ ...q, reforco: true }));
+    : null).filter(q => q && !vistas.has(chave(q)) && vistas.add(chave(q))).map(q => ({ ...q, reforco: true }));
   return [...qs, ...extra];
 }
 
