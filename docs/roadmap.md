@@ -26,7 +26,7 @@ atualizado: 2026-12-13
 - [x] Fase 1: spec em [metodologia/nova-trilha.md](metodologia/nova-trilha.md).
 - [x] Dono revisou a lista de módulos, unidade por unidade (2026-12-13): ~200 módulos do Gregg + 12 de fonética.
 - [x] Fase 2 (mesclada na main local em 2026-12-13, não enviada): motor de módulos, histórico (IndexedDB), Fonética, regras travadas por capítulo. Plano: [2026-12-13-nova-trilha-fase-2.md](superpowers/plans/2026-12-13-nova-trilha-fase-2.md) (10 tarefas).
-  - [ ] Módulos F.01, F.04 e F.11 repetem perguntas dentro de um passo (pouco conteúdo).
+  - [x] Módulos F.01, F.04 e F.11 repetiam perguntas: ganharam perguntas novas (Fase 3b).
   - [x] Estilo do botão "rever explicação" (Fase 3b).
   - [x] Reabrir o guia no meio de um passo pausa o cronômetro (Fase 3b).
   - [x] Importação do histórico valida tipo, módulo e passo, e pede confirmação (Fase 3b).
