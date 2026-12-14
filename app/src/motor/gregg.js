@@ -123,7 +123,7 @@ const SEM_O = new Set(["rol", "sol", "cal", "mal", "gel", "mel", "fel", "gol", "
   "par", "mar", "lar", "bar", "ser", "ver", "dar", "ler", "tour", "cais", "gas", "mes", "pus", "nos", "vos", "atlas"]);
 
 // palavras que começam como um prefixo desunido sem ser composta ("antigo" não é ant- + igo). Lista curta, sem dicionário
-const SEM_PREFIXO = /^(antig[oa]s?|anten[as]?|antílopes?|antologias?|antártida|antônio|antonieta|paraíso|paraguai|parabéns|paradas?|parados?)$/;
+const SEM_PREFIXO = /^(antig[oa]s?|anten[as]?|antílopes?|antologias?|antártida|antônio|antonieta|paraíso|paraguai|parabéns|paradas?|parados?|para(?:r|ram|ria|riam|rão|rei|rá|mos|ndo|va|vam|vas|sse|ssem)|post[aeo]s?)$/; // parar, posto: não são para-, pos-
 
 // substantivos e adjetivos em -ar (não verbos): o A final fica (§86 vale só para verbo). Lista curta, sem dicionário
 const NAO_VERBO = /^(lugar|altar|azar|açúcar|avatar|popular|particular|singular|vulgar|polar|lunar|exemplar|familiar|similar|peculiar|escolar|muscular|pilar|molar|colar)(es)?$/;
@@ -202,7 +202,7 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
   // §45: -ção, -são, -sião finais viram a reta pequena
   let k = f.length - 3;
   if (/^[iI]$/.test(f[k])) k--;
-  const cao = f.at(-1) === "o" && f.at(-2) === "ã" && "sz".includes(f[k] ?? "-") && k >= 0;
+  const cao = !atono0 && f.at(-1) === "o" && f.at(-2) === "ã" && "sz".includes(f[k] ?? "-") && k >= 0;
   if (cao) f = f.slice(0, k);
   else if (atono) f = [...f.slice(0, -2), "N"];
   // §49: -ando/-endo/-indo = ponto ao lado; -ado/-ido = D; -mente/-mento = M; -agem = J (palavras com raiz de 2+ sons)
@@ -230,29 +230,29 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
       [["o", "g", "r", "a", "f", "oa"], ["SEPARA", "O"]], [["eiI", "g", "r", "a", "f", "oa"], ["SOBE", "I"]],
       [["i", "g", "r", "a", "f", "i", "a"], ["SOBE", "I"]], [["f", "i", "k", "a"], ["F"]], // fica, ligado = F (nota)
     ];
-    const s15 = !cao && S15.find(([fs]) => fim(...fs) && f.length > fs.length); // "lógico" fica inteiro
+    const s15 = !cao && S15.find(([fs]) => fim(...fs) && f.length > fs.length && (!fs.join("").includes("tik") || /[áéíóúâêô]/.test(w))); // -tico sem acento é verbo (pratica) // "lógico" fica inteiro
     if (cao && fim("f", "i", "k", "a")) [sufixo, f, semCao] = [["SEPARA", "F"], f.slice(0, -4), true]; // ficação = F
     else if (s15) [sufixo, f] = [s15[1], f.slice(0, -s15[0].length)];
-    else if (!cao && fim("u", "l", "ao")) tira(-2, -1); // ul = U (modula)
-    else if (!cao && fim("u", "l", "a", "r")) tira(-3, -2); // ular = U R
+    else if (!cao && fim("u", "l", "ao") && f.length > 4 && !ehVogal(f.at(-4))) tira(-2, -1); // ul = U (modula)
+    else if (!cao && fim("u", "l", "a", "r") && f.length > 5 && !ehVogal(f.at(-5))) tira(-3, -2); // ular = U R
   }
   if (ate >= 14 && !sufixo && !semCao && !atono && !plural && f.length >= 4) {
     if (cao && fim("p", "u", "t", "a")) tira(-2, -1); // putação = PU + ção
     else if (cao && fim("p", "o", "sz", "iI")) tira(-2, -1); // posição = PO + ção
     else if (cao && fim("s", "k", "r", "i")) tira(-1); // scrição = SKR + ção
     else if (!cao) {
-      if (fim("ai", "n", "t", "e")) f[f.length - 4] = "e"; // ante, inte = ENT (como ente)
+      if (fim("ai", "n", "t", "e") && f.length >= 6) f[f.length - 4] = "e"; // ante, inte = ENT (como ente)
       else if (fim("a", "d", "o", "r")) [sufixo, f] = ["O", f.slice(0, -4)]; // ador = O
       else if (fim("ei", "d", "o", "r")) [sufixo, f] = [["Ê", "O"], f.slice(0, -4)]; // idor, edor = EO
-      else if (fim("a", "n", "s", "a") || fim("a", "n", "s", "i", "a")) { tira(...fim("i", "a") ? [-2, -1] : [-1]); tira(-3); } // ança, ância = NS
-      else if (fim("eiI", "n", "s", "a")) tira(-1); // ença = ENS
-      else if (fim("eiI", "n", "s", "i", "a")) tira(-2, -1); // ência, íncia = ENS
+      else if ((fim("a", "n", "s", "a") && /ança$/.test(w)) || (fim("a", "n", "s", "i", "a") && /ância$/.test(w))) { tira(...fim("i", "a") ? [-2, -1] : [-1]); tira(-3); } // ança, ância = NS
+      else if (fim("eiI", "n", "s", "a") && /ença$/.test(w)) tira(-1); // ença = ENS
+      else if (fim("eiI", "n", "s", "i", "a") && /[êí]ncia$/.test(w)) tira(-2, -1); // ência, íncia = ENS
       else if (fim("a", "r", "i", "oa") && /ári[oa]s?$/i.test(palavra)) tira(-4, -1); // ário, ária = RI
       else if (fim("a", "v", "e", "l")) [sufixo, f] = ["V", f.slice(0, -4)]; // ável = V
       else if (fim("iI", "v", "e", "l")) tira(-2, -1); // ível = IV
       else if (fim("t", "u", "d", "e")) tira(-3, -2, -1); // tude = T
       else if (fim("t", "u", "r", "ao")) tira(-3); // tur = TR
-      else if (fim("uU", "r", "ao")) tira(-2); // ur = U (puro, ternura)
+      else if (fim("uU", "r", "ao") && !ehVogal(f.at(-4))) tira(-2); // ur = U (puro, ternura)
       else if (fim("uU", "r", "i", "ao")) tira(-3); // úria, úrio
       else if (fim("iI", "s", "i", "m", "oa")) tira(-5, -3, -1); // íssimo = SM
       else if (fim("a", "l") && f.length >= 5) tira(-2); // al = L
@@ -288,7 +288,7 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
       if (c === "f" && n1 === "o" && n2 === "r" && !ehVogal(f3)) { out.push("F"); i = 2; v++; continue; } // for = F
       // sub = S; antes de vogal o S fica desligado (nota b); antes de R, L, X, J ou gancho, ao contrário (nota a)
       if (c === "s" && n1 === "u" && n2 === "b") { out.push(..."aeiI".includes(f3) ? ["S", "SEPARA"] : ["S (sub)"]); i = 2; v++; continue; }
-      if (c === "d" && "ei".includes(n1 ?? "-") && n2 === "s" && !ehVogal(f3)) { out.push("D", "S"); i = 2; v++; continue; } // §94: des, dis
+      if (c === "d" && "ei".includes(n1 ?? "-") && n2 === "s" && !ehVogal(f3) && /^d[ei][sz]/.test(w)) { out.push("D", "S"); i = 2; v++; continue; } // §94: des, dis
     }
     // §109: per, pro, por no começo = PR (só com resto de 4+ sons: "porta", "perto" ficam)
     if (ate >= 13 && i === 0 && c === "p" && ((/^[eo]$/.test(n1 ?? "") && n2 === "r") || (n1 === "r" && n2 === "o"))

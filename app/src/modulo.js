@@ -27,6 +27,13 @@ const ouvirEntre = (id, outra, rng) => ({ ...qOuvir(id, rng), opcoes: embaralhar
 const ouvir2 = (id, rng) => { const q = qOuvir(id, rng); return ouvirEntre(id, SONS[id].par ?? q.opcoes.find(o => o !== id), rng); };
 
 // Gregg: sinal sozinho → palavra curta. Palavras só com sinais já ensinados (palavras.js)
+// exemplos da guia (palavra traçada e animada): os primeiros itens do módulo, ou as palavras mais curtas que ele usa
+export function exemplosDe(m, n = 2) {
+  const { ensinados, cap, foco, regras, ensina } = contexto(m);
+  if (m.itens) return m.itens.slice(0, n).map(({ palavra, abrev, base }) => ({ palavra, ...(abrev && { abrev }), ...(base && { base }), cap, estrito: true }));
+  return palavrasCom(ensinados, cap, { foco: ensina ? [] : foco, regras, so: ensina, max: n }).map(palavra => ({ palavra, cap, estrito: true }));
+}
+
 function geradoresGregg(m, passo, rng) {
   const { ensinados, daUnidade, cap, foco, regras, ensina } = contexto(m);
   const saber = [...new Set([...ensinados, ...daUnidade])];

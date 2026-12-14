@@ -31,7 +31,13 @@
           ] },
         { "id": "F.02", "tipo": "som", "titulo": "Vogais /a/, /i/, /u/",
           "guia": { "textos": [{ "titulo": "Três vogais que não mudam", "texto": "O a, o i e o u quase sempre soam igual, em qualquer palavra. São o ponto de partida para ouvir as outras vogais.", "palavra": "uva", "sons": "/u/ /v/ /a/" }] },
-          "sons": ["a", "i", "u"], "exemplos": ["uva", "ilha", "pura", "vida"] },
+          "sons": ["a", "i", "u"], "exemplos": ["uva", "ilha", "pura", "vida"],
+          "perguntas": [
+            { "pergunta": "Em “vida”, a última vogal soa como…", "opcoes": ["/a/", "/u/"], "resposta": "/a/", "ouvir": "vida" },
+            { "pergunta": "Em “pulo”, a primeira vogal soa como…", "opcoes": ["/u/", "/i/"], "resposta": "/u/", "ouvir": "pulo" },
+            { "pergunta": "Em “fita”, a primeira vogal soa como…", "opcoes": ["/i/", "/a/"], "resposta": "/i/", "ouvir": "fita" },
+            { "pergunta": "Em “lua”, quantas vogais você ouve?", "opcoes": ["duas", "uma"], "resposta": "duas", "ouvir": "lua" }
+          ] },
         { "id": "F.03", "tipo": "som", "titulo": "E e O: abertos e fechados",
           "guia": { "textos": [{ "titulo": "Aberto ou fechado?", "texto": "Compare avô e avó: a única diferença é a boca mais aberta no fim. A escrita comum às vezes nem marca isso (festa tem e aberto, mesa tem e fechado). Escute antes de escrever.", "palavra": "avó", "sons": "/a/ /v/ /ɔ/" }] },
           "sons": ["ê", "é", "ô", "ó"], "exemplos": ["pé", "ipê", "avó", "avô", "café", "vovô"] },
@@ -54,7 +60,13 @@
           "sons": ["f", "v", "s", "z", "x", "j"], "exemplos": ["faca", "vaca", "zebra", "chave", "gelo", "mesa"] },
         { "id": "F.07", "tipo": "som", "titulo": "/m/, /n/, /ɲ/",
           "guia": { "textos": [{ "titulo": "Sons pelo nariz", "texto": "M, N e NH soam com o ar pelo nariz. O NH são duas letras e um som só, o /ɲ/.", "palavra": "ninho", "sons": "/n/ /i/ /ɲ/ /u/" }] },
-          "sons": ["m", "n", "nh"], "exemplos": ["ninho", "sonho", "manhã"] },
+          "sons": ["m", "n", "nh"], "exemplos": ["ninho", "sonho", "manhã"],
+          "perguntas": [
+            { "pergunta": "Em “banho”, o nh é…", "opcoes": ["um som só", "dois sons"], "resposta": "um som só", "ouvir": "banho" },
+            { "pergunta": "“mala” começa com…", "opcoes": ["/m/", "/n/"], "resposta": "/m/", "ouvir": "mala" },
+            { "pergunta": "“nada” começa com…", "opcoes": ["/n/", "/m/"], "resposta": "/n/", "ouvir": "nada" },
+            { "pergunta": "Qual destas tem o som /ɲ/?", "opcoes": ["vinho", "vindo"], "resposta": "vinho", "ouvir": "vinho" }
+          ] },
         { "id": "F.08", "tipo": "som", "titulo": "/l/, /ʎ/, /ɾ/, /ʁ/",
           "guia": { "textos": [{ "titulo": "L e R, fracos e fortes", "texto": "O r entre vogais é fraco, /ɾ/ (cara); no começo da palavra ou dobrado é forte, /ʁ/ (rato, carro). O LH é um som só, o /ʎ/ (filho).", "palavra": "carro", "sons": "/k/ /a/ /ʁ/ /u/" }] },
           "sons": ["l", "lh", "r", "rr"], "exemplos": ["filho", "carro", "rosa", "honra", "ilha"] },
@@ -88,7 +100,11 @@
             { "pergunta": "“gelo” começa com o sinal de…", "opcoes": ["G", "J"], "resposta": "J", "ouvir": "gelo", "explica": "Vale o som: g antes de e soa /ʒ/." },
             { "pergunta": "“queixa” começa com o sinal de…", "opcoes": ["Q", "K"], "resposta": "K", "ouvir": "queixa" },
             { "pergunta": "“hora” começa com…", "opcoes": ["o sinal do H", "a vogal"], "resposta": "a vogal", "ouvir": "hora", "explica": "O h não tem som, então não tem sinal." },
-            { "pergunta": "Em “exame”, o x soa como…", "opcoes": ["/ʃ/", "/z/"], "resposta": "/z/", "ouvir": "exame" }
+            { "pergunta": "Em “exame”, o x soa como…", "opcoes": ["/ʃ/", "/z/"], "resposta": "/z/", "ouvir": "exame" },
+            { "pergunta": "“casa” e “cela” começam com o mesmo sinal?", "opcoes": ["não", "sim"], "resposta": "não", "explica": "“casa” começa com /k/; “cela” começa com /s/." },
+            { "pergunta": "“chave” começa com o sinal de…", "opcoes": ["X", "C"], "resposta": "X", "ouvir": "chave", "explica": "O ch soa /ʃ/, o mesmo som do x de “xícara”." },
+            { "pergunta": "Em “guerra”, o u…", "opcoes": ["não tem som", "soa /u/"], "resposta": "não tem som", "ouvir": "guerra" },
+            { "pergunta": "“sapo” e “cedo” começam com o mesmo som?", "opcoes": ["sim", "não"], "resposta": "sim", "explica": "Os dois começam com /s/." }
           ] }
       ]
     },
@@ -109,10 +125,10 @@
             { "pergunta": "“Queijo” começa com o sinal de…", "opcoes": ["K", "Q"], "resposta": "K", "ouvir": "queijo", "explica": "O qu soa /k/." },
             { "pergunta": "Duas palavras que soam igual se escrevem…", "opcoes": ["igual", "diferente, pela letra"], "resposta": "igual" }
           ] },
-        { "id": "I.02", "tipo": "sinal", "titulo": "A: o círculo grande", "sinais": ["A"],
-          "guia": { "textos": [{ "titulo": "O A", "texto": "A vogal A é um círculo grande. Quase sempre fica entre consoantes; por enquanto, só reconheça o desenho." }] } },
+        { "id": "I.02", "tipo": "sinal", "titulo": "A: o círculo grande", "sinais": ["A"], "palavras": ["a", "à", "há"],
+          "guia": { "textos": [{ "titulo": "O A", "texto": "A vogal A é um círculo grande. Sozinho, ele já escreve “a”, “à” e “há” (o h não tem som)." }] } },
         { "id": "I.03", "tipo": "sinal", "titulo": "K", "sinais": ["K"],
-          "guia": { "textos": [{ "titulo": "O K", "texto": "O K é uma curva curta que vai da esquerda para a direita. Ele escreve o som /k/: c de “casa”, qu de “queijo”." }] } },
+          "guia": { "textos": [{ "titulo": "O K", "texto": "O K é uma curva curta que vai da esquerda para a direita. Ele escreve o som /k/: c de “casa”, qu de “queijo”. Com o A: “cá” = K, A." }] }, "palavras": ["cá", "caca"] },
         { "id": "I.04", "tipo": "sinal", "titulo": "M", "sinais": ["M"],
           "guia": { "textos": [{ "titulo": "O M", "texto": "O M é uma reta longa para a direita. Com A e K você já escreve “cama” e “maca”." }] } },
         { "id": "I.05", "tipo": "regra", "titulo": "O círculo dentro da curva",
@@ -4817,7 +4833,7 @@
         {
           "id": "XVI.02",
           "tipo": "sinal",
-          "titulo": "Algarismos 0–6",
+          "titulo": "Algarismos 0–9",
           "sinais": [
             "0",
             "1",
@@ -4825,47 +4841,35 @@
             "3",
             "4",
             "5",
-            "6"
+            "6",
+            "7",
+            "8",
+            "9"
           ],
           "guia": {
             "textos": [
               {
                 "titulo": "Os algarismos de sempre",
-                "texto": "Números se escrevem com os algarismos comuns, pequenos e lado a lado. Exemplo: “153” = 1, 5, 3."
+                "texto": "Números se escrevem com os algarismos comuns, pequenos e lado a lado. Exemplos: “153” = 1, 5, 3; “978” = 9, 7, 8."
               }
             ]
           },
           "itens": [
-            {
-              "palavra": "12"
-            },
-            {
-              "palavra": "25"
-            },
-            {
-              "palavra": "36"
-            },
-            {
-              "palavra": "153"
-            },
-            {
-              "palavra": "204"
-            },
-            {
-              "palavra": "61"
-            },
-            {
-              "palavra": "3.456"
-            },
-            {
-              "palavra": "16"
-            },
-            {
-              "palavra": "40"
-            },
-            {
-              "palavra": "520"
-            }
+            { "palavra": "12" },
+            { "palavra": "25" },
+            { "palavra": "36" },
+            { "palavra": "153" },
+            { "palavra": "204" },
+            { "palavra": "61" },
+            { "palavra": "3.456" },
+            { "palavra": "16" },
+            { "palavra": "40" },
+            { "palavra": "520" },
+            { "palavra": "7" },
+            { "palavra": "89" },
+            { "palavra": "978" },
+            { "palavra": "17" },
+            { "palavra": "2.789" }
           ]
         },
         {
@@ -5465,7 +5469,9 @@
             {
               "palavra": "mais",
               "abrev": 2
-            }
+            },
+            { "palavra": "quem", "abrev": 2 },
+            { "palavra": "onde", "abrev": 2 }
           ]
         },
         {
@@ -5530,7 +5536,9 @@
             {
               "palavra": "porque",
               "abrev": 2
-            }
+            },
+            { "palavra": "sempre", "abrev": 2 },
+            { "palavra": "agora", "abrev": 2 }
           ]
         },
         {
@@ -5595,7 +5603,9 @@
             {
               "palavra": "segundo",
               "abrev": 2
-            }
+            },
+            { "palavra": "pessoa", "abrev": 2 },
+            { "palavra": "cidade", "abrev": 2 }
           ]
         },
         {
@@ -5660,7 +5670,9 @@
             {
               "palavra": "cliente",
               "abrev": 2
-            }
+            },
+            { "palavra": "empresa", "abrev": 2 },
+            { "palavra": "problema", "abrev": 2 }
           ]
         },
         {
@@ -5839,7 +5851,9 @@
             {
               "palavra": "enviar o pagamento",
               "abrev": 2
-            }
+            },
+            { "palavra": "a data do pagamento", "abrev": 2 },
+            { "palavra": "o preço do produto", "abrev": 2 }
           ]
         },
         {
@@ -5904,7 +5918,9 @@
             {
               "palavra": "o prazo do pedido",
               "abrev": 2
-            }
+            },
+            { "palavra": "enviar a mercadoria", "abrev": 2 },
+            { "palavra": "o valor do pedido", "abrev": 2 }
           ]
         }
       ]

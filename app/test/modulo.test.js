@@ -145,3 +145,14 @@ describe("módulos de som com variedade", () => {
     }
   });
 });
+
+import { exemplosDe } from "../src/modulo.js";
+import { sinaisDe as _sinaisDe } from "../src/palavras.js";
+import cursoEx from "../src/trilhas/curso.json";
+it("a guia mostra até 2 exemplos traçáveis do próprio módulo", () => {
+  for (const u of cursoEx.unidades.filter(u => !u.fonetica)) for (const m of u.modulos) {
+    const ex = exemplosDe(m);
+    expect(ex.length).toBeLessThanOrEqual(2);
+    for (const it of ex) if (!it.abrev && /^\p{Ll}+$/u.test(it.palavra)) expect(_sinaisDe(it.palavra, it.cap).length).toBeGreaterThan(0);
+  }
+});

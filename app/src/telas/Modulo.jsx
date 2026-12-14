@@ -4,9 +4,11 @@ import CartaoSom from "../CartaoSom.jsx";
 import CartaoSinal from "../CartaoSinal.jsx";
 import Fon from "../Fon.jsx";
 import Elipse from "../Elipse.jsx";
+import Sinal from "../Sinal.jsx";
+import { tracar } from "../motor/index.js";
 import { dizer } from "../dizer.js";
 import { estado, marcarModulo, limiteMs } from "../curso.js";
-import { montarPasso, passosDe, passoMeta, META, taxa } from "../modulo.js";
+import { exemplosDe, montarPasso, passosDe, passoMeta, META, taxa } from "../modulo.js";
 import { fracos } from "../historico.js";
 import { concluirLicao } from "../progresso.js";
 import { embaralhar } from "../util.js";
@@ -27,6 +29,9 @@ function Guia({ modulo, aoFechar, primeira }) {
       ))}
       {(modulo.sinais ?? modulo.par ?? []).map(s => <CartaoSinal key={s} sistema="gregg" nome={s} />)}
       {(modulo.sons ?? []).length > 0 && <CartaoSom sons={modulo.sons} />}
+      {modulo.tipo !== "som" && exemplosDe(modulo).map(it => (
+        <figure key={it.palavra} className="cartao-sinal"><Sinal montado={tracar("gregg", it).montado} /><figcaption><strong>{it.palavra}</strong><span>toque para ver o traço de novo</span></figcaption></figure>
+      ))}
       <footer className="retorno"><button className="principal" onClick={aoFechar}>{primeira ? "Começar" : "Voltar aos exercícios"}</button></footer>
     </main>
   );
