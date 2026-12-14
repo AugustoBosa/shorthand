@@ -19,8 +19,12 @@ A trilha será **refeita do zero** em módulos de 1 conceito (guia antes, passos
 
 **Fase 3a implementada (2026-12-13, mesclada na main local, não enviada).** O curso novo tem a Unidade I (I.01–I.21): módulos de sinal (Guia → Ver → Distinguir → Montar → Escrever → Ritmo), de par (sem Ver) e de regra (Ver → Distinguir → Escrever → Ritmo, com perguntas). Meta de 80% no Escrever. As palavras vêm do banco e de `palavras` no módulo, só com sinais já ensinados (`app/src/palavras.js`); vogal nasal só depois do I.21. Reforço sugerido também para pares de sinais (ex.: `#/reforco/K/G`).
 - **Verificado no navegador a 375 px:** I.01 a I.04 de ponta a ponta, contornar, montar e escrever na tela, modo "em movimento", guia de volta após erros, reforço K × G, histórico.
-- **Não verificado no navegador:** módulos de par (I.07 em diante) e o desafio da Unidade I.
-- **Próximo passo:** Unidade II.
+
+**Fase 3b implementada (2026-12-13, branch `nova-trilha-fase-3b`, não enviada).** O curso cobre o livro todo: Unidades I–XVII (XVII = revisão) e material adicional nosso em XVIII–XX (selo "fora do livro"), 238 módulos. Cada regra do motor é ensinada num módulo (`app/src/regras.js`); uma palavra só entra num exercício se toda mudança que o motor faz nela até o capítulo é explicada por regra já ensinada. Módulos de regra têm o exercício "com e sem a regra". Frases, números, iniciais, pontuação e abreviaturas usam `itens` explícitos. A trilha antiga saiu do Início (o código continua). Também: figura da elipse no I.01, cronômetro pausa ao rever o guia, filtro por sinal no histórico, importação com confirmação.
+- **Verificado no navegador a 375 px:** Início, elipse, I.07 (par), III.10 (regra "com e sem"), XV.01 (frases), XVI.02 (números), desafio da Unidade I.
+- **Não verificado no navegador:** as demais unidades uma a uma (cobertas pelos testes: 490).
+- **Palavras que o motor lê errado** ficam fora do curso; lista no [roadmap](roadmap.md).
+- **Próximo passo:** dono revisa os textos das guias novas; mesclar a branch na main.
 
 ## Estado atual (2026-12-13)
 App no ar com o **Gregg completo** (26 lições de sinais e regras + 4 de sons + 7 de material adicional, 189 testes). Trilha no método Duolingo, fases 1–5 do [plano](metodologia/plano-para-o-app.md): etapas de 3 sinais, rampa ler → montar → escrever, erro volta no fim, 3 níveis por lição, mapa em seções, desafio e ditado por seção, domínio por sinal, meta diária, proteção da sequência, registro semanal de velocidade. Sem vidas e sem ligas (decisão do dono). Pesquisa em [metodologia](metodologia/index.md); o [brainstorm de exercícios](metodologia/brainstorm-exercicios.md) tem a rodada 2 a triar. **Próximo passo: re-planejar a trilha** a partir de [metodologia/resumo-e-retomada-trilha.md](metodologia/resumo-e-retomada-trilha.md). Limites conhecidos: distratores do "ler" vêm das lições já vistas; limiares de domínio são escolha nossa; fichas dos sinais conferidas por amostra no scan.

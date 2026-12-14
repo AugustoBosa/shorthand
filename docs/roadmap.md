@@ -27,17 +27,28 @@ atualizado: 2026-12-13
 - [x] Dono revisou a lista de módulos, unidade por unidade (2026-12-13): ~200 módulos do Gregg + 12 de fonética.
 - [x] Fase 2 (mesclada na main local em 2026-12-13, não enviada): motor de módulos, histórico (IndexedDB), Fonética, regras travadas por capítulo. Plano: [2026-12-13-nova-trilha-fase-2.md](superpowers/plans/2026-12-13-nova-trilha-fase-2.md) (10 tarefas).
   - [ ] Módulos F.01, F.04 e F.11 repetem perguntas dentro de um passo (pouco conteúdo).
-  - [ ] Estilo do botão "rever explicação".
-  - [ ] Reabrir o guia no meio de um passo deixa o cronômetro rodando.
-  - [ ] Importação do histórico valida só ts/certo/tentativa.
+  - [x] Estilo do botão "rever explicação" (Fase 3b).
+  - [x] Reabrir o guia no meio de um passo pausa o cronômetro (Fase 3b).
+  - [x] Importação do histórico valida tipo, módulo e passo, e pede confirmação (Fase 3b).
   - [x] Plural -ão, ditongos e ent/end: resolvido na Fase 3a sem mexer no motor; palavra com sinal ainda não ensinado (ÃO, AI, ENT…) fica fora dos exercícios.
-  - [ ] Histórico: filtro por sinal (spec, seção 4).
+  - [x] Histórico: filtro por sinal (Fase 3b).
 - [x] Fase 3a (mesclada na main local em 2026-12-13, não enviada): módulos do Gregg (sinal, par, regra) e Unidade I (21 módulos). Plano: [2026-12-13-nova-trilha-fase-3a.md](superpowers/plans/2026-12-13-nova-trilha-fase-3a.md).
-  - [ ] Figura da elipse no I.01 e traço animado na guia.
+  - [x] Figura da elipse no I.01 (Fase 3b).
+  - [ ] Traço animado na guia.
   - [ ] Dono revisa os textos das guias de I.05, I.16 e I.21 (rascunho nosso).
-  - [ ] Exercício "com e sem a regra" (`Regra`) nos módulos de regra; hoje só perguntas de compreensão.
+  - [x] Exercício "com e sem a regra" nos módulos de regra do motor (Fase 3b).
   - [ ] I.02 e I.03 não têm palavras: o passo Escrever usa reconhecer o sinal.
-- [ ] Fase 3: Unidades II a XX, uma por vez; depois retirar a trilha antiga.
+- [x] Fase 3b (branch `nova-trilha-fase-3b`, 2026-12-13): Unidades II a XX (238 módulos no curso todo), regras ensinadas por módulo (`app/src/regras.js`: palavra só entra se cada mudança do motor até o capítulo tem regra ensinada), frases, números, iniciais e abreviaturas com itens explícitos; XVIII–XX com o selo "fora do livro"; a trilha antiga saiu do Início. Plano: [2026-12-13-nova-trilha-fase-3b.md](superpowers/plans/2026-12-13-nova-trilha-fase-3b.md).
+  - [ ] Dono revisa os textos das guias novas (II a XX; atenção a XVII–XX, que são nossos).
+  - [ ] Algarismos 7–9 não são ensinados (a spec diz 0–6); decidir se entram.
+  - [ ] XVIII–XX têm 6 itens por módulo (a spec diz ~8).
+  - [ ] F.02, F.07 e F.12 ainda repetem perguntas em alguns passos (pouca variedade).
+  - [ ] Retirar o código da trilha antiga (`gregg.json`, partes sem uso de `sessao.js`, telas de trilha); hoje só saiu do mapa.
+- [ ] Motor do Gregg: palavras que ele lê errado (ficam fora do curso até corrigir; conferir no livro):
+  - [ ] Cap. 5: -sam/-zam/-çam átono sai como ÇÃO (casam, avisam).
+  - [ ] Prefixos falsos: parar/parando/paramos como para-; posta/poste/posto como pos-; decido como des-.
+  - [ ] Sufixos falsos: -ouro/-oura como -uro/-ura (ouro, tesoura); -ansa/-ensa como -ança/-ença; melancia, influencia como -ância/-ência; jaula, pular, Paulo como -ula/-ular/-ulo; pratica/pratico (verbo) como -tica; vinte como -inte.
+  - [ ] caríssimo perde o R.
 
 ## Pendente: conteúdo
 - Nenhum item aberto no Gregg.
