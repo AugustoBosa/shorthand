@@ -1,8 +1,7 @@
 import { useMemo } from "react";
 import { sequenciaAtual, metaDe, xpHoje, hoje, pendentesSinais } from "../progresso.js";
-import { proximoPasso } from "../curso.js";
 import { confusoes, fracos } from "../historico.js";
-import { errosDeHoje } from "../praticas.js";
+import { errosDeHoje, seguir } from "../praticas.js";
 import { conteudo } from "../variantes.js";
 import { SONS, rotulo } from "../fonetica/sons.js";
 import { Gregg } from "../Casca.jsx";
@@ -10,19 +9,19 @@ import Fon from "../Fon.jsx";
 
 const nomeDe = x => (Object.hasOwn(SONS, x) ? rotulo(x) : x);
 const diaDoAno = () => Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
-export function missoes(eventos, dia = new Date().toDateString()) {
+export function missoes(eventos, href, dia = new Date().toDateString()) {
   const h = eventos.filter(e => new Date(e.ts).toDateString() === dia && e.tentativa === 1), n = f => h.filter(f).length;
   return [
-    { nome: "Escreva 5 palavras no quadro", feito: n(e => e.tipo === "tela"), meta: 5, href: "#/pratica/guia-some" },
+    { nome: "Escreva 5 palavras no quadro", feito: n(e => e.tipo === "tela"), meta: 5, href },
     { nome: "Faça o treino do dia", feito: Math.min(1, n(e => e.modulo === "dia")), meta: 1, href: "#/dia" },
-    { nome: "Acerte 10 leituras", feito: n(e => e.certo && ["ler", "digitar", "opcao"].includes(e.tipo)), meta: 10, href: "#/pratica/sprint" },
+    { nome: "Acerte 10 leituras", feito: n(e => e.certo && ["ler", "digitar", "opcao"].includes(e.tipo)), meta: 10, href },
   ];
 }
 
 export default function Inicio({ progresso, eventos }) {
-  const prox = useMemo(() => proximoPasso(progresso), [progresso]);
-  const [conf] = confusoes(eventos), fr = fracos(eventos), errei = errosDeHoje(eventos, new Date().toDateString()), ms = missoes(eventos);
-  const comuns = conteudo.temas[0].palavras.split(" ").filter(w => w.length > 3), palavra = comuns[diaDoAno() % comuns.length], texto = conteudo.textos[diaDoAno() % conteudo.textos.length];
+  const prox = useMemo(() => seguir(progresso), [progresso]);
+  const [conf] = confusoes(eventos), fr = fracos(eventos), errei = errosDeHoje(eventos, new Date().toDateString()), ms = missoes(eventos, prox.href);
+  const comuns = conteudo.temas[0].palavras.split(" ").filter(w => w.length > 3), palavra = comuns[diaDoAno() % comuns.length];
   const xp = xpHoje(progresso), meta = metaDe(progresso), dias = sequenciaAtual(progresso);
   const vencidos = pendentesSinais(progresso, "gregg").slice(0, 5), parou = progresso.sequencia.ultimoDia ? Math.round((new Date(hoje()) - new Date(progresso.sequencia.ultimoDia)) / 864e5) : 0;
   return (
@@ -39,7 +38,7 @@ export default function Inicio({ progresso, eventos }) {
         <div className="folha-pe">
           <p>{prox.motivo}</p>
           <h2>{prox.titulo}</h2>
-          <a className="botao principal" href={prox.href}>{prox.acao}</a>
+          <div className="acoes"><a className="botao principal" href={prox.href}>{prox.acao}</a>{prox.pular && <a className="botao" href={prox.pular}>Pular a parada</a>}</div>
         </div>
       </section>
       <p className="meta" role="status">
@@ -50,8 +49,7 @@ export default function Inicio({ progresso, eventos }) {
       <h2>Para hoje</h2>
       <ul className="lista">
         {ms.map(m => <li key={m.nome}><a href={m.href} className={m.feito >= m.meta ? "feita" : ""}><span>{m.nome}</span><small>{m.feito >= m.meta ? "feito" : `${m.feito} de ${m.meta}`}</small></a></li>)}
-        <li><a href="#/quebra-cabeca" className={progresso.quebra === hoje() ? "feita" : ""}><span>Quebra-cabeça do dia</span><small>{progresso.quebra === hoje() ? "feito" : "1 jogo"}</small></a></li>
-        <li><a href={`#/leitura/${texto.id}`}><span>Texto do dia: {texto.titulo}</span><small>{texto.tipo}</small></a></li>
+        <li><a href="#/quebra-cabeca" className={progresso.quebra === hoje() ? "feita" : ""}><span>Quebra-cabeça do dia</span><small>{progresso.quebra === hoje() ? "feito" : "o mesmo para todos"}</small></a></li>
       </ul>
       {(conf || fr.length > 0 || errei.length > 0 || vencidos.length > 0) && <>
         <h2>Para rever</h2>

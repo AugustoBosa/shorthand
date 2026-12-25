@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { G, conteudo } from "../src/variantes.js";
-import { PRATICAS, montarPratica, montarDoDia, montarFoco, montarErros, semente } from "../src/praticas.js";
+import { colherDe, montarDoDia, montarQuebraCabeca, montarFoco, montarErros, semente } from "../src/praticas.js";
 import { nivelDe } from "../src/nivel.js";
 import { marcarModulo } from "../src/curso.js";
 import { vazio } from "../src/progresso.js";
@@ -27,22 +27,21 @@ function valida(q, onde) {
   if (q.item) expect(tracar("gregg", q.item).montado, `${onde} sem desenho ${q.item.palavra}`).toBeTruthy();
 }
 describe("treinos", () => {
-  it.each(PRATICAS.filter(p => p.gera).map(p => [p.id, p]))("%s gera questões válidas nos três níveis", (_, p) => {
-    for (const [nome, n] of Object.entries(NIVEIS)) for (const s of [1, 2]) {
-      const qs = montarPratica({ ...p, n: Math.min(p.n ?? 6, 6), tempo: undefined, semErro: undefined, zen: undefined }, n, semente(`${p.id}${s}`));
-      if (nome === "tudo") expect(qs.length, `${p.id} sem questões`).toBeGreaterThan(0);
-      qs.forEach(q => valida(q, `${p.id}/${nome}`));
+  it.each(Object.keys(G))("%s gera questões válidas nos três níveis", id => {
+    for (const [nome, n] of Object.entries(NIVEIS)) {
+      const qs = colherDe([id], n, 6, semente(id));
+      if (nome === "tudo") expect(qs.length, `${id} sem questões`).toBeGreaterThan(0);
+      qs.forEach(q => valida(q, `${id}/${nome}`));
     }
   });
-  it("quem começou agora já tem pelo menos 30 treinos", () => {
-    expect(PRATICAS.filter(p => p.rota || montarPratica({ ...p, n: 1, tempo: undefined, semErro: undefined, zen: undefined, piramide: undefined }, NIVEIS.inicio, semente(p.id)).length).length).toBeGreaterThanOrEqual(30);
-  });
-  it("todo gerador está em algum treino", () => expect(Object.keys(G).filter(g => !PRATICAS.some(p => p.gera?.includes(g)) && !["digitar"].includes(g))).toEqual([]));
   it("treino do dia: igual o dia todo, outro no dia seguinte", () => {
     const a = montarDoDia(NIVEIS.meio, "2026-12-25");
     expect(a).toHaveLength(8);
     expect(JSON.stringify(montarDoDia(NIVEIS.meio, "2026-12-25").map(q => q.item))).toBe(JSON.stringify(a.map(q => q.item)));
     expect(JSON.stringify(montarDoDia(NIVEIS.meio, "2026-12-26").map(q => q.item))).not.toBe(JSON.stringify(a.map(q => q.item)));
+  });
+  it("quebra-cabeça: existe em qualquer dia e não depende do nível", () => {
+    for (const d of ["2026-12-25", "2026-12-26", "2026-12-27", "2027-01-03"]) expect(montarQuebraCabeca(d), d).toHaveLength(1);
   });
   it("foco e erros treinam o sinal pedido", () => {
     expect(montarFoco("K", NIVEIS.inicio, semente("k")).length).toBeGreaterThanOrEqual(6);

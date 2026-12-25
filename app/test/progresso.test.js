@@ -52,3 +52,26 @@ describe("progresso", () => {
     expect(() => importar("não é json")).toThrow();
   });
 });
+
+import { registrarSinais, registrarEscrita, dominio } from "../src/progresso.js";
+describe("revisão dos sinais", () => {
+  const x = (p, dia, ok = true) => registrarSinais(p, ["K"], "gregg", ok, dia), K = p => p.sinais["gregg:K"];
+  it("dominar pede acertos em 3 dias distintos", () => {
+    let p = vazio();
+    for (let i = 0; i < 5; i++) p = x(p, "2026-01-05");
+    expect(dominio(p, "gregg", "K")).toBe("aprendendo");
+    p = x(x(p, "2026-01-06"), "2026-01-08");
+    expect(dominio(p, "gregg", "K")).toBe("dominado");
+    expect(K(p).acertos).toBe(7);
+  });
+  it("quem erra muito revê antes", () => {
+    let facil = vazio(), dificil = vazio();
+    for (const d of ["2026-01-01", "2026-01-02"]) { dificil = x(x(dificil, d, false), d, false); }
+    for (const d of ["2026-01-05", "2026-01-06", "2026-01-08"]) { facil = x(facil, d); dificil = x(dificil, d); }
+    expect(K(facil).proxima).toBe("2026-01-12");
+    expect(K(dificil).proxima < K(facil).proxima).toBe(true);
+  });
+  it("escrita por minuto sobrevive a exportar e importar", () => {
+    expect(importar(exportar(registrarEscrita(vazio(), 12, "2026-01-05"))).escritas).toEqual([{ ppm: 12, data: "2026-01-05" }]);
+  });
+});

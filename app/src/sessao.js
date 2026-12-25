@@ -1,5 +1,6 @@
 // perguntas dos exercícios do curso (sinal, parear, palavra) e o banco de peças do "montar"
 import { tracar } from "./motor/index.js";
+import { idsGregg } from "./motor/gregg.js";
 import { embaralhar } from "./util.js";
 
 export { embaralhar };
@@ -32,10 +33,13 @@ export const perguntaPalavra = (item, tipo, pool, aprendidos, rng) => {
     // alternativas da mesma forma (número com número, frase com frase) confundem de verdade
     // e, dentro da mesma forma, as mais parecidas (tamanho, começo e fim) primeiro: sorteia, depois ordena sem trocar a ordem dos empates
     // opção com a mesma forma escrita (a, à, há) não é distrator: teria duas respostas certas
-    const forma1 = w => item.abrev ? w : tracar("gregg", { palavra: w, cap: item.cap, estrito: item.estrito }).rotulos.join(" ");
-    const outras = embaralhar([...new Set(pool.filter(w => w !== item.palavra && (item.abrev || forma1(w) !== forma1(item.palavra))))], rng);
-    const iguais = outras.filter(w => forma(w) === forma(item.palavra)).sort((a, b) => semelhanca(item.palavra, b) - semelhanca(item.palavra, a));
-    return { tipo, item, opcoes: embaralhar([item.palavra, ...[...iguais, ...outras.filter(w => !iguais.includes(w))].slice(0, 3)], rng) };
+    const forma1 = w => item.abrev ? w : idsGregg(w, { ate: item.cap, estrito: item.estrito }).ids.filter(x => x !== "R (círculo)").join(" "); // pela lista de sinais, sem desenhar; o R dentro do círculo só muda o giro
+    const outras = embaralhar([...new Set(pool.filter(w => w !== item.palavra))], rng);
+    const iguais = outras.filter(w => forma(w) === forma(item.palavra)).sort((a, b) => semelhanca(item.palavra, b) - semelhanca(item.palavra, a)), jaIguais = new Set(iguais);
+    // desenhar é caro: só as candidatas, na ordem, até achar três
+    const dis = [], minha = item.abrev ? null : forma1(item.palavra);
+    for (const w of [...iguais, ...outras.filter(x => !jaIguais.has(x))]) { if (dis.length === 3) break; if (item.abrev || forma1(w) !== minha) dis.push(w); }
+    return { tipo, item, opcoes: embaralhar([item.palavra, ...dis], rng) };
   }
   const rotulos = tracar("gregg", item).rotulos;
   return { tipo, item, pecas: rotulos.length ? pecasDe(rotulos, aprendidos, rng) : null, comSom: alterna++ % 2 === 1 };

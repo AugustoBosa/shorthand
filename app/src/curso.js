@@ -1,5 +1,6 @@
 import curso from "./trilhas/curso.json";
 import { palavrasCom } from "./palavras.js";
+import { paradasDepois } from "./progressao.js";
 export { curso };
 
 const todos = curso.unidades.flatMap(u => u.modulos);
@@ -37,6 +38,9 @@ export function proximoPasso(p) {
   const comecou = curso.unidades.some(u => !u.opcional && u.modulos.some(m => estado(p, m.id).concluido) || !u.opcional && estadoUnidade(p, u.id).desafio);
   for (const [iu, u] of curso.unidades.entries()) {
     if ((u.opcional && comecou) || !unidadeLiberada(p, iu)) continue;
+    // parada logo depois do último módulo feito. Quem pulou o módulo pelo teste, ou já passou adiante, não volta para ela
+    const jp = u.modulos.findIndex(m => !estado(p, m.id).concluido), ant = u.modulos[(jp < 0 ? u.modulos.length : jp) - 1], parada = ant && !estado(p, ant.id).nivelamento && !estadoUnidade(p, u.id).desafio && paradasDepois(ant.id).find(x => !estado(p, x.id).concluido);
+    if (parada) return { unidade: u.id, parada, titulo: parada.treino, href: `#/parada/${parada.id}`, motivo: `${u.nome}: parada para usar o que aprendeu`, acao: "Praticar", pular: jp < 0 ? (u.opcional ? "#/curso" : `#/curso-desafio/${u.id}`) : `#/modulo/${u.modulos[jp].id}` };
     const j = u.modulos.findIndex((m, k) => !estado(p, m.id).concluido && moduloLiberado(u, p, k));
     if (j >= 0) { const m = u.modulos[j], novo = !comecou && !iu && !j; return { unidade: u.id, titulo: m.titulo, href: `#/modulo/${m.id}`, motivo: novo ? "Comece por aqui, uns 5 minutos" : `${u.nome}, módulo ${j + 1} de ${u.modulos.length}`, acao: novo ? "Começar" : estado(p, m.id).guiaVista ? "Continuar" : "Aprender" }; }
     if (!u.opcional && !estadoUnidade(p, u.id).desafio) return { unidade: u.id, titulo: `Desafio: ${u.nome}`, href: `#/curso-desafio/${u.id}`, motivo: "Você terminou os módulos desta unidade", acao: "Fazer o desafio" };

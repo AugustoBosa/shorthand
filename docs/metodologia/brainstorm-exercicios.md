@@ -321,7 +321,7 @@ Lacunas vistas: as 9 lições de regras não têm exercício próprio; a revisã
 O HTML também marca o que **já existe no app** (✔ implementado, ◐ parcial, — não) e lista 22 exercícios e recursos que já existiam antes do brainstorm (grupo S).
 
 ## Situação (2026-12-25)
-O dono pediu todos os itens, menos os ❌. No app: 216 prontos, 10 parciais, 1 fora (108) dos 227 itens válidos, contando os 22 que já existiam. A coluna "No app" da [análise](analise-exercicios.html) diz onde está cada um; a coluna Estado das tabelas acima guarda a triagem original.
+O dono pediu todos os itens, menos os ❌. No app: 226 prontos e 1 fora (108) dos 227 itens válidos, contando os 22 que já existiam. Todos ficam dentro do curso, por dificuldade: ver [nova trilha](nova-trilha.md). A coluna "No app" da [análise](analise-exercicios.html) diz onde está cada um; a coluna Estado das tabelas acima guarda a triagem original.
 
 ## Fontes
 - [Cobertura do conteúdo](cobertura-do-conteudo.md), [Plano para o app](plano-para-o-app.md) e [resumo do Harter](../sistemas/geometricos/gregg-harter-licoes.md).

@@ -53,7 +53,7 @@ atualizado: 2026-12-25
 - [x] Exercícios dos estudos, visual, fluxo, revisão do conteúdo, diagnóstico por sinal e tradução ao vivo: ver [retomada](retomada.md).
 - [ ] Dono revisa os textos novos de `app/src/trilhas/conteudo.json` (histórias, provérbios, temas).
 - [ ] Ajustar as tolerâncias de `app/src/motor/leitura.js` com escrita real.
-- [ ] Parciais: treino do dia igual para todos os níveis (75), humor e tempo na nota do dia (82), voz em toda palavra (96), velocidade da escrita livre (121), linha do tempo e galeria da escrita (160, 161), 3 acertos em dias distintos (177), intervalo pela dificuldade (183), endereço completo (192), cartão-postal (204).
+- [x] Os 10 parciais (75, 82, 96, 121, 160, 161, 177, 183, 192, 204) e todos os exercícios dentro do curso, por dificuldade (2026-12-25): ver [nova trilha](metodologia/nova-trilha.md).
 - [ ] Decidir se o app terá um tutor/personagem (108).
 
 ## Pendente: conteúdo

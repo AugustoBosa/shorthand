@@ -19,7 +19,7 @@ function Lista() {
   const [meu, setMeu] = useState("");
   return (
     <main>
-      <Topo titulo="Textos" volta="#/praticar" />
+      <Topo titulo="Textos" volta="#/curso" />
       <ul className="lista">{conteudo.textos.map(t => <li key={t.id}><a href={`#/leitura/${t.id}`}><span>{t.titulo}</span><small>{t.tipo} · {palavrasDoTexto(t.texto).length} palavras</small></a></li>)}</ul>
       <h2>Trava-línguas</h2>
       <ul className="lista">{conteudo.travalinguas.map(t => <li key={t}><a href={`#/leitura/livre/${encodeURIComponent(t)}`}><span>{t}</span></a></li>)}</ul>

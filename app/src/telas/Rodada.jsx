@@ -72,9 +72,9 @@ export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoT
     if (k + 1 < nova.length) { setFila(nova); setK(k + 1); setAgora(0); return; }
     acabar();
   }
-  const ritmo = useMemo(() => ({ rapido: !!tempo, certeza: v => { extras.current.certeza = v; }, confundiu: q?.tipo === "som" ? null : v => { extras.current.causa = v; } }), [tempo, q]);
+  const ritmo = useMemo(() => ({ rapido: !!tempo, certeza: v => { extras.current.certeza = v; }, palavra: q?.item?.palavra ?? q?.palavra ?? null, confundiu: q?.tipo === "som" ? null : v => { extras.current.causa = v; } }), [tempo, q]);
 
-  if (!q) return <main className="sessao vazia"><h1>Ainda sem material</h1><p>Este treino usa sinais ou regras que você ainda não estudou. Faça mais módulos do curso ou ligue “Usar todos os sinais” em Praticar.</p><a className="botao principal" href={sair}>Voltar</a></main>;
+  if (!q) return <main className="sessao vazia"><h1>Ainda sem material</h1><p>Este treino usa sinais ou regras que você ainda não estudou. Faça mais módulos do curso ou volte aqui depois.</p><a className="botao principal" href={sair}>Voltar</a></main>;
   const tipo = tipoDe(q, movimento), Exercicio = EXERCICIOS[tipo], desenha = ["tela", "papel", "contornar", "medir"].includes(q.tipo);
   return (
     <main className="sessao">

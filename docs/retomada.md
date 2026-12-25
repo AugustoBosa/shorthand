@@ -8,11 +8,19 @@ fontes: []
 
 > Leia este arquivo primeiro ao retomar. Fim da fase "base de estudo"; próxima fase: **desenvolvimento do site** (a pedido do dono).
 
+## Exercícios dentro do curso (2026-12-25, publicado na main)
+Pedido do dono: completar os 10 parciais, tirar a aba Praticar e distribuir os exercícios no curso por dificuldade.
+- **Onde:** passos dos módulos (com o passo novo **Usar**) e **paradas** ★ entre os módulos. Tabela em `app/src/progressao.js`; resumo em [nova trilha](metodologia/nova-trilha.md). Textos, Vocabulário, Ditado, Folhas e Em dupla também abrem em "Material do curso", no fim da tela Curso.
+- **Item 75:** o que é igual para todos é o quebra-cabeça do dia (usa só a Unidade I); o treino do dia segue o nível da pessoa.
+- **Revisão:** um sinal só fica "dominado" com acertos em 3 dias distintos; quem erra muito o sinal o revê antes.
+- **Motor:** número que começa com zero (CEP) sai algarismo por algarismo. Perguntas "ler" não desenham mais o vocabulário inteiro para achar 3 opções (a parada de 60 s levava 15 s para abrir).
+- **Não verificado:** a dificuldade de cada formato é julgamento nosso, sem medir com alunos.
+
 ## Reforma do app (2026-12-25, publicada na main)
 Pedido do dono: todos os exercícios dos estudos, visual e fluxo novos, revisão do conteúdo e motor que traduz ao vivo.
 - **Motor de leitura** (`app/src/motor/leitura.js`): `diagnosticar` alinha o traço com o modelo e diz, sinal por sinal, o que saiu certo, trocado, faltando ou fora do tamanho; `traduzir` acha a palavra enquanto a pessoa escreve, dentro do vocabulário do nível. Forma curta com sinal trocado não passa mais (0 de 39 falsos aceitos; 53 de 53 formas curtas certas aceitas).
-- **Exercícios:** geradores em `app/src/variantes.js`, catálogo em `app/src/praticas.js`, telas novas em `app/src/exercicios/` e `app/src/telas/`. Dos 227 itens válidos dos estudos, 216 prontos, 10 parciais e 1 fora (tutor/personagem, 108). Situação item a item em [analise-exercicios.html](metodologia/analise-exercicios.html). Alguns formatos entram também nos passos dos módulos (`varia` em `modulo.js`).
-- **Visual:** bloco de estenografia (papel verde-claro, tinta azul, margem vermelha), menu Hoje / Curso / Praticar / Escrever / Sinais, temas claro, escuro e contraste, impressão. Tudo em `app/src/index.css` e `app/src/Casca.jsx`.
+- **Exercícios:** geradores em `app/src/variantes.js`, catálogo em `app/src/praticas.js`, telas novas em `app/src/exercicios/` e `app/src/telas/`. Dos 227 itens válidos dos estudos, 226 prontos e 1 fora (tutor/personagem, 108). Situação item a item em [analise-exercicios.html](metodologia/analise-exercicios.html).
+- **Visual:** bloco de estenografia (papel verde-claro, tinta azul, margem vermelha), menu Hoje / Curso / Escrever / Sinais, temas claro, escuro e contraste, impressão. Tudo em `app/src/index.css` e `app/src/Casca.jsx`.
 - **Fluxo:** Hoje mostra o próximo passo, missões, revisão e erros; "Já sei isto: fazer só o teste" pula um módulo com 80%; o fim de cada treino mostra os sinais a rever.
 - **Conteúdo:** todas as guias e perguntas do curso lidas; corrigidos VI.09 (variei), V.03 (NK), VI.05, III.03, I.01, XVIII.01/02, XVII.01/03 e XX.03. `test/guias.test.js` compara os exemplos das guias com o motor.
 - **Limites:** o diagnóstico foi calibrado com traço simulado, não com escrita real de muitas pessoas; a tradução ao vivo só conhece as palavras do nível (fora delas mostra os sinais); a letra "de outra pessoa" é simulada; os textos e listas novos são nossos e o dono ainda não revisou.

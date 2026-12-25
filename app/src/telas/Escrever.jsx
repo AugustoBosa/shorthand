@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { tracar } from "../motor/index.js";
 import { frasesGregg } from "../motor/gregg.js";
 import Sinal from "../Sinal.jsx";
-import { Topo } from "../Casca.jsx";
+import { Topo, Ouvir } from "../Casca.jsx";
 import { paraSvg, baixar, baixarPng, copiar } from "../compartilhar.js";
 import Abas from "./Abas.jsx";
 
@@ -15,7 +15,7 @@ function Palavra({ palavra, abrev }) {
     <figure className="cartao-sinal">
       <Sinal montado={t.montado} />
       <figcaption>
-        <strong>{palavra}</strong>
+        <strong>{palavra}</strong> <Ouvir palavra={palavra} />
         <span>{t.rotulos.join(" · ")}</span>
         {t.avisos.map(a => <small key={a} className="selo">{a}</small>)}
       </figcaption>

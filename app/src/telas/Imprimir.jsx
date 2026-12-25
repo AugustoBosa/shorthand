@@ -16,7 +16,7 @@ export default function Imprimir({ progresso }) {
   return (
     <main className="larga">
       <div className="nao-imprime">
-        <Topo titulo="Folhas para imprimir" volta="#/praticar" />
+        <Topo titulo="Folhas para imprimir" volta="#/curso" />
         <div className="escolhas" role="group" aria-label="Tipo de folha">{TIPOS.map(([id, nome]) => <button key={id} aria-pressed={tipo === id} className={tipo === id ? "escolhida" : ""} onClick={() => setTipo(id)}>{nome}</button>)}</div>
         <div className="acoes"><button className="principal" onClick={() => print()}>Imprimir</button><button onClick={() => setVez(vez + 1)}>Trocar as palavras</button></div>
       </div>

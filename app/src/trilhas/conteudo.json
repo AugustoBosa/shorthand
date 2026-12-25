@@ -1,4 +1,5 @@
 {
+  "enderecos": { "vias": ["rua das Flores", "avenida Brasil", "rua da Paz", "travessa do Sol", "rua Bela Vista", "avenida Central", "praça da Matriz", "rua Sete de Setembro"], "cidades": ["Recife", "Natal", "Manaus", "Salvador", "Curitiba", "Vitória"] },
   "temas": [
     { "id": "comuns", "nome": "Palavras mais comuns", "palavras": "que não uma com para mais como mas foi ele ela isso quando muito já também só pelo até depois mesmo onde bem sem ainda agora sempre tudo nada quem hoje aqui coisa dia tempo vida casa" },
     { "id": "verbos", "nome": "Verbos do dia a dia", "palavras": "ser estar ter fazer dizer falar poder ver dar ir vir saber querer ficar passar chegar deixar levar comer beber dormir acordar abrir fechar comprar vender pagar trabalhar estudar escrever ler ouvir" },

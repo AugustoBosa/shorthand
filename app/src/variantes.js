@@ -9,7 +9,7 @@ import { tracar, tracarSinal } from "./motor/index.js";
 import { linhaDoPath } from "./motor/leitura.js";
 import { fonemas } from "./motor/fala.js";
 import { SINAL_SOM, SONS, simbolo } from "./fonetica/sons.js";
-import { sinaisDe, aplica, POSICAO } from "./palavras.js";
+import { sinaisDe, aplica, itemOk, POSICAO } from "./palavras.js";
 import { REGRAS } from "./regras.js";
 import { itemDe } from "./nivel.js";
 import { perguntaPalavra, perguntaSinal, perguntaParear, semelhanca } from "./sessao.js";
@@ -22,11 +22,15 @@ const GANCHO = /^(O|Ó|Ô|U)( \(deitado\))?$/;
 const vogal = s => CIRC.test(s) || GANCHO.test(s);
 const rot = (w, n) => tracar("gregg", itemDe(w, n.cap)).rotulos;
 // só sinais ligados num traço: dá para mexer na sequência sem perder prefixo solto, ponto do -ando etc.
-const ligados = (w, n) => { const { montado, rotulos } = tracar("gregg", itemDe(w, n.cap)); return montado?.postos.every((p, i) => !i || p.pos === "liga") && montado.postos.length === rotulos.length && !sinaisDe(w, n.cap).some(s => POSICAO.has(s) || /U \(átono\)|R \(círculo\)/.test(s)) ? rotulos : null; };
-const chaveS = s => (s.startsWith("S (") ? "S" : s);
+// quantos sinais tem a palavra, se todos são ligados; 0 se não. Só consulta a lista de sinais (barato): serve para escolher a palavra
+export const nSinais = (w, n) => { const l = sinaisDe(w, n.cap); return l.some(s => POSICAO.has(s) || /^-|U \(átono\)|R \(círculo\)/.test(s)) ? 0 : l.length; };
+export const ligados = (w, n) => { if (!nSinais(w, n)) return null; const { montado, rotulos } = tracar("gregg", itemDe(w, n.cap)); return montado?.postos.every((p, i) => !i || p.pos === "liga") && montado.postos.length === rotulos.length ? rotulos : null; };
+export const chaveS = s => (s.startsWith("S (") ? "S" : s);
 const forma = (w, n) => sinaisDe(w, n.cap).map(chaveS).join(" ");
 const palavra = (n, rng, ok = () => true) => { for (let k = 0; k < 40; k++) { const w = um(n.palavras, rng); if (w && ok(w)) return w; } return null; };
-const sinalDe = (n, rng, ok = () => true) => um(n.ensinados.filter(s => !/^\d$|PONTO|PARÁG|TRAV|HÍF|INTERR|VÍRGULA$|PARÊN|INICIAL|H \(/.test(s) && ok(s)), rng);
+// n.foco = sinais do módulo: vêm antes dos outros
+const sinalDe = (n, rng, ok = () => true) => { const l = sinaisBons(n, ok), f = n.foco?.length ? l.filter(s => n.foco.includes(s)) : []; return um(f.length ? f : l, rng); };
+const sinaisBons = (n, ok) => n.ensinados.filter(s => !/^\d$|PONTO|PARÁG|TRAV|HÍF|INTERR|VÍRGULA$|PARÊN|INICIAL|H \(/.test(s) && ok(s));
 // quem se confunde com quem: o par curto × longo primeiro
 const VIZINHO = { K: "G", G: "K", R: "L", L: "R", N: "M", M: "N", T: "D", D: "T", P: "B", B: "P", F: "V", V: "F", "X (som de ch)": "J", J: "X (som de ch)", A: "Ê", "Ê": "A", "É": "Ê", I: "Ê", O: "U", "Ó": "Ô", "Ô": "Ó", U: "O", "S (esquerdo)": "S (vírgula)", "S (vírgula)": "S (esquerdo)" };
 const trocaDe = (s, n, rng) => (n.ensinados.includes(VIZINHO[s]) ? VIZINHO[s] : um(n.ensinados.filter(x => x !== s && vogal(x) === vogal(s) && SINAL_SOM[x]), rng));
@@ -45,11 +49,12 @@ const lerPalavra = (variante, titulo, extra) => (n, rng) => {
 // nomes das regras já ensinadas: o título do módulo que as ensina
 export const NOME_REGRA = Object.fromEntries(curso.unidades.flatMap(u => u.modulos).filter(m => m.ensina).map(m => [m.ensina, m.titulo]));
 const daRegra = (id, n, rng, sim = true) => { const l = n.palavras.filter(w => (sim ? aplica(id, w) : !REGRAS[id].casa(w))); return embaralhar(l, rng); };
-const regraCom = (n, rng, ok = () => true) => embaralhar(n.regras.filter(id => NOME_REGRA[id] && ok(id)), rng);
+// a regra do módulo (n.ensina) vem primeiro
+const regraCom = (n, rng, ok = () => true) => { const l = embaralhar(n.regras.filter(id => NOME_REGRA[id] && ok(id)), rng); return l.includes(n.ensina) ? [n.ensina, ...l.filter(x => x !== n.ensina)] : l; };
 
 // frase escrita só com o que a pessoa já sabe; em "tudo" vale qualquer uma
 const palavrasDaFrase = f => f.replace(/[.,]/g, "").split(/\s+/);
-const sabeFrase = (f, n) => palavrasDaFrase(f).every(w => { const ids = sinaisDe(w.toLowerCase(), n.cap); return ids.length && ids.every(s => POSICAO.has(s) || n.ensinados.some(e => chaveS(e) === chaveS(s))); });
+const sabeFrase = (f, n) => palavrasDaFrase(f).every(w => { const ids = sinaisDe(w.toLowerCase(), n.cap); return ids.length && ids.every(s => POSICAO.has(s) || n.ensinados.some(e => chaveS(e) === chaveS(s))) && itemOk(w, n.cap, n.regras); });
 // sem frase pronta no nível, junta palavras conhecidas (não é frase, mas treina a leitura corrida)
 const fraseDe = (n, rng, lista = conteudo.frases) => { const l = lista.filter(f => sabeFrase(f, n)); return l.length ? um(l, rng) : null; };
 const itensDaFrase = (f, n) => palavrasDaFrase(f).map(w => itemDe(w, n.cap));
@@ -76,11 +81,11 @@ export const G = {
     return com?.length === 3 && sem ? opcao("intruso", { titulo: `Em qual delas não há ${chaveS(s)}?`, opcoes: desenhos([...com, sem]), resposta: sem, conceitos: [s], motivo: `As outras: ${com.join(", ")}.` }, rng) : null;
   },
   erroPlantado(n, rng) {
-    const w = palavra(n, rng, x => (ligados(x, n)?.length ?? 0) >= 3), seq = w && ligados(w, n), t = seq && trocada(seq, n, rng);
+    const w = palavra(n, rng, x => nSinais(x, n) >= 3), seq = w && ligados(w, n), t = seq && trocada(seq, n, rng);
     return t ? { tipo: "tocar", variante: "erroPlantado", titulo: `Um sinal de “${w}” foi trocado. Qual?`, estimulo: { seq: t.seq }, pecas: t.seq.map((s, i) => ({ id: i, v: { s } })), certas: [t.i], conceitos: [seq[t.i]], motivo: `Era ${seq[t.i]}, não ${t.seq[t.i]}.` } : null;
   },
   versaoCerta(n, rng) {
-    const w = palavra(n, rng, x => (ligados(x, n)?.length ?? 0) >= 2), seq = w && ligados(w, n);
+    const w = palavra(n, rng, x => nSinais(x, n) >= 2), seq = w && ligados(w, n);
     if (!seq) return null;
     const vistas = new Set([seq.map(chaveS).join(" ")]), erradas = [];
     for (let k = 0; k < 20 && erradas.length < 3; k++) { const t = trocada(seq, n, rng), c = t?.seq.map(chaveS).join(" "); if (t && !vistas.has(c)) { vistas.add(c); erradas.push(t.seq); } }
@@ -143,7 +148,8 @@ export const G = {
     return { tipo: "digitar", variante: "secreta", titulo: "Mensagem secreta: o que está escrito?", frase: itensDaFrase(f, n), resposta: f, conceitos: [] };
   },
   proverbio(n, rng) {
-    const f = um(conteudo.proverbios, rng), ws = palavrasDaFrase(f), k = Math.ceil(ws.length / 2), dis = embaralhar(conteudo.proverbios.filter(p => p !== f), rng).slice(0, 2).map(p => { const x = palavrasDaFrase(p); return x.slice(Math.ceil(x.length / 2)).join(" "); });
+    const f = fraseDe(n, rng, conteudo.proverbios); if (!f) return null;
+    const ws = palavrasDaFrase(f), k = Math.ceil(ws.length / 2), dis = embaralhar(conteudo.proverbios.filter(p => p !== f), rng).slice(0, 2).map(p => { const x = palavrasDaFrase(p); return x.slice(Math.ceil(x.length / 2)).join(" "); });
     return opcao("proverbio", { titulo: "Como termina o provérbio?", estimulo: { frase: ws.slice(0, k).map(w => itemDe(w, n.cap)) }, opcoes: textos([ws.slice(k).join(" "), ...dis]), resposta: ws.slice(k).join(" "), motivo: f }, rng);
   },
   ouvirEscolher(n, rng) {
@@ -159,23 +165,23 @@ export const G = {
   },
   homofona(n, rng) {
     const l = conteudo.temas.find(t => t.id === "homofonas").palavras.split(" "), i = 2 * Math.floor(rng() * (l.length / 2)), [a, b] = embaralhar([l[i], l[i + 1]], rng);
-    if (!b || forma(a, n) !== forma(b, n)) return null;
+    if (!b || !sabeFrase(`${a} ${b}`, n) || forma(a, n) !== forma(b, n)) return null;
     const dis = parecidas(a, n, rng, 3);
     return opcao("homofona", { titulo: `Qual sai igual a “${a}”?`, estimulo: { w: a }, opcoes: textos([b, ...dis]), resposta: b, item: itemDe(a, n.cap), motivo: `“${a}” e “${b}” têm o mesmo som, então têm o mesmo desenho.` }, rng);
   },
   proximo(n, rng) {
-    const w = palavra(n, rng, x => (ligados(x, n)?.length ?? 0) >= 3), seq = w && ligados(w, n); if (!seq) return null;
+    const w = palavra(n, rng, x => nSinais(x, n) >= 3), seq = w && ligados(w, n); if (!seq) return null;
     const i = 1 + Math.floor(rng() * (seq.length - 1)), dis = embaralhar(n.ensinados.filter(s => s !== seq[i] && SINAL_SOM[s] && s !== VIZINHO[seq[i]] && chaveS(s) !== chaveS(seq[i])), rng);
     const v = VIZINHO[seq[i]], ops = [seq[i], ...(n.ensinados.includes(v) && chaveS(v) !== chaveS(seq[i]) ? [v] : []), ...dis].slice(0, 4);
     return ops.length >= 2 ? opcao("proximo", { titulo: `“${w}”: que sinal vem agora?`, estimulo: { seq: seq.slice(0, i) }, opcoes: ops.map(s => ({ id: s, v: { s } })), resposta: seq[i], item: itemDe(w, n.cap), conceitos: [seq[i]], motivo: seq.join(" · ") }, rng) : null;
   },
   fechar(n, rng) {
-    const w = palavra(n, rng, x => (ligados(x, n)?.length ?? 0) >= 3), seq = w && ligados(w, n); if (!seq) return null;
+    const w = palavra(n, rng, x => nSinais(x, n) >= 3), seq = w && ligados(w, n); if (!seq) return null;
     const falta = seq.length - 1, ops = [...new Set([seq[falta], trocaDe(seq[falta], n, rng), ...embaralhar(n.ensinados.filter(s => SINAL_SOM[s]), rng)])].filter((s, i) => s && (!i || chaveS(s) !== chaveS(seq[falta]))).slice(0, 4);
     return ops.length >= 2 ? { tipo: "completar", variante: "fechar", item: itemDe(w, n.cap), falta, opcoes: embaralhar(ops, rng), conceitos: [seq[falta]] } : null;
   },
   completar(n, rng) {
-    const w = palavra(n, rng, x => (ligados(x, n)?.length ?? 0) >= 3), seq = w && ligados(w, n); if (!seq) return null;
+    const w = palavra(n, rng, x => nSinais(x, n) >= 3), seq = w && ligados(w, n); if (!seq) return null;
     const falta = Math.floor(rng() * seq.length), ops = [...new Set([seq[falta], trocaDe(seq[falta], n, rng), ...embaralhar(n.ensinados.filter(s => SINAL_SOM[s]), rng)])].filter((s, i) => s && (!i || chaveS(s) !== chaveS(seq[falta]))).slice(0, 4);
     return ops.length >= 2 ? { tipo: "completar", variante: "completar", item: itemDe(w, n.cap), falta, opcoes: embaralhar(ops, rng), conceitos: [seq[falta]] } : null;
   },
@@ -203,11 +209,11 @@ export const G = {
     return l.length >= 4 && l.some(sur) && !l.every(sur) ? { tipo: "baldes", variante: "surdoSonoro", titulo: "A garganta vibra ou não?", baldes: ["não vibra", "vibra"], itens: l.map((s, id) => ({ id, v: { s }, balde: sur(s) ? 0 : 1 })), motivo: "O som que vibra usa o traço mais longo.", conceitos: l } : null;
   },
   reordenar(n, rng) {
-    const w = palavra(n, rng, x => { const r = ligados(x, n); return r?.length >= 3 && r.length <= 6 && new Set(r).size > 1; }), seq = w && ligados(w, n);
+    const w = palavra(n, rng, x => { const k = nSinais(x, n); return k >= 3 && k <= 6 && new Set(sinaisDe(x, n.cap)).size > 1; }), seq = w && ligados(w, n);
     return seq ? { tipo: "ordenar", variante: "reordenar", titulo: `Em que ordem se escreve “${w}”?`, pecas: embaralhar(seq.map((s, id) => ({ id, w: s, v: { s } })), rng), ordem: seq, chave: "w", item: itemDe(w, n.cap), conceitos: [...new Set(seq)] } : null;
   },
   rotular(n, rng) {
-    const w = palavra(n, rng, x => (ligados(x, n)?.length ?? 0) >= 3), seq = w && ligados(w, n); if (!seq) return null;
+    const w = palavra(n, rng, x => nSinais(x, n) >= 3), seq = w && ligados(w, n); if (!seq) return null;
     const i = Math.floor(rng() * seq.length), dis = embaralhar([...new Set([VIZINHO[seq[i]], ...seq, ...n.ensinados.filter(s => SINAL_SOM[s])])].filter(s => s && n.ensinados.includes(s) && chaveS(s) !== chaveS(seq[i])), rng).slice(0, 3);
     return dis.length ? opcao("rotular", { titulo: "Que sinal é a parte destacada?", estimulo: { w, destaque: i }, opcoes: textos([seq[i], ...dis]), resposta: seq[i], item: itemDe(w, n.cap), conceitos: [seq[i]], motivo: `“${w}”: ${seq.join(" · ")}` }, rng) : null;
   },
@@ -219,7 +225,7 @@ export const G = {
     return w ? opcao("qualRegra", { titulo: `Que regra aparece em “${w}”?`, estimulo: { w }, opcoes: textos([r, ...o.filter(id => !REGRAS[id].casa(w)).slice(0, 3)].map(id => NOME_REGRA[id])), resposta: NOME_REGRA[r], item: itemDe(w, n.cap), conceitos: [] }, rng) : null;
   },
   vf(n, rng) {
-    const w = palavra(n, rng, x => (ligados(x, n)?.length ?? 0) >= 2), seq = w && ligados(w, n), certo = rng() < 0.5, t = seq && trocada(seq, n, rng);
+    const w = palavra(n, rng, x => nSinais(x, n) >= 2), seq = w && ligados(w, n), certo = rng() < 0.5, t = seq && trocada(seq, n, rng);
     return t ? opcao("vf", { titulo: `Está escrito “${w}”?`, estimulo: { seq: certo ? seq : t.seq }, opcoes: textos(["sim", "não"]), resposta: certo ? "sim" : "não", item: itemDe(w, n.cap), conceitos: certo ? [] : [seq[t.i]], motivo: `“${w}”: ${seq.join(" · ")}${certo ? "" : `. No desenho havia ${t.seq[t.i]} no lugar de ${seq[t.i]}`}.` }) : null;
   },
   baldesRegra(n, rng) {
@@ -233,7 +239,7 @@ export const G = {
     return nao ? opcao("excecao", { titulo: `Em qual a regra “${NOME_REGRA[r]}” não vale?`, opcoes: textos([...sim, nao]), resposta: nao, conceitos: [] }, rng) : null;
   },
   quantosSinais(n, rng) {
-    const w = palavra(n, rng, x => ligados(x, n)), k = w && ligados(w, n).length; if (!k) return null;
+    const w = palavra(n, rng, x => nSinais(x, n)), k = w && ligados(w, n)?.length; if (!k) return null;
     return opcao("quantosSinais", { titulo: `Quantos sinais tem “${w}”?`, opcoes: textos([k - 1, k, k + 1, k + 2].filter(x => x > 0).map(String)), resposta: String(k), item: itemDe(w, n.cap), motivo: rot(w, n).join(" · ") });
   },
   qualDividir(n, rng) {
@@ -241,11 +247,13 @@ export const G = {
     return opcao("qualDividir", { titulo: pre ? "Onde termina o prefixo?" : "Onde começa o sufixo?", estimulo: { t: w }, opcoes: textos([...new Set([k, k - 1, k + 1])].filter(x => x > 0 && x < w.length).map(x => `${w.slice(0, x)} + ${w.slice(x)}`)), resposta: `${a} + ${b}`, conceitos: [] }, rng);
   },
   radicalSufixo(n, rng) {
-    const [a, b] = um([...conteudo.sufixos, ...conteudo.afixos], rng), w = a + b, dis = embaralhar([...conteudo.sufixos, ...conteudo.afixos].map(x => x.join("")).filter(x => x !== w), rng).slice(0, 3);
-    return opcao("radicalSufixo", { titulo: `${a} + ${b} = ?`, opcoes: desenhos([w, ...dis]), resposta: w, item: { palavra: w, cap: 18, estrito: true }, conceitos: [], cap: 18 }, rng);
+    const l = [...conteudo.sufixos, ...conteudo.afixos].filter(x => sabeFrase(x.join(""), n)); if (l.length < 4) return null;
+    const [a, b] = um(l, rng), w = a + b, dis = embaralhar(l.map(x => x.join("")).filter(x => x !== w), rng).slice(0, 3);
+    return opcao("radicalSufixo", { titulo: `${a} + ${b} = ?`, opcoes: desenhos([w, ...dis]), resposta: w, item: itemDe(w, n.cap), conceitos: [], cap: n.cap }, rng);
   },
   familia(n, rng) {
-    const f = um(conteudo.familias, rng), fora = embaralhar(conteudo.familias.filter(x => x !== f).map(x => x[0]), rng).slice(0, 7 - f.length);
+    const l = conteudo.familias.filter(x => sabeFrase(x.join(" "), n)); if (l.length < 4) return null;
+    const f = um(l, rng), fora = embaralhar(l.filter(x => x !== f).map(x => x[0]), rng).slice(0, 7 - f.length);
     const pecas = embaralhar([...f.slice(1).map(w => [w, true]), ...fora.map(w => [w, false])], rng).map(([w, certa], id) => ({ id, certa, v: { w } }));
     return { tipo: "tocar", variante: "familia", grade: true, titulo: `Marque a família de “${f[0]}”`, estimulo: { w: f[0] }, pecas, certas: pecas.filter(p => p.certa).map(p => p.id), motivo: f.join(", "), conceitos: [] };
   },
@@ -290,11 +298,11 @@ export const G = {
     tela: {}, guiaSome: { guia: "some" }, sobre: { guia: "fixa" }, consistencia: { vezes: 3 }, semLevantar: { umTraco: true }, tracoSome: { some: true },
     pequeno: { altura: 34 }, inclinada: { inclinada: true }, ditadoTela: { ditado: true }, dica: { dica: true },
   }).map(([k, modo]) => [k, (n, rng) => {
-    const w = palavra(n, rng, x => x.length > 2 && (!modo.umTraco || ligados(x, n))); if (!w) return null;
+    const w = palavra(n, rng, x => x.length > 2 && (!modo.umTraco || nSinais(x, n))); if (!w) return null;
     return { ...perguntaPalavra(itemDe(w, n.cap), "tela", [], n.ensinados, rng), variante: k, escrita: modo };
   }])),
   laco(n, rng) {
-    const w = palavra(n, rng, x => { const r = ligados(x, n); return r && r.some((s, i) => CIRC.test(s) && i > 0 && i < r.length - 1 && !vogal(r[i - 1]) && !vogal(r[i + 1])); });
+    const w = palavra(n, rng, x => { const r = nSinais(x, n) && sinaisDe(x, n.cap); return r && r.some((s, i) => CIRC.test(s) && i > 0 && i < r.length - 1 && !vogal(r[i - 1]) && !vogal(r[i + 1])); });
     return w ? { ...perguntaPalavra(itemDe(w, n.cap), "tela", [], n.ensinados, rng), variante: "laco", escrita: { mostra: true, aviso: "O círculo fica por dentro da curva. Entre retas, gira no sentido do relógio." } } : null;
   },
   aplicarRegra(n, rng) {
@@ -314,6 +322,12 @@ export const G = {
     const w = um(conteudo.numeros, rng), item = { palavra: w, cap: 18 };
     return rng() < 0.5 ? { tipo: "digitar", variante: "numeros", item, conceitos: [] } : opcao("numeros", { titulo: "Que número é este?", estimulo: { w, cap: 18 }, opcoes: textos([w, ...embaralhar(conteudo.numeros.filter(x => x !== w), rng).slice(0, 3)]), resposta: w, item }, rng);
   },
+  // rua, número, cidade e CEP: palavras, maiúsculas e algarismos juntos
+  endereco(n, rng) {
+    const E = conteudo.enderecos, num = k => String(Math.floor(rng() * 9 * 10 ** (k - 1)) + 10 ** (k - 1)), cep = `0${num(4)}`, fim = num(3);
+    const partes = [...um(E.vias, rng).split(" "), num(2 + Math.floor(rng() * 2)), um(E.cidades, rng), "CEP", cep, fim];
+    return { tipo: "digitar", variante: "endereco", titulo: "Leia e digite o endereço", frase: partes.map(w => itemDe(w, n.cap)), resposta: `${partes.slice(0, -4).join(" ")}, ${partes.at(-4)}, CEP ${cep}-${fim}`.replace(/ (\d+),/, ", $1,"), conceitos: [] };
+  },
   copiarPapel(n, rng) {
     const w = palavra(n, rng, x => x.length > 3);
     return w ? { tipo: "papel", variante: "copiarPapel", item: itemDe(w, n.cap), checklist: true, conceitos: [] } : null;
@@ -324,7 +338,7 @@ export const G = {
   },
   // ---------- jogos ----------
   labirinto(n, rng) {
-    const w = palavra(n, rng, x => { const r = ligados(x, n); return r?.length >= 4 && r.length <= 8; }), seq = w && ligados(w, n); if (!seq) return null;
+    const w = palavra(n, rng, x => { const k = nSinais(x, n); return k >= 4 && k <= 8; }), seq = w && ligados(w, n); if (!seq) return null;
     // caminho sem cruzar a si mesmo numa grade 4 × 4, da palavra; o resto da grade recebe outros sinais
     const T = 4, livres = p => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => [p[0] + a, p[1] + b]).filter(([a, b]) => a >= 0 && b >= 0 && a < T && b < T);
     for (let k = 0; k < 60; k++) {
@@ -348,9 +362,10 @@ export const G = {
   },
   cruzada(n, rng) {
     for (let k = 0; k < 30; k++) {
-      const a = palavra(n, rng, x => { const r = ligados(x, n); return r?.length >= 3 && r.length <= 5; }), sa = a && ligados(a, n); if (!sa) return null;
-      const b = palavra(n, rng, x => { const r = x !== a && ligados(x, n); return r && r.length >= 3 && r.length <= 5 && r.some(s => sa.includes(s)); }), sb = b && ligados(b, n); if (!sb) continue;
-      const s = sa.find(x => sb.includes(x)), ia = sa.indexOf(s), ib = sb.indexOf(s);
+      const a = palavra(n, rng, x => { const k = nSinais(x, n); return k >= 3 && k <= 5; }), sa = a && ligados(a, n); if (!sa) return null;
+      const b = palavra(n, rng, x => { const k = x === a ? 0 : nSinais(x, n); return k >= 3 && k <= 5 && sinaisDe(x, n.cap).some(s => sa.includes(s)); }), sb = b && ligados(b, n); if (!sb) continue;
+      const s = sa.find(x => sb.includes(x)); if (!s) continue;
+      const ia = sa.indexOf(s), ib = sb.indexOf(s);
       const pecas = embaralhar([...sa, ...sb.filter((_, i) => i !== ib)], rng).map((nome, id) => ({ id, nome }));
       return { tipo: "cruzada", variante: "cruzada", deitada: { palavra: a, seq: sa }, empe: { palavra: b, seq: sb }, ia, ib, pecas, conceitos: [] };
     }

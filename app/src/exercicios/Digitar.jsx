@@ -12,7 +12,7 @@ export default function Digitar({ questao, sistema, aoResponder }) {
   const montado = useMemo(() => (frase ? null : tracar(sistema, item).montado), [sistema, item, frase]);
   const [texto, setTexto] = useState("");
   const [verificado, setVerificado] = useState(false);
-  const certo = normalizar(texto) === normalizar(resposta);
+  const limpa = t => normalizar(frase ? t.replace(/[.,\s-]/g, "") : t), certo = limpa(texto) === limpa(resposta); // em frase, vírgula, hífen e espaço não contam
 
   return (
     <section className="exercicio">

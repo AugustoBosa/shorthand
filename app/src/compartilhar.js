@@ -10,7 +10,7 @@ export function baixar(blob, nome) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 // texto em Gregg como SVG, em linhas de até `larg` unidades. Traços como linhas: abre em qualquer programa
-export function paraSvg(palavras, { larg = 900, legenda = true, cap } = {}) {
+function corpoDe(palavras, { larg = 900, legenda = true, cap } = {}) {
   let x = 30, y = 90, corpo = "";
   for (const palavra of palavras) {
     const m = tracar("gregg", { palavra, cap }).montado;
@@ -22,8 +22,20 @@ export function paraSvg(palavras, { larg = 900, legenda = true, cap } = {}) {
     if (legenda) corpo += `<text x="${x}" y="${y + 78}" fill="#5a6b62" stroke="none" font-family="sans-serif" font-size="15">${palavra.replace(/[<&]/g, c => (c === "<" ? "&lt;" : "&amp;"))}</text>`;
     x += w + 34;
   }
-  const h = y + 100;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${larg} ${h}" width="${larg}" height="${h}"><rect width="100%" height="100%" fill="#fff"/><g fill="none" stroke="#16243b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${corpo}</g></svg>`;
+  return { corpo, h: y + 100 };
+}
+const TRACO = 'fill="none" stroke="#16243b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+export function paraSvg(palavras, opcoes = {}) {
+  const { larg = 900 } = opcoes, { corpo, h } = corpoDe(palavras, opcoes);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${larg} ${h}" width="${larg}" height="${h}"><rect width="100%" height="100%" fill="#fff"/><g ${TRACO}>${corpo}</g></svg>`;
+}
+// cartão-postal: mensagem em Gregg à esquerda, selo e destinatário à direita
+export function cartaoPostal(palavras, para) {
+  const { corpo, h } = corpoDe(palavras, { larg: 700, legenda: false }), k = Math.min(0.68, 500 / h), nome = para.replace(/[<&]/g, c => (c === "<" ? "&lt;" : "&amp;"));
+  const selo = corpoDe(["carta"], { larg: 400, legenda: false }).corpo;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600"><rect width="900" height="600" fill="#f7fbf5"/><rect x="16" y="16" width="868" height="568" fill="none" stroke="#b9d3c4" stroke-width="2"/><path d="M520 60V540" stroke="#cf3f4f" stroke-width="2"/>`
+    + `<g transform="translate(24 50) scale(${k.toFixed(3)})" ${TRACO}>${corpo}</g><g><rect x="740" y="44" width="116" height="138" fill="#f6b92f" stroke="#16243b" stroke-width="3" stroke-dasharray="7 5"/><g transform="translate(736 60) scale(.6)" ${TRACO}>${selo}</g></g>`
+    + `<path d="M560 330H850M560 400H850M560 470H850" stroke="#8fb5a0" stroke-width="2"/><text x="566" y="320" font-family="sans-serif" font-size="26" fill="#16243b">${nome}</text></svg>`;
 }
 export function baixarPng(svg, nome) {
   const img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));

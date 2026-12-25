@@ -4,6 +4,7 @@ import { vocabulario } from "../curso.js";
 import { embaralhar } from "../util.js";
 import { tracar } from "../motor/index.js";
 import Sinal from "../Sinal.jsx";
+import { Ouvir } from "../Casca.jsx";
 import { dizer, fala } from "../dizer.js";
 import { conteudo } from "../variantes.js";
 import { itemDe, nivelDe } from "../nivel.js";
@@ -17,7 +18,7 @@ function Conferir({ sistema, item, marcado, aoMarcar }) {
     <figure className="cartao-sinal">
       <Sinal montado={montado} />
       <figcaption>
-        <strong>{item.palavra}</strong>
+        <strong>{item.palavra}</strong> <Ouvir palavra={item.palavra} />
         <label className="marcar"><input type="checkbox" checked={marcado} onChange={e => aoMarcar(e.target.checked)} /> Acertei</label>
       </figcaption>
     </figure>
@@ -54,10 +55,10 @@ export default function Ditado({ progresso, eventos = [], atualizar, aoTerminar 
     p = registrarDitado(p, { sistema: "gregg", ppm, acertos: n, total: itens.length });
     const { progresso: final, xpGanho } = concluirLicao(p, null, n);
     atualizar(final);
-    aoTerminar({ titulo: `Ditado: ${ppm} palavras por minuto`, voltar: "#/praticar", cabecalho: "Ditado concluído", acertos: n, total: itens.length, xpGanho });
+    aoTerminar({ titulo: `Ditado: ${ppm} palavras por minuto`, voltar: "#/curso", cabecalho: "Ditado concluído", acertos: n, total: itens.length, xpGanho });
   }
 
-  const topo = <header className="topo"><a href="#/praticar" aria-label="Sair do ditado">✕</a><h1>Ditado</h1></header>;
+  const topo = <header className="topo"><a href="#/curso" aria-label="Sair do ditado">✕</a><h1>Ditado</h1></header>;
 
   if (!itens.length && fonte === "curso" && !(progresso.xp > 0)) return <main>{topo}<p>Conclua um módulo do Gregg no <a className="link" href="#/curso">curso</a> para liberar o ditado.</p></main>;
   if (fase === "config") return (

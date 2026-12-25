@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { curso, contexto } from "../src/curso.js";
-import { montarModulo, montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, taxa, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
+import { montarModulo, montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, taxa, chave, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
 import { tracar } from "../src/motor/index.js";
 import { sinaisDe, nasal, itemOk, aplica, POSICAO } from "../src/palavras.js";
 
 const rng = (s = 1) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-const TIPOS = ["som", "escolha"];
+const TIPOS = ["som", "escolha", "opcao", "tocar", "baldes"];
 const F = curso.unidades[0];
 
 describe("módulo", () => {
@@ -16,7 +16,7 @@ describe("módulo", () => {
       const qs = plano.questoes[passo];
       expect(qs.length, `${m.id} ${passo}`).toBeGreaterThan(0);
       qs.forEach(q => expect(TIPOS).toContain(q.tipo));
-      qs.forEach(q => expect(q.opcoes.length).toBeGreaterThanOrEqual(2));
+      qs.forEach(q => expect((q.opcoes ?? q.pecas ?? q.itens).length).toBeGreaterThanOrEqual(2));
     }
   });
 
@@ -61,22 +61,22 @@ describe("módulo", () => {
 describe("passos por tipo", () => {
   it("som, sinal, par e regra", () => {
     expect(passosDe({ tipo: "som" })).toEqual(["guia", "ver", "distinguir", "aplicar", "ritmo"]);
-    expect(passosDe({ tipo: "sinal" })).toEqual(["guia", "ver", "distinguir", "montar", "escrever", "ritmo"]);
-    expect(passosDe({ tipo: "par" })).toEqual(["guia", "distinguir", "montar", "escrever", "ritmo"]);
-    expect(passosDe({ tipo: "regra" })).toEqual(["guia", "ver", "distinguir", "escrever", "ritmo"]);
+    expect(passosDe({ tipo: "sinal" })).toEqual(["guia", "ver", "distinguir", "montar", "escrever", "usar", "ritmo"]);
+    expect(passosDe({ tipo: "par" })).toEqual(["guia", "distinguir", "montar", "escrever", "usar", "ritmo"]);
+    expect(passosDe({ tipo: "regra" })).toEqual(["guia", "ver", "distinguir", "montar", "escrever", "usar", "ritmo"]);
     expect(passoMeta({ tipo: "som" })).toBe("aplicar");
     expect(passoMeta({ tipo: "par" })).toBe("escrever");
   });
 });
 
-const TIPOS_G = ["sinal", "parear", "ler", "contornar", "montar", "tela", "digitar", "escolha", "som", "regra", "opcao", "tocar", "ordenar"];
+const TIPOS_G = ["sinal", "parear", "ler", "contornar", "montar", "tela", "digitar", "escolha", "som", "regra", "opcao", "tocar", "ordenar", "completar", "baldes", "cartao", "medir", "papel"];
 describe("módulos do Gregg", () => {
   const ms = curso.unidades.filter(u => !u.fonetica).flatMap(u => u.modulos.map(m => [m.id, m, u]));
   it.each(ms)("%s: passos com questões, sem repetir, e só sinais ensinados", (_, m) => {
     const { ensinados, cap, regras } = contexto(m);
     const plano = montarModulo(m, { rng: rng(), limiteMs: 9000 });
     expect(plano.passos.length, `${m.id} sem exercício`).toBeGreaterThanOrEqual(2);
-    const todas = Object.values(plano.questoes).flat().map(q => JSON.stringify([q.tipo, q.sinal, q.modo, q.variante, q.item?.palavra, q.pergunta, q.sinais]));
+    const todas = Object.values(plano.questoes).flat().map(chave);
     expect(new Set(todas).size, `${m.id} repete questão`).toBe(todas.length);
     for (const passo of plano.passos.slice(1)) {
       const qs = plano.questoes[passo];
@@ -143,7 +143,7 @@ describe("módulos de som com variedade", () => {
   it.each(["F.01", "F.04", "F.11"])("%s: nenhum passo repete questão", id => {
     const m = F.modulos.find(x => x.id === id);
     for (const passo of PASSOS.slice(1)) for (const s of [1, 2, 3]) {
-      const chaves = montarPasso(m, passo, { rng: rng(s) }).map(q => JSON.stringify([q.tipo, q.pergunta, q.modo, q.sons, q.alvo, q.palavra, q.ex]));
+      const chaves = montarPasso(m, passo, { rng: rng(s) }).map(chave);
       expect(new Set(chaves).size, `${id} ${passo} semente ${s}`).toBe(chaves.length);
     }
   });

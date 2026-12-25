@@ -113,7 +113,7 @@ progress::-moz-progress-bar { background: var(--ok); }
 .palavra-gregg small { min-height: 20px; }
 
 /* listas e blocos de conteúdo */
-.lista, .treinos, .modulos, .conquistas, .barras, .motivos, .roteiro, .baldes, .historico { list-style: none; margin: 8px 0; padding: 0; }
+.lista, .modulos, .conquistas, .barras, .motivos, .roteiro, .baldes, .historico { list-style: none; margin: 8px 0; padding: 0; }
 .lista { background: var(--folha); border: 1.5px solid var(--borda); border-radius: var(--raio); }
 .lista li + li { border-top: 1px solid var(--borda); }
 .lista a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 10px 14px; text-decoration: none; }
@@ -130,11 +130,6 @@ progress::-moz-progress-bar { background: var(--ok); }
 .selo { display: inline-block; flex: none; padding: 2px 9px; border-radius: 99px; background: var(--marca); color: var(--tinta); font-size: 13px; font-weight: 600; }
 .conta.duelo { flex: 1; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; }
 .conta { flex: none; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.grupo h2 { display: flex; align-items: center; gap: 12px; }
-.treinos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; }
-.treinos a { display: grid; align-content: start; height: 100%; min-height: 72px; padding: 12px 14px; background: var(--folha); border: 1.5px solid var(--borda); border-radius: var(--raio); text-decoration: none; }
-.treinos a:hover { border-color: var(--tinta); }
-.treinos span { font-size: 15px; color: var(--suave); }
 
 /* curso */
 .unidade { background: var(--folha); border: 1.5px solid var(--borda); border-radius: var(--raio); margin: 10px 0; padding: 0 14px; scroll-margin-top: 12px; }
@@ -150,6 +145,9 @@ progress::-moz-progress-bar { background: var(--ok); }
 .modulos li > * { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 0; text-decoration: none; }
 .modulos a:hover span { text-decoration: underline; }
 .modulos i { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 1.5px solid var(--borda); border-radius: 50%; font-style: normal; font-size: 14px; font-weight: 700; }
+.modulos .parada { margin-left: 16px; }
+.modulos .parada i { border-radius: 8px; }
+.modulos .parada small { display: block; color: var(--suave); font-size: 14px; }
 .modulos i.feito { background: var(--ok-fundo); border-color: var(--ok); color: var(--ok); }
 .modulos i.aberto { background: var(--lapis); border-color: var(--lapis); color: var(--no-lapis); }
 .trancado { color: var(--suave); }
@@ -314,10 +312,14 @@ progress::-moz-progress-bar { background: var(--ok); }
 .barras i { height: 14px; background: var(--fonetica); border-radius: 0 4px 4px 0; min-width: 2px; }
 .conquistas li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--borda); }
 .conquistas .feita small { color: var(--ok); font-weight: 700; }
-.evolucao { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.evolucao figure { margin: 0; text-align: center; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 12px 0; }
+.galeria figure { margin: 0; padding: 8px; text-align: center; background: var(--folha); border: 1.5px solid var(--borda); border-radius: var(--raio); }
+.galeria small { display: block; color: var(--suave); }
+.postal { display: block; width: 100%; height: auto; border-radius: var(--raio); }
+.faixa-parada { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: var(--folha); border-bottom: 1.5px solid var(--borda); font-weight: 600; }
+@media print { .faixa-parada { display: none; } }
 .traco-mini { width: 96px; height: 60px; vertical-align: middle; }
-.evolucao .traco-mini { width: 50%; height: auto; }
+.galeria .traco-mini { width: 100%; height: auto; }
 .traco-mini path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
 .semanas { width: 100%; border-collapse: collapse; font-size: 15px; }
 .semanas caption { text-align: left; color: var(--suave); padding-bottom: 4px; }

@@ -10,8 +10,9 @@ export function moduloAtual(p, tudo = false) {
   return modulos.filter(x => estado(p, x.id).concluido).at(-1) ?? modulos.find(m => m.id === "I.14");
 }
 const guardados = new Map();
-export function nivelDe(p, tudo = false) {
-  const m = moduloAtual(p, tudo);
+export const nivelDe = (p, tudo = false) => nivelDoModulo(moduloAtual(p, tudo));
+export const nivelEm = id => nivelDoModulo(modulos.find(m => m.id === id));
+function nivelDoModulo(m) {
   if (!guardados.has(m.id)) {
     const { ensinados, cap, regras } = contexto(m);
     guardados.set(m.id, { modulo: m, ensinados, cap, regras, palavras: palavrasCom(ensinados, cap, { regras, max: 700 }) });

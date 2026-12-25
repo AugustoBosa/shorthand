@@ -30,6 +30,7 @@ export function valido(p) {
     && (p.protecoes === undefined || (Number.isInteger(p.protecoes) && p.protecoes >= 0 && p.protecoes <= MAX_PROTECOES))
     && (p.ditados === undefined || (Array.isArray(p.ditados) && p.ditados.every(d => Number.isFinite(d?.ppm) && Number.isFinite(d?.acertos) && d?.total > 0)))
     && (p.leituras === undefined || (Array.isArray(p.leituras) && p.leituras.every(l => typeof l?.id === "string" && Number.isFinite(l?.ppm))))
+    && (p.escritas === undefined || (Array.isArray(p.escritas) && p.escritas.every(l => Number.isFinite(l?.ppm) && /^\d{4}-\d{2}-\d{2}$/.test(l?.data))))
     && (p.hoje === undefined || (!!p.hoje && Number.isFinite(p.hoje.xp) && /^\d{4}-\d{2}-\d{2}$/.test(p.hoje.dia)))
     && (p.sinais === undefined || (!!p.sinais && typeof p.sinais === "object" && !Array.isArray(p.sinais) && Object.values(p.sinais).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))))
     && (p.revisao === undefined || (!!p.revisao && typeof p.revisao === "object" && !Array.isArray(p.revisao)
@@ -52,7 +53,13 @@ export function registrarSinais(p, nomes, sistema, acertou, dia = hoje()) {
   const sinais = { ...p.sinais };
   for (const nome of new Set(nomes)) {
     const k = `${sistema}:${nome}`, ant = sinais[k] ?? { acertos: 0, erros: 0 };
-    sinais[k] = { ...revisar({ [k]: ant }, k, acertou, dia)[k], acertos: ant.acertos + (acertou ? 1 : 0), erros: ant.erros + (acertou ? 0 : 1) };
+    const acertos = ant.acertos + (acertou ? 1 : 0), erros = ant.erros + (acertou ? 0 : 1);
+    // dominar pede acertos em dias distintos: no mesmo dia, só o primeiro acerto sobe a caixa
+    if (acertou && ant.subiu === dia) { sinais[k] = { ...ant, acertos, erros }; continue; }
+    const novo = revisar({ [k]: ant }, k, acertou, dia)[k];
+    // quem erra muito o sinal o revê antes; quem quase não erra, depois
+    const taxa = acertos / (acertos + erros), fator = taxa < 0.7 ? 0.5 : taxa > 0.95 && acertos >= 10 ? 1.3 : 1;
+    sinais[k] = { ...novo, ...(acertou && { proxima: somaDias(dia, Math.max(1, Math.round(INTERVALOS[novo.caixa - 1] * fator))), subiu: dia }), acertos, erros };
   }
   return { ...p, sinais };
 }
@@ -61,7 +68,7 @@ export const pendentesSinais = (p, sistema, dia = hoje()) => Object.entries(p.si
   .sort((a, b) => a[1].proxima.localeCompare(b[1].proxima))
   .map(([k]) => k.slice(sistema.length + 1));
 // Limiares de domínio, em caixas de Leitner (INTERVALOS = 1, 2, 4, 7, 15, 30 dias). Escolha nossa, não medida:
-// caixa 3 = 3 acertos seguidos, o que espaça a revisão para 4 dias; é onde o sinal deixa de ser "de ontem".
+// caixa 3 = acertos em 3 dias distintos sem erro no meio, o que espaça a revisão para 4 dias; é onde o sinal deixa de ser "de ontem".
 export const CAIXA_DOMINADO = 3;
 // novo (nunca visto) | fraco (errou por último) | aprendendo | dominado
 export const dominio = (p, sistema, nome) => {
@@ -109,6 +116,8 @@ export const definirMeta = (p, meta) => ({ ...p, meta });
 export const registrarDitado = (p, { sistema, ppm, acertos, total }, dia = hoje()) => ({ ...p, ditados: [...(p.ditados ?? []), { sistema, ppm, acertos, total, data: dia }].slice(-30) });
 // leitura de textos: palavras por minuto e se acertou a pergunta
 export const registrarLeitura = (p, { id, ppm, certo }, dia = hoje()) => ({ ...p, leituras: [...(p.leituras ?? []), { id, ppm, certo, data: dia }].slice(-60) });
+// escrita livre: palavras certas em um minuto
+export const registrarEscrita = (p, ppm, dia = hoje()) => ({ ...p, escritas: [...(p.escritas ?? []), { ppm, data: dia }].slice(-60) });
 export const melhorLeitura = (p, id) => Math.max(0, ...(p.leituras ?? []).filter(l => l.id === id && l.certo).map(l => l.ppm));
 // registro semanal: por semana (começa na segunda), quantos ditados e o melhor ritmo com 80% ou mais
 export const segundaDe = dia => { const d = new Date(`${dia}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };

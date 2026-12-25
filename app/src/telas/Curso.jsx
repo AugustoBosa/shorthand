@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
 import { curso, estado, estadoUnidade, moduloLiberado, unidadeLiberada, unidadeFeita, proximoPasso } from "../curso.js";
 import { Topo } from "../Casca.jsx";
+import { paradasDepois } from "../progressao.js";
+import { acharPratica } from "../praticas.js";
+import { Fragment } from "react";
 
 export default function Curso({ progresso }) {
   const prox = proximoPasso(progresso), aberta = useRef(null);
@@ -8,7 +11,7 @@ export default function Curso({ progresso }) {
   return (
     <main>
       <Topo titulo={curso.nome}><a className="placar" href="#/historico">Histórico</a></Topo>
-      <p>Uma ideia por módulo. Cada unidade abre depois do desafio da anterior.</p>
+      <p>Uma ideia por módulo. Entre os módulos, as paradas ★ usam o que você já viu. Cada unidade abre depois do desafio da anterior.</p>
       {curso.unidades.map((u, iu) => {
         const feitos = u.modulos.filter(m => estado(progresso, m.id).concluido).length, livre = unidadeLiberada(progresso, iu), atual = prox.unidade === u.id, desafio = estadoUnidade(progresso, u.id).desafio;
         return (
@@ -24,7 +27,8 @@ export default function Curso({ progresso }) {
               {u.modulos.map((m, j) => {
                 const e = estado(progresso, m.id), pode = livre && moduloLiberado(u, progresso, j), cor = e.concluido ? "feito" : pode ? "aberto" : "";
                 const dentro = <><i className={cor} aria-hidden="true">{e.concluido ? "✓" : j + 1}</i><span>{m.titulo}</span></>;
-                return <li key={m.id}>{pode ? <a href={`#/modulo/${m.id}`} aria-label={`${m.id}, ${m.titulo}${e.concluido ? ", feito" : ""}`}>{dentro}</a> : <span className="trancado" aria-label={`${m.titulo}, ainda fechado`}>{dentro}</span>}</li>;
+                return <Fragment key={m.id}><li>{pode ? <a href={`#/modulo/${m.id}`} aria-label={`${m.id}, ${m.titulo}${e.concluido ? ", feito" : ""}`}>{dentro}</a> : <span className="trancado" aria-label={`${m.titulo}, ainda fechado`}>{dentro}</span>}</li>
+                  {paradasDepois(m.id).map(x => { const t = acharPratica(x.treino), feita = estado(progresso, x.id).concluido, abre = livre && e.concluido, d = <><i className={feita ? "feito" : abre ? "aberto" : ""} aria-hidden="true">{feita ? "✓" : "★"}</i><span>{t.nome}<small>{t.texto}</small></span></>; return <li key={x.id} className="parada">{abre ? <a href={`#/parada/${x.id}`}>{d}</a> : <span className="trancado">{d}</span>}</li>; })}</Fragment>;
               })}
             </ol>
             <div className="acoes">
@@ -34,6 +38,9 @@ export default function Curso({ progresso }) {
           </details>
         );
       })}
+      <h2>Material do curso</h2>
+      <p>Para repetir ou usar com as suas próprias palavras.</p>
+      <ul className="lista">{[["#/leitura", "Textos e o seu próprio texto"], ["#/vocabulario", "Vocabulário e a sua lista"], ["#/ditado", "Ditado no papel"], ["#/imprimir", "Folhas para imprimir"], ["#/dupla", "Em dupla"], ["#/escrita", "Tudo o que você escreveu"]].map(([h, n]) => <li key={h}><a href={h}><span>{n}</span></a></li>)}</ul>
     </main>
   );
 }

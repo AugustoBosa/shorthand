@@ -4,23 +4,24 @@ import { embaralhar } from "./util.js";
 import { perguntaSinal, perguntaParear, perguntaPalavra } from "./sessao.js";
 import { palavrasCom } from "./palavras.js";
 import { REGRAS } from "./regras.js";
-import { contexto } from "./curso.js";
+import { contexto, curso } from "./curso.js";
 import { G } from "./variantes.js";
+import { planoDe, dificuldade, VARIADOS } from "./progressao.js";
 
 // Passos de um módulo (spec, seção 3.1). Módulo "som": guia → ver → distinguir → aplicar (meta) → ritmo.
-// Fase 3 acrescenta os passos de "sinal", "par" e "regra" (montar, escrever) aqui mesmo.
+// "usar" = palavra e frase em contexto. Que formatos entram em cada passo e módulo: progressao.js.
 export const PASSOS = ["guia", "ver", "distinguir", "aplicar", "ritmo"];
 export const PASSO_META = "aplicar";
 export const PASSOS_DE = {
   som: PASSOS,
-  sinal: ["guia", "ver", "distinguir", "montar", "escrever", "ritmo"],
-  par: ["guia", "distinguir", "montar", "escrever", "ritmo"],
-  regra: ["guia", "ver", "distinguir", "escrever", "ritmo"],
+  sinal: ["guia", "ver", "distinguir", "montar", "escrever", "usar", "ritmo"],
+  par: ["guia", "distinguir", "montar", "escrever", "usar", "ritmo"],
+  regra: ["guia", "ver", "distinguir", "montar", "escrever", "usar", "ritmo"],
 };
 export const passosDe = m => PASSOS_DE[m.tipo] ?? PASSOS;
 export const passoMeta = m => (m.tipo === "som" || !PASSOS_DE[m.tipo] ? PASSO_META : "escrever");
 export const META = 0.8;
-const TAMANHO = { ver: 5, distinguir: 7, aplicar: 6, montar: 6, escrever: 6, ritmo: 8 };
+const TAMANHO = { ver: 5, distinguir: 8, aplicar: 6, montar: 5, escrever: 6, usar: 4, ritmo: 6 };
 
 const escolha = (p, rng) => ({ tipo: "escolha", ...p, opcoes: embaralhar(p.opcoes, rng) });
 // "que som é?" só entre o som e outro (o par, se houver)
@@ -61,14 +62,32 @@ function geradoresGregg(m, passo, rng) {
   const desenhar = s => () => { const q = perguntaPalavra({ palavra: s, sinais: [s], cap, estrito: true }, "tela", [], ensinados, rng); return q.pecas ? q : null; };
   const contornar = s => () => (umSo ? null : { ...perguntaSinal(s, "nome", saber, rng), tipo: "contornar" });
   const parear = () => (foco.length && saber.length >= 4 ? perguntaParear(foco, saber, rng) : null);
-  // formatos dos treinos (variantes.js) com as palavras do módulo; sem palavras bastantes, ficam de fora
-  const n = { modulo: m, ensinados, cap, regras, palavras: ws }, varia = (...nomes) => (m.itens || ws.length < 6 ? [] : nomes.map(x => () => G[x](n, rng)));
   if (passo === "ver") return [...foco.map(ver), ...ps.slice(0, 2)];
-  if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...(regra ? [regra] : []), ...varia("paresMinimos", "erroPlantado"), ...ps];
-  if (passo === "montar") return [...foco.map(contornar), montar, ...varia("reordenar")];
+  if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...(regra ? [regra] : []), ...ps];
+  if (passo === "montar") return [...foco.map(contornar), montar];
   if (passo === "escrever") return [tela, digitar, tela, ...(ws.length ? [] : [...foco.map(desenhar), ...foco.map(reconhecer), ...ps])];
-  if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...(regra ? [regra] : []), ...varia("flash"), ...ps];
+  if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...(regra ? [regra] : []), ...ps];
   return [];
+}
+
+// formatos variados (variantes.js) do passo, na ordem do plano. As palavras são as do módulo; se forem poucas, entram as já vistas
+const plano = planoDe(curso.unidades.flatMap(u => u.modulos)), niveis = new Map(), DE_REGRA = /^(comSem|baldesRegra|qualRegra|excecao|cartaoRegra|aplicarRegra)$/;
+function nivelDoModulo(m) {
+  if (!niveis.has(m.id)) {
+    const c = contexto(m), vistas = m.tipo === "som" ? m.exemplos ?? [] : palavrasCom(c.ensinados, c.cap, { regras: c.regras, max: 120 });
+    const minhas = m.itens || m.tipo === "som" ? [] : palavrasCom(c.ensinados, c.cap, { foco: c.ensina ? [] : c.foco, regras: c.regras, so: c.ensina });
+    const todas = [...new Set([...minhas, ...vistas])], base = { modulo: m, ensinados: c.ensinados, cap: c.cap, regras: c.regras, foco: c.foco, ensina: c.ensina };
+    niveis.set(m.id, { geral: { ...base, palavras: todas }, doModulo: { ...base, palavras: minhas.length >= 6 ? minhas : todas } });
+  }
+  return niveis.get(m.id);
+}
+function variados(m, passo, rng, vistas) {
+  const qs = [], { geral, doModulo } = nivelDoModulo(m);
+  for (const id of plano.get(`${m.id}/${passo}`) ?? []) {
+    if (qs.length >= VARIADOS[passo]) break;
+    qs.push(...colher([() => G[id](DE_REGRA.test(id) || passo === "usar" ? geral : doModulo, rng)], 1, vistas, 3));
+  }
+  return qs;
 }
 
 // geradores: cada um devolve uma questão nova (ou null quando o som não rende aquele tipo)
@@ -85,10 +104,10 @@ function geradores(m, passo, rng) {
 }
 // roda os geradores em ordem até ter n questões (desiste depois de 30 nulos seguidos)
 // vistas: chaves já usadas no módulo (passos anteriores); a mesma pergunta não volta. Sem material, o passo fica curto
-const chave = q => JSON.stringify([q.tipo, q.sinal, q.modo, q.variante, q.item?.palavra, q.pergunta, q.sinais, q.tipo === "som" && [q.modo, q.sons, q.alvo, q.palavra, q.ex]]);
-function colher(gs, n, vistas = new Set()) {
+export const chave = q => JSON.stringify([q.tipo, q.sinal, q.modo, q.variante, q.item?.palavra, q.pergunta, q.titulo, q.resposta, q.sinais, q.tipo === "som" && [q.modo, q.sons, q.alvo, q.palavra, q.ex]]);
+function colher(gs, n, vistas = new Set(), nulosMax = 30) {
   const qs = [];
-  for (let k = 0, nulos = 0; qs.length < n && gs.length && nulos < 30; k++) {
+  for (let k = 0, nulos = 0; qs.length < n && gs.length && nulos < nulosMax; k++) {
     const q = gs[k % gs.length](), c = q && chave(q);
     if (q && !vistas.has(c)) { vistas.add(c); qs.push(q); nulos = 0; } else nulos++;
   }
@@ -105,7 +124,9 @@ export function montarModulo(m, opts = {}) {
 export function montarPasso(m, passo, { rng = Math.random, reforco = [], limiteMs = null, vistas = new Set() } = {}) {
   const n = TAMANHO[passo];
   if (!n) return []; // guia não tem questões
-  let qs = colher(geradores(m, passo, rng), n, vistas);
+  const v = variados(m, passo, rng, vistas);
+  if (passo === "usar") return v.length > 1 ? porDificuldade(v) : []; // só formatos em contexto
+  let qs = [...v, ...colher(geradores(m, passo, rng), n - v.length, vistas)];
   if (qs.length < (m.tipo === "som" && passo !== "ver" ? n : 3)) qs = [...qs, ...colher(geradores(m, "distinguir", rng), n - qs.length, vistas)]; // som sem "como soa" nem "letras" (a, i, u)
   if (!qs.length) return []; // passo sem material: o reforço não o sustenta sozinho
   if (passo === "ritmo") return embaralhar(qs, rng).map(q => ({ ...q, limiteMs }));
@@ -114,8 +135,10 @@ export function montarPasso(m, passo, { rng = Math.random, reforco = [], limiteM
     SONS[id] ? (passo === "ver" ? ouvir2(id, rng) : qOuvir(id, rng))
     : ens.includes(id) ? perguntaSinal(id, "nome", ens, rng)
     : null).filter(q => q && !vistas.has(chave(q)) && vistas.add(chave(q))).map(q => ({ ...q, reforco: true }));
-  return [...qs, ...extra];
+  return [...porDificuldade(qs), ...extra];
 }
+// dentro do passo, do mais fácil ao mais difícil
+const porDificuldade = qs => [...qs].sort((a, b) => dificuldade(a) - dificuldade(b));
 
 // desafio: 1 de distinguir e 1 de aplicar por módulo, embaralhadas, até 12, com tempo
 export const montarDesafioUnidade = (u, { rng = Math.random, limiteMs = null } = {}) =>

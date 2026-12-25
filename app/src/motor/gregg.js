@@ -508,6 +508,7 @@ const UNIDADE = { "réis": ["DESUNE", "R"], reais: ["DESUNE", "R"], real: ["DESU
 const ESCALA_NUMERO = 0.4;
 function sinaisNumero(texto) {
   const [num, unidade] = texto.split(" ");
+  if (/^0\d+$/.test(num)) return { ids: [...num].flatMap((d, k) => (k ? ["ALINHA", d] : [d])), avisos: [] }; // código (CEP): algarismo por algarismo, sem perder o zero
   let n = Number(num.replace(/\D/g, "")), fim = [];
   if (n >= 1e6 && n % 1e6 === 0) [n, fim] = [n / 1e6, ["SEPARA", "M"]];
   else if (n >= 1000 && n % 1000 === 0) [n, fim] = [n / 1000, ["DESUNE", "I"]];

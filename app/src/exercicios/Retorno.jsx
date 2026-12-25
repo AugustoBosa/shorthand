@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import Fon from "../Fon.jsx";
+import { Ouvir } from "../Casca.jsx";
 import { avisar } from "../prefs.js";
 import { Cronometro, Ritmo } from "./cronometro.js";
 
@@ -7,14 +8,14 @@ const CAUSAS = ["tamanho", "direção", "vogal", "regra", "distração"];
 
 // resultado da questão. acao = botões próprios no lugar do "Continuar"
 export default function Retorno({ certo, titulo, resposta, motivo, nota, acao, aoContinuar }) {
-  const marcar = useContext(Cronometro), { rapido, confundiu } = useContext(Ritmo), [causa, setCausa] = useState(null);
+  const marcar = useContext(Cronometro), { rapido, confundiu, palavra } = useContext(Ritmo), [causa, setCausa] = useState(null);
   useEffect(() => {
     marcar?.(); avisar(certo);
     if (rapido && certo) { const t = setTimeout(aoContinuar, 320); return () => clearTimeout(t); }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <footer className={`retorno ${certo ? "ok" : "erro"}`} role="status">
-      <strong>{titulo ?? (certo ? "Correto!" : <>Resposta: <Fon>{resposta}</Fon></>)}</strong>
+      <strong>{titulo ?? (certo ? "Correto!" : <>Resposta: <Fon>{resposta}</Fon></>)} {!rapido && <Ouvir palavra={palavra} />}</strong>
       {!certo && motivo && <p className="motivo"><Fon>{motivo}</Fon></p>}
       {nota}
       {!certo && !rapido && confundiu && (

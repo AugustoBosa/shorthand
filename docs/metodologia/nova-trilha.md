@@ -49,7 +49,8 @@ A dificuldade sobe no exercício e no conteúdo.
 | 2 Distinguir | Separa o novo dos parecidos já vistos, entre 4 opções | `Reconhecer`, `Parear`, `Ler`, `Completar`; `Regra` em módulo de regra |
 | 3 Montar | Produz com ajuda | `Contornar`, `Montar` |
 | 4 Escrever | Produz sem ajuda e lê sem opções (meta ≥ 80%) | `Tela`, `Digitar` |
-| 5 Ritmo | O mesmo conteúdo, com tempo por item | mesmos tipos, cronometrados |
+| 5 Usar | Usa em palavras e frases | ver "Exercícios dos estudos dentro do curso" |
+| 6 Ritmo | O mesmo conteúdo, com tempo por item | mesmos tipos, cronometrados |
 
 Conteúdo dentro do módulo: sinal sozinho → sílaba → palavra curta → palavra com sinais antigos.
 
@@ -412,5 +413,55 @@ Sem conteúdo novo: desafio por bloco (sinais, regras, prefixos e sufixos, frase
 - [Progressão do curso](progressao-do-curso.html), [adaptação Duolingo](adaptacao-duolingo.md), [conteúdo e regras antecipadas](conteudo-e-regras-antecipadas.md), [brainstorm de exercícios](brainstorm-exercicios.md).
 - Ver [referências](../referencias/index.md).
 
-## Formatos novos nos passos (2026-12-25)
-Distinguir ganhou pares mínimos e erro plantado; Montar, reordenar os sinais; Ritmo, flash. Só entram em módulos com pelo menos 6 palavras e usam apenas sinais já ensinados (`varia` em `app/src/modulo.js`).
+## Exercícios dos estudos dentro do curso (2026-12-25)
+Decisão do dono: os exercícios ficam no curso, não em aba separada. A tabela que manda é `app/src/progressao.js`; `app/test/progressao.test.js` confere que todo formato aparece de verdade.
+
+**Passo novo, Usar** (entre Escrever e Ritmo): palavras e frases em contexto. Só entra se houver pelo menos 2 questões com o que já foi ensinado. Módulo de regra ganhou também o passo Montar.
+
+**Como o app escolhe:** cada passo recebe primeiro os formatos já liberados que menos apareceram até ali; o resto são as perguntas de base. Dentro do passo, as questões vão da mais fácil à mais difícil (menos no Ritmo, que é sorteado).
+
+Dificuldade: 1 reconhecer · 2 comparar, com apoio · 3 montar, apoio que some · 4 de memória · 5 em contexto ou sem ver o traço.
+
+| Dif. | Passo | Formatos (módulo de estreia) |
+|---|---|---|
+| 1 | Ver | `direcao` (I.03), `ondeComeca` (I.03), `cartao` (I.03), `noLugar` (II.14), `cartaoRegra` (II.12) |
+| 2 | Distinguir | `mudas` (F.01), `tonica` (F.03), `intruso` (I.10), `rotular` (I.08), `surdoSonoro` (I.15), `comprimento` (I.08), `paresMinimos` (I.10), `comSem` (II.12) |
+| 2 | Montar | `completar` (I.08) |
+| 2 | Escrever | `sobre` (I.03), `laco` (I.05), `proporcao` (I.06) |
+| 3 | Distinguir | `versaoCerta` (I.12), `erroPlantado` (I.12), `vf` (I.12), `baldesRegra` (II.13), `qualRegra` (IV.03), `qualDividir` (X.01), `radicalSufixo` (X.03) |
+| 3 | Aplicar | `contarSons` (F.01), `ditongoHiato` (F.11) |
+| 3 | Montar | `proximo` (I.08), `reordenar` (I.08), `fechar` (I.12) |
+| 3 | Escrever | `guiaSome` (I.12), `dica` (II.03), `inclinada` (III.05), `semLevantar` (II.12) |
+| 3 | Usar | `quantosSinais` (I.08), `revelar` (I.12), `cacaSinal` (I.12), `cacaPalavra` (I.12), `perguntas` (I.16) |
+| 3 | Ritmo | `silaba` (I.09) |
+| 4 | Distinguir | `excecao` (V.05) |
+| 4 | Escrever | `consistencia` (II.08), `aplicarRegra` (III.07), `copiarPapel` (IV.01), `pequeno` (VIII.01) |
+| 4 | Usar | `ouvirEscolher` (II.03), `outraMao` (II.08), `familia` (VI.11), `homofona` (V.11), `montarFrase` (III.07), `ordenarFrase` (III.10), `lacuna` (III.13), `sobrando` (IV.05) |
+| 4 | Ritmo | `flash` (I.12) |
+| 5 | Escrever | `ditadoTela` (V.05), `tracoSome` (X.01), `abreviando` (XVIII.01) |
+| 5 | Usar | `corrigir` (IV.10), `secreta` (VI.04), `proverbio` (VI.18), `numeros` (XVI.05), `endereco` (XVI.05) |
+
+**Paradas** (★ no mapa): treinos inteiros depois de um módulo, só com o que foi ensinado até ele. Não travam o curso e podem ser puladas.
+
+| Unidade | Paradas (depois do módulo) |
+|---|---|
+| I | memoria (I.10), precisao (I.15), aquecer (I.18), caca (I.21) |
+| II | imprimir (II.04), sudoku (II.08), sprint (II.11), zen (II.14) |
+| III | labirinto (III.05), duelo (III.09), cruzada (III.13) |
+| IV | frase (IV.05), piramide (IV.09), tema-verbos (IV.12), ditado (IV.14) |
+| V | relampago (V.05), tema-coloquial (V.08), escrita (V.11) |
+| VI | secreta (VI.04), tema-comida (VI.07), flash-comuns (VI.11), texto-gato (VI.13), texto-recado (VI.16), texto-raposa (VI.18) |
+| VII | tema-siglas (VII.03), texto-manha (VII.07), proverbios (VII.09), texto-corvo (VII.12) |
+| VIII | tema-conjugados (VIII.03), texto-feira (VIII.06) |
+| IX | ditado (IX.04), texto-chuva (IX.07) |
+| X | tema-aula (X.03), texto-aula (X.06) |
+| XI | dupla (XI.05), texto-cigarra (XI.10), escrita (XI.15) |
+| XII | tema-profissoes (XII.05), texto-memoria (XII.10), duelo-rapido (XII.14) |
+| XIII | tema-estrangeiras (XIII.05), texto-lebre (XIII.11), tema-dificeis (XIII.16) |
+| XIV | tema-carta (XIV.05), novas (XIV.09), texto-farol (XIV.12) |
+| XV | frase (XV.04), postal (XV.07) |
+| XVI | tema-nomes (XVI.01), numeros (XVI.03), enderecos (XVI.05) |
+| XVII | aquecer (XVII.01), longo (XVII.02), ditado (XVII.03), antes (XVII.04), escrita (XVII.04) |
+| XVIII | tema-trabalho (XVIII.03), abreviar (XVIII.05) |
+| XIX | texto-ata (XIX.02) |
+| XX | tema-cidades (XX.03), texto-bolo (XX.04) |

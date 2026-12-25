@@ -81,3 +81,21 @@ describe("Unidade I", () => {
     });
   });
 });
+
+import { PARADAS } from "../src/progressao.js";
+import { proximoPasso } from "../src/curso.js";
+describe("paradas no caminho", () => {
+  const feitos = (ate, extra = {}) => { let p = vazio(); for (const m of curso.unidades[1].modulos) { p = marcarModulo(p, m.id, { concluido: true, ...extra }); if (m.id === ate) break; } return p; };
+  it("vem depois do módulo dela, pode ser pulada e não volta depois de feita", () => {
+    const x = proximoPasso(feitos("I.10"));
+    expect(x.href).toBe("#/parada/I.10+memoria");
+    expect(x.pular).toBe("#/modulo/I.11");
+    expect(proximoPasso(marcarModulo(feitos("I.10"), "I.10+memoria", { concluido: true })).href).toBe("#/modulo/I.11");
+    expect(proximoPasso(feitos("I.11")).href).toBe("#/modulo/I.12");
+  });
+  it("quem pulou o módulo pelo teste não recebe a parada; a última vem antes do desafio", () => {
+    expect(proximoPasso(feitos("I.10", { nivelamento: true })).href).toBe("#/modulo/I.11");
+    expect(proximoPasso(feitos("I.21"))).toMatchObject({ href: "#/parada/I.21+caca", pular: "#/curso-desafio/I" });
+  });
+  it("ids das paradas não se repetem", () => expect(new Set(PARADAS.map(x => x.id)).size).toBe(PARADAS.length));
+});

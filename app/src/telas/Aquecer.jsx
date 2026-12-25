@@ -22,7 +22,7 @@ export default function Aquecer() {
   }
   return (
     <main>
-      <Topo titulo="Aquecimento" volta="#/praticar" />
+      <Topo titulo="Aquecimento" volta="#/curso" />
       <div className="escolhas" role="group" aria-label="Série">{SERIES.map(([n], i) => <button key={n} aria-pressed={i === s} className={i === s ? "escolhida" : ""} onClick={() => trocar(i)}>{n}</button>)}</div>
       <p>Encha o quadro com {nome.toLowerCase()}, um traço por vez{sinais.length > 1 ? `, nesta ordem: ${sinais.join(", ")}` : ""}.</p>
       <div className="lendo">{sinais.map(x => <Mini key={x} nome={x} k={0.55} />)}</div>
