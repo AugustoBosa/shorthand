@@ -11,7 +11,7 @@ fontes: []
 ## Comparativo
 
 ## Famílias
-- **Brasil** (taquigrafia em português): [Leite Alves](brasil/leite-alves.md) · [Martí](brasil/marti.md) · [Maron](brasil/maron.md) ([lições](brasil/maron-licoes.md)) · [Taylor](brasil/taylor.md) · [Nelson de Oliveira](brasil/nelson-de-oliveira.md)
+- **Brasil** (taquigrafia em português): [Leite Alves](brasil/leite-alves.md) · [Martí](brasil/marti.md) · [Maron](brasil/maron.md) · [Taylor](brasil/taylor.md) · [Nelson de Oliveira](brasil/nelson-de-oliveira.md)
 - **Alfabéticos**: [Teeline](alfabeticos/teeline.md) · [Forkner](alfabeticos/forkner.md) · [Speedwriting](alfabeticos/speedwriting.md) · [Dutton Speedwords](alfabeticos/dutton-speedwords.md)
 - **Estenotipia**: [Plover](estenotipia/plover.md) · [Teoria BR](estenotipia/teoria-br.md)
 

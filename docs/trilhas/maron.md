@@ -6,7 +6,7 @@ fontes: [Taquigrafia em Foco — curso online (PDF)]
 
 # Trilha Maron — 19 lições
 
-> Material: [curso gratuito](http://www.taquigrafiaemfoco.com.br/curso_de_taquigrafia_online_em_pdf.htm) (lições, exercícios, testes e respostas). Regras de cada lição em [maron-licoes.md](../sistemas/brasil/maron-licoes.md). Ritmo em [index](index.md).
+> Material: [curso gratuito](http://www.taquigrafiaemfoco.com.br/curso_de_taquigrafia_online_em_pdf.htm) (lições, exercícios, testes e respostas). Ritmo em [index](index.md).
 
 Cada passo: **ler a lição → fazer o exercício → fazer o teste → conferir nas respostas → só então avançar.**
 
