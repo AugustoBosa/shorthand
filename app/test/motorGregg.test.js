@@ -27,7 +27,7 @@ describe("motor Gregg", () => {
     expect(ids("teor")).toEqual(["T", "Ê", "Ô", "R"]); // §27: depois de círculo, antes de R
     expect(ids("nuca")).toEqual(["N", "U (deitado)", "K", "A"]);
     expect(ids("gula")).toEqual(["G", "U (deitado)", "L", "A"]);
-    expect(ids("molde")).toEqual(["M", "O (deitado)", "LD", "I"]);
+    expect(ids("molde")).toEqual(["M", "Ó (deitado)", "LD", "I"]);
     expect(ids("lona", 2)).toEqual(["L", "Ô", "N", "A"]); // antes do cap. III, não deita
   });
 
@@ -131,7 +131,7 @@ describe("motor Gregg", () => {
   it("cap. XIII: per/pro/por = PR (§109) e consoantes leves (§110)", () => {
     const sg = w => sinaisGregg(w).ids;
     expect(sg("perseguir").slice(0, 2)).toEqual(["P", "R"]);
-    expect(sg("porta")).toEqual(["P", "O", "T", "A"]); // palavra curta: não é prefixo
+    expect(sg("porta")).toEqual(["P", "Ó", "T", "A"]); // palavra curta: não é prefixo
     expect(sg("advogado").slice(0, 2)).toEqual(["A", "V"]); // D leve
     expect(sg("digno")).toEqual(["D", "I", "N"]); // G leve
     expect(sg("admirar")).toEqual(["A", "M", "I", "R"]); // R do radical antes do -ar (§73a)
@@ -187,7 +187,7 @@ describe("motor Gregg", () => {
     expect(sg("perdão")[2]).toBe("R (círculo)"); // §71c
     expect(sg("sermão")).toEqual(["S (esquerdo)", "M", "ÃO"]); // §72
     expect(sg("termo")).toEqual(["T", "Ê", "M"]); // §73a: retas em sentidos diferentes
-    expect(sg("porta")).toEqual(["P", "O", "T", "A"]); // §73b
+    expect(sg("porta")).toEqual(["P", "Ó", "T", "A"]); // §73b
     expect(sg("lar")).toEqual(["L", "A", "R"]); // sem reta: R escrito
     expect(sinaisGregg("mar", { ate: 6 }).ids).toEqual(["M", "A", "R"]); // lições antigas: sem a regra
     expect(motorGregg("mar").itens[1].regra).toMatch(/§71/);
@@ -196,7 +196,7 @@ describe("motor Gregg", () => {
   it("cap. IV: S junto de reta, US, um, NG/NK, começo e fim da palavra", () => {
     expect(ids("seta")[0]).toBe("S (vírgula)"); // §39: volta fechada com o T
     expect(ids("das").at(-1)).toBe("S (esquerdo)");
-    expect(ids("doce")).toEqual(["D", "O", "S (vírgula)", "I"]); // gancho no meio: §39 não vale
+    expect(ids("doce")).toEqual(["D", "Ô", "S (vírgula)", "I"]); // gancho no meio: §39 não vale
     expect(ids("custo")).toEqual(["K", "US", "T"]); // §43
     expect(ids("uma")).toEqual(["UM", "A"]); // §46
     expect(ids("sanga")).toEqual(["S (vírgula)", "A", "NG", "A"]); // §47
@@ -217,20 +217,26 @@ describe("motor Gregg", () => {
     expect(ids("avó")).toEqual(["A", "V", "Ó"]);
   });
 
-  it("sem acento, a tônica ganha timbre só pelas regras seguras; o resto fica neutro", () => {
+  it("sem acento, a tônica ganha o timbre da lista conferida; palavra fora dela, só pelas regras seguras", () => {
     expect(ids("bola")[1]).toBe("Ó"); // -ola
     expect(ids("tela")[1]).toBe("É"); // -ela
     expect(ids("mesa")[1]).toBe("Ê"); // -esa
     expect(ids("nome")[1]).toBe("Ô (deitado)"); // antes de M ou N
     expect(ids("amor")).toEqual(["A", "M", "Ô (deitado)", "R"]); // -or
     expect(ids("farol").at(-2)).toBe("Ó (deitado)"); // -ol (e deitado antes de L)
-    expect(ids("nota")[1]).toBe("O"); // sem regra: neutro
+    expect(ids("nota")[1]).toBe("Ó"); // lista
+    expect(ids("bolo")[1]).toBe("Ô");
+    expect(ids("novo")[1]).toBe("Ô");
+    expect(ids("novos")[1]).toBe("Ó"); // o plural abre
+    expect(sinaisGregg("transporto").ids).toContain("Ó"); // não o do pedaço "porto"
+    expect(ids("zota")[1]).toBe("O"); // fora da lista e das regras: neutro
   });
 
   it("exceções às regras sem dicionário: timbre, não-verbo em -ar, não-prefixo, õe", () => {
     expect(ids("estrela")).not.toContain("É"); // -ela diria aberta; estrela é fechada
     expect(ids("estrela")).toContain("Ê");
-    expect(ids("melhor")).toContain("É"); // -or diria fechada
+    expect(ids("melhor")).toContain("Ó (deitado)"); // -or diria fechada
+    expect(ids("melhor")).not.toContain("É"); // o e é da sílaba fraca
     expect(ids("lugar").at(-1)).toBe("R"); // não é verbo: o A de -ar fica (L G A R)
     expect(ids("lugar")).toContain("A");
     expect(ids("antigo")).not.toContain("DESUNE"); // não é o prefixo desunido ant-

@@ -2,10 +2,8 @@ import { SONS, ARMADILHAS, SINAL_SOM, sinalDoSom, simbolo } from "./sons.js";
 
 // quem lê letra a letra: o som "óbvio" de cada letra (h não tem som)
 const NAIVO = { c: "k", q: "k", ç: "s", w: "v", y: "i", e: "ê", o: "ô", h: null };
-// fonemas() devolve e/o neutros (sem saber se é aberto) e I tônico: valem como /e/ /o/ /i/
-const NEUTRO = { e: "ê", o: "ô", I: "i" };
 const ingenuo = c => (c in NAIVO ? NAIVO[c] : SONS[c] ? c : undefined);
-import { fonemas } from "../motor/fala.js";
+import { pronuncia } from "./pronuncia.js";
 import { embaralhar } from "../util.js";
 
 // Questões de som. Formato: { tipo: "som", modo, sons: [ids que a resposta errada culpa], bonus: [ids creditados ao acertar], ... }
@@ -62,7 +60,7 @@ export function qArmadilha(letra, rng) {
 
 // palavra → sequência de sons, contra a leitura letra a letra. null se a palavra é sem graça (som = letra)
 export function qSons(palavra, rng) {
-  const ids = fonemas(palavra).map(x => NEUTRO[x] ?? x);
+  const ids = pronuncia(palavra);
   const certa = ids.map(simbolo).join(" ");
   const lidas = [...palavra.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()].map(ingenuo).filter(Boolean);
   if (lidas.join() === ids.join()) return null;

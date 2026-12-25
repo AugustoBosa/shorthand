@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-09
+atualizado: 2026-12-25
 ---
 
 # Referências — tabela mestra
@@ -109,6 +109,7 @@ Por tipo: [GitHub](github.md) · [Sites/cursos/PDFs](sites.md) · [Fóruns](foru
 | Site | Let's Love Teeline Together (newsletter) | Teeline, série iniciante | EN | ✅ | https://buttondown.com/letsloveteelinetogether |
 | Site | Pitman Training — Teeline | Curso pago (até 40 ppm) | EN | ✅ | https://pitman-training.com/our-courses/office-secretarial/shorthand-courses/ |
 | Site | Wikipedia — List of shorthand systems | Visão geral | EN | ✅ | https://en.wikipedia.org/wiki/List_of_shorthand_systems |
+| GitHub | CUNY-CL/wikipron | Pronúncias do Wikcionário (português do Brasil); usada para conferir os sons das palavras do app | EN | ✅ | https://github.com/CUNY-CL/wikipron |
 | Site | Wikipedia (en) — Portuguese phonology | Inventário de sons do português (CC BY-SA); usada para conferir a tabela de sons do app | EN | ✅ | https://en.wikipedia.org/wiki/Portuguese_phonology |
 | Site | Leipzig Corpora Collection — Portuguese | Listas de palavras por frequência (CC BY 4.0); fonte da lista de abreviaturas do app (corpus `por-br_newscrawl_2011_100K`, notícias do Brasil de 2011) | PT | ✅ | https://wortschatz.uni-leipzig.de/en/download/Portuguese |
 | Site | Britannica — Shorthand | Visão geral | EN | ✅ | https://www.britannica.com/topic/shorthand |

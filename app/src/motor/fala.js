@@ -2,12 +2,19 @@
 // fala: palavra -> sílabas {on: consoantes, v: vogais, nas: nasal, coda: "r"|"s"|"l"|""}
 // ponytail: fonética por regras de grafia; sem dicionário, erra o X e hiatos raros.
 export const VOGAL = "aeiouãõ";
+export const semAcento = w => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// que, qui, gue, gui com o u falado: a grafia não mostra desde que o trema caiu
+export const U_SOA = /tranquil|(fre|conse|se|elo|delin)quen|cinquent|pingui[mn]|lingui[cs]|aguent|bilingu|ungu|equin/;
+// x que soa /ks/ e x que soa /s/ entre vogais; o resto entre vogais é /ʃ/ (peixe) e em ex- + vogal é /z/ (exame)
+const X_KS = /^((des)?conex|anex|nexo|(in)?flex|reflex|complex|perplex|convex|paradox|ortodox|(in)?tox|(a|pre|su|cruci)?fix|asfix|(re|in)?flux|sex[ou]|taxi|torax|latex|ox[ií]|axil|maxil|prolix|box|duplex|climax)/;
+const X_S = /^(auxili|(a)?proxim|maxim|troux|sintax)/;
 export function fonemas(palavra) {
   let w = palavra.toLowerCase().normalize("NFC").replace(/[^a-záàâãéêíóôõúüç]/g, "");
-  w = w.replace(/([a-zç]{2})am$/, "$1ão"); // foram, falam: som de ão
+  w = w.replace(/([a-zà-ú]{2})am$/, "$1ão"); // foram, falam: som de ão
   const tonica = w.replace(/[íú]/g, c => c === "í" ? "I" : "U"); // acento separa o hiato
   w = tonica.replace(/[áàâ]/g, "a").replace(/[éê]/g, "e").replace(/[óô]/g, "o").replace(/ü/g, "u");
   const vog = c => !!c && (VOGAL + "IU").includes(c);
+  const chave = semAcento(palavra.toLowerCase()), uSoa = U_SOA.test(chave), xKs = X_KS.test(chave), xS = X_S.test(chave);
   const f = [];
   for (let i = 0; i < w.length; i++) {
     const c = w[i], p = w[i - 1], n = w[i + 1], nn = w[i + 2], ei = n && "eiI".includes(n);
@@ -16,18 +23,20 @@ export function fonemas(palavra) {
     else if (c === "r" && n === "r") { f.push("rr"); i++; }
     else if (c === "s" && n === "s") { f.push("s"); i++; }
     else if ((c === "s" || c === "x") && n === "c" && nn && "eiI".includes(nn)) { f.push("s"); i++; }
-    else if (c === "q") { f.push("k"); if (n === "u" && nn && "eiI".includes(nn)) i++; }
-    else if (c === "g" && n === "u" && nn && "eiI".includes(nn)) { f.push("g"); i++; }
+    else if (c === "q") { f.push("k"); if (!uSoa && n === "u" && nn && "eiI".includes(nn)) i++; }
+    else if (!uSoa && c === "g" && n === "u" && nn && "eiI".includes(nn)) { f.push("g"); i++; }
     else if (c === "c") f.push(ei ? "s" : "k");
     else if (c === "ç") f.push("s");
     else if (c === "g") f.push(ei ? "j" : "g");
     else if (c === "h") continue;
     else if (c === "y") f.push("i");
     else if (c === "w") f.push("v");
-    else if (c === "s") f.push(vog(p) && vog(n) ? "z" : "s");
+    else if (c === "s") f.push(vog(n) && (vog(p) || /^(tran|ob)$/.test(w.slice(0, i))) ? "z" : "s"); // trânsito, obséquio: z
     else if (c === "z") f.push(vog(n) ? "z" : "s");
     else if (c === "r") f.push(!p || "nls".includes(p) ? "rr" : "r");
-    else if (c === "x") f.push(!p ? "x" : !vog(n) ? "s" : (i === 1 && p === "e") ? "z" : "x");
+    else if (c === "x" && p && xKs) f.push("k", "s");
+    else if (c === "x" && xS) f.push("s");
+    else if (c === "x") f.push(!p ? "x" : !vog(n) ? "s" : /^(in|co|pre|re)?e$/.test(w.slice(0, i)) ? "z" : "x");
     else f.push(c);
   }
   return f;

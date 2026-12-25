@@ -1,5 +1,5 @@
 // Sons do português do Brasil: base comum a qualquer sistema de taquigrafia.
-// `id` das consoantes e de a/i/u/ã/õ é o mesmo que fonemas() (motor/fala.js) devolve; o teste confere as grafias.
+// `id` das consoantes e de a/i/u/ã/õ é o mesmo que fonemas() (motor/fala.js) devolve; o teste confere as grafias. Os sons de uma palavra: pronuncia.js.
 // simbolo: nosso (lido em voz alta como o nome do sinal); ipa: referência.
 // grafias: cada jeito de escrever o som; `letras` aparece dentro de `ex` (a palavra-exemplo).
 const g = (letras, quando, ex) => ({ letras, quando, ex });
@@ -71,20 +71,24 @@ export const SINAL_SOM = {
   P: ["p"], B: ["b"], F: ["f"], V: ["v"], "X (som de ch)": ["x"], J: ["j"],
   "S (esquerdo)": ["s", "z"], "S (vírgula)": ["s", "z"],
   A: ["a"], "Ê": ["ê"], "É": ["é"], I: ["i"], "Ó": ["ó"], "Ô": ["ô"], U: ["u"],
-  "Ó (deitado)": ["ó"], "Ô (deitado)": ["ô"], "U (deitado)": ["u"], LD: ["l", "d"],
+  "Ó (deitado)": ["ó"], "Ô (deitado)": ["ô"], "U (deitado)": ["u"],
 };
-// sinais que juntam sons: mostram a sequência, sem um cartão por som
+// sinais que juntam sons: mostram a sequência, sem um cartão por som. Cada linha é uma leitura possível do mesmo sinal
 export const SINAL_SEQ = {
-  AI: ["a", "i"], "ÃO": ["ã", "u"], "ÇÃO": ["s", "ã", "u"], TEN: ["t", "ê", "n"], TEM: ["t", "ê", "m"],
-  ENT: ["ê", "n", "t"], MEN: ["m", "ê", "n"], TED: ["t", "ê", "d"], DEF: ["d", "ê", "f"],
+  O: [["ô"], ["u"]], "O (deitado)": [["ô"], ["u"]], // sem marca: sílaba fraca (boneca) ou -o final (rolo)
+  LD: [["l", "d"]], AI: [["a", "i"]], EA: [["ê", "a"]], IA: [["i", "a"]], EI: [["ê", "i"]], "ÃO": [["ã", "u"]], "ÃO (esquerda)": [["ã", "u"]],
+  "ÇÃO": [["s", "ã", "u"], ["z", "ã", "u"]], US: [["u", "s"]], UM: [["u", "m"], ["u", "n"]], NG: [["n", "g"]], NK: [["n", "k"]],
+  TEN: [["t", "ê", "n"], ["d", "ê", "n"]], TEM: [["t", "ê", "m"], ["d", "ê", "m"]], MEN: [["m", "ê", "n"], ["m", "ê", "m"]],
+  ENT: [["n", "t"], ["n", "d"], ["ê", "n", "t"], ["ê", "n", "d"]], TED: [["t", "ê", "d"], ["d", "ê", "d"], ["d", "ê", "t"]], DEF: [["d", "ê", "f"], ["d", "ê", "v"], ["t", "i", "v"]],
 };
 // o sinal que escreve um único som sem ambiguidade (usado em "que sinal escreve este som?")
 export const sinalDoSom = (id, saber) => saber.filter(s => SINAL_SOM[s]?.length === 1 && SINAL_SOM[s][0] === id);
 
 // letra-nome do som (K, Ê…): só para comparar com letras; o que o aluno vê é o IPA entre barras
 export const letra = id => SONS[id]?.simbolo ?? id.toUpperCase();
-export const simbolo = id => SONS[id] ? `/${SONS[id].ipa}/` : id.toUpperCase();
+// ẽ ĩ ũ só aparecem dentro de palavras: não têm sinal nem pergunta própria
+export const simbolo = id => SONS[id] ? `/${SONS[id].ipa}/` : "ẽĩũ".includes(id) ? `/${id}/` : id.toUpperCase();
 export const rotulo = simbolo;
 // o som de um sinal, para mostrar no lugar do nome: /k/; /s/ ou /z/; /t e n/ (sinal que junta sons). null se o sinal não é de som
-export const somDoSinal = nome => SINAL_SEQ[nome] ? `/${SINAL_SEQ[nome].map(id => SONS[id].ipa).join("")}/`
+export const somDoSinal = nome => SINAL_SEQ[nome] ? SINAL_SEQ[nome].map(l => `/${l.map(id => SONS[id].ipa).join("")}/`).join(" ou ")
   : SINAL_SOM[nome] ? SINAL_SOM[nome].map(simbolo).join(" ou ") : null;

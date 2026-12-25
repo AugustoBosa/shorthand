@@ -1,11 +1,11 @@
-import { SONS, SINAL_SOM, SINAL_SEQ, ANCORA, simbolo } from "./fonetica/sons.js";
+import { SONS, SINAL_SOM, SINAL_SEQ, ANCORA, somDoSinal } from "./fonetica/sons.js";
 import { dizer, fala } from "./dizer.js";
 import Fon from "./Fon.jsx";
 
 // o som que o sinal escreve: o som vem antes do desenho. `sons`: ids direto (lição só de sons)
 export default function CartaoSom({ sinal, sons }) {
   const seq = !sons && SINAL_SEQ[sinal];
-  if (seq) return <p className="som-seq">Sons deste sinal: <strong><Fon>{seq.map(simbolo).join(" ")}</Fon></strong>. Escreve-se na ordem em que se ouve.</p>;
+  if (seq) return <p className="som-seq">Sons deste sinal: <strong><Fon>{somDoSinal(sinal)}</Fon></strong>. Escreve-se na ordem em que se ouve.</p>;
   const ids = sons ?? SINAL_SOM[sinal];
   if (!ids) return null;
   return (

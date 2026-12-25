@@ -7,8 +7,8 @@ import conteudo from "./trilhas/conteudo.json";
 import curso from "./trilhas/curso.json";
 import { tracar, tracarSinal } from "./motor/index.js";
 import { linhaDoPath } from "./motor/leitura.js";
-import { fonemas } from "./motor/fala.js";
-import { SINAL_SOM, SONS, simbolo } from "./fonetica/sons.js";
+import { pronuncia } from "./fonetica/pronuncia.js";
+import { SINAL_SOM, simbolo } from "./fonetica/sons.js";
 import { sinaisDe, aplica, itemOk, POSICAO } from "./palavras.js";
 import { REGRAS } from "./regras.js";
 import { itemDe } from "./nivel.js";
@@ -278,8 +278,8 @@ export const G = {
   },
   // ---------- sons ----------
   contarSons(n, rng) {
-    const w = palavra(n, rng, x => x.length > 2 && fonemas(x).length !== x.length) ?? palavra(n, rng, x => x.length > 2), k = w && fonemas(w).length;
-    return k ? opcao("contarSons", { titulo: `Quantos sons tem “${w}”?`, ouvir: w, opcoes: textos([k - 1, k, k + 1, w.length].filter((x, i, l) => x > 0 && l.indexOf(x) === i).sort((a, b) => a - b).map(String)), resposta: String(k), motivo: fonemas(w).map(f => simbolo(f in SONS ? f : { e: "ê", o: "ô", I: "i", U: "u" }[f] ?? f)).join(" ") }) : null;
+    const w = palavra(n, rng, x => x.length > 2 && pronuncia(x).length !== x.length) ?? palavra(n, rng, x => x.length > 2), k = w && pronuncia(w).length;
+    return k ? opcao("contarSons", { titulo: `Quantos sons tem “${w}”?`, ouvir: w, opcoes: textos([k - 1, k, k + 1, w.length].filter((x, i, l) => x > 0 && l.indexOf(x) === i).sort((a, b) => a - b).map(String)), resposta: String(k), motivo: pronuncia(w).map(simbolo).join(" ") }) : null;
   },
   tonica(n, rng) {
     const l = um(conteudo.tonicas, rng), sil = l.slice(0, -1);

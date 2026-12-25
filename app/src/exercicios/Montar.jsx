@@ -4,7 +4,8 @@ import Nota from "./Nota.jsx";
 import Sinal, { Desenho } from "../Sinal.jsx";
 import Retorno from "./Retorno.jsx";
 import Fon from "../Fon.jsx";
-import { somDoSinal } from "../fonetica/sons.js";
+import { simbolo, somDoSinal } from "../fonetica/sons.js";
+import { pronuncia } from "../fonetica/pronuncia.js";
 
 // escrever sem desenhar: ordenar sinais já prontos até formar a palavra.
 // sem letras (a palavra já está escrita): só o desenho ou, em `comSom`, desenho + som
@@ -48,7 +49,7 @@ export default function Montar({ questao, sistema, aoResponder }) {
         {pecas.map(p => <Peca key={p.id} nome={p.nome} comSom={comSom} usada={verificado || escolhidas.includes(p.id)} onClick={() => setEscolhidas(e => [...e, p.id])} />)}
       </div>
       {verificado
-        ? <Retorno certo={certo} nota={<Nota ad={ad} usouCurta={!!curta} />} resposta={rotulos.every(somDoSinal) ? rotulos.map(somDoSinal).join(" · ") : "veja o desenho acima"} aoContinuar={() => aoResponder(certo, { dada: nomes })} />
+        ? <Retorno certo={certo} nota={<Nota ad={ad} usouCurta={!!curta} />} resposta={/^\p{Ll}+$/u.test(item.palavra) ? pronuncia(item.palavra).map(simbolo).join(" ") : "veja o desenho acima"} aoContinuar={() => aoResponder(certo, { dada: nomes })} />
         : <footer className="retorno"><button className="principal" disabled={!escolhidas.length} onClick={() => setVerificado(true)}>Verificar</button></footer>}
     </section>
   );

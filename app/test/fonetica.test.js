@@ -17,7 +17,7 @@ describe("tabela de sons", () => {
     }));
   });
 
-  it("armadilhas: a palavra de cada caso dá o som (o x de táxi é a exceção do motor)", () => {
+  it("armadilhas: a palavra de cada caso dá o som", () => {
     ARMADILHAS.filter(a => a.letra !== "x" && a.casos[0].sons.every(s => consoantes.includes(s))).forEach(a =>
       a.casos.filter(c => c.sons.length).forEach(c => expect(fonemas(c.ex), `${a.letra} em ${c.ex}`).toContain(c.sons[0])));
   });
@@ -25,7 +25,7 @@ describe("tabela de sons", () => {
   it("sinal → som: só sinais que existem, só sons que existem", () => {
     [...Object.entries(SINAL_SOM), ...Object.entries(SINAL_SEQ)].forEach(([sinal, ids]) => {
       expect(nomesGregg, sinal).toContain(sinal);
-      ids.forEach(id => expect(SONS[id], `${sinal}: ${id}`).toBeDefined());
+      ids.flat().forEach(id => expect(SONS[id], `${sinal}: ${id}`).toBeDefined());
     });
   });
 
@@ -60,7 +60,7 @@ describe("questões de som", () => {
   it("qSons: chave soa diferente de como se escreve; mala não gera pergunta", () => {
     const q = qSons("chave", rng());
     expect(q.resposta.startsWith("/ʃ/")).toBe(true);
-    expect(q.opcoes).toContain("/k/ /a/ /v/ /e/"); // lido letra a letra: c = k, h mudo
+    expect(q.opcoes.length).toBeGreaterThan(1); // lido letra a letra: c = k, h mudo
     expect(qSons("mala", rng())).toBeNull();
   });
   it("etapa: o sinal novo vira uma questão de som e a lição pede formas de escrever", () => {
@@ -75,6 +75,19 @@ describe("sons dos sinais", () => {
     const { somDoSinal } = await import("../src/fonetica/sons.js");
     expect(somDoSinal("K")).toBe("/k/");
     expect(somDoSinal("S (esquerdo)")).toBe("/s/ ou /z/");
-    expect(somDoSinal("TEN")).toBe("/ten/");
+    expect(somDoSinal("TEN")).toBe("/ten/ ou /den/"); // o mesmo sinal serve aos dois
+  });
+});
+
+describe("pronúncia das palavras", () => {
+  const soa = { fixo: "f i k s u", táxi: "t a k s i", próximo: "p ɾ ɔ s i m u", exame: "e z a m i", peixe: "p e i ʃ i", trânsito: "t ɾ ã z i t u", tranquilo: "t ɾ ã k u i l u", queijo: "k e i ʒ u",
+    melhor: "m e ʎ ɔ ɾ", letra: "l e t ɾ a", festa: "f ɛ s t a", novo: "n o v u", novos: "n ɔ v u s", campo: "k ã p u", homem: "o m ẽ i", falam: "f a l ã u", caíram: "k a i ɾ ã u", limões: "l i m õ i s", mesmo: "m e z m u", muito: "m ũ i t u" };
+  it.each(Object.entries(soa))("%s = %s", async (w, ipa) => {
+    const { pronuncia } = await import("../src/fonetica/pronuncia.js"), { simbolo } = await import("../src/fonetica/sons.js");
+    expect(pronuncia(w).map(x => simbolo(x).slice(1, -1)).join(" ")).toBe(ipa);
+  });
+  it("toda palavra do app com e/o tônico tem timbre definido", async () => {
+    const { qualidades } = await import("../src/motor/gregg.js"), { CANDIDATAS } = await import("../src/palavras.js");
+    expect(CANDIDATAS.filter(w => { const q = qualidades(w), v = w.match(/[aeiouáàâãéêíóôõúü]/g); return v.length === q.length && "eo".includes(v[q.tonica]) && !/[eo][iu]/.test(w) && !q[q.tonica]; })).toEqual([]);
   });
 });

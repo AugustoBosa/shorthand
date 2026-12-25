@@ -2,7 +2,8 @@ import { escrita } from "./escrita.js";
 import { gregg } from "./sinais.js";
 import { pontos, caixa, amostrar } from "./montar.js";
 export { amostrar };
-import { fonemas } from "./fala.js";
+import { fonemas, semAcento, U_SOA } from "./fala.js";
+import { timbre } from "./timbre.js";
 
 const SINAL = Object.fromEntries(gregg.flatMap(g => g[2]).map(s => [s[0], s[2]]));
 // semi-eixos [a, b] das ovais. Harter (§7–9, exercício geral): o A tem ~1/3 do L e ~2/3 do K ("placa", "cave")
@@ -128,18 +129,13 @@ const SEM_PREFIXO = /^(antig[oa]s?|anten[as]?|antílopes?|antologias?|antártida
 // substantivos e adjetivos em -ar (não verbos): o A final fica (§86 vale só para verbo). Lista curta, sem dicionário
 const NAO_VERBO = /^(lugar|altar|azar|açúcar|avatar|popular|particular|singular|vulgar|polar|lunar|exemplar|familiar|similar|peculiar|escolar|muscular|pilar|molar|colar)(es)?$/;
 
-// timbre da vogal tônica das palavras comuns em que as regras de qualidades() erram (e/o sem acento).
-// Só entram as que a regra erra; onde ela não tem regra, o livro deixa o e/o neutro e o motor também.
-// ponytail: lista curta, sem dicionário; acrescentar quando aparecer outra exceção
-const TIMBRE = { estrela: "Ê", melhor: "É", pior: "Ó", maior: "Ó", menor: "Ó", mulher: "É", colher: "É", qualquer: "É", espelho: "Ê", festa: "É", letra: "É", terra: "É", perna: "É", pedra: "É", certo: "É", aberto: "É", perto: "É", gelo: "Ê", preto: "Ê", medo: "Ê", seco: "Ê", hoje: "Ô", novo: "Ô" };
-
 // qualidade de cada vogal escrita, na ordem em que fonemas() as devolve
-function qualidades(palavra) {
+export function qualidades(palavra) {
   const w = palavra.toLowerCase().normalize("NFC").replace(/[^a-záàâãéêíóôõúüç]/g, "");
-  const q = [], pos = [];
+  const q = [], pos = [], uSoa = U_SOA.test(semAcento(w));
   for (let i = 0; i < w.length; i++) {
     if (!/[aáàâãeéêiíoóôõuúüy]/.test(w[i])) continue;
-    if (/[uü]/.test(w[i]) && /[qg]/.test(w[i - 1] ?? "") && /[eéêií]/.test(w[i + 1] ?? "")) continue;
+    if (!uSoa && /[uü]/.test(w[i]) && /[qg]/.test(w[i - 1] ?? "") && /[eéêií]/.test(w[i + 1] ?? "")) continue;
     q.push(ACENTO[w[i]] ?? null);
     pos.push(i);
   }
@@ -147,8 +143,7 @@ function qualidades(palavra) {
   const acentuada = [/[áâéêíóôú]/, /[ãõ]/].map(r => pos.findIndex(p => r.test(w[p]))).find(k => k >= 0);
   if (acentuada !== undefined) return Object.assign(q, { tonica: acentuada }); // o acento já diz a tônica e a qualidade
   // sem acento: acha a tônica (oxítona se termina em r, l, z, x, i, u, im, um; senão paroxítona)
-  // e aplica só as regras de timbre que quase não têm exceção. O resto fica neutro.
-  // ponytail: sem dicionário; "estrela" (ê) sai aberta pela regra do -ela, "nota" e "solo" ficam neutras
+  // e dá o timbre: primeiro a lista conferida (timbre.js); fora dela, só as regras que quase não têm exceção. O resto fica neutro.
   const nucleos = []; // índices em q; ai, ei, oi, ou… (i/u depois de vogal) ficam no mesmo núcleo
   pos.forEach((p, k) => (k && p === pos[k - 1] + 1 && /[iu]/.test(w[p]) ? nucleos.at(-1) : nucleos[nucleos.push([]) - 1]).push(k));
   const oxitona = /([rlzx]|[iu]s?|[iu][mn]s?)$/.test(w);
@@ -156,7 +151,7 @@ function qualidades(palavra) {
   q.tonica = oxitona && /[iu][rlz]$/.test(w) ? nucleos.at(-1).at(-1) : k; // sair, possuir: hiato, o i é a tônica
   const t = w[pos[k]];
   if (t !== "e" && t !== "o") return q;
-  const fixo = TIMBRE[w] ?? TIMBRE[w.replace(/s$/, "")] ?? TIMBRE[w.replace(/es$/, "")]; // exceções às regras abaixo ("estrela" é fechada)
+  const fixo = timbre(w, t);
   if (fixo) { q[k] = fixo; return q; }
   const fechada = /^(m|n)/.test(w.slice(pos[k] + 1)) || /(or|er|ez|eza|esa|oso)$/.test(w);
   const aberta = /(ol|el|ela|ola|osa|osas|osos)$/.test(w);
@@ -180,6 +175,7 @@ function combinada(c, a, b, d) {
 
 // ate: último capítulo cujas regras valem (as lições passam o seu; a tela Escrever usa todos)
 export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
+  const inteira = qualidades(palavra);
   // §98: prefixo desunido, escrito acima; o resto da palavra vai embaixo, à direita
   let prefixo = null, junta;
   if (ate >= 11) {
@@ -189,6 +185,9 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
   }
   if (ate >= 9) palavra = semRadical(palavra);
   const q = qualidades(palavra), avisos = [];
+  // o timbre é o da palavra inteira, não o do pedaço que sobra do corte (transporto não é "porto")
+  const tonica = q.length - (inteira.length - inteira.tonica);
+  if (tonica >= 0 && inteira[inteira.tonica]) q[tonica] = inteira[inteira.tonica];
   let f = fonemas(palavra);
   // §60: no plural de -ão só se acrescenta S, ainda que o ditongo mude (ões, ães)
   const plural = f.at(-1) === "s" && ["õe", "ãe", "ão"].includes(f.at(-3) + f.at(-2));
@@ -324,7 +323,7 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
       if (c === "e" && n1 === "n" && td(n2)) continue; // §65: ent, end (o E some)
       if (ate >= 10 && i === 0 && "uU".includes(c) && n1 === "l" && n2 && !ehVogal(n2)) { out.push("U"); i++; continue; } // §93: ul = U
       // §93: ox, aux = O S
-      if (ate >= 10 && i === 0 && ((c === "o" && n1 === "x") || (c === "a" && n1 === "u" && n2 === "x"))) { out.push("O", "S"); i += c === "o" ? 1 : 2; v += c === "o" ? 0 : 1; continue; }
+      if (ate >= 10 && i === 0 && (/^ox/.test(w) || /^aux/.test(w))) { out.push("O", "S"); i += 2; v += c === "o" ? 0 : 1; continue; }
       // nota do §54: U átono antes de outra vogal, no meio da palavra = risco embaixo da vogal seguinte
       if (ate >= 5 && c === "u" && i > 0 && v - 1 !== q.tonica && n1 && ehVogal(n1)) { out.push("U (átono)"); continue; }
       if (ate >= 4 && i === 0 && c === "e" && n1 === "s" && n2 && !ehVogal(n2)) continue; // nota do §38: E inicial antes de S + consoante cai

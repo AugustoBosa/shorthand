@@ -1,7 +1,7 @@
 ---
 status: revisado
-atualizado: 2026-12-12
-fontes: [Wikipedia (en) — Portuguese phonology]
+atualizado: 2026-12-25
+fontes: [Wikipedia (en) — Portuguese phonology, WikiPron (Wikcionário)]
 ---
 
 # Sons do português (fonética para taquigrafia)
@@ -73,5 +73,13 @@ O inventário foi cruzado com [Portuguese phonology](https://en.wikipedia.org/wi
 - Na maior parte do Brasil, /t/ e /d/ antes de /i/ soam [tʃ] e [dʒ] (*tia*, *dia*). Em alguns dialetos não.
 - No fim da sílaba, /l/ soa como [w] (*mal*, *Brasil*) na maior parte do país.
 - O /ʁ/ e o /s/ ou /z/ no fim de sílaba mudam com a região; o app usa a pronúncia mais neutra.
-- As vogais nasais *ẽ ĩ ũ* existem; o app trata só *ã* e *õ*, as que têm sinal próprio no Gregg.
+- As vogais nasais *ẽ ĩ ũ* aparecem na pronúncia das palavras (*dente*, *cinco*, *muito*), mas não têm cartão nem pergunta própria: só *ã* e *õ* têm sinal próprio no Gregg.
+
+## Conferência palavra por palavra (2026-12-25)
+
+Os sons de cada palavra saem de `app/src/fonetica/pronuncia.js`, separado de `fonemas()` (que serve ao desenho e guarda o que se escreve). Regras: -e e -o finais fracos soam /i/ e /u/ (*leite*, *gato*); vogal antes de M/N no fim da sílaba é nasal (*campo*); S antes de consoante sonora é /z/ (*mesmo*); X tem os quatro sons (*peixe*, *fixo*, *próximo*, *exame*); o U de *tranquilo* e *frequência* soa.
+
+O timbre de e/o tônico (*festa* aberto, *mesa* fechado) vem de uma lista conferida à mão, `app/src/motor/timbre.js`, que cobre todas as palavras do app. Nos pares de mesma grafia vale a palavra mais comum (*jogo*, *gosto*: substantivos).
+
+A lista e as regras foram cruzadas com as transcrições do Brasil do [WikiPron](https://github.com/CUNY-CL/wikipron): 4.223 palavras do app estão lá. Sem contar sotaque (t/d antes de i, L e R no fim da sílaba, e/i e o/u fracos, vogal de apoio), sobram 14 diferenças: nenhuma nas vogais do dia a dia, só siglas, palavras de fora e variantes (*donas*, *topos*, *moro* do verbo morar). As demais palavras não têm transcrição lá e valem pela lista e pelas regras.
 

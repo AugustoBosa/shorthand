@@ -52,7 +52,7 @@ App no ar com o **Gregg completo** (26 lições de sinais e regras + 4 de sons +
 
 ### Rodada de limites (2026-12-13, 191 testes)
 - **Feito:** pauta passa pela consoante, não pelo círculo de vogal inicial (`montar.js`, `CIRCULOS`); lições a1–a7 ganharam a questão de som; `TIMBRE` ganhou festa, letra, terra, perna, pedra, certo, aberto, perto, gelo, preto, medo, seco, hoje, novo. AÉ/AÍ e U átono já estavam no motor (nota velha corrigida). Telas Completar e Regra conferidas a 375 px: sem overflow.
-- **Limite provado:** ganchos O/U e RR/LH/NH (geometria fixa; só trocar o glifo resolveria); e/o neutros sem dicionário (~1.650 palavras do banco); o/e antes de M/N e "-osos" já estão certos; porta/morte/sorte/norte ficam neutros por escolha do §73b (teste).
+- **Limite provado:** ganchos O/U e RR/LH/NH (geometria fixa; só trocar o glifo resolveria); o timbre de e/o deixou de ser limite em 2026-12-25 (lista conferida, `app/src/motor/timbre.js`).
 - **Aberto, com ressalva:** P de "mapa" chega a ~0,73 com ângulos escolhidos por visibilidade (hoje 0,48), mas o peso simples muda 138 palavras; banco das a1–a7 exige teste de colisão entre lições; grade fina de `QUINAS` melhora carro/mapa mas muda 20 de 48 palavras e custa ~5× de tempo.
 
 ### Fonética e sons (2026-12-12)
@@ -62,7 +62,7 @@ App no ar com o **Gregg completo** (26 lições de sinais e regras + 4 de sons +
 ### Bloco de sons antes dos sinais (2026-12-12, pedido do dono)
 - Nova 1ª seção "Sons: antes dos sinais" (lições `gregg-som-1` a `-4`, `fonetica: true`, sem sinais nem palavras): cartões "Pense em sons" (os 3 da lição 1 foram para cá), um cartão por som e só questões de som; níveis 2/3 e desafio sem cartões; sem ditado na seção. Lição já começada continua liberada (`liberada` em `progresso.js`), então quem já fez a lição 1 não fica trancado.
 - Lições de sinais: etapa sem `sons` ganha "como esta palavra soa?" com palavra da etapa. "Monte a palavra" sem letras: alterna só desenho e desenho + som (`comSom`, `somDoSinal`); a resposta sai em IPA.
-- `qSons` trata e/o neutros do `fonemas()` como /e/ /o/ (antes apareciam "E"/"O" em letra e "bola" virava questão falsa). Limite: e/o aberto vira fechado (festa sai /e/), -o final sai /o/; os exemplos do bloco evitam esses casos.
+- `qSons` trata e/o neutros do `fonemas()` como /e/ /o/ (antes apareciam "E"/"O" em letra e "bola" virava questão falsa). Desde 2026-12-25 usa `pronuncia()` (`app/src/fonetica/pronuncia.js`): festa sai /ɛ/, -o final sai /u/; ver [fonética](fundamentos/fonetica-do-portugues.md).
 - Testes de sinais usam a trilha sem o bloco (`test/soSinais.js`); 176 testes.
 
 ### Banco de palavras (2026-12-12)
@@ -149,7 +149,7 @@ Nova seção do mapa, **"Material adicional (nosso)"**, com a etiqueta "fora do 
   - 4: exercício "tela": desenhar com o dedo; `correcao.js` confere forma e sentido do traço.
   - 5: revisão espaçada (Leitner) em `progresso.revisao`; botão "Revisar" no Início; rota `#/revisao/<sistema>`.
   - Limites conhecidos:
-    - o motor não sabe se o e/o sem acento é aberto ou fechado (usa Ê e O neutros);
+    - palavra fora do banco: o motor só sabe o timbre do e/o sem acento pelas regras (senão usa Ê e O neutros);
     - o -o final cai sempre;
     - ão/ãe saem aproximados;
     - a correção mede só a forma da linha inteira; o limite 0,13 pode precisar de ajuste com uso real.
@@ -178,7 +178,7 @@ Nova seção do mapa, **"Material adicional (nosso)"**, com a etiqueta "fora do 
 - **Limites do motor Gregg resolvidos (2026-12-11)**: 114 testes.
   - "lapa", "vaca", "bala": a oval não esconde mais a consoante vizinha. O custo do laço agora mede quanto da consoante anterior e da seguinte fica coberto pela borda da oval. Um teste mede a parte visível de cada traço.
   - "mapa": o P fica com ~53% visível, igual a "papa" e "capa". É o limite com as proporções do Harter (P ≈ K, A ≈ 2/3 do K).
-  - e/o sem acento: a tônica ganha timbre pelas regras que quase não falham (antes de M/N, -or, -er, -ez, -eza, -esa, -oso = fechada; -ol, -el, -ela, -ola, -osa = aberta). O resto fica neutro. Erro conhecido: "estrela" sai aberta.
+  - e/o sem acento: a tônica ganha timbre pelas regras que quase não falham (antes de M/N, -or, -er, -ez, -eza, -esa, -oso = fechada; -ol, -el, -ela, -ola, -osa = aberta). Desde 2026-12-25 a lista `timbre.js` vem antes das regras e cobre todas as palavras do app; só palavra de fora fica neutra.
   - -o final (§30): fica quando, sem ele, a palavra igualaria outra ("solo"/"sol", "rolo"/"rol"). Usa uma lista curta de palavras (`SEM_O` em `gregg.js`).
   - §58: ei, ie e iei num círculo só; o E antes vira ponto e o I vira risco ("leis", "fiel", "crieis"). Sinais EI, IE e IEI.
   - §59: o ÃO vira para a esquerda depois de L ou R ("calarão", "melão").
@@ -197,6 +197,6 @@ Nova seção do mapa, **"Material adicional (nosso)"**, com a etiqueta "fora do 
   - Cap. VII completo (lição 11: o R no círculo). O cap. VI já existia.
   - Cap. V completo (lição 8b: aí, aé, u átono).
   - Caps. III e IV completos: lições 3b (ganchos deitados, LD), 6b (S junto de reta, US, um), 6c (NG, NK, prefixos) e 6d (sufixos). Detalhes na 7ª rodada de [revisão dos sinais](ferramentas/revisao-sinais.md).
-- Limites do motor Gregg que continuam (sem dicionário): palavra fora das listas `TIMBRE`, `NAO_VERBO` e `SEM_PREFIXO` pode errar timbre, verbo ou prefixo. Lista completa em [revisão dos sinais](ferramentas/revisao-sinais.md).
+- Limites do motor Gregg que continuam (sem dicionário): palavra fora das listas `timbre.js`, `NAO_VERBO` e `SEM_PREFIXO` pode errar timbre, verbo ou prefixo. Lista completa em [revisão dos sinais](ferramentas/revisao-sinais.md).
 - Decisões do dono que valem daqui em diante: UNATAQ descartada (não contatar); nada do Harter/Taquigrafia em Foco é copiado ou licenciado ("se inspire mas não copie"); as listas do Harter não são copiadas (as de abreviaturas, frases, meses e estados são nossas); push só quando o dono mandar.
 - Pauta, traço fino e IPA (2026-12-12, no ar; as pendências desta linha foram resolvidas, ver "Melhorias e limites (2026-12-12)"): `Desenho` (`app/src/Sinal.jsx`) usa escala fixa `k` (px por unidade: 0,9 sinal grande, 0,55 miniaturas, 0,65 em "qual forma segue a regra") e desenha a pauta atrás (`LINHA`=60; base = início do 1º sinal, `montar().base`; não distingue vogal inicial). Espessura `--fio` ≈ 1,8 px, pontos 2,2×; `Quadro` com guia de 3 linhas na tela de escrever. Sons em IPA entre barras (`/k/`, `/ʃ/`) com fonte serifada e cor `--fonetica`, via componente `app/src/Fon.jsx` e classe `.ipa`: `simbolo()`/`rotulo()` de `fonetica/sons.js` devolvem IPA e `letra()` o nome em letra; nomes de sinais (K, A, M) seguem em letras. No exercício "Como esta palavra soa?", a opção letra a letra vira o som óbvio de cada letra.

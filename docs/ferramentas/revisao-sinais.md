@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-12
+atualizado: 2026-12-25
 fontes: [Maron (curso de Waldir Cury), Harter (1942)]
 ---
 
@@ -166,7 +166,7 @@ fontes: [Maron (curso de Waldir Cury), Harter (1942)]
 
 ## Rodada de limites do motor (2026-12-12)
 
-- **Timbre:** lista `TIMBRE` para as palavras em que as regras de e/o erram ("estrela" fechada; "melhor", "mulher", "colher", "qualquer" abertas; "pior", "maior", "menor" abertas). Onde não há regra o e/o segue neutro, como no livro.
+- **Timbre:** lista `TIMBRE` para as palavras em que as regras de e/o erram ("estrela" fechada; "melhor", "mulher", "colher", "qualquer" abertas; "pior", "maior", "menor" abertas). Onde não há regra o e/o segue neutro, como no livro. **Atualização de 2026-12-25:** a lista virou `app/src/motor/timbre.js`, cobre todas as palavras do app e corrige "melhor" (o aberto é o O, não o E).
 - **Verbo em -ar:** lista `NAO_VERBO` ("lugar", "altar", "azar", "popular"…): o A final fica.
 - **Prefixo desunido:** lista `SEM_PREFIXO` ("antigo", "antena", "paraíso"…): não são prefixo + resto.
 - **õe singular:** "põe", "compõe" = P O N (o N traz o glide, como o ãe do §57). Adaptação nossa, o Harter não trata.
