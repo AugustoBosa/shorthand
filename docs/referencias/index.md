@@ -56,7 +56,6 @@ Por tipo: [GitHub](github.md) · [Sites/cursos/PDFs](sites.md) · [Fóruns](foru
 | Site | Oficina de Taquigrafia (Prof. Galvão) | Curso pago, Leite Alves, ditados 40–115 ppm, apostilas, vídeos | PT | ✅ | https://oficinadetaquigrafia.vip/ |
 | Site | Curso de Taquigrafia (taquigrafia.pro.br) | Curso pago, Leite Alves, apostila e áudio | PT | ✅ | https://taquigrafia.pro.br/ |
 | Site | Curso de Taquigrafia (blog) | Aulas; linka playlist do canal Navide | PT | ✅ | https://taquigrafiataquigrafia.blogspot.com/ |
-| Site | Curso Nobre — Taquigrafia | Página retorna 'Account Suspended' | PT | ❌ | http://www.taquigrafiacursonobre.com.br/novosite/o-curso/metodologia/ |
 | Site | Superprof — aulas de taquigrafia | Aulas particulares (Leite Alves); o anúncio consta como indisponível | PT | ✅ | https://www.superprof.com.br/aprenda-taquigrafia-apenas-aulas-escreva-mesma-velocidade-fala.html |
 | Site | Alison — Princípios e técnicas de shorthand | Curso online grátis | PT | ✅ | https://alison.com/pt-BR/claro/principios-e-tecnicas-de-shorthand |
 | Site | Cursos de Formação — Taquigrafia | Curso grátis online com certificado; credibilidade não avaliada | PT | ✅ | https://www.cursosdeformacao.com.br/detalhes-curso/educacao/taquigrafia |
@@ -94,7 +93,6 @@ Por tipo: [GitHub](github.md) · [Sites/cursos/PDFs](sites.md) · [Fóruns](foru
 | Site | Wikipedia (en) — Gregg shorthand | Visão geral e edições | EN | ✅ | https://en.wikipedia.org/wiki/Gregg_shorthand |
 | Site | Wikipedia (es) — Taquigrafía Gregg | Adaptações; Gregg espanhol na América Latina | ES | ✅ | https://es.wikipedia.org/wiki/Taquigraf%C3%ADa_Gregg |
 | Site | Gregg Group — tag 'portuguese' | Posts sobre Gregg em português (inclui páginas 102–105 do manual PT-BR) | EN/PT | ✅ | https://gregg-shorthand.com/tag/portuguese/ |
-| Site | Gregg Group — Estenografia Gregg (pp. 102–105 PT-BR) | Anexo ZIP de 'Shorthandeiro' | EN/PT | ✅ | https://gregg-shorthand.com/2009/08/21/estenografia-gregg/ |
 | Site | Gregg Group — curso online no Brasil (Cury) | Relato do curso gratuito Maron | EN | ✅ | https://gregg-shorthand.com/2010/06/22/a-shorthand-online-course-in-brazi/ |
 | Site | Gregg Group — 'Gregg Shorthand in Portuguese!!!' (2011) | Brasileiro procura Gregg em PT; estudou Maron (resumo da busca; página acessível, texto não lido na íntegra) | EN | ✅ | https://gregg-shorthand.com/2011/03/27/gregg-shorthand-in-portuguese/ |
 | Site | Gregg Group — Taquigrafía (Mardones & Guerrero, 1952) | Adaptação chilena ao espanhol; página abre como 'Checkout' | ES | ⚠️ | https://gregg-shorthand.com/2025/01/22/taquigrafia-una-adaptacion-al-espanol-del-sistema-gregg-por-mardones-y-guerrero-1952/ |
@@ -138,10 +136,6 @@ Por tipo: [GitHub](github.md) · [Sites/cursos/PDFs](sites.md) · [Fóruns](foru
 | Livro | Sampaio — Caderno de Taquigrafia (Leite Alves, Scribd) | Cópia de terceiros | PT | 🔒 | https://www.scribd.com/document/58462024/Sampaio-Caderno-de-Taquigrafia |
 | Livro | Métodos de Taquigrafia no Brasil (Scribd) | Panorama; cita Maron e Leite Alves como mais usados e Nelson de Oliveira na Bahia | PT | ✅ | https://www.scribd.com/document/864026311/Metodos-de-Taquigrafia |
 | Livro | A taquigrafia e seus fundamentos (SlideShare) | Espelho do livro INESP/ALCE | PT | ✅ | https://www.slideshare.net/slideshow/2012-livro-a-taquigrafia-e-seus-fundamentos/227646114 |
-| Livro | Estenografia Gregg (Eugênio Cláudio Harter) — Internet Archive | Adaptação do Gregg ao português do Brasil; scan da 2ª ed. brasileira (copyright 1942). Uploader: usuário. Autor morto em 1969 (data confirmada pelo dono): domínio público no Brasil só em 01/01/2040 | PT | ✅ | https://archive.org/details/estenografia-gregg |
-| Livro | Estenografia Gregg — Livro do Mestre (Harter) — Internet Archive | Chave dos exercícios (item de 1943) | PT | ✅ | https://archive.org/details/estenografia-gregg-livro-do-mestre |
-| Livro | Acervo Norma Vigio — livros Gregg doados (PDF) | Lista inclui Estenografia Gregg (Harter, 1955) e séries Anniversary, Diamond Jubilee e Series 90 | PT/EN | ✅ | http://www.taquigrafiaemfoco.com.br/imagens_05/norma_vigio_livros_doados.pdf |
-| Livro | Gregg Shorthand: a light-line phonography for the million (1916/early ed.) | PDF no Internet Archive | EN | ✅ | https://ia802807.us.archive.org/34/items/greggshorthandli00greg/greggshorthandli00greg.pdf |
 | Livro | Taquigrafía Gregg (1923) — Open Library | Gregg em espanhol | ES | 🔒 | https://openlibrary.org/books/OL6655949M/Taquigrafi%CC%81a_Gregg |
 | Livro | Transcrição em Tempo Real (Czerenda & Pereira) | Apostila/livro de estenotipia PT; sem link direto (teoria 'Steno do Brasil' dita proprietária em fórum) | PT | ❓ | ver gist em github.md |
 | Livro | Livro-texto Leite Alves (edição oficial) | Não achado; só cópias de terceiros e cursos pagos | PT | ❓ | — |
@@ -154,7 +148,7 @@ Por tipo: [GitHub](github.md) · [Sites/cursos/PDFs](sites.md) · [Fóruns](foru
 
 ## Metodologia de ensino
 
-Testados em 2026-12-11. Usados em [metodologia](../metodologia/index.md). `derekwyatt/shorthand`, `grascii` e `hanzi-writer` estão na tabela acima.
+Testados em 2026-12-11. `derekwyatt/shorthand`, `grascii` e `hanzi-writer` estão na tabela acima.
 
 | Tipo | Recurso | Foco | Idioma | Status | URL |
 |---|---|---|---|---|---|
@@ -195,8 +189,7 @@ Testados em 2026-12-11. Usados em [metodologia](../metodologia/index.md). `derek
 ## Lacunas
 - Instagram de curso de taquigrafia em português: não encontrado (só páginas no Facebook).
 - Sem livro-texto oficial online de Leite Alves/Nelson de Oliveira; só cópias de terceiros e cursos pagos.
-- Gregg: só a adaptação de Harter (1942/1955); sem Simplified/Diamond/Series 90 em PT. Pitman/Teeline: nenhuma adaptação PT achada.
+- Gregg: sem Simplified/Diamond/Series 90 em PT. Pitman/Teeline: nenhuma adaptação PT achada.
 - Estenotipia BR: sem curso aberto atual; teoria 'Steno do Brasil' tida como proprietária.
 - Elevify/Learncafe: sem curso de taquigrafia achado.
 
-Pendências: [roadmap](../roadmap.md).

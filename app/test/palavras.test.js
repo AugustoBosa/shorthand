@@ -11,7 +11,7 @@ describe("palavras", () => {
   });
   it("sinaisDe usa o motor estrito", () => {
     expect(sinaisDe("cama", 1)).toEqual(["K", "A", "M", "A"]);
-    expect(sinaisDe("dado", 1).at(-1)).toMatch(/^[OÓÔ]/); // -o só cai no cap. III
+    expect(sinaisDe("dado", 1).at(-1)).toMatch(/^[OÓÔ]/); // -o só cai na lição 3
   });
   it("palavrasCom só devolve palavras com sinais ensinados", () => {
     const ws = palavrasCom(["A", "K", "M"], 1);

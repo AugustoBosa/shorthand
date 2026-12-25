@@ -7,5 +7,23 @@ app/dist/
 .claude/settings.local.json
 .claude/worktrees/
 
-# material interno (apostilas e recortes), não commitar
+# material interno, não commitar
 docs/material/
+
+# interno (não publicar)
+CLAUDE.md
+AGENTS.md
+DESIGN.md
+PRODUCT.md
+.claude/
+.graphifyignore
+docs/metodologia/
+docs/superpowers/
+docs/ferramentas/
+docs/retomada.md
+docs/roadmap.md
+docs/_template.md
+docs/sistemas/geometricos/gregg-harter-licoes.md
+docs/trilhas/gregg-harter.md
+docs/sistemas/comparativo-harter-maron.md
+docs/tecnicas/abreviaturas-logica-gregg.md

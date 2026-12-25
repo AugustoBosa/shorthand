@@ -1,8 +1,8 @@
 import { INCLINACAO } from "./motor/gregg.js";
 
-// Figura do I.01: a elipse inclinada de onde saem os sinais. Desenho nosso (não copia figura de livro).
+// Figura do I.01: a elipse inclinada de onde saem os sinais. Desenho próprio.
 // Em cima ficam os arcos do K (curto) e do G (longo); embaixo, o R (curto) e o L (longo). As retas que a cortam são N/M (deitada)
-// e T/D (subindo). As vogais não saem da elipse (Harter, §2 e §5–6): são círculos.
+// e T/D (subindo). As vogais não saem da elipse : são círculos.
 const C = [160, 100], A = 80, B = 42, TH = INCLINACAO * Math.PI / 180;
 const ponto = (t, e = 1) => {
   const r = t * Math.PI / 180, x = A * e * Math.cos(r), y = B * e * Math.sin(r);

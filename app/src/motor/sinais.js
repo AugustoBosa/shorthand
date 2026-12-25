@@ -3,7 +3,7 @@
 export const circulo = (r, y = 70) => `M100 ${y - r} a${r} ${r} 0 1 1 -0.1 0`; // sentido horário
 export const ponto = (x, y) => `M${x} ${y}h0.1`;
 
-// ---------- Gregg (Harter) ----------
+// ---------- Gregg ----------
 const K = "M70 82 C86 64 134 60 128 83", G = "M35 82 C70 56 178 50 166 84";
 const R = "M76 68 C64 92 102 90 130 70", L = "M46 66 C24 98 104 94 166 66";
 const N = "M76 75 L124 75", M = "M42 75 L158 75";
@@ -56,7 +56,7 @@ export const gregg = [
     ["Ô (deitado)", "gancho O deitado, risco embaixo", ["M113 69 C91 63 87 79 111 85", "M94 102 L99 92"]],
     ["U (deitado)", "gancho U deitado: depois de N ou M, e entre K/G e R/L", ["M91 65 C111 69 113 89 93 87"]],
   ]],
-  ["Vogais combinadas", "Cap. V: na ordem da pronúncia; alguns pares viram o círculo grande com marca.", [
+  ["Vogais combinadas", "na ordem da pronúncia; alguns pares viram o círculo grande com marca.", [
     ["AI", "círculo grande com o traço entrando: ai, ãe", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M98.2 62.4 L101.7 69.4"]],
     ["AÍ", "AI com risco embaixo: aí (hiato)", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M98.2 62.4 L101.7 69.4", "M98 102 L105 91"]],
     ["AÉ", "AI com ponto embaixo: aé (hiato)", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M98.2 62.4 L101.7 69.4", ponto(103, 96)]],
@@ -86,7 +86,7 @@ export const gregg = [
     ["IA (ângulo)", "atalho opcional nos verbos: o I vira um ângulo que entra no círculo grande", ["M97.35 60.69 a20 13 -26.6 0 1 11.63 23.25 a20 13 -26.6 0 1 -11.63 -23.25", "M74 88 L80 70 L85.5 80"]],
     ["AU (gancho)", "atalho opcional: au escrito só com o gancho do U, quando não confundir", ["M100 86 C105 76 111 66 118 66 C126 66 122 78 114 86"]],
   ]],
-  ["Consoantes combinadas", "Cap. VI: duas consoantes num só traço; o E do meio não se escreve.", [
+  ["Consoantes combinadas", "duas consoantes num só traço; o E do meio não se escreve.", [
     ["TEN", "ten, den: sobe e curva para a direita", ["M84 90 C92 72 104 63 128 62"]],
     ["TEM", "tem, dem: como o TEN, mais longo", ["M58 92 C74 64 104 50 152 48"]],
     ["ENT", "ent, end: vai para a direita e curva para cima", ["M72 82 C96 85 113 76 126 58"]],
@@ -96,7 +96,7 @@ export const gregg = [
     ["JENT", "jent, pent: desce, faz a curva e sobe", ["M94 44 C70 62 72 96 96 92 C110 88 118 74 124 58"]],
     ["SES", "dois S ligados", ["M98 50 C116 50 112 68 96 72 C114 72 110 90 92 94"]],
   ]],
-  ["Pontuação", "§13: sinais próprios para ponto, parágrafo, travessão, hífen e interrogação; os demais, como na escrita comum.", [
+  ["Pontuação", "sinais próprios para ponto, parágrafo, travessão, hífen e interrogação; os demais, como na escrita comum.", [
     ["PONTO", "ponto final: risquinho que desce para a direita", ["M95 64 L105 72"]],
     ["PARÁGRAFO", "fim de parágrafo: ângulo aberto para a esquerda", ["M92 62 L108 70 L92 78"]],
     ["TRAVESSÃO", "dois traços longos, quase deitados", ["M78 72 L122 66", "M78 80 L122 74"]],

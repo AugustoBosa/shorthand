@@ -6,14 +6,14 @@ import { fonemas, semAcento, U_SOA } from "./fala.js";
 import { timbre } from "./timbre.js";
 
 const SINAL = Object.fromEntries(gregg.flatMap(g => g[2]).map(s => [s[0], s[2]]));
-// semi-eixos [a, b] das ovais. Harter (§7–9, exercício geral): o A tem ~1/3 do L e ~2/3 do K ("placa", "cave")
+// semi-eixos [a, b] das ovais. o A tem ~1/3 do L e ~2/3 do K ("placa", "cave")
 // e largura de 2/3; o pequeno tem menos da metade do A
-// AI, EA, IA e AIA (cap. V, §55–57) são o círculo grande com uma marca dentro
+// AI, EA, IA e AIA são o círculo grande com uma marca dentro
 const OVAL = { A: [20, 13], AI: [20, 13], "AÍ": [20, 13], "AÉ": [20, 13], EA: [20, 13], IA: [20, 13], AIA: [20, 13], "Ê": [11, 8], "É": [11, 8], I: [11, 8], EI: [11, 8], IE: [11, 8], IEI: [11, 8] };
 const RAIO = Object.fromEntries(Object.entries(OVAL).map(([k, [a, b]]) => [k, (a + b) / 2])); // raio médio, para colisões
 const ehCurva = t => /C/.test(t[0]);
 const GANCHO_CURTO = "M100 70 C105 79 112 80 118 66";
-// ponto e risco ficam logo embaixo do sinal, mas fora da tinta vizinha (no livro, "lôba": o risco fica à esquerda do B)
+// ponto e risco ficam logo embaixo do sinal, mas fora da tinta vizinha (em "lôba" o risco fica à esquerda do B)
 const deslocar = (d, dx, dy) => d.replace(/([ML])\s*(-?[\d.]+)[ ,]+(-?[\d.]+)/g, (_, c, x, y) => `${c}${+(+x + dx).toFixed(2)} ${+(+y + dy).toFixed(2)}`);
 const AFASTAR = [[0, 0], [-6, 2], [6, 2], [-12, 2], [12, 2], [-18, 4], [18, 4], [0, 8], [-10, 8], [10, 8]];
 function afastar(marcas, tinta, folga = 7, cands = AFASTAR) {
@@ -47,7 +47,7 @@ function giro(t) {
   return Math.sign(s) || 1;
 }
 
-// Harter: as ovais têm a inclinação da escrita (eixo maior subindo ~30° para a direita), seja qual for o traço vizinho
+// As ovais têm a inclinação da escrita (eixo maior subindo ~30° para a direita), seja qual for o traço vizinho
 export const INCLINACAO = -30;
 const VOLTA_MIN = 200 * Math.PI / 180; // menos que isso a saída não fecha a oval: dá mais uma volta (laço)
 // a vogal como a mão faz: um laço pela borda da oval inclinada. Entra no ponto de junção (100, 70) onde a borda
@@ -95,13 +95,13 @@ const fino = d => amostrar(d).flatMap((p, i, l) => i ? [1, 2, 3, 4].map(s => [l[
 function marca(id, [cx, cy], r) {
   const f = n => n.toFixed(1);
   if (id === "AÍ" || id === "AÉ") return [...marca("AI", [cx, cy], r), ...marca(id === "AÍ" ? "I" : "É", [cx, cy], 13)];
-  if (id === "AI") return [`M${f(100 + (cx - 100) * 0.15)} ${f(70 + (cy - 70) * 0.15)} L${f(100 + (cx - 100) * 0.75)} ${f(70 + (cy - 70) * 0.75)}`]; // o traço entra no círculo (§55)
-  // §56: o texto diz risco para E e ponto para I, mas as figuras (Dea, Maria, Tiago) mostram o contrário,
+  if (id === "AI") return [`M${f(100 + (cx - 100) * 0.15)} ${f(70 + (cy - 70) * 0.15)} L${f(100 + (cx - 100) * 0.75)} ${f(70 + (cy - 70) * 0.75)}`]; // o traço entra no círculo
+  // o texto diz risco para E e ponto para I, mas as figuras (Dea, Maria, Tiago) mostram o contrário,
   // como no É (ponto) e no I (risco); seguimos as figuras
   if (id === "EA") return [`M${f(cx)} ${f(cy)}h0.1`]; // ponto dentro
   if (id === "IA") return [`M${f(cx - 4)} ${f(cy + 2)} L${f(cx + 3)} ${f(cy - 2)}`]; // risco dentro
-  if (id === "AIA") return [`M${f(cx - 1.8)} ${f(cy - 3.6)} a6 4 -26.6 0 1 3.6 7.2 a6 4 -26.6 0 1 -3.6 -7.2`]; // círculo pequeno dentro (§57)
-  // §58: o E antes do círculo vira ponto, o I vira risco
+  if (id === "AIA") return [`M${f(cx - 1.8)} ${f(cy - 3.6)} a6 4 -26.6 0 1 3.6 7.2 a6 4 -26.6 0 1 -3.6 -7.2`]; // círculo pequeno dentro
+  // o E antes do círculo vira ponto, o I vira risco
   const pto = `M${f(cx + 1)} ${f(cy - 14)}h0.1`, risco = `M${f(cx - 12)} ${f(cy - 8)} L${f(cx - 7)} ${f(cy - 17)}`;
   if (id === "EI") return [pto];
   if (id === "IE") return [risco];
@@ -111,14 +111,14 @@ function marca(id, [cx, cy], r) {
   return [];
 }
 
-// ---------- palavra -> sinais (Harter) ----------
+// ---------- palavra -> sinais ----------
 // ponytail: sem dicionário; timbre e -o final por regras e listas curtas, hiato sem acento ("sair") vira ditongo
 const CONS = { k: "K", g: "G", r: "R", rr: "RR", l: "L", lh: "LH", n: "N", nh: "NH", m: "M", t: "T", d: "D",
   p: "P", b: "B", f: "F", v: "V", x: "X (som de ch)", j: "J", s: "S", z: "S" };
 const ACENTO = { "é": "É", "ê": "Ê", "ó": "Ó", "ô": "Ô" };
 const VOGAIS = new Set(["U (átono)", "R (círculo)", "SEPARA", "DESUNE", "SOBE", "ALINHA", "A", "AI", "AÍ", "AÉ", "EA", "IA", "AIA", "EI", "IE", "IEI", "O (deitado)", "Ó (deitado)", "Ô (deitado)", "U (deitado)", "Ê", "É", "I", "O", "Ó", "Ô", "U"]);
 const ehVogal = f => /^[aeiouãõIU]$/.test(f);
-// §30: o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
+// o -o final fica depois de N, R, L ou S quando sem ele a palavra igualaria outra (rol, rolo).
 // ponytail: lista curta de palavras comuns, sem dicionário; aumentar quando aparecer outro par
 const SEM_O = new Set(["rol", "sol", "cal", "mal", "gel", "mel", "fel", "gol", "mil", "til", "cor", "for", "por", "mor",
   "par", "mar", "lar", "bar", "ser", "ver", "dar", "ler", "tour", "cais", "gas", "mes", "pus", "nos", "vos", "atlas"]);
@@ -126,7 +126,7 @@ const SEM_O = new Set(["rol", "sol", "cal", "mal", "gel", "mel", "fel", "gol", "
 // palavras que começam como um prefixo desunido sem ser composta ("antigo" não é ant- + igo). Lista curta, sem dicionário
 const SEM_PREFIXO = /^(antig[oa]s?|anten[as]?|antílopes?|antologias?|antártida|antônio|antonieta|paraíso|paraguai|parabéns|paradas?|parados?|para(?:r|ram|ria|riam|rão|rei|rá|mos|ndo|va|vam|vas|sse|ssem)|post[aeo]s?)$/; // parar, posto: não são para-, pos-
 
-// substantivos e adjetivos em -ar (não verbos): o A final fica (§86 vale só para verbo). Lista curta, sem dicionário
+// substantivos e adjetivos em -ar (não verbos): o A final fica (a queda do A vale só para verbo). Lista curta, sem dicionário
 const NAO_VERBO = /^(lugar|altar|azar|açúcar|avatar|popular|particular|singular|vulgar|polar|lunar|exemplar|familiar|similar|peculiar|escolar|muscular|pilar|molar|colar)(es)?$/;
 
 // qualidade de cada vogal escrita, na ordem em que fonemas() as devolve
@@ -139,7 +139,7 @@ export function qualidades(palavra) {
     q.push(ACENTO[w[i]] ?? null);
     pos.push(i);
   }
-  // q.tonica: índice da vogal tônica (nota do §54 só vale para U átono)
+  // q.tonica: índice da vogal tônica (o risco só vale para U átono)
   const acentuada = [/[áâéêíóôú]/, /[ãõ]/].map(r => pos.findIndex(p => r.test(w[p]))).find(k => k >= 0);
   if (acentuada !== undefined) return Object.assign(q, { tonica: acentuada }); // o acento já diz a tônica e a qualidade
   // sem acento: acha a tônica (oxítona se termina em r, l, z, x, i, u, im, um; senão paroxítona)
@@ -160,23 +160,23 @@ export function qualidades(palavra) {
   return q;
 }
 
-// cap. VI: duas consoantes num só traço; o E do meio some (§65–67). Devolve [sinal, fonemas consumidos]
-// ponytail: só o E some; o Harter às vezes omite outra vogal (nota do §65)
+// duas consoantes num só traço; o E do meio some. Devolve [sinal, fonemas consumidos]
+// ponytail: só o E some; às vezes outra vogal também poderia sumir
 const td = x => x === "t" || x === "d";
 function combinada(c, a, b, d) {
-  if ((c === "j" || c === "p") && a === "e" && b === "n" && td(d)) return ["JENT", 4]; // §66
-  if (td(c) && (a === "e" || a === "i") && (b === "f" || b === "v")) return ["DEF", 3]; // §66: def, dev, tiv
-  if (td(c) && a === "e" && td(b)) return ["TED", 3]; // §67
-  if (td(c) && a === "e" && (b === "n" || b === "m")) return [b === "n" ? "TEN" : "TEM", 3]; // §65
-  if (c === "m" && a === "e" && (b === "n" || b === "m")) return ["MEN", 3]; // §67
-  if ((c === "s" || c === "z") && a === "e" && (b === "s" || b === "z")) return ["SES", 3]; // §67
+  if ((c === "j" || c === "p") && a === "e" && b === "n" && td(d)) return ["JENT", 4];
+  if (td(c) && (a === "e" || a === "i") && (b === "f" || b === "v")) return ["DEF", 3]; // def, dev, tiv
+  if (td(c) && a === "e" && td(b)) return ["TED", 3];
+  if (td(c) && a === "e" && (b === "n" || b === "m")) return [b === "n" ? "TEN" : "TEM", 3];
+  if (c === "m" && a === "e" && (b === "n" || b === "m")) return ["MEN", 3];
+  if ((c === "s" || c === "z") && a === "e" && (b === "s" || b === "z")) return ["SES", 3];
   return null;
 }
 
 // ate: último capítulo cujas regras valem (as lições passam o seu; a tela Escrever usa todos)
 export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
   const inteira = qualidades(palavra);
-  // §98: prefixo desunido, escrito acima; o resto da palavra vai embaixo, à direita
+  // prefixo desunido, escrito acima; o resto da palavra vai embaixo, à direita
   let prefixo = null, junta;
   if (ate >= 11) {
     const w0 = palavra.toLowerCase().normalize("NFC"), p = !SEM_PREFIXO.test(w0) && DESUNIDOS.find(([r]) => r.test(w0));
@@ -189,34 +189,34 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
   const tonica = q.length - (inteira.length - inteira.tonica);
   if (tonica >= 0 && inteira[inteira.tonica]) q[tonica] = inteira[inteira.tonica];
   let f = fonemas(palavra);
-  // §60: no plural de -ão só se acrescenta S, ainda que o ditongo mude (ões, ães)
+  // no plural de -ão só se acrescenta S, ainda que o ditongo mude (ões, ães)
   const plural = f.at(-1) === "s" && ["õe", "ãe", "ão"].includes(f.at(-3) + f.at(-2));
   if (plural) f = [...f.slice(0, -3), "ã", "o"];
-  // §59: -ão átono (verbo em -am, ou palavra com outro acento: órfão) é só N
+  // -ão átono (verbo em -am, ou palavra com outro acento: órfão) é só N
   const w = palavra.toLowerCase().normalize("NFC");
   const atono0 = f.at(-1) === "o" && f.at(-2) === "ã" && (/am$/.test(w) || /[áéíóúâêô]/.test(w));
-  // modo estrito: antes do cap. V o -am se escreve completo (A + N), sem o glide
+  // modo estrito: antes da lição 5 o -am se escreve completo (A + N), sem o glide
   const atono = atono0 && (!estrito || ate >= 5);
   if (atono0 && !atono) f = f.slice(0, -1);
-  // §45: -ção, -são, -sião finais viram a reta pequena
+  // -ção, -são, -sião finais viram a reta pequena
   let k = f.length - 3;
   if (/^[iI]$/.test(f[k])) k--;
   const cao = !atono0 && f.at(-1) === "o" && f.at(-2) === "ã" && "sz".includes(f[k] ?? "-") && k >= 0;
   if (cao) f = f.slice(0, k);
   else if (atono) f = [...f.slice(0, -2), "N"];
-  // §49: -ando/-endo/-indo = ponto ao lado; -ado/-ido = D; -mente/-mento = M; -agem = J (palavras com raiz de 2+ sons)
+  // -ando/-endo/-indo = ponto ao lado; -ado/-ido = D; -mente/-mento = M; -agem = J (palavras com raiz de 2+ sons)
   let sufixo = null;
   const fim = (...l) => l.every((x, j) => x.includes(f[f.length - l.length + j] ?? "-"));
-  // §117: sufixos unidos. tira() apaga os sons do fim mantendo q (qualidade das vogais) alinhado
+  // sufixos unidos. tira() apaga os sons do fim mantendo q (qualidade das vogais) alinhado
   const tira = (...posicoes) => posicoes.map(j => f.length + j).sort((a, b) => b - a).forEach(j => {
     if (ehVogal(f[j])) { const k = f.slice(0, j).filter(ehVogal).length; q.splice(k, 1); if (q.tonica > k) q.tonica--; }
     f.splice(j, 1);
   });
-  // §110: consoante de som leve some (admirar, advogado, adjetivo, digno, capturar); antes dos sufixos,
+  // consoante de som leve some (admirar, advogado, adjetivo, digno, capturar); antes dos sufixos,
   // para não pegar pares que o corte junta ("Bragança")
   if (ate >= 13) f = f.filter((c, j) => !(j > 0 && ((c === "d" && /^[mvj]$/.test(f[j + 1] ?? "")) || (c === "g" && f[j + 1] === "n") || (c === "p" && f[j + 1] === "t"))));
   const antes = f.length;
-  // §121: sufixos desunidos, escritos ao lado (SEPARA) ou acima (SOBE) do resto
+  // sufixos desunidos, escritos ao lado (SEPARA) ou acima (SOBE) do resto
   let semCao = false;
   if (ate >= 15 && !atono && !plural && f.length >= 5) {
     const S15 = [
@@ -263,9 +263,9 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
     else if (f.length > 6 && fim("m", "e", "n", "t", "eo")) [sufixo, f] = ["M", f.slice(0, -5)];
     else if (f.length > 5 && fim("a", "j", "e", "m")) [sufixo, f] = ["J", f.slice(0, -4)];
   }
-  // §86–87: nas terminações dos verbos em -ar o A cai (calar, calamos, calava, calavam).
+  // nas terminações dos verbos em -ar o A cai (calar, calamos, calava, calavam).
   // ponytail: sem dicionário não se sabe o que é verbo; só terminações quase sempre verbais, e a raiz precisa de
-  // 2 consoantes ("mar", "amar" ficam). "lugar" também perde o A: o livro aceita onde não confunde
+  // 2 consoantes ("mar", "amar" ficam). "lugar" também perde o A: vale onde não confunde
   const raiz = n => f.slice(0, -n).filter(x => !ehVogal(x)).length >= 2;
   if (ate >= 9 && !sufixo && !cao && !plural && !NAO_VERBO.test(w)) {
     const VERBO = [[["a", "v", "a", "m", "o", "s"], ["V", "M"]], [["a", "v", "N"], ["V", "N"]], [["a", "v", "a", "s"], ["V", "S"]],
@@ -278,38 +278,38 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
   for (let i = 0; i < f.length; i++) {
     const c = f[i], n1 = f[i + 1], n2 = f[i + 2];
     if (c === "N") { out.push("N"); continue; } // -ão átono
-    // cap. X (§92–94): prefixos unidos no começo da palavra
+    // prefixos unidos no começo da palavra
     if (ate >= 10 && i === 0) {
       const f3 = f[3] ?? "-";
-      // nota do §92: com, con antes de vogal, R ou L = KM, KN (o O cai); can antes de D = K
+      // com, con antes de vogal, R ou L = KM, KN (o O cai); can antes de D = K
       if (c === "k" && n1 === "o" && "mn".includes(n2 ?? "-") && (ehVogal(f3) || /^(r|rr|l)$/.test(f3))) { out.push("K", n2 === "m" ? "M" : "N"); i = 2; v++; continue; }
       if (c === "k" && n1 === "a" && n2 === "n" && f3 === "d") { out.push("K"); i = 2; v++; continue; }
       if (c === "f" && n1 === "o" && n2 === "r" && !ehVogal(f3)) { out.push("F"); i = 2; v++; continue; } // for = F
       // sub = S; antes de vogal o S fica desligado (nota b); antes de R, L, X, J ou gancho, ao contrário (nota a)
       if (c === "s" && n1 === "u" && n2 === "b") { out.push(..."aeiI".includes(f3) ? ["S", "SEPARA"] : ["S (sub)"]); i = 2; v++; continue; }
-      if (c === "d" && "ei".includes(n1 ?? "-") && n2 === "s" && !ehVogal(f3) && /^d[ei][sz]/.test(w)) { out.push("D", "S"); i = 2; v++; continue; } // §94: des, dis
+      if (c === "d" && "ei".includes(n1 ?? "-") && n2 === "s" && !ehVogal(f3) && /^d[ei][sz]/.test(w)) { out.push("D", "S"); i = 2; v++; continue; } // des, dis
     }
-    // §109: per, pro, por no começo = PR (só com resto de 4+ sons: "porta", "perto" ficam)
+    // per, pro, por no começo = PR (só com resto de 4+ sons: "porta", "perto" ficam)
     if (ate >= 13 && i === 0 && c === "p" && ((/^[eo]$/.test(n1 ?? "") && n2 === "r") || (n1 === "r" && n2 === "o"))
       && f[3] && !ehVogal(f[3]) && f.length >= 7) { out.push("P", "R"); i = 2; v++; continue; }
-    // §72: sar, ser, sir antes de reta = o S escrito ao contrário (a vogal e o R somem)
+    // sar, ser, sir antes de reta = o S escrito ao contrário (a vogal e o R somem)
     if (ate >= 7 && "sz".includes(c) && "aei".includes(n1 ?? "-") && n2 === "r" && RETA[CONS[f[i + 3]]]) { out.push("S (ser)"); i += 2; v++; continue; }
     if (ate >= 7 && c === "r") {
       // depois do radical pode vir o sufixo (admir-ar): ele é o próximo traço
       const vog = out.at(-1), ant = out.at(-2), prox = n1 && !ehVogal(n1) ? CONS[n1] : !n1 && sufixo ? [].concat(sufixo)[0] : null;
-      // §73b: R depois de O ou U, antes de consoante, não se escreve
+      // R depois de O ou U, antes de consoante, não se escreve
       if (/^[OÓÔU]/.test(vog ?? "") && prox) continue;
       if (CIRCULO_R.has(vog) && (prox || !n1)) {
         const [da, dp] = [RETA[ant], RETA[prox]];
-        // §71: círculo ao contrário = vogal + R. (a) antes ou depois de reta, ou entre retas no mesmo sentido;
+        // círculo ao contrário = vogal + R. (a) antes ou depois de reta, ou entre retas no mesmo sentido;
         // (b) entre horizontal e traço que sobe; (c) entre traço que desce e T, D, N ou M
         const r71 = (!ant && dp) || (da && !prox && !n1) || (da && da === dp) || (HORIZ.test(ant ?? "") && dp === "sobe")
           || (DESCE.has(ant) && /^(T|D|N|M)$/.test(prox ?? ""));
         if (r71) { out.push("R (círculo)"); continue; }
-        if (ant && prox) continue; // §73a: no meio da palavra, depois do círculo, o R some
+        if (ant && prox) continue; // no meio da palavra, depois do círculo, o R some
       }
     }
-    // §48: con-, com- = K antes de consoante
+    // con-, com- = K antes de consoante
     if (ate >= 4 && i === 0 && c === "k" && n1 === "o" && "mn".includes(n2 ?? "-") && f[3] && !ehVogal(f[3])) { out.push("K"); i = 2; v++; continue; }
     const comb = !ehVogal(c) && combinada(c, n1, n2, f[i + 3]);
     if (comb) {
@@ -320,43 +320,43 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
     }
     if (ehVogal(c)) {
       const acento = q[v++], fim = i === f.length - 1 && !cao && !sufixo, base = c.toLowerCase();
-      if (c === "e" && n1 === "n" && td(n2)) continue; // §65: ent, end (o E some)
-      if (ate >= 10 && i === 0 && "uU".includes(c) && n1 === "l" && n2 && !ehVogal(n2)) { out.push("U"); i++; continue; } // §93: ul = U
-      // §93: ox, aux = O S
+      if (c === "e" && n1 === "n" && td(n2)) continue; // ent, end (o E some)
+      if (ate >= 10 && i === 0 && "uU".includes(c) && n1 === "l" && n2 && !ehVogal(n2)) { out.push("U"); i++; continue; } // ul = U
+      // ox, aux = O S
       if (ate >= 10 && i === 0 && (/^ox/.test(w) || /^aux/.test(w))) { out.push("O", "S"); i += 2; v += c === "o" ? 0 : 1; continue; }
-      // nota do §54: U átono antes de outra vogal, no meio da palavra = risco embaixo da vogal seguinte
+      // U átono antes de outra vogal, no meio da palavra = risco embaixo da vogal seguinte
       if (ate >= 5 && c === "u" && i > 0 && v - 1 !== q.tonica && n1 && ehVogal(n1)) { out.push("U (átono)"); continue; }
-      if (ate >= 4 && i === 0 && c === "e" && n1 === "s" && n2 && !ehVogal(n2)) continue; // nota do §38: E inicial antes de S + consoante cai
-      if (ate >= 4 && i === 0 && "ei".includes(c) && "mn".includes(n1 ?? "-") && n2 && !ehVogal(n2) && !(ate >= 10 && "mn".includes(n2))) continue; // §48: im-, in-, em-, en- sem vogal (§93: com vogal antes de N ou M)
-      // §43: us sem ângulo no começo, depois de traço que desce ou de K/G
+      if (ate >= 4 && i === 0 && c === "e" && n1 === "s" && n2 && !ehVogal(n2)) continue; // E inicial antes de S + consoante cai
+      if (ate >= 4 && i === 0 && "ei".includes(c) && "mn".includes(n1 ?? "-") && n2 && !ehVogal(n2) && !(ate >= 10 && "mn".includes(n2))) continue; // im-, in-, em-, en- sem vogal (com vogal antes de N ou M)
+      // us sem ângulo no começo, depois de traço que desce ou de K/G
       if (ate >= 4 && c === "u" && "sz".includes(n1 ?? "-") && (i === 0 || DESCE.has(out.at(-1)) || /^(K|G)$/.test(out.at(-1)))) { out.push("US"); i++; continue; }
-      // §46: um, un (fim de palavra, com ou sem S, e uma/umas) = meio U
+      // um, un (fim de palavra, com ou sem S, e uma/umas) = meio U
       if (ate >= 4 && c === "u" && "mn".includes(n1 ?? "-") && (!n2 || (n2 === "s" && !f[i + 3]) || /umas?$/.test(w) && i === f.length - (w.endsWith("s") ? 4 : 3))) { out.push("UM"); i++; continue; }
       if (fim && !acento && c === "e" && td(f[i - 1]) && f[i - 2] === "n") continue; // -nte, -nde: o -e final cai (ente, dente, gente)
       const par = /[nrls]$/.test(w.slice(0, -1)) && SEM_O.has(w.slice(0, -1).normalize("NFD").replace(/[̀-ͯ]/g, ""));
-      if ((!estrito || ate >= 3) && fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1]) && !par) continue; // §30: -o final cai
-      // §58: ei, ie e iei num círculo só (menos o ie de -ente, que vira ENT)
+      if ((!estrito || ate >= 3) && fim && !acento && base === "o" && f[i - 1] && !ehVogal(f[i - 1]) && !par) continue; // -o final cai
+      // ei, ie e iei num círculo só (menos o ie de -ente, que vira ENT)
       const g58 = [["i", "e", "i"], ["e", "i"], ["i", "e"]].find(g => g.every((x, j) => f[i + j] === x));
       if (g58 && !(f[i + g58.length] === "n" && td(f[i + g58.length + 1]))) {
         out.push(g58.join("").toUpperCase()); i += g58.length - 1; v += g58.length - 1; continue;
       }
       if (c === "a" || c === "ã") {
-        if (c === "ã" && n1 === "o") { out.push(/^(L|R|RR|LH)$/.test(out.at(-1)) ? "ÃO (esquerda)" : "ÃO"); i++; v++; continue; } // §59: para a esquerda depois de L ou R
-        // §55: aí e aé (hiato) = o círculo do AI com a marca do I ou do É embaixo
+        if (c === "ã" && n1 === "o") { out.push(/^(L|R|RR|LH)$/.test(out.at(-1)) ? "ÃO (esquerda)" : "ÃO"); i++; v++; continue; } // para a esquerda depois de L ou R
+        // aí e aé (hiato) = o círculo do AI com a marca do I ou do É embaixo
         if (ate >= 5 && c === "a" && (n1 === "I" || (n1 === "e" && q[v] === "É"))) { out.push(n1 === "I" ? "AÍ" : "AÉ"); i++; v++; continue; }
-        if (n1 === "i" || (c === "ã" && n1 === "e")) { // §55 (i átono: sem acento) e §57
+        if (n1 === "i" || (c === "ã" && n1 === "e")) { // (i átono: sem acento) e 
           const aia = n2 === "a";
           out.push(aia ? "AIA" : "AI", ...(c === "ã" ? ["N"] : [])); i += aia ? 2 : 1; v += aia ? 2 : 1; continue;
         }
       }
-      if ((c === "e" || c === "i") && !acento && n1 === "a") { out.push(c === "e" ? "EA" : "IA"); i++; v++; continue; } // §56
+      if ((c === "e" || c === "i") && !acento && n1 === "a") { out.push(c === "e" ? "EA" : "IA"); i++; v++; continue; }
       if (base === "a" || base === "ã") out.push("A");
       else if (base === "e") out.push(acento ?? (fim ? "I" : "Ê"));
       else if (base === "o" || base === "õ") out.push(acento ?? "O");
       else out.push(base.toUpperCase());
       if ("ãõ".includes(base)) {
         out.push("N");
-        // "põe", "compõe": o Harter não trata o õe singular; adaptação nossa, igual ao ãe (§57): o N já traz o glide, o -e final não se escreve
+        // "põe", "compõe": o método não trata o õe singular; adaptação nossa, igual ao ãe: o N já traz o glide, o -e final não se escreve
         if (base === "õ" && n1 === "e" && !n2) { i++; v++; }
         else if (n1 && ehVogal(n1)) avisos.push(`${palavra}: ditongo nasal aproximado.`);
       }
@@ -364,19 +364,19 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
     }
     // um M ou N que ficou no fim porque o sufixo foi cortado não é nasal ("amável")
     const nasal = "mn".includes(c) && i > 0 && ehVogal(f[i - 1]) && !(n1 && ehVogal(n1)) && !(!n1 && f.length < antes);
-    if (nasal && c === "n" && td(n1)) { out.push("ENT"); i++; continue; } // §65: ent, end
-    if (ate >= 4 && nasal && c === "n" && (n1 === "g" || n1 === "k")) { out.push(n1 === "g" ? "NG" : "NK"); i++; continue; } // §47
+    if (nasal && c === "n" && td(n1)) { out.push("ENT"); i++; continue; } // ent, end
+    if (ate >= 4 && nasal && c === "n" && (n1 === "g" || n1 === "k")) { out.push(n1 === "g" ? "NG" : "NK"); i++; continue; }
     if (nasal) { out.push(n1 && "pb".includes(n1) ? "M" : "N"); continue; }
-    if (ate >= 3 && c === "l" && n1 === "d") { out.push("LD"); i++; continue; } // nota do §31
+    if (ate >= 3 && c === "l" && n1 === "d") { out.push("LD"); i++; continue; }
     out.push(CONS[c] ?? (avisos.push(`Sem sinal para ${c}.`), null));
   }
   if (cao && !semCao) out.push("ÇÃO");
   if (sufixo) out.push(...[].concat(sufixo));
   if (plural) out.push("S");
-  // escolha do S: §42 (começa com so), §41 (só S e vogais), §40 (junto de X ou J), §39 (ângulo agudo com reta)
-  // e §38 (gira com a curva vizinha)
+  // escolha do S: (começa com so), (só S e vogais), (junto de X ou J), (ângulo agudo com reta)
+  // e (gira com a curva vizinha)
   const oposto = { "S (esquerdo)": "S (vírgula)", "S (vírgula)": "S (esquerdo)" };
-  const contraSub = id => /^(R|L|RR|LH|LD|X \(som de ch\)|J|[OÓÔU])/.test(id ?? ""); // nota a do §93
+  const contraSub = id => /^(R|L|RR|LH|LD|X \(som de ch\)|J|[OÓÔU])/.test(id ?? "");
   const resolve = lista => lista.map((id, k, l) => id === "S (ser)" || (id === "S (sub)" && contraSub(l[k + 1])) ? oposto[escolheS(k, l)]
     : /^S( \(sub\))?$/.test(id) ? escolheS(k, l) : id);
   const ids = resolve(deitar(out.filter(Boolean), ate));
@@ -388,7 +388,7 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
     if (k === 0 && /^[OÓÔ]( \(deitado\))?$/.test(l[1] ?? "")) return "S (vírgula)";
     if (l.every(x => x === "S" || VOGAIS.has(x))) return "S (vírgula)";
     if (viz.some(x => x === "X (som de ch)" || x === "J")) return "S (vírgula)";
-    // §39: junto de T, D, N ou M, o S que faz a volta mais fechada (direções quase opostas na junção)
+    // junto de T, D, N ou M, o S que faz a volta mais fechada (direções quase opostas na junção)
     // aqui só o círculo pode ficar entre o S e a reta; o gancho não ("doce")
     const viz39 = [-1, 1].map(passo => { let j = k + passo; while (OVAL[l[j]]) j += passo; return l[j]; });
     const reta = x => ate >= 4 && /^(T|D|N|M|NH|TED|MEN|NG|NK)$/.test(x ?? "");
@@ -403,9 +403,9 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
   }
 }
 
-// cap. III: ganchos deitados. §26: O antes de N, M, R, L, menos depois de traço que desce (fome, somo);
-// §27: nem antes de R ou L depois de um círculo (teor). §31: U depois de N ou M, e entre K/G e R/L
-// §98: prefixos desunidos. A vogal depois do TR (ou CL) vai junto com o prefixo
+// ganchos deitados. O antes de N, M, R, L, menos depois de traço que desce (fome, somo);
+// nem antes de R ou L depois de um círculo (teor). U depois de N ou M, e entre K/G e R/L
+// prefixos desunidos. A vogal depois do TR (ou CL) vai junto com o prefixo
 const V = "[aeiouáéíóúâêô]";
 const DESUNIDOS = [
   [new RegExp(`^constr${V}`), ["K", "S"]], [new RegExp(`^(contr${V}|cont[eé]r)`), ["K"]],
@@ -413,14 +413,14 @@ const DESUNIDOS = [
   [new RegExp(`^(intr${V}|int[eé]r|entre|ent[eé]r|intel)`), ["N"]], [new RegExp(`^restr${V}`), ["R", "S"]],
   [new RegExp(`^retr${V}`), ["R"]], [new RegExp(`^(destr|distr)${V}`), ["D", "S"]], [new RegExp(`^detr${V}`), ["D"]],
   [new RegExp(`^el[eé]tr${V}`), ["Ê", "L"]], [/^alt[eé]r/, ["A", "L"]], [/^ultra/, ["U"]], [new RegExp(`^centr${V}`), ["S", "N"]],
-  // cap. XII (§103). ponytail: "ant", "para", "pos" pedem resto de 3+ letras ("antes", "parar" ficam inteiras)
+  // lição 12. ponytail: "ant", "para", "pos" pedem resto de 3+ letras ("antes", "parar" ficam inteiras)
   [/^agr/, ["A"]], [/^ant(?=.{3})/, ["A"]], [/^incl/, ["I"]], [/^multi/, ["M", "U"]], [/^magn/, ["M"]],
   [/^decl/, ["D", "Ê"]], [/^recl/, ["R", "Ê"]], [/^para(?=.{3})/, ["P"]], [/^(post|pos(?=[ptc]))(?=.{2})/, ["P"], "lado"],
   [/^circum?/, ["S (esquerdo)"]], [/^sobre(?=.{2})/, ["S", "O"]], [/^(super|supr)/, ["S (vírgula)"]], [/^susp/, ["S", "S"]],
   [/^tran?s(?=.{2})/, ["T"]],
 ];
 
-// §89: dizer perde o IZ, fazer o ZE (ou o Ç), poder o OD, UD ou OSS, nas formas do verbo
+// dizer perde o IZ, fazer o ZE (ou o Ç), poder o OD, UD ou OSS, nas formas do verbo
 // ponytail: só as formas listadas nas regex; "fazenda", "dissertar", "podre" ficam fora
 function semRadical(palavra) {
   const w = palavra.toLowerCase().normalize("NFC");
@@ -430,7 +430,7 @@ function semRadical(palavra) {
     .replace(/^p(?:od|ud|oss)(?=(er|e|es|emos|em|ia|iam|ido|endo|a|as|am|era|eram|esse|essem|este)$)/, "p");
 }
 
-// cap. VII: direção das retas, para o círculo ao contrário (§71)
+// direção das retas, para o círculo ao contrário
 const RETA = { T: "sobe", D: "sobe", TED: "sobe", ENT: "sobe", N: "horiz", M: "horiz", NH: "horiz", MEN: "horiz", NG: "horiz", NK: "horiz", "X (som de ch)": "desce", J: "desce" };
 const HORIZ = /^(K|G|R|L|N|M|RR|LH|NH)$/;
 const CIRCULO_R = new Set(["A", "Ê", "É", "I"]);
@@ -446,18 +446,18 @@ function deitar(l, ate) {
   });
 }
 
-// cap. XVI: frases. §126 e §131: o, um, este, aquele… e os pronomes ligam-se à palavra seguinte; §132: a, de, para,
-// por e os auxiliares ligam-se ao infinitivo, que perde a terminação; §127: se antes do verbo = S vírgula ligado,
-// depois (planta-se) = o S do lado contrário. ponytail: fora as listas de frases (§129–130, §133–135)
+// frases. o, um, este, aquele… e os pronomes ligam-se à palavra seguinte; a, de, para,
+// por e os auxiliares ligam-se ao infinitivo, que perde a terminação; se antes do verbo = S vírgula ligado,
+// depois (planta-se) = o S do lado contrário. ponytail: fora as listas de frases
 const LIGA = new Set(["o", "a", "os", "as", "um", "uma", "este", "esta", "esse", "essa", "aquele", "aquela", "aquilo",
   "eu", "tu", "nós", "vós", "ele", "eles", "ela", "elas", "se", "de", "para", "por"]);
 const AUX = /^(deve|devo|devemos|pode|posso|podemos|vou|vai|vamos|quer|quero|queremos)$/;
 const INFINITIVO = /[aeiô]r$/;
-// §135: intersecção. O livro só dá locuções fixas (lista, fora por decisão do dono); estas são nossas.
+// intersecção. Locuções próprias.
 // A 1ª letra da 2ª palavra corta o fim da 1ª. ponytail: lista curta; aumentar só com locução de uso real
 export const INTERSECCAO = { "custo de vida": ["K", "CRUZA", "V"], "nota fiscal": ["N", "CRUZA", "F"],
   "mercado de trabalho": ["M", "CRUZA", "T"], "taxa de juros": ["T", "CRUZA", "J"] };
-// §13: pontuação. Quebra de linha = fim de parágrafo; " - ", "--" e "–" = travessão; hífen só entre letras
+// pontuação. Quebra de linha = fim de parágrafo; " - ", "--" e "–" = travessão; hífen só entre letras
 const PONTUACAO = { ".": "PONTO", "¶": "PARÁGRAFO", "—": "TRAVESSÃO", "-": "HÍFEN", "?": "INTERROGAÇÃO", ",": "VÍRGULA",
   "(": "ABRE PARÊNTESE", ")": "FECHA PARÊNTESE" };
 const TOKEN = /\p{Lu}\.|\d+(?:[.,]\d+)*%?|\p{L}+(?:-se(?!\p{L}))?|\n+|—|–|--|\s-\s|-(?=\p{L})|[.?,()]/gu;
@@ -465,15 +465,15 @@ export function frasesGregg(texto) {
   // iniciais (A.), maiúscula inicial (Maria) e números ficam como vieram; o resto em minúsculas
   const ws = (texto.match(TOKEN) ?? []).map(w => /^\n/.test(w) ? "¶" : /^(–|--|\s-\s)$/.test(w) ? "—"
     : /^\p{Lu}(\.|\p{Ll}*)$/u.test(w) ? w : w.toLowerCase()), out = [];
-  // §13: a marca é da maiúscula de nome; a do começo da frase não se marca
+  // a marca é da maiúscula de nome; a do começo da frase não se marca
   ws.forEach((w, k) => { if ((!k || /^[.?¶]$/.test(ws[k - 1])) && /^\p{Lu}\p{Ll}*$/u.test(w)) ws[k] = w.toLowerCase(); });
   const locucao = i => [3, 2].map(n => ws.slice(i, i + n).join(" ")).find(s => INTERSECCAO[s]);
   for (let i = 0; i < ws.length; i++) {
     const loc = locucao(i);
     if (loc) { out.push(loc); i += loc.split(" ").length - 1; continue; }
     const u = [ws[i]];
-    if (/^\d/.test(ws[i]) && UNIDADE[ws[i + 1]]) u.push(ws[++i]); // §144: a unidade vai junto do número
-    // palavra com maiúscula fica sozinha: a marca do §13 vai embaixo dela
+    if (/^\d/.test(ws[i]) && UNIDADE[ws[i + 1]]) u.push(ws[++i]); // a unidade vai junto do número
+    // palavra com maiúscula fica sozinha: a marca do vai embaixo dela
     while (!/^\d/.test(u[0]) && i + 1 < ws.length && !/^\p{Lu}/u.test(ws[i + 1]) && !locucao(i + 1) && !PONTUACAO[ws[i + 1]] && (LIGA.has(u.at(-1)) || (AUX.test(u.at(-1)) && INFINITIVO.test(ws[i + 1])))) u.push(ws[++i]);
     out.push(u.join(" "));
   }
@@ -485,7 +485,7 @@ function sinaisFrase(texto, opcoes) {
   ws.forEach((w, k) => {
     let palavra = w, depois = [];
     if (w.endsWith("-se")) { palavra = w.slice(0, -3); const s = sinaisGregg(palavra + "s", opcoes).ids.at(-1); depois = [OPOSTO[s] ?? s]; }
-    // §83: o plural já dito pelo artigo dispensa o S (as escova). ponytail: só os/as + palavra em -as/-os
+    // o plural já dito pelo artigo dispensa o S (as escova). ponytail: só os/as + palavra em -as/-os
     if (k > 0 && /^(os|as)$/.test(ws[k - 1]) && /[^ãõ][ao]s$/.test(palavra)) palavra = palavra.slice(0, -1);
     if (k > 0 && (/^(a|de|para|por)$/.test(ws[k - 1]) || AUX.test(ws[k - 1])) && INFINITIVO.test(palavra) && palavra.length > 4) palavra = palavra.slice(0, -2);
     const r = w === "se" ? { ids: ["S (vírgula)"], avisos: [] } : sinaisGregg(palavra, opcoes);
@@ -494,13 +494,13 @@ function sinaisFrase(texto, opcoes) {
   return { ids, avisos };
 }
 
-// cap. XVII. §138: inicial = sinal da letra + dois risquinhos embaixo. §143: algarismos lado a lado; zeros redondos
-// viram N (cento) e I (mil) embaixo do último algarismo e M (milhão) ao lado. §144: unidades junto do número
+// lição 17. inicial = sinal da letra + dois risquinhos embaixo. algarismos lado a lado; zeros redondos
+// viram N (cento) e I (mil) embaixo do último algarismo e M (milhão) ao lado. unidades junto do número
 const INICIAIS = { A: ["A"], B: ["B"], C: ["S (vírgula)", "Ê"], D: ["D"], E: ["Ê"], F: ["F"], G: ["G"], H: ["H (ponto)"], I: ["I"],
   J: ["J"], K: ["K"], L: ["L"], M: ["M"], N: ["N"], O: ["O"], P: ["P"], Q: ["K", "Ê"], R: ["R"], S: ["S (vírgula)"], T: ["T"],
   U: ["U"], V: ["V"], W: ["U", "U"], X: ["X (som de ch)"], Y: ["IA"], Z: ["S (esquerdo)", "Ê"] };
-// C, Q, W e Z seguem o nome da letra em português (cê, quê, dáblio = dois U, zê); Y = IA vem do §138 (teste). Conferido, sem mudança
-// reais/real: adaptação nossa; o livro usa o R embaixo do algarismo para réis
+// C, Q, W e Z seguem o nome da letra em português (cê, quê, dáblio = dois U, zê); Y = IA vem do (teste). Conferido, sem mudança
+// reais/real: adaptação nossa; o R embaixo do algarismo era o de réis
 const UNIDADE = { "réis": ["DESUNE", "R"], reais: ["DESUNE", "R"], real: ["DESUNE", "R"], horas: ["SEPARA", "R"], hora: ["SEPARA", "R"], kg: ["SEPARA", "K", "I"],
   quilos: ["SEPARA", "K", "I"], quilo: ["SEPARA", "K", "I"], litros: ["SEPARA", "L", "I"], litro: ["SEPARA", "L", "I"], metros: ["SEPARA", "M", "Ê"],
   metro: ["SEPARA", "M", "Ê"], escudos: ["SEPARA", "U"], contos: ["SEPARA", "K"], centavos: ["SOBE", "S (vírgula)"], centavo: ["SOBE", "S (vírgula)"] };
@@ -526,7 +526,7 @@ export function idsGregg(palavra, opcoes) {
     : ate >= 17 && /^\d/.test(p) ? sinaisNumero(p)
     : frase && INTERSECCAO[p.toLowerCase()] ? { ids: [...INTERSECCAO[p.toLowerCase()]], avisos: [] }
     : frase ? sinaisFrase(p.toLowerCase(), opcoes) : sinaisGregg(palavra, opcoes);
-  // §13: maiúscula inicial = sinal igual ao hífen (os dois risquinhos da inicial) embaixo da palavra
+  // maiúscula inicial = sinal igual ao hífen (os dois risquinhos da inicial) embaixo da palavra
   if (/^\p{Lu}\p{Ll}/u.test(p)) ids.push("DESUNE", "INICIAL");
   return { ids, avisos };
 }
@@ -535,18 +535,18 @@ export function motorGregg(palavra, opcoes) {
   const ate = opcoes?.ate ?? 99, p = palavra.trim();
   const { ids, avisos } = idsGregg(palavra, opcoes);
   const e = escreverGregg(ids);
-  // §143–144: junto dos algarismos, N, I, M, K, R… são escritos pequenos (no livro, o M mede ~3 algarismos)
+  // junto dos algarismos, N, I, M, K, R… são escritos pequenos 
   if (ate >= 17 && /^\d/.test(p)) e.itens.forEach(it => { if (!/^\d$/.test(it.rotulo)) it.s = ESCALA_NUMERO; });
   avisos.forEach(a => e.avisos.add(a));
   return e;
 }
 
-// ponytail: só as vogais-círculo seguem as regras de ligação de Harter; ganchos O/U e RR/LH/NH com ponto ligam direto
+// ponytail: só as vogais-círculo seguem as regras de ligação; ganchos O/U e RR/LH/NH com ponto ligam direto
 // cada vogal escolhe o melhor laço para si (guloso). Se alguma oval acaba em cima de outra, refaz vogal a vogal
 // olhando adiante: para cada candidato, escreve o resto da palavra e fica com o menor custo total
 export function escreverGregg(todos) {
-  // nota do §54: "U (átono)" não é um traço; vira um risco embaixo da vogal seguinte
-  // §71: "R (círculo)" também não é traço: o círculo anterior gira ao contrário
+  // "U (átono)" não é um traço; vira um risco embaixo da vogal seguinte
+  // "R (círculo)" também não é traço: o círculo anterior gira ao contrário
   const sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set(), cruza = new Set(), ids = [];
   for (const id of todos) {
     if (id === "SOBE") acima.add(ids.length);
@@ -592,18 +592,18 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
   const colide = (c, r) => Math.max(0, ...circulos.map(o => o.r + r + 2 - Math.hypot(o.c[0] - noPapel(c)[0], o.c[1] - noPapel(c)[1])));
   ids.forEach((id, i) => {
     const r = RAIO[id];
-    if (id === "-ANDO") { e.por(id, "-ando, -endo, -indo: ponto ao lado (§49)", { pos: "lado" }); return; }
+    if (id === "-ANDO") { e.por(id, "-ando, -endo, -indo: ponto ao lado", { pos: "lado" }); return; }
     // o 1º traço é o sinal; ponto e risco são marcas: a pena segue do fim do traço, não da marca
     const risco = ([x0, , x1, y1]) => `M${(x0 + x1) / 2 - 7} ${y1 + 9} h14`;
     if (!r) {
-      // §25: depois de P ou B a própria curva já faz o lado esquerdo do gancho; ele só vira para cima (pó, bota)
+      // depois de P ou B a própria curva já faz o lado esquerdo do gancho; ele só vira para cima (pó, bota)
       const curto = /^[OÓÔ]$/.test(id) && /^(P|B)$/.test(ids[i - 1]);
       const n = e.itens.length, t = curto ? [GANCHO_CURTO, ...{ O: [], "Ó": ["M108 86h0.1"], "Ô": ["M103 95 L108 85"] }[id]] : SINAL[id];
       let tt = t;
       if (t && t.length > 1 && /^[OÓÔ]/.test(id)) { // marca do gancho: longe da tinta já escrita e do traço seguinte
         const ini = pontos(t[0])[0], fimH = pontos(t[0]).at(-1), px = SINAL[ids[i + 1]] && !RAIO[ids[i + 1]] ? amostrar(SINAL[ids[i + 1]][0]) : [];
         const tinta2 = [...tinta.map(([x, y]) => [x - pena[0] + ini[0], y - pena[1] + ini[1]]), ...px.map(([x, y]) => [x - px[0][0] + fimH[0], y - px[0][1] + fimH[1]]), ...amostrar(t[0])];
-        // antes de traço que desce (lôba, povo) o livro põe a marca à esquerda dele
+        // antes de traço que desce (lôba, povo) a marca vai à esquerda dele
         tt = [t[0], ...afastar(t.slice(1), tinta2, 7, DESCE.has(ids[i + 1]) ? [[-10, 2], ...AFASTAR] : AFASTAR)];
       }
       e.por(tt ? [id, sob.has(i) ? [...tt, risco(caixa(pontos(tt[0])))] : tt] : id, `sinal ${id}`, { fimNo: 0, ...pos(i) });
@@ -614,12 +614,12 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     const ca = ant && ehCurva(ant), cp = prox && ehCurva(prox);
     const vira = a && b ? (a[0] * b[1] - a[1] * b[0]) / (Math.hypot(...a) * Math.hypot(...b)) : 0; // seno do ângulo na junção
     let lado, regra;
-    if (ca && cp) [lado, regra] = [giro(prox), giro(ant) === giro(prox) ? "círculo dentro das curvas (§7)" : "círculo fora da primeira curva (§9)"];
-    else if ((ca || cp) && Math.abs(vira) > 0.05) [lado, regra] = [-Math.sign(vira), "círculo fora do ângulo entre curva e reta (§7, §18)"];
-    else if (ca) [lado, regra] = [giro(ant), "círculo dentro da curva anterior (§7)"];
-    else if (cp) [lado, regra] = [giro(prox), "círculo dentro da curva seguinte (§7)"];
-    else [lado, regra] = [1, "círculo em sentido horário (retas, §8)"];
-    if (inv.has(i)) [lado, regra] = [-lado, "círculo ao contrário = vogal + R (§71)"];
+    if (ca && cp) [lado, regra] = [giro(prox), giro(ant) === giro(prox) ? "círculo dentro das curvas" : "círculo fora da primeira curva"];
+    else if ((ca || cp) && Math.abs(vira) > 0.05) [lado, regra] = [-Math.sign(vira), "círculo fora do ângulo entre curva e reta"];
+    else if (ca) [lado, regra] = [giro(ant), "círculo dentro da curva anterior"];
+    else if (cp) [lado, regra] = [giro(prox), "círculo dentro da curva seguinte"];
+    else [lado, regra] = [1, "círculo em sentido horário (retas)"];
+    if (inv.has(i)) [lado, regra] = [-lado, "círculo ao contrário = vogal + R"];
     const entrada = a || b || [2, -1], saida = b || null; // sozinha: inclinada como a letra cursiva
     const [ea, eb] = OVAL[id];
     // candidatos: lado da regra ou o oposto, entrada e saída tangentes ou com quina. Custo = pontos de tinta
@@ -654,8 +654,8 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     if (quina) regra += "; com quina na junção para não cobrir o traço";
     circulos.push({ c: noPapel(o.centro), r });
     const sobU = sob.has(i) ? [risco([o.centro[0] - ea, 0, o.centro[0] + ea, o.centro[1] + eb + (marca(id, o.centro, ea).length && /[ÉÍI]$/.test(id) ? 14 : 0)])] : [];
-    if (sob.has(i)) regra += "; risco embaixo: U átono antes (§54)";
-    if (solto.has(i)) regra += "; desligado do prefixo (§93)";
+    if (sob.has(i)) regra += "; risco embaixo: U átono antes";
+    if (solto.has(i)) regra += "; desligado do prefixo";
     let marcas = marca(id, o.centro, ea);
     if (/^[ÉI]$/.test(id)) { // ponto/risco embaixo do círculo: fora da tinta vizinha (mirra, guilha)
       const seg = depois.map(([x, y]) => [x - depois[0][0] + o.fim[0], y - depois[0][1] + o.fim[1]]);

@@ -18,7 +18,7 @@ export default function Curso({ progresso }) {
           <details key={u.id} ref={atual && iu > 0 ? aberta : null} className={`unidade${livre ? "" : " fechada"}`} open={atual}>
             <summary>
               <span className="unidade-id">{u.fonetica ? "Sons" : u.id}</span>
-              <span className="unidade-nome">{u.nome.replace(/^Unidade [IVXLC]+\s*[·:—-]\s*/, "")}{u.opcional && <small className="selo">opcional</small>}{u.adicional && <small className="selo">fora do livro</small>}</span>
+              <span className="unidade-nome">{u.nome.replace(/^Unidade [IVXLC]+\s*[·:—-]\s*/, "")}{u.opcional && <small className="selo">opcional</small>}{u.adicional && <small className="selo">extra</small>}</span>
               <small>{desafio ? "completa" : `${feitos} de ${u.modulos.length}`}</small>
               <progress value={feitos} max={u.modulos.length} aria-hidden="true" />
             </summary>

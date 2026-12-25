@@ -14,7 +14,7 @@ describe("abreviaturas (material adicional)", () => {
     expect(abreviar({ palavra: "que" })).toEqual(["K"]);
   });
 
-  it("a família usa o sinal da base e o plural liga o S (§81–82)", () => {
+  it("a família usa o sinal da base e o plural liga o S", () => {
     expect(abreviar({ palavra: "trabalhadores", base: "trabalho" })).toEqual([...abreviar({ palavra: "trabalho" }), "S (vírgula)"]);
     expect(abreviar({ palavra: "trabalhar", base: "trabalho" })).toEqual(abreviar({ palavra: "trabalho" }));
   });

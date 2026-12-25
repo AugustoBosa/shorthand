@@ -1,7 +1,7 @@
 ---
 status: revisado
 atualizado: 2026-12-09
-fontes: [Taquigrafia em Foco — curso online (PDF), Internet Archive — Estenografia Gregg (Harter)]
+fontes: [Taquigrafia em Foco — curso online (PDF)]
 ---
 
 # Velocidade e ditado
@@ -18,8 +18,8 @@ fontes: [Taquigrafia em Foco — curso online (PDF), Internet Archive — Esteno
 |---|---|
 | 1 | Ditar devagar, **escrevendo tudo**; ler depois |
 | 2 | Subir a velocidade só quando a leitura do próprio texto for sem erro |
-| 3 | Treinar **abreviações e frases** que mais aparecem (Maron: taquigramas; Harter: cap. XIII e XVI) |
-| 4 | Escrever "sem analisar": o hábito vem de repetir e **ler tudo o que escreveu** (Harter, cap. XVIII) |
+| 3 | Treinar **abreviações e frases** que mais aparecem (Maron: taquigramas) |
+| 4 | Escrever "sem analisar": o hábito vem de repetir e **ler tudo o que escreveu** |
 | 5 | Passar a papel sem pauta |
 
 ## Registro

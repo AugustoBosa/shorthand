@@ -10,11 +10,10 @@ fontes: [Taquigrafia em Foco — Perguntas frequentes, Taquigrafia em Foco — D
 
 | Critério | Indicação |
 |---|---|
-| Quero comparar **Gregg × Maron** | [Comparativo](../sistemas/comparativo-harter-maron.md) |
 | Quero material **gratuito em português** | [Maron](../sistemas/brasil/maron.md) (curso de Cury) |
 | Quero seguir o método **mais usado e achar professor** | [Leite Alves](../sistemas/brasil/leite-alves.md) (pago) |
 | Quero **concurso legislativo/judiciário** | Leite Alves/Maron/Taylor; Senado usou ditado de 5 min a 80 ppm em edital anterior |
-| Gosto do **estilo cursivo do Gregg** | [Gregg](../sistemas/geometricos/gregg.md): há adaptação histórica em PT (Harter), mas sem curso moderno |
+| Gosto do **estilo cursivo do Gregg** | [Gregg](../sistemas/geometricos/gregg.md): há adaptação histórica em PT, mas sem curso moderno |
 | Tenho **poucos meses** e aceito inglês | [Teeline](../sistemas/alfabeticos/teeline.md) (r/shorthand) |
 | Quero **máquina/teclado** | [Plover](../sistemas/estenotipia/plover.md) e [teoria BR](../sistemas/estenotipia/teoria-br.md) |
 

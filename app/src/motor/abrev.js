@@ -1,6 +1,6 @@
-// Abreviaturas (material adicional nosso, fora do Harter): a palavra escrita só com os primeiros sinais de consoante.
+// Abreviaturas (material adicional nosso, fora do método): a palavra escrita só com os primeiros sinais de consoante.
 // Regra que a pessoa aprende: tire as vogais, guarde a consoante inicial e mais uma ou duas marcantes; a vogal só fica
-// se for a primeira letra. A família da palavra usa o mesmo sinal (§81) e o plural liga o S (§82).
+// se for a primeira letra. A família da palavra usa o mesmo sinal e o plural liga o S.
 // ponytail: regra única, sem lista por palavra; o teste confere colisões e o `abrev` do item (n) resolve cada uma.
 import { sinaisGregg } from "./gregg.js";
 

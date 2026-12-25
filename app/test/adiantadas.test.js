@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { adiantadas, tracar } from "../src/motor/index.js";
 
 describe("formas adiantadas (regra que a lição ainda não ensinou)", () => {
-  it("amar na lição 1 ganha forma curta no cap. VII (R) e a nota diz qual", () => {
+  it("amar na lição 1 ganha forma curta na lição 7 (R) e a nota diz qual", () => {
     const ad = adiantadas("gregg", { palavra: "amar", cap: 1 });
     expect(ad.formas.length).toBeGreaterThan(0);
     expect(ad.nota.cap).toBe(7);

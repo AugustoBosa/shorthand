@@ -1,7 +1,7 @@
 {
   "id": "gregg",
   "nome": "Gregg",
-  "descricao": "Sistema de curvas e círculos, na adaptação de Harter ao português.",
+  "descricao": "Sistema de curvas e círculos, na adaptação ao português.",
   "secoes": [
     {
       "nome": "Sons: antes dos sinais",
@@ -57,7 +57,7 @@
       "nome": "Material adicional (nosso)",
       "de": "gregg-a1",
       "adicional": true,
-      "guia": "Capítulos nossos, fora do livro de Harter: abreviaturas das palavras mais frequentes, frases comerciais, meses, dias e estados. A lista é escolhida pela frequência do português (Leipzig Corpora Collection, CC BY 4.0) e os sinais saem do mesmo motor."
+      "guia": "Abreviaturas das palavras mais frequentes, frases comerciais, meses, dias e estados. A lista é escolhida pela frequência do português (Leipzig Corpora Collection, CC BY 4.0) e os sinais saem do mesmo motor."
     }
   ],
   "licoes": [
@@ -752,7 +752,7 @@
       "id": "gregg-8b",
       "cap": 5,
       "titulo": "Aí, aé e o u átono",
-      "regra": "Quando o i ou o e do hiato é tônico (aí, aé), escreva o círculo grande do AI e ponha embaixo a marca da vogal: risco para o í, ponto para o é. O u átono antes de outra vogal, no meio da palavra, não se escreve: um risco curto embaixo da vogal seguinte mostra que ele existe. Atalhos opcionais do livro (o app escreve sempre a forma completa): ei no começo ou no fim pode virar uma oval estreita (lei, rei); nos verbos, o I antes do círculo grande pode virar um ângulo (criam); e au pode ser só o gancho do U, quando não confundir (pausa).",
+      "regra": "Quando o i ou o e do hiato é tônico (aí, aé), escreva o círculo grande do AI e ponha embaixo a marca da vogal: risco para o í, ponto para o é. O u átono antes de outra vogal, no meio da palavra, não se escreve: um risco curto embaixo da vogal seguinte mostra que ele existe. Atalhos opcionais (o app escreve sempre a forma completa): ei no começo ou no fim pode virar uma oval estreita (lei, rei); nos verbos, o I antes do círculo grande pode virar um ângulo (criam); e au pode ser só o gancho do U, quando não confundir (pausa).",
       "sinaisNovos": [
         "AÍ",
         "AÉ",
@@ -1089,7 +1089,7 @@
       "cap": 18,
       "adicional": true,
       "titulo": "Abreviar: o princípio",
-      "regra": "As palavras mais usadas ganham uma forma curta: tire as vogais e escreva só a consoante inicial e uma ou duas marcantes. A vogal só fica quando é a primeira letra. Quem lê decide pelo contexto, como em “mais” e “março”, que têm o mesmo sinal. Esta lista é nossa, escolhida pela frequência do português, e fica fora do livro de Harter.",
+      "regra": "As palavras mais usadas ganham uma forma curta: tire as vogais e escreva só a consoante inicial e uma ou duas marcantes. A vogal só fica quando é a primeira letra. Quem lê decide pelo contexto, como em “mais” e “março”, que têm o mesmo sinal. Esta lista é nossa, escolhida pela frequência do português.",
       "sinaisNovos": [],
       "palavras": [
         {

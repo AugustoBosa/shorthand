@@ -60,12 +60,12 @@ describe("ligações do Gregg", () => {
     expect(vogal(["K", "Ê"], 1).oval).toEqual([11, 8]);
   });
 
-  it("entre curva oblíqua e reta, o círculo fica fora do ângulo (§18): P + A + T fica embaixo, como um 6", () => {
+  it("entre curva oblíqua e reta, o círculo fica fora do ângulo: P + A + T fica embaixo, como um 6", () => {
     const [, cy] = centroRel(vogal(["P", "A", "T", "A"], 1));
     expect(cy).toBeGreaterThan(0);
   });
 
-  it("entre curvas em sentido contrário, fora da primeira (§9): K + A + L fica à direita do fim do K", () => {
+  it("entre curvas em sentido contrário, fora da primeira: K + A + L fica à direita do fim do K", () => {
     const [cx] = centroRel(vogal(["K", "A", "L"], 1));
     expect(cx).toBeGreaterThan(0); // o K termina descendo; dentro dele seria à esquerda
   });
@@ -100,7 +100,7 @@ describe("ligações do Gregg", () => {
         const c = [o.centro[0] + o.dx, o.centro[1] + o.dy];
         expect(meio.filter(p => naOval(p, c, ...o.oval) < 1.4).length).toBeLessThanOrEqual(1);
       });
-      // nem corre por cima de outra consoante; cruzar pode (Harter, §18: "bate", "pena")
+      // nem corre por cima de outra consoante; cruzar pode ("bate", "pena")
       tracos.filter(u => u !== t).forEach(u => {
         const outros = amostrar(u.t[0]).map(([x, y]) => [x + u.dx, y + u.dy]);
         expect(meio.filter(p => outros.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 5)).length).toBeLessThanOrEqual(2);

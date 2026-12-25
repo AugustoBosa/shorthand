@@ -1,5 +1,5 @@
 // Geradores de exercícios fora do trio ler/montar/escrever. Cada um recebe o contexto do aluno
-//   n = { ensinados, cap, regras, palavras }  (nivel.js ou o módulo)
+// n = { ensinados, cap, regras, palavras }  (nivel.js ou o módulo)
 // e devolve uma questão nova, ou null quando não há material naquele nível.
 // Poucos formatos de tela, muitos conteúdos: opcao (escolher), tocar (marcar partes), ordenar, baldes, cartao, tela…
 // Uma "vista" diz o que desenhar: { w: palavra } · { s: sinal } · { seq: [sinais] } · { t: texto }, com extras (mao, revelar, some…).

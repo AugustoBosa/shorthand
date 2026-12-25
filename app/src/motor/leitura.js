@@ -1,6 +1,6 @@
 // Leitura do traço à mão. Duas perguntas, uma mesma medida de custo:
-//   ler(tracos)            que sinais são estes? (sem saber a palavra)
-//   diagnosticar(tracos,m) quais sinais desta palavra saíram certos, e o que houve com os outros?
+// ler(tracos)            que sinais são estes? (sem saber a palavra)
+// diagnosticar(tracos,m) quais sinais desta palavra saíram certos, e o que houve com os outros?
 // O traço vira uma lista de pontos a passo constante, em unidades do modelo. Programação dinâmica escolhe onde um sinal
 // termina e o outro começa; cada pedaço é comparado com o sinal centrado (a posição no papel não conta; tamanho, forma e sentido contam).
 // Marcas (ponto e risquinho) são traços soltos e pequenos: ficam fora do alinhamento e são conferidas pelo lugar.

@@ -11,7 +11,6 @@ fontes: []
 | Trilha | Para quem | Duração sugerida |
 |---|---|---|
 | [Maron — 19 lições](maron.md) | Quem quer curso gratuito, completo, em PT | ~8 semanas (40 min/dia) |
-| [Gregg em português (Harter)](gregg-harter.md) | Quem gostou do estilo fluido do Gregg | ~12 semanas (40 min/dia) |
 | [Velocidade e ditado](velocidade.md) | Depois de qualquer método | contínua |
 
 ## Regras de todas as trilhas

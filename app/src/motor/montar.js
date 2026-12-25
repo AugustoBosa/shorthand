@@ -57,7 +57,7 @@ export function montar({ itens, marcas, sublinha }) {
       if (it.pos === "linha") { dx = tudo[2] + 6 - x0; dy = ant[1] - y0; } // ao lado, alinhado pelo topo (algarismos)
       if (it.pos === "acima") { dx = tudo[2] + 8 - x0; dy = ant[1] + 6 - y1; }
       if (it.pos === "abaixo") { dx = pena[0] - x0 - 4; dy = ant[3] + 10 - y0; }
-      if (it.rotulo === "INICIAL") { // §138: os dois risquinhos ficam logo embaixo do ponto mais baixo do sinal da letra
+      if (it.rotulo === "INICIAL") { // os dois risquinhos ficam logo embaixo do ponto mais baixo do sinal da letra
         const a = postos.at(-1), baixo = a.t.flatMap(amostrar).map(p => [p[0] * a.s + a.dx, p[1] * a.s + a.dy]).reduce((m, p) => p[1] > m[1] ? p : m);
         dx = baixo[0] - (x0 + x1) / 2; dy = ant[3] + 5 - y0;
       }

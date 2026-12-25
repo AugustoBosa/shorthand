@@ -34,7 +34,6 @@ atualizado: 2026-12-09
 | Oficina de Taquigrafia (Prof. Galvão) | Curso pago, Leite Alves, ditados 40–115 ppm, apostilas, vídeos | PT | ✅ | https://oficinadetaquigrafia.vip/ |
 | Curso de Taquigrafia (taquigrafia.pro.br) | Curso pago, Leite Alves, apostila e áudio | PT | ✅ | https://taquigrafia.pro.br/ |
 | Curso de Taquigrafia (blog) | Aulas; linka playlist do canal Navide | PT | ✅ | https://taquigrafiataquigrafia.blogspot.com/ |
-| Curso Nobre — Taquigrafia | Página retorna 'Account Suspended' | PT | ❌ | http://www.taquigrafiacursonobre.com.br/novosite/o-curso/metodologia/ |
 | Superprof — aulas de taquigrafia | Aulas particulares (Leite Alves); o anúncio consta como indisponível | PT | ✅ | https://www.superprof.com.br/aprenda-taquigrafia-apenas-aulas-escreva-mesma-velocidade-fala.html |
 | Alison — Princípios e técnicas de shorthand | Curso online grátis | PT | ✅ | https://alison.com/pt-BR/claro/principios-e-tecnicas-de-shorthand |
 | Cursos de Formação — Taquigrafia | Curso grátis online com certificado; credibilidade não avaliada | PT | ✅ | https://www.cursosdeformacao.com.br/detalhes-curso/educacao/taquigrafia |
@@ -76,7 +75,6 @@ atualizado: 2026-12-09
 | Wikipedia (en) — Gregg shorthand | Visão geral e edições | EN | ✅ | https://en.wikipedia.org/wiki/Gregg_shorthand |
 | Wikipedia (es) — Taquigrafía Gregg | Adaptações; Gregg espanhol na América Latina | ES | ✅ | https://es.wikipedia.org/wiki/Taquigraf%C3%ADa_Gregg |
 | Gregg Group — tag 'portuguese' | Posts sobre Gregg em português (inclui páginas 102–105 do manual PT-BR) | EN/PT | ✅ | https://gregg-shorthand.com/tag/portuguese/ |
-| Gregg Group — Estenografia Gregg (pp. 102–105 PT-BR) | Anexo ZIP de 'Shorthandeiro' | EN/PT | ✅ | https://gregg-shorthand.com/2009/08/21/estenografia-gregg/ |
 | Gregg Group — curso online no Brasil (Cury) | Relato do curso gratuito Maron | EN | ✅ | https://gregg-shorthand.com/2010/06/22/a-shorthand-online-course-in-brazi/ |
 | Gregg Group — 'Gregg Shorthand in Portuguese!!!' (2011) | Brasileiro procura Gregg em PT; estudou Maron (resumo da busca; página acessível, texto não lido na íntegra) | EN | ✅ | https://gregg-shorthand.com/2011/03/27/gregg-shorthand-in-portuguese/ |
 | Gregg Group — Taquigrafía (Mardones & Guerrero, 1952) | Adaptação chilena ao espanhol; página abre como 'Checkout' | ES | ⚠️ | https://gregg-shorthand.com/2025/01/22/taquigrafia-una-adaptacion-al-espanol-del-sistema-gregg-por-mardones-y-guerrero-1952/ |

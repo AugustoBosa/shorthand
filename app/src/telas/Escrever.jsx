@@ -28,7 +28,7 @@ const MODELOS = [["Nome", "Ana Maria"], ["Iniciais", "A. M."], ["Recado", "chego
 export default function Escrever({ inicial }) {
   const [texto, setTexto] = useState(inicial ?? "casa de pedra");
   const [abrev, setAbrev] = useState(0), [msg, setMsg] = useState(""); // abrev: 0 = escreve inteira; 1 a 3 = quantas consoantes ficam
-  // palavras que formam frase (cap. XVI) saem num traço só
+  // palavras que formam frase saem num traço só
   const palavras = frasesGregg(texto).slice(0, 40);
   const svg = () => paraSvg(palavras);
   return (

@@ -5401,7 +5401,7 @@
       "nome": "Abreviar: palavras de uso comum",
       "cap": 18,
       "adicional": true,
-      "guia": "Material nosso, fora do livro: as palavras mais usadas ganham uma forma curta.",
+      "guia": "As palavras mais usadas ganham uma forma curta.",
       "modulos": [
         {
           "id": "XVIII.01",
@@ -5787,7 +5787,7 @@
       "nome": "Frases comerciais",
       "cap": 18,
       "adicional": true,
-      "guia": "Material nosso, fora do livro: frases de escritório, com as palavras longas abreviadas.",
+      "guia": "Frases de escritório, com as palavras longas abreviadas.",
       "modulos": [
         {
           "id": "XIX.01",
@@ -5930,7 +5930,7 @@
       "nome": "Meses, dias, estados e as suas",
       "cap": 18,
       "adicional": true,
-      "guia": "Material nosso, fora do livro: listas que se repetem muito, e como criar a sua abreviatura.",
+      "guia": "Listas que se repetem muito, e como criar a sua abreviatura.",
       "modulos": [
         {
           "id": "XX.01",

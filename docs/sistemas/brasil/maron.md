@@ -33,7 +33,7 @@ O curso nasceu da versão de 2004 do livro *Taquigrafia — Escrita Rápida — 
 Plano de 8 semanas: [trilhas/maron.md](../../trilhas/maron.md).
 
 ## Lições
-Resumo das 19 lições: [maron-licoes.md](maron-licoes.md). Comparação com Gregg: [comparativo](../comparativo-harter-maron.md).
+Resumo das 19 lições: [maron-licoes.md](maron-licoes.md).
 
 ## Fontes
 

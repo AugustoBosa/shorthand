@@ -14,6 +14,7 @@ fontes: [INESP/ALCE — A taquigrafia e seus fundamentos (2012), UNATAQ — Perg
 - **1786** — Samuel Taylor (Oxford) publica *An Essay Intended to Establish a Standard for an Universal System of Stenography, or Short-Hand Writing*; vira “pai da taquigrafia moderna” por fixar o **som** como parâmetro dos sinais (INESP).
 - **1821–1823** — Brasil: José Bonifácio de Andrada e Silva institui a taquigrafia para registrar a Assembleia Constituinte (instalada em 1823). Salomão de Vasconcellos argumenta que a primeira aula funcionou em 1821 (INESP). **3 de maio** é o Dia do Taquígrafo (UNATAQ).
 - **1888** — John Robert Gregg publica *Light-Line Phonography* (ver [Gregg](../sistemas/geometricos/gregg.md)).
+- No Brasil, **Eugênio Cláudio Harter** adaptou o Gregg ao português.
 - **1929–1932** — Afonso Maron escreve e lança o *Tratado de Taquigrafia* (ver [Maron](../sistemas/brasil/maron.md)).
 - **c. 1854** — *Nova Taquigrafia* de Silva Velho, adaptação ligada ao Taylor (obra sem data; ano informado por terceiro).
 - **1926–1929** — Oscar Leite Alves cria seu método e registra o livro em 1929 (Wikipédia); o CEST cita 1936 (ver [Leite Alves](../sistemas/brasil/leite-alves.md)).

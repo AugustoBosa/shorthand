@@ -32,7 +32,7 @@ export function tracarSinal(sistema, nome) {
 
 // capítulo em que a forma de uma palavra encurta -> nome da regra (para a nota "mais à frente")
 const ROMANO = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII"];
-const REGRA_DO_CAP = { 3: "ganchos", 4: "S, prefixos e sufixos do cap. IV", 5: "vogais combinadas", 6: "consoantes combinadas", 7: "R dentro do círculo", 9: "terminações dos verbos",
+const REGRA_DO_CAP = { 3: "ganchos", 4: "S, prefixos e sufixos", 5: "vogais combinadas", 6: "consoantes combinadas", 7: "R dentro do círculo", 9: "terminações dos verbos",
   10: "prefixos unidos", 11: "prefixos desunidos", 12: "prefixos desunidos", 13: "omissão de vogais e consoantes", 14: "sufixos unidos", 15: "sufixos desunidos" };
 
 // formas mais curtas que a palavra ganha em capítulos depois do da lição. A forma da lição vale; as outras também

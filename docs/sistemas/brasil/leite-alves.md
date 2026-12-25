@@ -15,7 +15,7 @@ fontes: [UNATAQ — Perguntas frequentes, CEST — Ensino pelo método Oscar Lei
 - **Uso hoje (CEST, Porto Alegre/RS):** versão “aperfeiçoada”: sem sinais calcados/grossos, escrita com **caneta** (não lápis), uso de **convenções arbitrárias** para ganhar velocidade; atende também quem aprendeu outro método e quer otimizar.
 
 ## Sinais e regras básicas
-Vistos em quadros das aulas 1–17 da [playlist do Navide](../../referencias/youtube-aulas.md). Desenhos próprios em [sinais](../../ferramentas/sinais.html).
+Vistos em quadros das aulas 1–17 da [playlist do Navide](../../referencias/youtube-aulas.md).
 
 - **10 sinais de consoante:** P/B, T/D, F/V, K/G/Q, M, N/NH, R, L/LH, J/X/CH, S/Z/Ç.
 - Sozinho, o sinal se lê com **E**; as outras vogais se ligam ao fim dele.
@@ -31,7 +31,6 @@ Não há curso gratuito oficial encontrado. Opções (todas pagas ou de terceiro
 - [Oficina de Taquigrafia (Prof. Galvão)](https://oficinadetaquigrafia.vip/) — ditados de 40 a 115 ppm, apostilas e vídeos.
 - [taquigrafia.pro.br — Curso do Prof. Sampaio](https://taquigrafia.pro.br/aulas/inicio.html): 10 lições com áudio e animações do traçado (lições 1 e 2 mostram os primeiros sinais). Os links da apostila e do caderno em ZIP davam 404 em 2026-12-09.
 - Vídeos (canal Bapo Conselheiro): [aula 02](https://www.youtube.com/watch?v=IKU1kbEjT10) (palavras) e [aula 03](https://www.youtube.com/watch?v=psqlHzcvn2g) (F/V, J/CH).
-- Rascunho dos sinais desenhados: [sinais](../../ferramentas/sinais.html).
 - Vídeo: [Curso Básico, aula 01 (canal Bapo Conselheiro)](https://www.youtube.com/watch?v=gCFQKj9xZz0).
 - Apostilas de terceiros no Scribd (🔒, direitos incertos): ver [livros e PDFs](../../referencias/livros-e-pdfs.md).
 

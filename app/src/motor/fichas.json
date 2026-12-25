@@ -154,413 +154,413 @@
  "gregg": {
   "K": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Curva curta por cima, da esquerda para a direita."
   },
   "G": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Igual ao K, mais longo."
   },
   "R": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Curva curta por baixo, da esquerda para a direita."
   },
   "L": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Igual ao R, mais longo."
   },
   "N": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Reta horizontal curta."
   },
   "M": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Reta horizontal longa."
   },
   "RR": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "R com ponto em cima."
   },
   "LH": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "L com ponto em cima."
   },
   "NH": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "N com ponto em cima."
   },
   "T": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Reta curta inclinada, de baixo para cima, base na pauta."
   },
   "D": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Igual ao T, mais longo."
   },
   "P": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. II",
+   "fonte": "Gregg",
    "nota": "Curva aberta à direita, de cima para baixo."
   },
   "B": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. II",
+   "fonte": "Gregg",
    "nota": "Igual ao P, mais longo."
   },
   "F": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. II",
+   "fonte": "Gregg",
    "nota": "Curva aberta à esquerda, de cima para baixo, quase em pé."
   },
   "V": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. II",
+   "fonte": "Gregg",
    "nota": "Igual ao F, mais longo."
   },
   "X (som de ch)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. II",
+   "fonte": "Gregg",
    "nota": "Reta curta quase em pé, de cima para baixo."
   },
   "J": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. II",
+   "fonte": "Gregg",
    "nota": "Igual ao X, mais longo."
   },
   "S (esquerdo)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. IV",
-   "nota": "Curvinha como um ( pequeno, de cima para baixo (§37)."
+   "fonte": "Gregg",
+   "nota": "Curvinha como um ( pequeno, de cima para baixo."
   },
   "S (vírgula)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. IV",
-   "nota": "Curvinha como um ) pequeno, de cima para baixo (§37)."
+   "fonte": "Gregg",
+   "nota": "Curvinha como um ) pequeno, de cima para baixo."
   },
   "A": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "Corrigido: oval inclinada ~30° (como a letra), com ~1/3 do L e ~2/3 do K, e largura de 2/3. Nas palavras vira laço: entra na direção do traço anterior e sai noutro ponto, na direção do seguinte (§7–9 e exercício geral)."
+   "fonte": "Gregg",
+   "nota": "Corrigido: oval inclinada ~30° (como a letra), com ~1/3 do L e ~2/3 do K, e largura de 2/3. Nas palavras vira laço: entra na direção do traço anterior e sai noutro ponto, na direção do seguinte."
   },
   "Ê": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Corrigido: oval pequena, com a mesma inclinação do A e menos da metade do tamanho dele."
   },
   "É": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Círculo pequeno com ponto embaixo."
   },
   "I": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
+   "fonte": "Gregg",
    "nota": "Círculo pequeno com risco embaixo, traçado de baixo para cima."
   },
   "Ó": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
+   "fonte": "Gregg",
    "nota": "Corrigido: gancho menor, do tamanho de um círculo pequeno; ponto embaixo."
   },
   "Ô": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
+   "fonte": "Gregg",
    "nota": "Corrigido: gancho menor; risco embaixo, de baixo para cima."
   },
   "U": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
+   "fonte": "Gregg",
    "nota": "Corrigido: gancho em arco menor, a parte de cima de uma elipse pequena."
   },
   "O": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
-   "nota": "Gancho O sem marca, para quando não se sabe se o o é aberto ou fechado (§25)."
+   "fonte": "Gregg",
+   "nota": "Gancho O sem marca, para quando não se sabe se o o é aberto ou fechado."
   },
   "ÇÃO": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. IV",
-   "nota": "Nas terminações -ção, -são e -sião, o S vira uma reta pequena, que desce para a esquerda (§45)."
+   "fonte": "Gregg",
+   "nota": "Nas terminações -ção, -são e -sião, o S vira uma reta pequena, que desce para a esquerda."
   },
   "AI": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "No ai e no ãe o círculo pequeno não se traça: o traço entra no círculo grande e forma ângulo dentro dele (§55). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "No ai e no ãe o círculo pequeno não se traça: o traço entra no círculo grande e forma ângulo dentro dele. Desenho próprio."
   },
   "EA": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "E antes de A: um ponto dentro do círculo grande. O texto do §56 diz risco, mas a figura de Dea mostra ponto, e o §58 confirma E = ponto; o texto troca os dois. Conferido no scan em 2026-12-12. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "E antes de A: um ponto dentro do círculo grande. Desenho próprio."
   },
   "IA": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "I antes de A: um risquinho dentro do círculo grande. O texto do §56 diz ponto, mas as figuras de Maria e Tiago mostram risco, e o §58 confirma I = risco; o texto troca os dois. Conferido no scan em 2026-12-12. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "I antes de A: um risquinho dentro do círculo grande. Desenho próprio."
   },
   "AIA": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "AIA: o círculo pequeno dentro do grande (§57), conferido em saias e baías. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "AIA: o círculo pequeno dentro do grande, conferido em saias e baías. Desenho próprio."
   },
   "ÃO": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "O -ão tônico usa o mesmo sinal de um (§59, §46): meio U, que sobe e vira para a direita (pão, mão). Redesenhado em 2026-12-11: antes descia primeiro. O -am átono dos verbos é só N, e no plural (ões, ães) só se acrescenta S (§60). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "O -ão tônico usa o mesmo sinal de um: meio U, que sobe e vira para a direita (pão, mão). Redesenhado em 2026-12-11: antes descia primeiro. O -am átono dos verbos é só N, e no plural (ões, ães) só se acrescenta S. Desenho próprio."
   },
   "EI": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "§58: em ei, éi um círculo pequeno com o ponto do E em cima (leis). A nota do §58 permite uma oval no ei inicial ou final (dei, hei); aqui não. Conferido no scan em 2026-12-12. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "em ei, éi um círculo pequeno com o ponto do E em cima (leis). É possível usar uma oval no ei inicial ou final (dei, hei); aqui não. Desenho próprio."
   },
   "IE": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "§58: em ie um círculo pequeno com o risco do I antes, inclinado (fiel). Conferido no scan em 2026-12-12. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "em ie um círculo pequeno com o risco do I antes, inclinado (fiel). Desenho próprio."
   },
   "IEI": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "§58: em iei um círculo pequeno, com o risco do I antes e o ponto do E em cima (crieis). Conferido no scan em 2026-12-12. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "em iei um círculo pequeno, com o risco do I antes e o ponto do E em cima (crieis). Desenho próprio."
   },
   "EI (oval)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "Nota do §58: o ei inicial ou final pode ser uma oval (atalho opcional). Só no catálogo e na regra da lição; o motor escreve o EI completo. Conferido no scan em 2026-12-12. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o ei inicial ou final pode ser uma oval (atalho opcional). Só no catálogo e na regra da lição; o motor escreve o EI completo. Desenho próprio."
   },
   "IA (ângulo)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "Nota do §56: na conjugação dos verbos o I pode ser um ângulo antes do círculo grande (atalho opcional). Só no catálogo e na regra da lição; o motor escreve o IA completo. Conferido no scan em 2026-12-12. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "na conjugação dos verbos o I pode ser um ângulo antes do círculo grande (atalho opcional). Só no catálogo e na regra da lição; o motor escreve o IA completo. Desenho próprio."
   },
   "AU (gancho)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "Nota do §60: como o O fica entre A e U, o au pode ser só o gancho do U quando não houver confusão (atalho opcional). Só no catálogo e na regra da lição; o motor escreve A e U. Conferido no scan em 2026-12-12. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "como o O fica entre A e U, o au pode ser só o gancho do U quando não houver confusão (atalho opcional). Só no catálogo e na regra da lição; o motor escreve A e U. Desenho próprio."
   },
   "ÃO (esquerda)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "Depois de L ou R o meio U do -ão gira para a esquerda (§59): segue a direção do R e sobe para a direita, sem a volta do ÃO (figura de calarão). Redesenhado em 2026-12-12; antes era o espelho do ÃO e fazia um cachinho para trás. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "Depois de L ou R o meio U do -ão gira para a esquerda: segue a direção do R e sobe para a direita, sem a volta do ÃO (calarão). Redesenhado em 2026-12-12; antes era o espelho do ÃO e fazia um cachinho para trás. Desenho próprio."
   },
   "TEN": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VI",
-   "nota": "T ou D com N: o ângulo obtuso vira curva, e o E do meio não se escreve (§65). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "T ou D com N: o ângulo obtuso vira curva, e o E do meio não se escreve. Desenho próprio."
   },
   "TEM": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VI",
-   "nota": "T ou D com M: como o TEN, mais longo (§65). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "T ou D com M: como o TEN, mais longo. Desenho próprio."
   },
   "ENT": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VI",
-   "nota": "N com T ou D: vai para a direita e curva para cima; o E antes dele não se escreve (§65). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "N com T ou D: vai para a direita e curva para cima; o E antes dele não se escreve. Desenho próprio."
   },
   "MEN": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VI",
-   "nota": "M com N: uma reta mais longa que o M (§67). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "M com N: uma reta mais longa que o M. Desenho próprio."
   },
   "TED": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VI",
-   "nota": "T e D seguidos: um traço de baixo para cima, mais longo que o D (§67). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "T e D seguidos: um traço de baixo para cima, mais longo que o D. Desenho próprio."
   },
   "DEF": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VI",
-   "nota": "D ou T com F ou V: um só movimento, sem ângulo (§66). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "D ou T com F ou V: um só movimento, sem ângulo. Desenho próprio."
   },
   "JENT": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VI",
-   "nota": "J ou P com ent, end: um só movimento (§66). Depois de -nte ou -nde o -e final não se escreve, como nas figuras de ente, dente e gente. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "J ou P com ent, end: um só movimento. Depois de -nte ou -nde o -e final não se escreve. Desenho próprio."
   },
   "SES": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VI",
-   "nota": "Os dois sinais do S ligados (§67). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "Os dois sinais do S ligados. Desenho próprio."
   },
   "O (deitado)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
-   "nota": "§26: antes de N, M, R, L o gancho O fica deitado, aberto para a direita (honra, come, mole). Não deita depois de traço que desce (fome, pole), nem antes de R ou L quando vem depois de um círculo (§27: teor). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "antes de N, M, R, L o gancho O fica deitado, aberto para a direita (honra, come, mole). Não deita depois de traço que desce (fome, pole), nem antes de R ou L quando vem depois de um círculo (teor). Desenho próprio."
   },
   "Ó (deitado)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
-   "nota": "O aberto com o gancho deitado (§25–26). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "O aberto com o gancho deitado. Desenho próprio."
   },
   "Ô (deitado)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
-   "nota": "O fechado com o gancho deitado (§25–26; honra). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "O fechado com o gancho deitado (honra). Desenho próprio."
   },
   "U (deitado)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
-   "nota": "§31: o gancho U deita, aberto para a esquerda, depois de N ou M (nuca, mude) e entre K ou G e R ou L (gula, cura). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o gancho U deita, aberto para a esquerda, depois de N ou M (nuca, mude) e entre K ou G e R ou L (gula, cura). Desenho próprio."
   },
   "LD": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. III",
-   "nota": "Nota do §31: LD é o L com o fim virado para cima numa curva acentuada (molde, caldo). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "LD é o L com o fim virado para cima numa curva acentuada (molde, caldo). Desenho próprio."
   },
   "US": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. IV",
-   "nota": "§43: no começo da palavra, ou depois de traço que desce ou de K/G, o gancho U emenda no S sem ângulo (use, pus, custo). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "no começo da palavra, ou depois de traço que desce ou de K/G, o gancho U emenda no S sem ângulo (use, pus, custo). Desenho próprio."
   },
   "UM": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. IV",
-   "nota": "§46: um, un se escrevem só com a primeira metade do U, um arco que sobe e vira para a direita (um, uns, uma). É o mesmo sinal do -ão (§59). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "um, un se escrevem só com a primeira metade do U, um arco que sobe e vira para a direita (um, uns, uma). É o mesmo sinal do -ão. Desenho próprio."
   },
   "NG": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. IV",
-   "nota": "§47: o som de G depois do N se escreve inclinando o N um pouco para baixo (sanga, tango). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o som de G depois do N se escreve inclinando o N um pouco para baixo (sanga, tango). Desenho próprio."
   },
   "NK": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. IV",
-   "nota": "§47: o som de K depois do N prolonga a reta inclinada do NG (sanca, manque). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o som de K depois do N prolonga a reta inclinada do NG (sanca, manque). Desenho próprio."
   },
   "-ANDO": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. IV",
-   "nota": "§49: -ando, -endo e -indo são um ponto junto ao último traço (notando, batendo, agindo). -ado/-ido = D, -mente/-mento = M, -agem = J. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "-ando, -endo e -indo são um ponto junto ao último traço (notando, batendo, agindo). -ado/-ido = D, -mente/-mento = M, -agem = J. Desenho próprio."
   },
   "AÍ": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "§55: no hiato aí o círculo do AI leva embaixo a marca do I (risco); figura de aí. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "no hiato aí o círculo do AI leva embaixo a marca do I (risco). Desenho próprio."
   },
   "AÉ": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "§55: no hiato aé o círculo do AI leva embaixo a marca do É (ponto); figura de aé. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "no hiato aé o círculo do AI leva embaixo a marca do É (ponto). Desenho próprio."
   },
   "U (átono)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. V",
-   "nota": "Nota do §54: o U átono antes de outra vogal, no meio da palavra, não se escreve; põe-se um risco curto embaixo do círculo ou gancho seguinte (possuir, Guarani). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o U átono antes de outra vogal, no meio da palavra, não se escreve; põe-se um risco curto embaixo do círculo ou gancho seguinte (possuir, Guarani). Desenho próprio."
   },
   "R (círculo)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. VII",
-   "nota": "§71: o círculo ou oval girado no sentido contrário ao da regra vale a vogal mais R: antes ou depois de reta, entre retas no mesmo sentido, entre traço horizontal e traço que sobe, e entre traço que desce e T, D, N ou M (arte, mar, tarde, mártir, perdão). No desenho não há traço novo: o próprio círculo gira ao contrário; a seta só indica o giro no catálogo. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o círculo ou oval girado no sentido contrário ao da regra vale a vogal mais R: antes ou depois de reta, entre retas no mesmo sentido, entre traço horizontal e traço que sobe, e entre traço que desce e T, D, N ou M (arte, mar, tarde, mártir, perdão). No desenho não há traço novo: o próprio círculo gira ao contrário; a seta só indica o giro no catálogo. Desenho próprio."
   },
   "INICIAL": {
    "status": "revisado",
-   "fonte": "Harter (1942), caps. I e XVII",
-   "nota": "§138: cada inicial é o sinal da letra com dois risquinhos embaixo, à direita (A., B., F.). §13: o mesmo sinal (igual ao hífen) embaixo da palavra marca a maiúscula inicial; vai sob o último sinal. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "cada inicial é o sinal da letra com dois risquinhos embaixo, à direita (A., B., F.). o mesmo sinal (igual ao hífen) embaixo da palavra marca a maiúscula inicial; vai sob o último sinal. Desenho próprio."
   },
   "H (ponto)": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§138: o H, que não tem som, é um ponto quando escrito como inicial. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o H, que não tem som, é um ponto quando escrito como inicial. Desenho próprio."
   },
   "0": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "1": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "2": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "3": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "4": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "5": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "6": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "7": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "8": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "9": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. XVII",
-   "nota": "§143: números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
+   "fonte": "Gregg",
+   "nota": "números se escrevem com algarismos; zeros redondos viram N (cento) e I (mil) embaixo do último algarismo, e M (milhão) ao lado. Desenho próprio, traço simples."
   },
   "PONTO": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "§13: o ponto final é um risquinho inclinado, que desce para a direita. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o ponto final é um risquinho inclinado, que desce para a direita. Desenho próprio."
   },
   "PARÁGRAFO": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "§13: o fim de parágrafo se marca com >. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o fim de parágrafo se marca com >. Desenho próprio."
   },
   "TRAVESSÃO": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "§13: o travessão são dois traços longos paralelos (no livro, um sinal de igual comprido e inclinado). Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o travessão são dois traços longos paralelos (como um sinal de igual comprido e inclinado). Desenho próprio."
   },
   "HÍFEN": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "§13: o hífen são dois risquinhos traçados de baixo para cima; é o mesmo sinal da maiúscula inicial. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o hífen são dois risquinhos traçados de baixo para cima; é o mesmo sinal da maiúscula inicial. Desenho próprio."
   },
   "INTERROGAÇÃO": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "§13: o ponto de interrogação se escreve com ×. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o ponto de interrogação se escreve com ×. Desenho próprio."
   },
   "VÍRGULA": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "§13: os demais sinais de pontuação se escrevem do modo usual. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "os demais sinais de pontuação se escrevem do modo usual. Desenho próprio."
   },
   "ABRE PARÊNTESE": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "§13: o parêntese usual, cortado por dois risquinhos para não se confundir com o C. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o parêntese usual, cortado por dois risquinhos para não se confundir com o C. Desenho próprio."
   },
   "FECHA PARÊNTESE": {
    "status": "revisado",
-   "fonte": "Harter (1942), cap. I",
-   "nota": "§13: o parêntese usual, cortado por dois risquinhos para não se confundir com o C. Desenho próprio."
+   "fonte": "Gregg",
+   "nota": "o parêntese usual, cortado por dois risquinhos para não se confundir com o C. Desenho próprio."
   }
  }
 }

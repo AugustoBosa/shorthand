@@ -108,7 +108,7 @@ export const REGRAS = {
   ultra: { cap: 11, casa: w => /^ultra/u.test(w) },
   // centr- = S N
   centr: { cap: 11, casa: w => /^centr[aeiouáéíóúâêô]/u.test(w) },
-  // --- prefixos do cap. XII do livro: o motor os desune junto com os do XI, então a regra vale no cap. 11 do motor ---
+  // --- prefixos desunidos: o motor os desune junto com os do XI, então a regra vale no cap. 11 do motor ---
   // agr-, ant- (antigo, antena e parentes ficam inteiros) = círculo grande
   "agr-ant": { cap: 11, casa: w => /^agr|^ant(?=.{3})/u.test(w) && !/^(?:antig[oa]s?|anten[as]?|antílopes?|antologias?|antártida|antônio|antonieta)$/u.test(w) },
   // incl- = I
@@ -197,7 +197,7 @@ export const REGRAS = {
   infinitivo: { cap: 16, motor: false, casa: p => /(?:^|\s)(?:a|de|para|por|deve|devo|devemos|pode|posso|podemos|vou|vai|vamos|quer|quero|queremos) \p{L}{3,}[aeiô]r(?:\s|$)/u.test(p) },
   // se antes do verbo (se lava) ou depois (lava-se)
   se: { cap: 16, motor: false, casa: p => /[\s-]/.test(p) && /(?:^|[\s-])se(?:\s|$)/u.test(p) },
-  // §83: depois de os/as, o S do plural cai (as casas = as casa)
+  // depois de os/as, o S do plural cai (as casas = as casa)
   "as-casa": { cap: 16, motor: false, casa: p => /(?:^|\s)[oa]s \p{L}*[^ãõ\s][ao]s(?:\s|$)/u.test(p) },
   // intersecção: locuções fixas do motor (nota fiscal)
   interseccao: { cap: 16, motor: false, casa: p => Object.hasOwn(INTERSECCAO, p.toLowerCase()) },
