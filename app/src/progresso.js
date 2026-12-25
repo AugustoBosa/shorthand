@@ -29,6 +29,7 @@ export function valido(p) {
     && (p.meta === undefined || (Number.isInteger(p.meta) && p.meta > 0))
     && (p.protecoes === undefined || (Number.isInteger(p.protecoes) && p.protecoes >= 0 && p.protecoes <= MAX_PROTECOES))
     && (p.ditados === undefined || (Array.isArray(p.ditados) && p.ditados.every(d => Number.isFinite(d?.ppm) && Number.isFinite(d?.acertos) && d?.total > 0)))
+    && (p.leituras === undefined || (Array.isArray(p.leituras) && p.leituras.every(l => typeof l?.id === "string" && Number.isFinite(l?.ppm))))
     && (p.hoje === undefined || (!!p.hoje && Number.isFinite(p.hoje.xp) && /^\d{4}-\d{2}-\d{2}$/.test(p.hoje.dia)))
     && (p.sinais === undefined || (!!p.sinais && typeof p.sinais === "object" && !Array.isArray(p.sinais) && Object.values(p.sinais).every(r => Number.isInteger(r?.caixa) && /^\d{4}-\d{2}-\d{2}$/.test(r?.proxima))))
     && (p.revisao === undefined || (!!p.revisao && typeof p.revisao === "object" && !Array.isArray(p.revisao)
@@ -106,6 +107,9 @@ export const metaDe = p => p.meta ?? 20;
 export const xpHoje = (p, dia = hoje()) => (p.hoje?.dia === dia ? p.hoje.xp : 0);
 export const definirMeta = (p, meta) => ({ ...p, meta });
 export const registrarDitado = (p, { sistema, ppm, acertos, total }, dia = hoje()) => ({ ...p, ditados: [...(p.ditados ?? []), { sistema, ppm, acertos, total, data: dia }].slice(-30) });
+// leitura de textos: palavras por minuto e se acertou a pergunta
+export const registrarLeitura = (p, { id, ppm, certo }, dia = hoje()) => ({ ...p, leituras: [...(p.leituras ?? []), { id, ppm, certo, data: dia }].slice(-60) });
+export const melhorLeitura = (p, id) => Math.max(0, ...(p.leituras ?? []).filter(l => l.id === id && l.certo).map(l => l.ppm));
 // registro semanal: por semana (começa na segunda), quantos ditados e o melhor ritmo com 80% ou mais
 export const segundaDe = dia => { const d = new Date(`${dia}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 export function semanasDeDitado(p, sistema) {

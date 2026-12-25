@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 ---
 
 # Roadmap
@@ -48,6 +48,13 @@ atualizado: 2026-12-13
   - [x] Trilha antiga removida: telas Mapa e Sessão, rotas `#/trilha`, `#/licao`, `#/revisao`, `#/desafio`, `trilhas/index.js` e o banco. As palavras viraram `app/src/trilhas/palavras.json`; as lições antigas ficaram só como corpus de teste do motor (`app/test/fixtures/gregg-licoes.json`). Ditado e escrita livre usam o vocabulário do último módulo concluído.
 - [x] Motor do Gregg: leituras falsas corrigidas (2026-12-13): -am átono (casam), parar e posto sem prefixo, decido sem des-, ouro/jaula/Paulo/pular sem sufixo, cansa/melancia/influencia sem -ança/-ância, pratica (verbo) sem -tica, vinte sem -inte.
   - [ ] caríssimo: o R some pela regra do §73a (R depois do círculo, antes de consoante) depois de o -íssimo encolher. Conferir no livro se é isso mesmo.
+
+## Pendente: reforma do app (2026-12-25)
+- [x] Exercícios dos estudos, visual, fluxo, revisão do conteúdo, diagnóstico por sinal e tradução ao vivo: ver [retomada](retomada.md).
+- [ ] Dono revisa os textos novos de `app/src/trilhas/conteudo.json` (histórias, provérbios, temas).
+- [ ] Ajustar as tolerâncias de `app/src/motor/leitura.js` com escrita real.
+- [ ] Parciais: treino do dia igual para todos os níveis (75), humor e tempo na nota do dia (82), voz em toda palavra (96), velocidade da escrita livre (121), linha do tempo e galeria da escrita (160, 161), 3 acertos em dias distintos (177), intervalo pela dificuldade (183), endereço completo (192), cartão-postal (204).
+- [ ] Decidir se o app terá um tutor/personagem (108).
 
 ## Pendente: conteúdo
 - Nenhum item aberto no Gregg.

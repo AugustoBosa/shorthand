@@ -1,16 +1,29 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import Fon from "../Fon.jsx";
-import { Cronometro } from "./cronometro.js";
+import { avisar } from "../prefs.js";
+import { Cronometro, Ritmo } from "./cronometro.js";
 
-export default function Retorno({ certo, resposta, motivo, nota, aoContinuar }) {
-  const marcar = useContext(Cronometro);
-  useEffect(() => { marcar?.(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+const CAUSAS = ["tamanho", "direção", "vogal", "regra", "distração"];
+
+// resultado da questão. acao = botões próprios no lugar do "Continuar"
+export default function Retorno({ certo, titulo, resposta, motivo, nota, acao, aoContinuar }) {
+  const marcar = useContext(Cronometro), { rapido, confundiu } = useContext(Ritmo), [causa, setCausa] = useState(null);
+  useEffect(() => {
+    marcar?.(); avisar(certo);
+    if (rapido && certo) { const t = setTimeout(aoContinuar, 320); return () => clearTimeout(t); }
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <footer className={`retorno ${certo ? "ok" : "erro"}`} role="status">
-      <strong>{certo ? "Correto!" : <>Resposta: <Fon>{resposta}</Fon></>}</strong>
+      <strong>{titulo ?? (certo ? "Correto!" : <>Resposta: <Fon>{resposta}</Fon></>)}</strong>
       {!certo && motivo && <p className="motivo"><Fon>{motivo}</Fon></p>}
       {nota}
-      <button className="principal" onClick={aoContinuar} autoFocus>Continuar</button>
+      {!certo && !rapido && confundiu && (
+        <div className="causas" role="group" aria-label="O que te confundiu?">
+          <small>O que confundiu?</small>
+          {CAUSAS.map(c => <button key={c} aria-pressed={causa === c} className={causa === c ? "escolhida" : ""} onClick={() => { setCausa(c); confundiu(c); }}>{c}</button>)}
+        </div>
+      )}
+      {acao ?? <button className="principal" onClick={aoContinuar} autoFocus>Continuar</button>}
     </footer>
   );
 }

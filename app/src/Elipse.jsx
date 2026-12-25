@@ -12,16 +12,16 @@ const f = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
 const arco = (t0, t1, e) => `M${f(ponto(t0, e))} A${A * e} ${B * e} ${INCLINACAO} ${t1 - t0 > 180 ? 1 : 0} 1 ${f(ponto(t1, e))}`;
 // t em graus no parâmetro da elipse (-90 = topo antes de inclinar)
 const ARCOS = [
-  { id: "K", t0: -125, t1: -55, e: 1, cor: "#c2551c" },
-  { id: "G", t0: -160, t1: -20, e: 1.2, cor: "#1d6a8a" },
-  { id: "R", t0: 55, t1: 125, e: 1, cor: "#2f7d32" },
-  { id: "L", t0: 20, t1: 160, e: 1.2, cor: "#8a4f9e" },
+  { id: "K", t0: -125, t1: -55, e: 1, cor: "var(--c1)" },
+  { id: "G", t0: -160, t1: -20, e: 1.2, cor: "var(--c2)" },
+  { id: "R", t0: 55, t1: 125, e: 1, cor: "var(--c3)" },
+  { id: "L", t0: 20, t1: 160, e: 1.2, cor: "var(--c4)" },
 ];
 
 // retas que cortam a elipse: N/M deitada (pela largura), T/D subindo (inclinação da escrita, ~60°)
 const RETAS = [
-  { id: "N, M", de: [52, 100], ate: [268, 100], rot: [292, 100], cor: "#555" },
-  { id: "T, D", de: [125, 165], ate: [195, 35], rot: [205, 22], cor: "#9a6a00" },
+  { id: "N, M", de: [52, 100], ate: [268, 100], rot: [292, 100], cor: "var(--suave)" },
+  { id: "T, D", de: [125, 165], ate: [195, 35], rot: [205, 22], cor: "var(--c5)" },
 ];
 
 export default function Elipse() {

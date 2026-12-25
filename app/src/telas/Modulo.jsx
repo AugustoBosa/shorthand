@@ -18,13 +18,13 @@ const NOME = { ver: "Ver", distinguir: "Distinguir", aplicar: "Aplicar", ritmo: 
 function Guia({ modulo, aoFechar, primeira }) {
   return (
     <main className="sessao">
-      <header className="topo"><a href="#/curso" aria-label="Sair">✕</a><span>{modulo.id} · {modulo.titulo}</span></header>
+      <header className="topo"><a href="#/curso" aria-label="Sair">✕</a><h1>{modulo.titulo}</h1></header>
       {modulo.guia.textos.map(t => (
         <section key={t.titulo} className="guia-texto">
           <h2>{t.titulo}</h2>
           <p><Fon>{t.texto}</Fon></p>
           {t.figura === "elipse" && <Elipse />}
-          {t.palavra && <p className="palavra">{t.palavra} {t.sons && <small>→ <Fon>{t.sons}</Fon></small>} <button onClick={() => dizer(t.palavra)}>🔊</button></p>}
+          {t.palavra && <p className="palavra">{t.palavra} {t.sons && <small>→ <Fon>{t.sons}</Fon></small>} <button className="leve" aria-label={`Ouvir ${t.palavra}`} onClick={() => dizer(t.palavra)}>🔊</button></p>}
         </section>
       ))}
       {(modulo.sinais ?? modulo.par ?? []).map(s => <CartaoSinal key={s} sistema="gregg" nome={s} />)}
@@ -32,7 +32,7 @@ function Guia({ modulo, aoFechar, primeira }) {
       {modulo.tipo !== "som" && exemplosDe(modulo).map(it => (
         <figure key={it.palavra} className="cartao-sinal"><Sinal montado={tracar("gregg", it).montado} /><figcaption><strong>{it.palavra}</strong><span>toque para ver o traço de novo</span></figcaption></figure>
       ))}
-      <footer className="retorno"><button className="principal" onClick={aoFechar}>{primeira ? "Começar" : "Voltar aos exercícios"}</button></footer>
+      <footer className="retorno"><button className="principal" onClick={aoFechar}>{primeira ? "Começar" : "Voltar aos exercícios"}</button>{primeira && <a className="botao leve" href={`#/pular/${modulo.id}`}>Já sei isto: fazer só o teste</a>}</footer>
     </main>
   );
 }
@@ -81,7 +81,7 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
     if (p + 1 < passos.length) { setP(p + 1); setRodada(x => x + 1); return; }
     // atualização por função: a última resposta (registrada pelo App no mesmo instante) não se perde
     atualizar(ant => concluirLicao(marcarModulo(ant, modulo.id, { concluido: true, meta: metaTaxa }), null, soma).progresso);
-    aoTerminar({ titulo: `${modulo.id} · ${modulo.titulo}`, cabecalho: "Módulo concluído!", acertos: soma, total: "", xpGanho: 10 + soma, voltar: "#/curso" });
+    aoTerminar({ titulo: `${modulo.id} · ${modulo.titulo}`, cabecalho: "Módulo concluído", modulo: true, acertos: soma, total: "", xpGanho: 10 + soma, voltar: "#/curso" });
   }
 
   return (

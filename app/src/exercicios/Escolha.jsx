@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { dizer, fala } from "../dizer.js";
 import Retorno from "./Retorno.jsx";
+import Verificar from "./Verificar.jsx";
 import Fon from "../Fon.jsx";
 
 // múltipla escolha escrita à mão no curso.json (compreensão da guia, ditongo × hiato…)
@@ -20,7 +21,7 @@ export default function Escolha({ questao, aoResponder }) {
       </div>
       {verificado
         ? <Retorno certo={certo} resposta={resposta} motivo={explica} aoContinuar={() => aoResponder(certo, { dada: escolha })} />
-        : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
+        : <Verificar pronto={escolha !== null} aoVerificar={() => setVerificado(true)} />}
     </section>
   );
 }

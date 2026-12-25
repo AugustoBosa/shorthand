@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
-import { carregar, salvar, registrarSinais, concluirLicao } from "./progresso.js";
+import { useEffect, useRef, useState } from "react";
+import { carregar, salvar, registrarSinais, concluirLicao, hoje } from "./progresso.js";
+import Casca from "./Casca.jsx";
 import Inicio from "./telas/Inicio.jsx";
 import Fim from "./telas/Fim.jsx";
 import Perfil from "./telas/Perfil.jsx";
@@ -11,26 +12,38 @@ import Curso from "./telas/Curso.jsx";
 import Modulo from "./telas/Modulo.jsx";
 import Rodada from "./telas/Rodada.jsx";
 import Historico from "./telas/Historico.jsx";
-import { curso, SINAIS_DO_CURSO, acharModulo, moduloLiberado, unidadeLiberada, marcarModulo, marcarUnidade, limiteMs, unidadeFeita } from "./curso.js";
-import { montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, META } from "./modulo.js";
+import Praticar from "./telas/Praticar.jsx";
+import Leitura from "./telas/Leitura.jsx";
+import Aquecer from "./telas/Aquecer.jsx";
+import Vocabulario from "./telas/Vocabulario.jsx";
+import Imprimir from "./telas/Imprimir.jsx";
+import Dupla from "./telas/Dupla.jsx";
+import { curso, SINAIS_DO_CURSO, acharModulo, moduloLiberado, unidadeLiberada, marcarModulo, marcarUnidade, limiteMs, unidadeFeita, proximoPasso } from "./curso.js";
+import { montarDesafioUnidade, montarNivelamento, montarReforco, montarPasso, passoMeta, taxa, META } from "./modulo.js";
+import { acharPratica, montarPratica, montarDoDia, montarQuebraCabeca, montarErros, montarFoco, colherDe } from "./praticas.js";
+import { nivelDe } from "./nivel.js";
 import { SONS, rotulo } from "./fonetica/sons.js";
-import { eventoDe, fracos, gravar, listar } from "./historico.js";
+import { eventoDe, fracos, gravar, listar, porConceito } from "./historico.js";
+import { lerPref } from "./prefs.js";
 
 const decod = s => { try { return decodeURIComponent(s); } catch { return s; } }; // sons com acento podem vir codificados no hash
 const valido = x => Object.hasOwn(SONS, x) || SINAIS_DO_CURSO.has(x);
 const nomeDe = x => (Object.hasOwn(SONS, x) ? rotulo(x) : x);
 const rota = () => location.hash.replace(/^#\/?/, "").split("/").map(decod);
+// palavras de uma lista que veio pelo link: só letras, até 60
+const daLista = s => [...new Set((s ?? "").toLowerCase().split(",").map(w => w.trim()).filter(w => /^\p{Ll}{1,24}$/u.test(w)))].slice(0, 60);
 
 // questões e sessão nascem uma vez por montagem (App re-renderiza a cada resposta)
-function RodadaRota({ montar, titulo, ctx, aoAcabar, anotar, atualizar, fim }) {
-  const [questoes] = useState(montar);
+function RodadaRota({ montar, titulo, ctx, aoAcabar = p => p, anotar, atualizar, fim, voltar = "#/curso", opcoes }) {
+  const [questoes] = useState(montar), [denovo] = useState(location.hash), erros = useRef(new Map());
   const [sessao] = useState(() => `${ctx.modulo ?? ctx.unidade}-${Date.now()}`);
+  const responder = anotar({ sessao, passo: null, viuGuia: false, ...ctx });
   return (
-    <Rodada questoes={questoes} sair="#/curso" titulo={<p className="passo"><strong>{titulo}</strong></p>}
-      aoResponder={anotar({ sessao, passo: null, viuGuia: false, ...ctx })}
+    <Rodada questoes={questoes} sair={voltar} titulo={<p className="passo"><strong>{titulo}</strong></p>} {...opcoes}
+      aoResponder={(q, r) => { r.partes?.forEach(p => { if (!p.ok) erros.current.set(p.s, p.m ?? "saiu diferente"); }); responder(q, r); }}
       aoTerminar={res => { const n = res.filter(x => x.certo).length;
         atualizar(ant => concluirLicao(aoAcabar(ant, res), null, n).progresso);
-        fim({ titulo, cabecalho: `${Math.round(taxa(res) * 100)}% de acertos`, acertos: n, total: res.length, xpGanho: 10 + n, voltar: "#/curso" }); }} />
+        fim({ titulo, cabecalho: !res.length ? "Até a próxima" : opcoes?.tempo ? `${n} ${n === 1 ? "acerto" : "acertos"} em ${opcoes.tempo} s` : opcoes?.robo ? (n >= 10 ? "Você venceu o robô" : `O robô venceu: 10 a ${n}`) : opcoes?.prova ? (taxa(res) >= META ? "Módulo pulado" : "Ainda não: o teste pede 80%") : opcoes?.semErro ? `${n} sem errar` : `${Math.round(taxa(res) * 100)}% de acertos`, acertos: n, total: res.length, xpGanho: 10 + n, voltar, denovo, rever: [...erros.current].slice(0, 4).map(([s, m]) => ({ s, m })) }); }} />
   );
 }
 
@@ -50,21 +63,22 @@ export default function App() {
   const [eventos, setEventos] = useState([]);
   const [carregado, setCarregado] = useState(false);
   useEffect(() => { listar().then(setEventos).catch(() => {}).finally(() => setCarregado(true)); }, []);
-  // cada resposta vira um evento no histórico; as de som também contam na revisão espaçada dos sons
+  // cada resposta vira um evento no histórico e conta na revisão espaçada: sons, e cada sinal reconhecido ou escrito
   const anotar = ctx => (q, r) => {
     const e = eventoDe(q, r, { ...ctx, modulo: ctx.modulo ?? q.modulo ?? null }); // no nivelamento o módulo vem na questão
     setEventos(l => [...l, e]);
     gravar(e).catch(() => {});
-    if (r.tentativa === 1 && q.tipo === "som") atualizar(ant => registrarSinais(ant, r.certo ? [...q.sons, ...(q.bonus ?? [])] : q.sons, "som", r.certo));
+    if (r.tentativa !== 1) return;
+    if (q.tipo === "som") return atualizar(ant => registrarSinais(ant, r.certo ? [...q.sons, ...(q.bonus ?? [])] : q.sons, "som", r.certo));
+    const l = porConceito(e).filter(([s]) => SINAIS_DO_CURSO.has(s)), ruins = new Set(l.filter(([, ok]) => !ok).map(([s]) => s));
+    if (l.length) atualizar(ant => registrarSinais(registrarSinais(ant, l.map(([s]) => s).filter(s => !ruins.has(s)), "gregg", true), [...ruins], "gregg", false));
   };
   const fim = r => { setResultado(r); location.hash = "#/fim"; };
-  const rodadaDo = (montar, titulo, ctx, aoAcabar) => (
-    <RodadaRota key={location.hash} {...{ montar, titulo, ctx, aoAcabar, anotar, atualizar, fim }} />
-  );
+  const rodada = props => <RodadaRota key={location.hash} {...{ anotar, atualizar, fim }} {...props} />;
+  const casca = (atual, dentro) => <Casca atual={atual}>{dentro}</Casca>;
+  const nivel = () => nivelDe(progresso, lerPref("tudo", false));
+  const treino = (modulo, titulo, montar, mais) => rodada({ montar, titulo, voltar: "#/praticar", ctx: { unidade: null, modulo, passo: "pratica" }, ...mais });
 
-  if (tela === "ditado") return <Ditado key={location.hash} progresso={progresso} atualizar={atualizar} aoTerminar={fim} />;
-  if (tela === "curso") return <Curso progresso={progresso} eventos={eventos} />;
-  if (tela === "historico") return <Historico eventos={eventos} setEventos={setEventos} />;
   if (tela === "modulo") {
     const a = acharModulo(id);
     if (a && unidadeLiberada(progresso, a.iu) && moduloLiberado(a.unidade, progresso, a.j))
@@ -73,20 +87,45 @@ export default function App() {
   const unidade = curso.unidades.find(u => u.id === id);
   if (tela === "curso-desafio" && unidade && unidadeFeita(unidade, progresso)) {
     const indice = curso.unidades.slice(0, curso.unidades.indexOf(unidade) + 1).flatMap(u => u.modulos).length - 1;
-    return rodadaDo(() => montarDesafioUnidade(unidade, { limiteMs: limiteMs(indice) }), `Desafio: ${unidade.nome}`, { unidade: unidade.id, modulo: null, passo: "desafio" },
-      (p, res) => (taxa(res) >= META ? marcarUnidade(p, unidade.id, { desafio: true }) : p));
+    return rodada({ montar: () => montarDesafioUnidade(unidade, { limiteMs: limiteMs(indice) }), titulo: `Desafio: ${unidade.nome}`, ctx: { unidade: unidade.id, modulo: null, passo: "desafio" },
+      aoAcabar: (p, res) => (taxa(res) >= META ? marcarUnidade(p, unidade.id, { desafio: true }) : p) });
   }
   if (tela === "nivelamento" && unidade) {
-    return rodadaDo(() => montarNivelamento(unidade), `Nivelamento: ${unidade.nome}`, { unidade: unidade.id, modulo: null, passo: "nivelamento" },
-      (p, res) => unidade.modulos.filter(m => { const r = res.filter(x => x.q.modulo === m.id); return r.length && r.every(x => x.certo); })
-        .reduce((acc, m) => marcarModulo(acc, m.id, { concluido: true, guiaVista: true, nivelamento: true }), p));
+    // passou no teste (80%): a unidade inteira conta como feita. Senão, só os módulos em que acertou tudo
+    return rodada({ montar: () => montarNivelamento(unidade), titulo: `Teste: ${unidade.nome}`, ctx: { unidade: unidade.id, modulo: null, passo: "nivelamento" },
+      aoAcabar: (p, res) => {
+        const passou = !unidade.opcional && taxa(res) >= META, feito = { concluido: true, guiaVista: true, nivelamento: true };
+        const q = unidade.modulos.filter(m => { const r = res.filter(x => x.q.modulo === m.id); return passou || (r.length > 0 && r.every(x => x.certo)); }).reduce((acc, m) => marcarModulo(acc, m.id, feito), p);
+        return passou ? marcarUnidade(q, unidade.id, { desafio: true }) : q;
+      } });
   }
-  if (tela === "reforco" && valido(id) && valido(nv)) return rodadaDo(() => montarReforco([id, nv]), `Reforço: ${nomeDe(id)} × ${nomeDe(nv)}`, { unidade: null, modulo: "reforco", passo: "reforco" }, p => p);
-  if (tela === "praticar") return !carregado ? null : rodadaDo(() => montarPraticar(fracos(eventos)), "Praticar meus erros", { unidade: null, modulo: "praticar", passo: "praticar" }, p => p);
-  if (tela === "fim" && resultado) return <Fim resultado={resultado} progresso={progresso} />;
-  if (tela === "perfil") return <Perfil progresso={progresso} atualizar={atualizar} />;
-  if (tela === "sinais") return <Sinais sistema="gregg" progresso={progresso} />;
-  if (tela === "escrever") return <Escrever />;
-  if (tela === "treino") return <Treino progresso={progresso} />;
-  return <Inicio progresso={progresso} />;
+  if (tela === "reforco" && valido(id) && valido(nv)) return rodada({ montar: () => montarReforco([id, nv]), titulo: `${nomeDe(id)} e ${nomeDe(nv)}`, voltar: "#/", ctx: { unidade: null, modulo: "reforco", passo: "reforco" } });
+  if (tela === "erros") return !carregado ? null : rodada({ montar: () => montarErros(fracos(eventos), nivel()), titulo: "Meus erros", voltar: "#/praticar", ctx: { unidade: null, modulo: "praticar", passo: "praticar" } });
+  if (tela === "foco" && SINAIS_DO_CURSO.has(id)) return treino("foco", `Só o ${id}`, () => montarFoco(id, nivel()));
+  // palavras que nunca apareceram para a pessoa: mede se a regra passou para palavra nova
+  if (tela === "novas") return !carregado ? null : treino("novas", "Palavras que você nunca viu", () => { const n = nivel(), v = new Set(eventos.map(e => e.palavra)); return colherDe(["digitar", "tela", "ler"], { ...n, palavras: n.palavras.filter(w => !v.has(w)) }, 8); });
+  const pular = tela === "pular" && acharModulo(id);
+  if (pular && unidadeLiberada(progresso, pular.iu) && moduloLiberado(pular.unidade, progresso, pular.j)) return rodada({ montar: () => montarPasso(pular.modulo, passoMeta(pular.modulo)), titulo: `Teste: ${pular.modulo.titulo}`, ctx: { unidade: pular.unidade.id, modulo: pular.modulo.id, passo: "nivelamento" }, opcoes: { prova: true },
+    aoAcabar: (p, res) => (res.length && taxa(res) >= META ? marcarModulo(p, pular.modulo.id, { concluido: true, guiaVista: true, nivelamento: true }) : p) });
+  if (tela === "dia") return treino("dia", "Treino do dia", () => montarDoDia(nivel(), hoje()), { voltar: "#/" });
+  if (tela === "quebra-cabeca") return treino("quebra", "Quebra-cabeça do dia", () => montarQuebraCabeca(nivel(), hoje()), { voltar: "#/", aoAcabar: p => ({ ...p, quebra: hoje() }) });
+  const pr = tela === "pratica" && acharPratica(id);
+  if (pr?.gera) return treino(`pratica:${pr.id}`, pr.nome, () => montarPratica(pr, nivel()), { opcoes: { tempo: pr.tempo, semErro: pr.semErro, zen: pr.zen, robo: pr.robo } });
+  if (tela === "lista" && daLista(id).length) return treino("lista", "Sua lista de palavras", () => { const n = nivel(), l = daLista(id); return colherDe(["ler", "tela", "digitar", "montar", "flash"], { ...n, palavras: l }, Math.min(12, l.length * 3)); }, { voltar: "#/vocabulario" });
+
+  if (tela === "fim" && resultado) return <Fim resultado={{ ...resultado, depois: resultado.modulo ? proximoPasso(progresso) : null }} progresso={progresso} />;
+  if (tela === "ditado") return casca("#/praticar", <Ditado key={location.hash} progresso={progresso} eventos={eventos} atualizar={atualizar} aoTerminar={fim} />);
+  if (tela === "leitura") return casca("#/praticar", <Leitura id={id} texto={nv} progresso={progresso} atualizar={atualizar} />);
+  if (tela === "aquecer") return casca("#/praticar", <Aquecer />);
+  if (tela === "vocabulario") return casca("#/praticar", <Vocabulario id={id} progresso={progresso} />);
+  if (tela === "imprimir") return casca("#/praticar", <Imprimir progresso={progresso} />);
+  if (tela === "dupla") return casca("#/praticar", <Dupla />);
+  if (tela === "praticar" || tela === "pratica") return casca("#/praticar", <Praticar progresso={progresso} />);
+  if (["curso", "modulo", "curso-desafio"].includes(tela)) return casca("#/curso", <Curso progresso={progresso} />);
+  if (tela === "historico") return casca(null, <Historico eventos={eventos} setEventos={setEventos} />);
+  if (tela === "progresso" || tela === "perfil") return casca(null, <Perfil progresso={progresso} atualizar={atualizar} eventos={eventos} />);
+  if (tela === "sinais") return casca("#/sinais", <Sinais sistema="gregg" progresso={progresso} aba={id} />);
+  if (tela === "escrever") return casca("#/escrever", <Escrever inicial={id} />);
+  if (tela === "treino") return casca("#/escrever", <Treino progresso={progresso} />);
+  return casca("#/", <Inicio progresso={progresso} eventos={eventos} />);
 }

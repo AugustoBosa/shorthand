@@ -40,7 +40,7 @@ export default function Historico({ eventos, setEventos }) {
 
   return (
     <main>
-      <header className="topo"><a href="#/curso" aria-label="Voltar">←</a><h1>Histórico</h1></header>
+      <header className="topo"><a href="#/progresso" aria-label="Voltar">←</a><h1>Histórico</h1></header>
       <p>{eventos.length} respostas guardadas neste navegador. {eventos.filter(e => !e.certo).length} erros.</p>
       <label className="marcar"><input type="checkbox" checked={soErros} onChange={e => setSoErros(e.target.checked)} /> Só os erros</label>
       <select value={modulo} onChange={e => setModulo(e.target.value)} aria-label="Módulo">
@@ -57,6 +57,7 @@ export default function Historico({ eventos, setEventos }) {
             <small>{new Date(e.ts).toLocaleString("pt-BR")} · {e.modulo ?? "—"}{e.passo ? ` · ${e.passo}` : ""}{e.tentativa > 1 ? " · repetição" : ""}{e.tempoMs ? ` · ${(e.tempoMs / 1000).toFixed(1)} s` : ""}{e.estourou ? " · passou do tempo" : ""}</small>
             <div><strong>{e.certo ? "✓" : "✗"}</strong> <Fon>{e.pergunta}</Fon></div>
             <div>Sua resposta: <Resposta dada={e.dada} /></div>
+            {e.partes?.some(p => !p.ok) && <div>Sinais: {e.partes.map((p, i) => <span key={i} className={p.ok ? "ok-texto" : "erro-texto"}>{p.s}{p.ok ? "" : ` (${p.m})`}{i < e.partes.length - 1 ? " · " : ""}</span>)}</div>}
             {!e.certo && <div>Gabarito: <Fon>{Array.isArray(e.gabarito) ? e.gabarito.join("; ") : String(e.gabarito ?? "—")}</Fon></div>}
           </li>
         ))}

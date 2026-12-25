@@ -1,6 +1,6 @@
 ---
 status: rascunho
-atualizado: 2026-12-12
+atualizado: 2026-12-25
 fontes: [docs/sistemas/geometricos/gregg-harter-licoes.md, docs/metodologia/cobertura-do-conteudo.md, docs/metodologia/plano-para-o-app.md]
 ---
 
@@ -320,10 +320,8 @@ Lacunas vistas: as 9 lições de regras não têm exercício próprio; a revisã
 
 O HTML também marca o que **já existe no app** (✔ implementado, ◐ parcial, — não) e lista 22 exercícios e recursos que já existiam antes do brainstorm (grupo S).
 
-## Próximos passos
-1. Triar a rodada 2 com o dono (marcar ✅/🟡/❌ na tabela).
-2. Planejar o top 6 da rodada 1.
-3. Antes de implementar "Desfazer" e "Aplicar": conferir se já existem (nada foi verificado no código).
+## Situação (2026-12-25)
+O dono pediu todos os itens, menos os ❌. No app: 216 prontos, 10 parciais, 1 fora (108) dos 227 itens válidos, contando os 22 que já existiam. A coluna "No app" da [análise](analise-exercicios.html) diz onde está cada um; a coluna Estado das tabelas acima guarda a triagem original.
 
 ## Fontes
 - [Cobertura do conteúdo](cobertura-do-conteudo.md), [Plano para o app](plano-para-o-app.md) e [resumo do Harter](../sistemas/geometricos/gregg-harter-licoes.md).

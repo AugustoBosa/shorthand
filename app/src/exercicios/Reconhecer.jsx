@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { tracarSinal } from "../motor/index.js";
 import Sinal, { Desenho } from "../Sinal.jsx";
 import Retorno from "./Retorno.jsx";
+import Verificar from "./Verificar.jsx";
 
 // sinal isolado: modo "nome" mostra o desenho e pede o nome; modo "desenho" mostra o nome e pede o desenho
 function Opcao({ nome, modo, ...resto }) {
@@ -31,7 +32,7 @@ export default function Reconhecer({ questao, sistema, aoResponder }) {
       </div>
       {verificado
         ? <Retorno certo={certo} resposta={sinal} motivo={motivo} aoContinuar={() => aoResponder(certo, { dada: escolha })} />
-        : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
+        : <Verificar pronto={escolha !== null} aoVerificar={() => setVerificado(true)} />}
     </section>
   );
 }

@@ -1,60 +1,44 @@
-import { useEffect, useRef, useState } from "react";
-import { vocabulario } from "../curso.js";
-import { LIMITE } from "../correcao.js";
-import { semPontos, reconhecer, encaixar, todosSinais, palavrasDas } from "../reconhecer.js";
+import { useMemo, useState } from "react";
+import { nivelDe, vocabDe } from "../nivel.js";
+import { conteudo } from "../variantes.js";
+import { traduzir, compr } from "../motor/leitura.js";
+import { useAoVivo } from "../aoVivo.js";
+import { tracar } from "../motor/index.js";
 import { usePref } from "../prefs.js";
 import Quadro from "../Quadro.jsx";
+import { Mini } from "../Partes.jsx";
+import { Desenho } from "../Sinal.jsx";
+import { Topo } from "../Casca.jsx";
+import Abas from "./Abas.jsx";
 
-const PAUSA = 1200; // ms sem desenhar = terminou a palavra
-
-// escrita livre: desenhe um sinal ou uma palavra do curso e o app diz qual é e limpa o traço
+// escrita livre: a pessoa escreve e o app traduz enquanto ela escreve; cada palavra aceita entra no texto
 export default function Treino({ progresso }) {
-  const [tracos, setTracos] = useState([]);
-  const [achados, setAchados] = useState(null); // null = ainda não analisou; [] = não reconheceu
-  const [escolha, setEscolha] = useState(0);
-  const [ocupado, setOcupado] = useState(false);
-  const [autoajuste, setAutoajuste] = usePref("autoajuste", true);
-  const atual = useRef(tracos), timer = useRef(null);
-  atual.current = tracos;
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  function analisar() {
-    const desenho = semPontos(atual.current);
-    if (!desenho.length) return;
-    setOcupado(true);
-    setTimeout(() => { // deixa a tela mostrar "Reconhecendo…" antes do cálculo
-      const vistos = new Set();
-      const r = reconhecer(desenho, [...todosSinais(), ...palavrasDas(vocabulario(progresso))]).filter(c => !vistos.has(c.nome) && vistos.add(c.nome));
-      setAchados(r.length && r[0].distancia < LIMITE ? r.slice(0, 3) : []);
-      setEscolha(0);
-      setOcupado(false);
-    }, 0);
-  }
-  const limpar = () => { clearTimeout(timer.current); setTracos([]); setAchados(null); setOcupado(false); };
-  const escolhido = achados?.[escolha];
-  const ajustado = autoajuste && escolhido ? { montado: escolhido.montado, transform: encaixar(escolhido.montado.caixa, tracos) } : null;
-
+  const [tudo, setTudo] = usePref("tudo", false), [tracos, setTracos] = useState([]), [texto, setTexto] = useState([]);
+  const nivel = nivelDe(progresso, tudo);
+  const vocab = useMemo(() => vocabDe([...new Set([...nivel.palavras, ...(tudo ? conteudo.temas.flatMap(t => t.palavras.split(" ")).filter(w => /^\p{Ll}+$/u.test(w)) : [])])], nivel.cap), [nivel, tudo]);
+  const r = useAoVivo(tracos, ts => { const u = ts.filter(t => t.length > 1 || compr(t) === 0); return u.length ? traduzir(u, vocab) : null; }, { cada: 320 });
+  const aceitar = palavra => { setTexto(t => [...t, palavra]); setTracos([]); };
+  const [p1, ...outras] = r?.palavras ?? [], certa = p1 && p1.custo < 1.1;
   return (
     <main>
-      <header className="topo"><a href="#/" aria-label="Voltar">←</a><h1>Escrita livre</h1></header>
-      <p className="aviso">Escreva um sinal ou uma palavra do curso. Ao parar, o app reconhece e limpa o traço. Escreva mais ou menos do tamanho do desenho dos exercícios.</p>
-      <p><a className="link" href="#/ditado">Treino de escrita real: ditado em papel, cronometrado</a></p>
-      <Quadro tracos={tracos} aoMudar={setTracos} ajustado={ajustado} guia
-        aoComecar={() => { clearTimeout(timer.current); setAchados(null); }}
-        aoSoltar={() => { clearTimeout(timer.current); timer.current = setTimeout(analisar, PAUSA); }} />
-      <div role="status" className="resultado-livre">
-        {ocupado ? "Reconhecendo…"
-          : achados === null ? (tracos.length ? "Pare de escrever para reconhecer." : "")
-          : achados.length === 0 ? "Não reconheci. Tente de novo, com o traço mais parecido com o modelo."
-          : <>Parece: <strong>{escolhido.nome}</strong></>}
+      <Topo titulo="Escrever" />
+      <Abas atual="#/treino" />
+      <p>Escreva uma palavra: a tradução aparece enquanto você traça.</p>
+      <div className="traducao" role="status">
+        {!tracos.length ? <span className="fraco">{texto.length ? "Próxima palavra" : "A tradução aparece aqui"}</span>
+          : p1 ? <><strong className={certa ? "" : "fraco"}>{p1.palavra}</strong>{!certa && <small>talvez</small>}</> : <span className="fraco">{r ? "Ainda sem palavra parecida" : "Lendo…"}</span>}
       </div>
-      {achados?.length > 1 && (
-        <div className="escolhidas" aria-label="Outras possibilidades">
-          {achados.map((c, i) => <button key={c.nome} aria-pressed={i === escolha} className={i === escolha ? "escolhida" : ""} onClick={() => setEscolha(i)}>{c.nome}</button>)}
-        </div>
-      )}
-      <label className="marcar"><input type="checkbox" checked={autoajuste} onChange={e => setAutoajuste(e.target.checked)} /> Auto-ajuste: trocar o rabisco pelo traço limpo</label>
-      <button onClick={limpar} disabled={!tracos.length}>Limpar</button>
+      <Quadro tracos={tracos} aoMudar={setTracos} guia />
+      <div className="lendo" aria-label="Sinais lidos">{r?.sinais.length ? <><small>Sinais</small>{r.sinais.map((s, i) => <span key={i} title={s.rotulo}><Mini nome={s.rotulo} /><small>{s.rotulo.replace(/ \(.*/, "")}</small></span>)}</> : <small>Escreva mais ou menos do tamanho das linhas.</small>}</div>
+      <div className="acoes">
+        <button className="principal" disabled={!p1} onClick={() => aceitar(p1.palavra)}>{p1 ? `Usar “${p1.palavra}”` : "Usar a palavra"}</button>
+        <button disabled={!tracos.length} onClick={() => setTracos(t => t.slice(0, -1))}>Desfazer</button>
+        <button disabled={!tracos.length} onClick={() => setTracos([])}>Limpar</button>
+      </div>
+      {outras.length > 0 && <><p>Ou seria uma destas?</p><div className="corrida">{outras.map(o => <button key={o.palavra} onClick={() => aceitar(o.palavra)}><Desenho montado={tracar("gregg", o.item).montado} k={0.4} bola={null} pauta={false} /><small>{o.palavra}</small></button>)}</div></>}
+      {texto.length > 0 && <section className="cartao"><h2>Seu texto</h2><p className="transcrito">{texto.join(" ")}</p><div className="acoes"><button onClick={() => setTexto(t => t.slice(0, -1))}>Tirar a última</button><a className="botao" href={`#/leitura/livre/${encodeURIComponent(texto.join(" "))}`}>Ler em Gregg</a></div></section>}
+      <label className="marcar"><input type="checkbox" checked={tudo} onChange={e => setTudo(e.target.checked)} /> Procurar com todos os sinais, não só os que já estudei</label>
+      <p>O app conhece {vocab.length} palavras neste nível. Uma palavra fora da lista aparece só como sinais.</p>
     </main>
   );
 }

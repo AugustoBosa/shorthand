@@ -4,6 +4,7 @@ import { Desenho } from "../Sinal.jsx";
 import { SONS, ANCORA, rotulo } from "../fonetica/sons.js";
 import { dizer, fala } from "../dizer.js";
 import Retorno from "./Retorno.jsx";
+import Verificar from "./Verificar.jsx";
 import Fon from "../Fon.jsx";
 
 // letra sem acento, mesmo tamanho: acha "o" dentro de "avô"
@@ -58,7 +59,7 @@ export default function Som({ questao, sistema, aoResponder }) {
       </div>
       {verificado
         ? <Retorno certo={certo} resposta={multi ? resposta.join("; ") : modo === "som" ? rotulo(resposta) : resposta} motivo={motivo} aoContinuar={() => aoResponder(certo, { dada: multi ? [...marcadas].sort() : marcadas[0] })} />
-        : <footer className="retorno"><button className="principal" disabled={!marcadas.length} onClick={() => setVerificado(true)}>Verificar</button></footer>}
+        : <Verificar pronto={marcadas.length > 0} aoVerificar={() => setVerificado(true)} />}
     </section>
   );
 }

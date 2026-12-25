@@ -5,8 +5,11 @@ import { embaralhar } from "../util.js";
 import { tracar } from "../motor/index.js";
 import Sinal from "../Sinal.jsx";
 import { dizer, fala } from "../dizer.js";
+import { conteudo } from "../variantes.js";
+import { itemDe, nivelDe } from "../nivel.js";
+import { lerPref } from "../prefs.js";
 
-const VELOCIDADES = [10, 20, 30, 40]; // palavras por minuto
+const VELOCIDADES = [10, 20, 30, 40, 60, 80]; // palavras por minuto
 
 function Conferir({ sistema, item, marcado, aoMarcar }) {
   const montado = useMemo(() => tracar(sistema, item).montado, [sistema, item]);
@@ -21,20 +24,28 @@ function Conferir({ sistema, item, marcado, aoMarcar }) {
   );
 }
 
-export default function Ditado({ progresso, atualizar, aoTerminar }) {
-  const [itens] = useState(() => embaralhar(vocabulario(progresso)).slice(0, 10));
-  const [ppm, setPpm] = useState(10);
+export default function Ditado({ progresso, eventos = [], atualizar, aoTerminar }) {
+  const [fonte, setFonte] = useState("curso");
+  const itens = useMemo(() => {
+    if (fonte === "curso") return embaralhar(vocabulario(progresso)).slice(0, 10);
+    const { cap } = nivelDe(progresso, lerPref("tudo", false)), ws = fonte === "erros" ? [...new Set(eventos.filter(e => !e.certo && /^\p{L}+$/u.test(e.palavra ?? "")).map(e => e.palavra))].slice(-30) : conteudo.temas.find(t => t.id === fonte).palavras.split(" ");
+    return embaralhar(ws).slice(0, 10).map(w => itemDe(w, cap));
+  }, [fonte]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [ppm, setPpm] = useState(10), [cresce, setCresce] = useState(false);
   const [fase, setFase] = useState("config"); // config → ditando → conferir
   const [i, setI] = useState(0);
   const [certos, setCertos] = useState({});
+
+  // crescente: cada palavra vem um pouco mais rápido, até 50% acima do ritmo escolhido
+  const ritmo = k => (cresce ? ppm * (1 + k / itens.length / 2) : ppm);
 
   useEffect(() => {
     if (fase !== "ditando") return;
     if (i >= itens.length) { setFase("conferir"); return; }
     dizer(itens[i].palavra);
-    const t = setTimeout(() => setI(i + 1), 60000 / ppm);
+    const t = setTimeout(() => setI(i + 1), 60000 / ritmo(i));
     return () => clearTimeout(t);
-  }, [fase, i, itens, ppm]);
+  }, [fase, i, itens, ppm, cresce]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => fala && speechSynthesis.cancel(), []);
 
   function salvar() {
@@ -43,22 +54,25 @@ export default function Ditado({ progresso, atualizar, aoTerminar }) {
     p = registrarDitado(p, { sistema: "gregg", ppm, acertos: n, total: itens.length });
     const { progresso: final, xpGanho } = concluirLicao(p, null, n);
     atualizar(final);
-    aoTerminar({ titulo: `Ditado: ${ppm} palavras por minuto`, voltar: "#/treino", cabecalho: "Ditado concluído!", acertos: n, total: itens.length, xpGanho });
+    aoTerminar({ titulo: `Ditado: ${ppm} palavras por minuto`, voltar: "#/praticar", cabecalho: "Ditado concluído", acertos: n, total: itens.length, xpGanho });
   }
 
-  const topo = <header className="topo"><a href="#/treino" aria-label="Sair do ditado">✕</a><h1>Ditado</h1></header>;
+  const topo = <header className="topo"><a href="#/praticar" aria-label="Sair do ditado">✕</a><h1>Ditado</h1></header>;
 
-  if (!itens.length) return <main>{topo}<p>Conclua um módulo do Gregg no <a className="link" href="#/curso">curso</a> para liberar o ditado.</p></main>;
+  if (!itens.length && fonte === "curso" && !(progresso.xp > 0)) return <main>{topo}<p>Conclua um módulo do Gregg no <a className="link" href="#/curso">curso</a> para liberar o ditado.</p></main>;
   if (fase === "config") return (
     <main>
       {topo}
-      <p>Ouça {itens.length} palavras do que você já estudou no curso e escreva cada uma no papel, no ritmo escolhido.</p>
+      <p>Ouça {itens.length || "as"} palavras e escreva cada uma no papel, no ritmo escolhido.</p>
+      <label className="campo">Palavras<select value={fonte} onChange={e => setFonte(e.target.value)}><option value="curso">Do que já estudei</option><option value="erros">Que eu errei</option>{conteudo.temas.map(t => <option key={t.id} value={t.id}>{t.nome}</option>)}</select></label>
+      {!itens.length && <p>Nada nesta lista ainda. Escolha outra.</p>}
       {!fala && <p className="aviso">Este navegador não fala: as palavras vão aparecer na tela.</p>}
       <p>Velocidade:</p>
       <div className="duplo tres" role="group" aria-label="Velocidade">
         {VELOCIDADES.map(v => <button key={v} aria-pressed={v === ppm} className={v === ppm ? "escolhida" : ""} onClick={() => setPpm(v)}>{v} por minuto</button>)}
       </div>
-      <footer className="retorno"><button className="principal" onClick={() => { setI(0); setFase("ditando"); }}>Começar</button></footer>
+      <label className="marcar"><input type="checkbox" checked={cresce} onChange={e => setCresce(e.target.checked)} /> Acelerar aos poucos, até metade a mais</label>
+      <footer className="retorno"><button className="principal" disabled={!itens.length} onClick={() => { setI(0); setFase("ditando"); }}>Começar</button></footer>
     </main>
   );
 

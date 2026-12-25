@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { tracar } from "../motor/index.js";
 import Sinal from "../Sinal.jsx";
 import Retorno from "./Retorno.jsx";
+import Verificar from "./Verificar.jsx";
 
 export default function Ler({ questao, sistema, aoResponder }) {
   const [escolha, setEscolha] = useState(null);
@@ -23,7 +24,7 @@ export default function Ler({ questao, sistema, aoResponder }) {
       </div>
       {verificado
         ? <Retorno certo={certo} resposta={item.palavra} motivo={motivo} aoContinuar={() => aoResponder(certo, { dada: escolha })} />
-        : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
+        : <Verificar pronto={escolha !== null} aoVerificar={() => setVerificado(true)} />}
     </section>
   );
 }

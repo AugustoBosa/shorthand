@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { curso, contexto } from "../src/curso.js";
-import { montarModulo, montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, montarPraticar, taxa, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
+import { montarModulo, montarPasso, montarDesafioUnidade, montarNivelamento, montarReforco, taxa, PASSOS, passosDe, passoMeta } from "../src/modulo.js";
 import { tracar } from "../src/motor/index.js";
 import { sinaisDe, nasal, itemOk, aplica, POSICAO } from "../src/palavras.js";
 
@@ -50,10 +50,6 @@ describe("módulo", () => {
     montarReforco(["p", "b"], rng()).filter(q => q.modo === "som").forEach(q => expect(q.opcoes.sort()).toEqual(["b", "p"]));
   });
 
-  it("praticar ignora conceitos que não são sons", () => {
-    expect(montarPraticar(["p", "K", "xyz"], rng()).every(q => q.sons.includes("p"))).toBe(true);
-  });
-
   it("taxa só conta questões normais", () => {
     expect(taxa([{ q: {}, certo: true }, { q: {}, certo: false }, { q: { facil: true }, certo: false }])).toBe(0.5);
     expect(taxa([])).toBe(1);
@@ -73,14 +69,14 @@ describe("passos por tipo", () => {
   });
 });
 
-const TIPOS_G = ["sinal", "parear", "ler", "contornar", "montar", "tela", "digitar", "escolha", "som", "regra"];
+const TIPOS_G = ["sinal", "parear", "ler", "contornar", "montar", "tela", "digitar", "escolha", "som", "regra", "opcao", "tocar", "ordenar"];
 describe("módulos do Gregg", () => {
   const ms = curso.unidades.filter(u => !u.fonetica).flatMap(u => u.modulos.map(m => [m.id, m, u]));
   it.each(ms)("%s: passos com questões, sem repetir, e só sinais ensinados", (_, m) => {
     const { ensinados, cap, regras } = contexto(m);
     const plano = montarModulo(m, { rng: rng(), limiteMs: 9000 });
     expect(plano.passos.length, `${m.id} sem exercício`).toBeGreaterThanOrEqual(2);
-    const todas = Object.values(plano.questoes).flat().map(q => JSON.stringify([q.tipo, q.sinal, q.modo, q.item?.palavra, q.pergunta, q.sinais]));
+    const todas = Object.values(plano.questoes).flat().map(q => JSON.stringify([q.tipo, q.sinal, q.modo, q.variante, q.item?.palavra, q.pergunta, q.sinais]));
     expect(new Set(todas).size, `${m.id} repete questão`).toBe(todas.length);
     for (const passo of plano.passos.slice(1)) {
       const qs = plano.questoes[passo];

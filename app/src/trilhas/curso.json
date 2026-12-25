@@ -50,7 +50,7 @@
             { "pergunta": "“lá” e “lã” soam…", "opcoes": ["iguais","diferentes"], "resposta": "diferentes", "ouvir": "lã", "explica": "A nasal muda o som: lã sai pelo nariz, lá não." },
             { "pergunta": "“onde”: o primeiro som é…", "opcoes": ["/o/ oral","/õ/ nasal"], "resposta": "/õ/ nasal", "ouvir": "onde", "explica": "O n depois da vogal só a nasaliza." },
             { "pergunta": "“banco”: o an soa…", "opcoes": ["/ã/ nasal","/a/ e depois /n/"], "resposta": "/ã/ nasal", "ouvir": "banco", "explica": "Antes de consoante, m ou n nasalizam a vogal." },
-            { "pergunta": "“sono”: o primeiro o é…", "opcoes": ["oral","nasal"], "resposta": "oral", "ouvir": "sono", "explica": "O n abre a sílaba seguinte; a vogal fica oral." }
+            { "pergunta": "“sopa”: o o é…", "opcoes": ["oral","nasal"], "resposta": "oral", "ouvir": "sopa", "explica": "Não há til, nem m ou n depois da vogal: o ar sai só pela boca." }
           ] },
         { "id": "F.05", "tipo": "som", "titulo": "Pares: /p/ /b/, /t/ /d/, /k/ /g/",
           "guia": { "textos": [{ "titulo": "Sons parecidos andam em par", "texto": "Diga /p/ e /b/ com a mão na garganta: a boca faz o mesmo movimento, mas no /b/ a garganta vibra. O mesmo vale para /t/ e /d/ e para /k/ e /g/. Esses pares são os que mais se confundem.", "palavra": "bala", "sons": "/b/ /a/ /l/ /a/" }] },
@@ -116,12 +116,12 @@
       "modulos": [
         { "id": "I.01", "tipo": "regra", "titulo": "Por quê: a elipse e o som",
           "guia": { "textos": [
-            { "titulo": "De onde vêm os sinais", "figura": "elipse", "texto": "As consoantes do começo do Gregg saem de uma elipse inclinada, com a mesma inclinação da letra cursiva. As curvas (K, G, R, L) são arcos dela; as retas (N, M, T, D) seguem as linhas que a cortam. As vogais são outra coisa: círculos, um grande e um pequeno." },
+            { "titulo": "De onde vêm os sinais", "figura": "elipse", "texto": "As consoantes do começo do Gregg saem de uma elipse inclinada, com a mesma inclinação da letra cursiva. As curvas (K, G, R, L) são arcos dela; as retas (N, M, T, D) seguem as linhas que a cortam. As vogais A, E e I são outra coisa: círculos, um grande e um pequeno. O e U vêm mais tarde, como ganchos." },
             { "titulo": "Escreve-se o som", "texto": "Como no bloco de sons, vale o que se ouve. “Queijo” começa com o sinal do K, porque o qu soa /k/. Duas palavras que soam igual são escritas igual." }
           ] },
           "perguntas": [
             { "pergunta": "As consoantes K, G, R e L são…", "opcoes": ["arcos de uma elipse inclinada", "pedaços de um quadrado"], "resposta": "arcos de uma elipse inclinada" },
-            { "pergunta": "As vogais do Gregg têm forma de…", "opcoes": ["círculo", "traço reto"], "resposta": "círculo" },
+            { "pergunta": "As vogais A, E e I têm forma de…", "opcoes": ["círculo", "traço reto"], "resposta": "círculo" },
             { "pergunta": "“Queijo” começa com o sinal de…", "opcoes": ["K", "Q"], "resposta": "K", "ouvir": "queijo", "explica": "O qu soa /k/." },
             { "pergunta": "Duas palavras que soam igual se escrevem…", "opcoes": ["igual", "diferente, pela letra"], "resposta": "igual" }
           ] },
@@ -247,7 +247,7 @@
         { "id": "III.02", "tipo": "sinal", "titulo": "Ó: gancho com ponto", "sinais": ["Ó"],
           "guia": { "textos": [{ "titulo": "O Ó", "texto": "O o aberto, de “avó” e “bola”, é o gancho com um ponto embaixo, como o É." }] } },
         { "id": "III.03", "tipo": "sinal", "titulo": "Ô: gancho com risquinho", "sinais": ["Ô"],
-          "guia": { "textos": [{ "titulo": "O Ô", "texto": "O o fechado, de “avô” e “fome”, é o gancho com um risquinho embaixo." }] } },
+          "guia": { "textos": [{ "titulo": "O Ô", "texto": "O o fechado, de “avô” e “bolo”, é o gancho com um risquinho embaixo." }] } },
         { "id": "III.04", "tipo": "par", "titulo": "Ó × Ô", "par": ["Ó", "Ô"],
           "guia": { "textos": [{ "titulo": "Aberto ou fechado?", "texto": "Ponto é o o aberto (avó); risquinho é o o fechado (avô). Diga a palavra em voz alta antes de escolher; o bloco de sons (F.03) treina esse ouvido." }] } },
         { "id": "III.05", "tipo": "sinal", "titulo": "U: o gancho virado", "sinais": ["U"],
@@ -366,8 +366,8 @@
           ] },
         { "id": "V.02", "tipo": "sinal", "ensina": "ng", "titulo": "NG: o N inclinado", "sinais": ["NG"],
           "guia": { "textos": [{ "titulo": "O NG", "texto": "O N inclinado para baixo vale n + g. Exemplo: “manga” = M, A, NG, A." }] } },
-        { "id": "V.03", "tipo": "sinal", "ensina": "nk", "titulo": "NK: o N reto", "sinais": ["NK"],
-          "guia": { "textos": [{ "titulo": "O NK", "texto": "O sinal do NK vale n + k, n + qu e n + c duro. Exemplos: “banco” = B, A, NK; “tanque” = T, A, NK, I." }] } },
+        { "id": "V.03", "tipo": "sinal", "ensina": "nk", "titulo": "NK: o NG longo", "sinais": ["NK"],
+          "guia": { "textos": [{ "titulo": "O NK", "texto": "O NK tem o jeito do NG, só que longo. Vale n + k, n + qu e n + c duro. Exemplos: “banco” = B, A, NK; “tanque” = T, A, NK, I." }] } },
         { "id": "V.04", "tipo": "par", "titulo": "NG × NK", "par": ["NG", "NK"],
           "guia": { "textos": [{ "titulo": "Manga × manca", "texto": "NG vem do g de “manga” e NK do c de “manca”. Diga a palavra: o som do g ou o som do k decide." }] } },
         { "id": "V.05", "tipo": "regra", "ensina": "in", "titulo": "in-, im-, en-, em- sem vogal",
@@ -522,7 +522,7 @@
             "textos": [
               {
                 "titulo": "Olhe o que tem dentro",
-                "texto": "Os três são o círculo grande. Sem nada dentro e com o traço entrando é AI; ponto dentro é EA; risquinho dentro é IA."
+                "texto": "Os três são o círculo grande. Se o traço vizinho entra no círculo, é AI. Se há um ponto dentro, é EA. Se há um risquinho dentro, é IA."
               }
             ]
           }
@@ -586,7 +586,7 @@
             "textos": [
               {
                 "titulo": "O IEI",
-                "texto": "O círculo pequeno com risco e ponto vale i + e + i. Exemplos: “copiei” = K, O, P, IEI; “enviei” = I, N, V, IEI."
+                "texto": "O círculo pequeno com risco e ponto vale i + e + i. Exemplos: “copiei” = K, O, P, IEI; “variei” = V, A, R, IEI."
               }
             ]
           }
@@ -5094,7 +5094,7 @@
             "textos": [
               {
                 "titulo": "Só os sinais",
-                "texto": "Palavras comuns, sem regra especial: cada letra vira o seu sinal. Leia o desenho e diga a palavra."
+                "texto": "Palavras comuns, sem regra especial: cada som vira o seu sinal. Leia o desenho e diga a palavra."
               }
             ]
           },
@@ -5248,7 +5248,7 @@
             "textos": [
               {
                 "titulo": "Começos e fins",
-                "texto": "Prefixos e sufixos têm sinal próprio. Procure o começo e o fim da palavra: o que sobra no meio é escrito letra por letra."
+                "texto": "Prefixos e sufixos têm sinal próprio. Procure o começo e o fim da palavra: o que sobra no meio é escrito som por som."
               }
             ]
           },
@@ -5415,7 +5415,7 @@
               },
               {
                 "titulo": "Mesmo sinal, contexto",
-                "texto": "“Mais” e “março” saem iguais. O contexto diz qual é."
+                "texto": "“Mais” e “março” saem iguais, mas quase nunca cabem no mesmo lugar da frase. O contexto diz qual é."
               }
             ]
           },
@@ -5482,13 +5482,13 @@
             "textos": [
               {
                 "titulo": "Mais do mesmo",
-                "texto": "Mesmo princípio, com outras palavras. Quando duas saem iguais, uma ganha um sinal a mais para se distinguir."
+                "texto": "Mesmo princípio, com outras palavras. Quando duas saem iguais e podem se confundir na mesma frase, uma ganha um sinal a mais."
               }
             ]
           },
           "perguntas": [
             {
-              "pergunta": "Se duas abreviaturas saem iguais…",
+              "pergunta": "Se duas abreviaturas iguais podem se confundir…",
               "opcoes": [
                 "uma ganha um sinal a mais",
                 "escreve-se igual mesmo"
@@ -6122,43 +6122,43 @@
             {
               "pergunta": "Quem ganha mais sinais?",
               "opcoes": [
-                "pernambuco",
-                "bahia"
+                "Pernambuco",
+                "Bahia"
               ],
-              "resposta": "pernambuco"
+              "resposta": "Pernambuco"
             }
           ],
           "itens": [
             {
-              "palavra": "bahia",
+              "palavra": "Bahia",
               "abrev": 2
             },
             {
-              "palavra": "ceará",
+              "palavra": "Ceará",
               "abrev": 2
             },
             {
-              "palavra": "goiás",
+              "palavra": "Goiás",
               "abrev": 2
             },
             {
-              "palavra": "paraná",
+              "palavra": "Paraná",
               "abrev": 2
             },
             {
-              "palavra": "pernambuco",
+              "palavra": "Pernambuco",
               "abrev": 4
             },
             {
-              "palavra": "minas gerais",
+              "palavra": "Minas Gerais",
               "abrev": 2
             },
             {
-              "palavra": "são paulo",
+              "palavra": "São Paulo",
               "abrev": 2
             },
             {
-              "palavra": "santa catarina",
+              "palavra": "Santa Catarina",
               "abrev": 2
             }
           ]

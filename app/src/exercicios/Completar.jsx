@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { tracar, tracarSinal } from "../motor/index.js";
 import { Desenho } from "../Sinal.jsx";
 import Retorno from "./Retorno.jsx";
+import Verificar from "./Verificar.jsx";
 
 function Peca({ nome, sistema }) {
   const { montado } = useMemo(() => tracarSinal(sistema, nome), [sistema, nome]);
@@ -35,7 +36,7 @@ export default function Completar({ questao, sistema, aoResponder }) {
       </div>
       {verificado
         ? <Retorno certo={escolha === certo0} resposta={certo0} motivo={`${certo0}: ${tracarSinal(sistema, certo0).dica}.`} aoContinuar={() => aoResponder(escolha === certo0, { dada: escolha })} />
-        : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
+        : <Verificar pronto={escolha !== null} aoVerificar={() => setVerificado(true)} />}
     </section>
   );
 }

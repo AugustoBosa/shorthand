@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { tracar } from "../motor/index.js";
 import { Desenho } from "../Sinal.jsx";
 import Retorno from "./Retorno.jsx";
+import Verificar from "./Verificar.jsx";
 
 // a mesma palavra escrita sem e com a regra do capítulo: o aluno escolhe a que segue a regra
 export default function Regra({ questao, sistema, aoResponder }) {
@@ -24,8 +25,8 @@ export default function Regra({ questao, sistema, aoResponder }) {
         ))}
       </div>
       {verificado
-        ? <Retorno certo={certo} resposta="a forma com a regra" aoContinuar={() => aoResponder(certo, { dada: escolha === 0 ? "com a regra" : "sem a regra" })} />
-        : <footer className="retorno"><button className="principal" disabled={escolha === null} onClick={() => setVerificado(true)}>Verificar</button></footer>}
+        ? <Retorno certo={certo} resposta="a forma com a regra" motivo={questao.explica} aoContinuar={() => aoResponder(certo, { dada: escolha === 0 ? "com a regra" : "sem a regra" })} />
+        : <Verificar pronto={escolha !== null} aoVerificar={() => setVerificado(true)} />}
     </section>
   );
 }

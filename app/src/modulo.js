@@ -5,6 +5,7 @@ import { perguntaSinal, perguntaParear, perguntaPalavra } from "./sessao.js";
 import { palavrasCom } from "./palavras.js";
 import { REGRAS } from "./regras.js";
 import { contexto } from "./curso.js";
+import { G } from "./variantes.js";
 
 // Passos de um módulo (spec, seção 3.1). Módulo "som": guia → ver → distinguir → aplicar (meta) → ritmo.
 // Fase 3 acrescenta os passos de "sinal", "par" e "regra" (montar, escrever) aqui mesmo.
@@ -60,11 +61,13 @@ function geradoresGregg(m, passo, rng) {
   const desenhar = s => () => { const q = perguntaPalavra({ palavra: s, sinais: [s], cap, estrito: true }, "tela", [], ensinados, rng); return q.pecas ? q : null; };
   const contornar = s => () => (umSo ? null : { ...perguntaSinal(s, "nome", saber, rng), tipo: "contornar" });
   const parear = () => (foco.length && saber.length >= 4 ? perguntaParear(foco, saber, rng) : null);
+  // formatos dos treinos (variantes.js) com as palavras do módulo; sem palavras bastantes, ficam de fora
+  const n = { modulo: m, ensinados, cap, regras, palavras: ws }, varia = (...nomes) => (m.itens || ws.length < 6 ? [] : nomes.map(x => () => G[x](n, rng)));
   if (passo === "ver") return [...foco.map(ver), ...ps.slice(0, 2)];
-  if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...(regra ? [regra] : []), ...ps];
-  if (passo === "montar") return [...foco.map(contornar), montar];
+  if (passo === "distinguir") return [...foco.map(reconhecer), parear, ler, ...(regra ? [regra] : []), ...varia("paresMinimos", "erroPlantado"), ...ps];
+  if (passo === "montar") return [...foco.map(contornar), montar, ...varia("reordenar")];
   if (passo === "escrever") return [tela, digitar, tela, ...(ws.length ? [] : [...foco.map(desenhar), ...foco.map(reconhecer), ...ps])];
-  if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...(regra ? [regra] : []), ...ps];
+  if (passo === "ritmo") return [...foco.map(reconhecer), ler, montar, ...(regra ? [regra] : []), ...varia("flash"), ...ps];
   return [];
 }
 
@@ -82,7 +85,7 @@ function geradores(m, passo, rng) {
 }
 // roda os geradores em ordem até ter n questões (desiste depois de 30 nulos seguidos)
 // vistas: chaves já usadas no módulo (passos anteriores); a mesma pergunta não volta. Sem material, o passo fica curto
-const chave = q => JSON.stringify([q.tipo, q.sinal, q.modo, q.item?.palavra, q.pergunta, q.sinais, q.tipo === "som" && [q.modo, q.sons, q.alvo, q.palavra, q.ex]]);
+const chave = q => JSON.stringify([q.tipo, q.sinal, q.modo, q.variante, q.item?.palavra, q.pergunta, q.sinais, q.tipo === "som" && [q.modo, q.sons, q.alvo, q.palavra, q.ex]]);
 function colher(gs, n, vistas = new Set()) {
   const qs = [];
   for (let k = 0, nulos = 0; qs.length < n && gs.length && nulos < 30; k++) {
@@ -119,19 +122,15 @@ export const montarDesafioUnidade = (u, { rng = Math.random, limiteMs = null } =
   embaralhar(u.modulos.flatMap(m => [...colher(geradores(m, "distinguir", rng), 1), ...colher(geradores(m, passoMeta(m), rng), 1)]), rng)
     .slice(0, 12).map(q => ({ ...q, limiteMs }));
 
-// nivelamento: 2 questões de cada módulo; acertar as duas marca o módulo como feito
+// nivelamento: 2 questões de cada módulo nos sons, 1 no Gregg (unidades longas); acertar marca o módulo como feito
 export const montarNivelamento = (u, rng = Math.random) =>
-  u.modulos.flatMap(m => colher(geradores(m, "distinguir", rng), 2).map(q => ({ ...q, modulo: m.id })));
+  u.modulos.flatMap(m => colher(geradores(m, "distinguir", rng), u.opcional ? 2 : 1).map(q => ({ ...q, modulo: m.id })));
 
 // reforço de um par confundido: só os dois sons como opção, 4 de cada
 export const montarReforco = ([a, b], rng = Math.random) =>
   embaralhar([a, a, a, a, b, b, b, b].map(id => SONS[id]
     ? ouvirEntre(id, id === a ? b : a, rng)
     : { tipo: "sinal", sinal: id, modo: rng() < 0.5 ? "nome" : "desenho", opcoes: embaralhar([a, b], rng) }), rng);
-
-// praticar meus erros: os sons fracos, ouvir e letras
-export const montarPraticar = (conceitos, rng = Math.random) =>
-  conceitos.filter(id => SONS[id]).slice(0, 5).flatMap(id => [qOuvir(id, rng), qLetras(id, rng) ?? qOuvir(id, rng)]);
 
 // acertos na 1ª tentativa, sem os itens fáceis que a Rodada põe depois de 2 erros e sem o reforço de outros módulos
 export const taxa = resultados => { const r = resultados.filter(x => !x.q.facil && !x.q.reforco); return r.length ? r.filter(x => x.certo).length / r.length : 1; };

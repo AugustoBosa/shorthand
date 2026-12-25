@@ -32,6 +32,18 @@ export const unidadeFeita = (unidade, p) => unidade.modulos.every(m => estado(p,
 // tempo por item no Ritmo e no desafio: 12 s no começo, 0,25 s a menos por módulo, até 5 s
 export const limiteMs = indice => Math.max(5000, 12000 - 250 * indice);
 
+// o que fazer agora: o próximo módulo aberto, ou o desafio da unidade terminada. Quem já entrou no Gregg não volta para os sons
+export function proximoPasso(p) {
+  const comecou = curso.unidades.some(u => !u.opcional && u.modulos.some(m => estado(p, m.id).concluido) || !u.opcional && estadoUnidade(p, u.id).desafio);
+  for (const [iu, u] of curso.unidades.entries()) {
+    if ((u.opcional && comecou) || !unidadeLiberada(p, iu)) continue;
+    const j = u.modulos.findIndex((m, k) => !estado(p, m.id).concluido && moduloLiberado(u, p, k));
+    if (j >= 0) { const m = u.modulos[j], novo = !comecou && !iu && !j; return { unidade: u.id, titulo: m.titulo, href: `#/modulo/${m.id}`, motivo: novo ? "Comece por aqui, uns 5 minutos" : `${u.nome}, módulo ${j + 1} de ${u.modulos.length}`, acao: novo ? "Começar" : estado(p, m.id).guiaVista ? "Continuar" : "Aprender" }; }
+    if (!u.opcional && !estadoUnidade(p, u.id).desafio) return { unidade: u.id, titulo: `Desafio: ${u.nome}`, href: `#/curso-desafio/${u.id}`, motivo: "Você terminou os módulos desta unidade", acao: "Fazer o desafio" };
+  }
+  return { unidade: null, titulo: "Treino do dia", href: "#/dia", motivo: "Você terminou o curso", acao: "Treinar" };
+}
+
 // o que um módulo do Gregg pode usar: sinais ensinados até ele (inclusive), sinais da unidade (distratores) e o capítulo
 export function contexto(m) {
   const a = acharModulo(m.id);

@@ -1,6 +1,6 @@
 ---
 status: rascunho
-atualizado: 2026-12-13
+atualizado: 2026-12-25
 fontes: [progressao-do-curso.html, adaptacao-duolingo.md, conteudo-e-regras-antecipadas.md, brainstorm-exercicios.md, app/src/trilhas/gregg.json]
 ---
 
@@ -411,3 +411,6 @@ Sem conteúdo novo: desafio por bloco (sinais, regras, prefixos e sufixos, frase
 
 - [Progressão do curso](progressao-do-curso.html), [adaptação Duolingo](adaptacao-duolingo.md), [conteúdo e regras antecipadas](conteudo-e-regras-antecipadas.md), [brainstorm de exercícios](brainstorm-exercicios.md).
 - Ver [referências](../referencias/index.md).
+
+## Formatos novos nos passos (2026-12-25)
+Distinguir ganhou pares mínimos e erro plantado; Montar, reordenar os sinais; Ritmo, flash. Só entram em módulos com pelo menos 6 palavras e usam apenas sinais já ensinados (`varia` em `app/src/modulo.js`).
