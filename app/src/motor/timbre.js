@@ -1,6 +1,7 @@
 // timbre do e/o tônico que a escrita comum não marca (festa é aberto, mesa é fechado): não há regra de grafia que resolva.
 // Lista conferida à mão, palavra por palavra, e cruzada com o Wikcionário (pronúncia do Brasil). Nos pares de mesma grafia
-// vale a palavra mais comum: jogo, gosto, acordo, começo e peso são os substantivos (fechados); corte e colher (talher), abertos.
+// o padrão é a palavra mais comum: jogo, gosto, acordo, começo e peso são os substantivos (fechados); corte e colher (talher), abertos.
+// A outra pronúncia também é aceita: ver DUPLAS.
 // Plural só aparece quando muda o timbre (povo, povos). ponytail: só as palavras do app; fora daqui valem as regras de qualidades()
 const lista = t => new Set(t.trim().split(/\s+/));
 const ABERTAS = lista(`
@@ -26,13 +27,15 @@ nervosa nervosos neta neto neva nevam neve nevo nhoque nobre nora norte nota not
 olhos opera opero opta optam opto ordem ordens ovos pacotes pagode panela pantera papel paracetamol paralela paralelo paraquedas passaporte pastel
 paterna paterno peca pecam peco pede pedra pega pegam pego pele percebe percebem perigosa perigosos perna perplexo perto pesa pesam pesca pesco peste
 peça piedosa piedosos pior piora pipoca plateia pobre pode podem poeta polo porcos porta portam portos posse posso posta postam poste postos pote
-povos poços prece prega prescreve prescrevem pressa presta prestam presto pro processo professa progresso projeto promessa promete promove proposta
+povos poços prece prega prescreve prescrevem pressa presta prestam presto processo professa progresso projeto promessa promete promove proposta
 protesto protocolo prova provam provo provoca provoco puderam puseram qualquer quartel queda quer querem quero quiosque redor rega regam regra
 resposta resta restam resto reta reto retrocede retrocesso retrospecto reza rezam rezo rochosa roda rodam roga rogam rosa roça sede sela selva senhora
 serve servem sete sexo sincera sincero sobe sobem sobra sobram sobro sofre sofrem sol solo sopra sorte sucesso suor suores supera superam suporta
 suporto tapioca tarefa tecla tela terra tese testa testam teste testo teto tiveram tivesse toca tocam tocha torna tornam torta tosse transcreve
 transfere transferem transforma transformo transporta transporte transporto travessa treco troca trocam tropa trote vela velha velho veloz vera verba
-verso viela vieram viola volta volto vota votam voto voz zero`);
+verso viela vieram viola volta volto vota votam voto voz zero
+aparece aparecem alfabeto amostra comece completa depressa desce descem destas diferem empregam empregas encosta escolhe olhe ora parece perde postergam repete repetem
+secam segue seguem tiver verbo verbos vier`);
 const FECHADAS = lista(`
 abelha aborto acenderam acerto acolha acolheram acolho aconselha aconselho acontecer acordo adaptador agosto agradecer agricultor alameda alfinete
 almoço amor antecessor anterior aperto aquele arder arroz ator audacioso autor azeda azedo bater beba beber bebo beco beleza berço bilhetes boca bolha
@@ -41,7 +44,7 @@ ceda ceder cedo cera cerca cerco cereja certeza cerveja cesta cestos chega chega
 colho comer comeram cometa começo compor compositor comprador comprometa comprometo computador conceda concedo concerto condutores conserto construtor
 consumidor contadores controle coreto corneta coro coroa corpo corra corredores correr correram corro cortejo corvo coser cotovelo coxa cozer criador
 crosta cuidadoso debulhador decoro deem defesa dele descer descrever deseja desejo despertador destreza destruidor detran detrator dever dispor
-distribuidor dizer dobro doce doer dor doutor doze ele eletrodo embaixador empregam empregas empregos empresa encher encheram endereço enredo entender
+distribuidor dizer dobro doce doer dor doutor doze ele eletrodo embaixador empregos empresa encher encheram endereço enredo entender
 entreposto entrevero erros escova escrever escreveram escritores esgoto espelhos espessas espessos espeto esposa esquecer esquerda esse este estender
 estenderam estrelas expor exterior extra famoso favor fazer fecha fecham fecho feitor ferrolhos ferva ferver fervo festeja festejo fez fiador firmeza
 flor florete fofa fofo fogo folha fornecedores fornecer forno foro fortaleza força fosse fossem fosso fresca fresco garoto gaveta gazeta gelo gesso
@@ -49,13 +52,22 @@ gol gordo gorro gosto gotas governo grelha grosso guloso hoje humor igor igreja 
 interesse interior interruptor jaquetas joelho jogador jogo lavrador leem leitor ler lesma letra lobo lutador magoa magoam magoo maleta manter
 maçaneta medo mesa meses mesmo mexa mexer mexo misterioso modelo moleza molho morda morder morderam mordo morra morrer morro mosca motor mova mover
 movo moça namoro nascer novo obedecer obter opa ostra ovo parecer paredes pedro pelo perceba perceberam percebo perda perder perdoa perdoam perdoo
-perigoso permanecer pescadores pescoço peso pessoa piedoso pilotos pintor poder polpa polvo porco porque portador porto portuguesa postergam posterior
+perigoso permanecer pescadores pescoço peso pessoa piedoso pilotos pintor poder polpa polvo porco porque portador porto portuguesa posterior
 posto povo poça poço prender prescrever preta preto preço princesa produtor professor professora prometa prometer prometo promova promovo propor
 provedor querer radiador ralador raposa receber rede regador rego render reter retroceda retrocedo retrovisor riquezas rodo rogo rolha rolo rosto roxo
-saber sabor saltador salvador seca secam seco seda seja sejam selo senhor ser sexta sobre sobremesa sofra sofro solta solto sonhador sopa sopro soro
+saber sabor saltador salvador seca seco seda seja sejam selo senhor ser sexta sobre sobremesa sofra sofro solta solto sonhador sopa sopro soro
 superior superiora supor suspender tapetes tecer temer temor tenor ter termo terça terço teve texto toco toda todo tola toldo tolo topo torcer tordo
 torno torre trabalhador transcreva transcrevo tremer tremeram treze troco tutor ulteriores ultravioleta valer valor vapor veem veja vejam vejo
-vendedor vender ventilador ver verbos verde vespa vez visor viver voa voam voo xadrezes zebra zelo`);
+vendedor vender ventilador ver verde vespa vez visor viver voa voam voo xadrezes zebra zelo
+boa contexto escreva mesma mesmas nele pela reconheça soa`);
+// palavras que se dizem dos dois jeitos: por sotaque (extra, fecha) ou porque a mesma grafia é duas palavras (o gosto, eu gosto).
+// Vale a grafia exata: "jogos" é só aberto, por isso só "jogo" está aqui. A resposta com o outro timbre também conta como certa
+export const DUPLAS = lista(`
+extra extras destro destros destra feltro feltros fecha fecham fechas fecho mexe mexem senhora senhoras poça poças blefe blefes grelha termo topos
+aborto acerto acordo almoço aperto apoio aposto azeda azedas azedo cerca cercas cerco choro cobre colher começo concerto conserto contorno controle controles
+corte cortes desespero dobro emprego endereço enredo enrolo escova esforço esgoto espeto fora força forças forma formas forro gelo gosto governo interesse
+jogo modelo molho namoro olho pega pegas pego pela peso porto posto reforço rego retorno rodo rogo rolo seca secas seco sede sedes selo sobre solta soltas
+solto sopro tempero toco topo torno troco zelo`);
 // "É" | "Ê" | "Ó" | "Ô" | null, conforme a letra da vogal tônica
 export function timbre(palavra, letra) {
   for (const w of [palavra, palavra.replace(/s$/, ""), palavra.replace(/es$/, ""), ...(letra === "e" ? [palavra + "s"] : [])]) { // só no e o plural nunca muda o timbre

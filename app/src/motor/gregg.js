@@ -139,6 +139,7 @@ export function qualidades(palavra) {
     q.push(ACENTO[w[i]] ?? null);
     pos.push(i);
   }
+  q.letras = pos.map(p => w[p]);
   // q.tonica: índice da vogal tônica (o risco só vale para U átono)
   const acentuada = [/[áâéêíóôú]/, /[ãõ]/].map(r => pos.findIndex(p => r.test(w[p]))).find(k => k >= 0);
   if (acentuada !== undefined) return Object.assign(q, { tonica: acentuada }); // o acento já diz a tônica e a qualidade
@@ -173,8 +174,9 @@ function combinada(c, a, b, d) {
   return null;
 }
 
+// forca { k, v }: a vogal k da palavra sai com o timbre v (outra pronúncia da mesma palavra; ver variacoes em index.js)
 // ate: último capítulo cujas regras valem (as lições passam o seu; a tela Escrever usa todos)
-export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
+export function sinaisGregg(palavra, { ate = 99, estrito = false, forca = null } = {}) {
   const inteira = qualidades(palavra);
   // prefixo desunido, escrito acima; o resto da palavra vai embaixo, à direita
   let prefixo = null, junta;
@@ -188,6 +190,8 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false } = {}) {
   // o timbre é o da palavra inteira, não o do pedaço que sobra do corte (transporto não é "porto")
   const tonica = q.length - (inteira.length - inteira.tonica);
   if (tonica >= 0 && inteira[inteira.tonica]) q[tonica] = inteira[inteira.tonica];
+  const alvo = forca ? forca.k - (inteira.length - q.length) : -1;
+  if (alvo >= 0) q[alvo] = forca.v;
   let f = fonemas(palavra);
   // no plural de -ão só se acrescenta S, ainda que o ditongo mude (ões, ães)
   const plural = f.at(-1) === "s" && ["õe", "ãe", "ão"].includes(f.at(-3) + f.at(-2));
@@ -558,7 +562,7 @@ export function escreverGregg(todos) {
     else if (id === "R (círculo)") inv.add(ids.length - 1);
     else ids.push(id);
   }
-  const escrever = (ids, fixos) => escreverUm(ids, fixos, sob, inv, solto, baixo, acima, linha, cruza);
+  const escrever = (ids, fixos, teto) => escreverUm(ids, fixos, sob, inv, solto, baixo, acima, linha, cruza, teto);
   let e = escrever(ids, {});
   if (!e.colisao) return e;
   const fixos = {};
@@ -566,8 +570,8 @@ export function escreverGregg(todos) {
     if (!OVAL[id]) return;
     let melhor = null;
     for (const troca of [false, true]) for (const gi of QUINAS) for (const gs of QUINAS) {
-      const t = escrever(ids, { ...fixos, [i]: [troca, gi, gs] });
-      if (!melhor || t.custo < melhor.custo - 1e-9) [melhor, fixos[i]] = [t, [troca, gi, gs]];
+      const t = escrever(ids, { ...fixos, [i]: [troca, gi, gs] }, melhor ? melhor.custo - 1e-9 : Infinity);
+      if (t && (!melhor || t.custo < melhor.custo - 1e-9)) [melhor, fixos[i]] = [t, [troca, gi, gs]];
     }
     e = melhor;
   });
@@ -575,7 +579,8 @@ export function escreverGregg(todos) {
 }
 
 // fixos: índice da vogal -> [troca de lado?, quina na entrada, quina na saída] já decididos
-function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set(), cruza = new Set()) {
+// teto: o custo só cresce; se chegar nele, a tentativa já perdeu e devolve null sem escrever o resto
+function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Set(), baixo = new Set(), acima = new Set(), linha = new Set(), cruza = new Set(), teto = Infinity) {
   const pos = i => cruza.has(i) ? { pos: "cruza" } : solto.has(i) ? { pos: "lado" } : baixo.has(i) ? { pos: "abaixo" } : acima.has(i) ? { pos: "acima" } : linha.has(i) ? { pos: "linha" } : {};
   const e = escrita(gregg);
   e.custo = 0; e.colisao = 0;
@@ -591,6 +596,7 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
   // quanto (em px) a oval invade outra já escrita; 0 = não encosta
   const colide = (c, r) => Math.max(0, ...circulos.map(o => o.r + r + 2 - Math.hypot(o.c[0] - noPapel(c)[0], o.c[1] - noPapel(c)[1])));
   ids.forEach((id, i) => {
+    if (e.custo >= teto) return;
     const r = RAIO[id];
     if (id === "-ANDO") { e.por(id, "-ando, -endo, -indo: ponto ao lado", { pos: "lado" }); return; }
     // o 1º traço é o sinal; ponto e risco são marcas: a pena segue do fim do traço, não da marca
@@ -630,14 +636,18 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     const fimAnt = ant && pontos(ant[0]).at(-1);
     const vizAnt = ant ? fino(ant[0]).map(([x, y]) => [x - fimAnt[0] + 100, y - fimAnt[1] + 70]) : [];
     const vizProx = prox ? fino(prox[0]) : [];
+    const perto = (p, q) => { const x = p[0] - q[0], y = p[1] - q[1]; return x * x + y * y < 36; }; // a menos de 6
     const escondida = (pts, junta, borda) => {
       const longe = pts.filter(p => Math.hypot(p[0] - junta[0], p[1] - junta[1]) > 6);
-      return longe.length ? longe.filter(p => borda.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 6)).length / longe.length : 0;
+      return longe.length ? longe.filter(p => borda.some(q => perto(p, q))).length / longe.length : 0;
     };
     const cobre = (pts, v) => pts.filter(p => norma(p, v.centro, ea, eb) < 1.4).length;
-    const custo = (v, l, gi, gs) => {
+    // as parcelas baratas primeiro: todas são positivas, então quem já passou do melhor não precisa das caras
+    const custo = (v, l, gi, gs, melhor) => {
+      const barato = cobre(antes, v) + colide(v.centro, r) * 3 + (l !== lado ? 2 : 0) + (Math.abs(gi) + Math.abs(gs)) / 30;
+      if (barato >= melhor) return Infinity;
       const seg = depois.map(([x, y]) => [x - depois[0][0] + v.fim[0], y - depois[0][1] + v.fim[1]]).filter(p => Math.hypot(p[0] - v.fim[0], p[1] - v.fim[1]) > 10);
-      const rente = seg.filter(p => antes.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 6)).length; // traço seguinte por cima de um anterior
+      const rente = seg.filter(p => antes.some(q => perto(p, q))).length; // traço seguinte por cima de um anterior
       const borda = fino(v.d), px = vizProx.map(([x, y]) => [x - vizProx[0][0] + v.fim[0], y - vizProx[0][1] + v.fim[1]]);
       const some = escondida(vizAnt, [100, 70], borda) + escondida(px, v.fim, borda);
       return cobre(antes, v) + cobre(seg, v) + rente + some * 20 + colide(v.centro, r) * 3 + (l !== lado ? 2 : 0) + (Math.abs(gi) + Math.abs(gs)) / 30;
@@ -645,7 +655,7 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     let o, melhor = Infinity, quina = false, trocou = false;
     const lados = inv.has(i) ? [lado] : fixos[i] ? [fixos[i][0] ? -lado : lado] : [lado, -lado];
     for (const l of lados) for (const gi of fixos[i] ? [fixos[i][1]] : QUINAS) for (const gs of !saida ? [0] : fixos[i] ? [fixos[i][2]] : QUINAS) {
-      const v = ovalLigado(ea, eb, girar(entrada, gi), saida && girar(saida, gs), l), c = custo(v, l, gi, gs);
+      const v = ovalLigado(ea, eb, girar(entrada, gi), saida && girar(saida, gs), l), c = custo(v, l, gi, gs, melhor);
       if (c < melhor - 1e-9) [o, melhor, quina, trocou] = [v, c, gi !== 0 || gs !== 0, l !== lado];
     }
     e.custo += melhor;
@@ -664,5 +674,5 @@ function escreverUm(ids, fixos, sob = new Set(), inv = new Set(), solto = new Se
     e.por([id, [o.d, ...marcas, ...sobU]], regra, { ...pos(i), fimNo: 0, centro: o.centro, oval: [ea, eb], lado });
     andar(); // a pena segue do fim do laço
   });
-  return e;
+  return e.custo >= teto ? null : e;
 }

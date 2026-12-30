@@ -3,7 +3,7 @@ import { SONS, ARMADILHAS, SINAL_SOM, sinalDoSom, simbolo } from "./sons.js";
 // quem lê letra a letra: o som "óbvio" de cada letra (h não tem som)
 const NAIVO = { c: "k", q: "k", ç: "s", w: "v", y: "i", e: "ê", o: "ô", h: null };
 const ingenuo = c => (c in NAIVO ? NAIVO[c] : SONS[c] ? c : undefined);
-import { pronuncia } from "./pronuncia.js";
+import { pronuncia, soaIgual } from "./pronuncia.js";
 import { embaralhar } from "../util.js";
 
 // Questões de som. Formato: { tipo: "som", modo, sons: [ids que a resposta errada culpa], bonus: [ids creditados ao acertar], ... }
@@ -64,12 +64,12 @@ export function qSons(palavra, rng) {
   const certa = ids.map(simbolo).join(" ");
   const lidas = [...palavra.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()].map(ingenuo).filter(Boolean);
   if (lidas.join() === ids.join()) return null;
-  const letras = lidas.map(simbolo).join(" ");
   const k = ids.findIndex(x => SONS[x]?.par);
-  const trocada = ids.map((x, i) => (i === k ? SONS[x].par : x)).map(simbolo).join(" ");
-  const sem = ids.filter((_, i) => i !== ids.length - 1).map(simbolo).join(" ");
-  const terceira = [k >= 0 ? trocada : sem, sem].find(x => x !== certa && x !== letras); // rato: trocar o RR dá a leitura letra a letra
-  const opcoes = [...new Set([certa, letras, terceira].filter(Boolean))];
+  const trocada = k >= 0 ? ids.map((x, i) => (i === k ? SONS[x].par : x)) : null;
+  const sem = ids.filter((_, i) => i !== ids.length - 1);
+  // o que é só sotaque (bolo com /o/ no fim, extra com /ɛ/) não pode aparecer como erro
+  const erradas = [lidas, trocada, sem].filter(x => x && !soaIgual(x, palavra)).map(l => l.map(simbolo).join(" "));
+  const opcoes = [...new Set([certa, ...erradas])].slice(0, 3);
   return opcoes.length < 3 ? null : { tipo: "som", modo: "sons", sons: [], bonus: ids.filter(x => SONS[x]), palavra, resposta: certa, opcoes: embaralhar(opcoes, rng) };
 }
 
