@@ -1,6 +1,6 @@
 ---
 status: revisado
-atualizado: 2026-12-25
+atualizado: 2026-12-30
 fontes: [Wikipedia (en) — Portuguese phonology, WikiPron (Wikcionário)]
 ---
 
@@ -79,7 +79,14 @@ O inventário foi cruzado com [Portuguese phonology](https://en.wikipedia.org/wi
 
 Os sons de cada palavra saem de `app/src/fonetica/pronuncia.js`, separado de `fonemas()` (que serve ao desenho e guarda o que se escreve). Regras: -e e -o finais fracos soam /i/ e /u/ (*leite*, *gato*); vogal antes de M/N no fim da sílaba é nasal (*campo*); S antes de consoante sonora é /z/ (*mesmo*); X tem os quatro sons (*peixe*, *fixo*, *próximo*, *exame*); o U de *tranquilo* e *frequência* soa.
 
-O timbre de e/o tônico (*festa* aberto, *mesa* fechado) vem de uma lista conferida à mão, `app/src/motor/timbre.js`, que cobre todas as palavras do app. Nos pares de mesma grafia vale a palavra mais comum (*jogo*, *gosto*: substantivos).
+O timbre de e/o tônico (*festa* aberto, *mesa* fechado) vem de uma lista conferida à mão, `app/src/motor/timbre.js`, que cobre todas as palavras do app. Nos pares de mesma grafia o app mostra a palavra mais comum (*jogo*, *gosto*: substantivos) e aceita as duas, como explica a próxima seção.
 
-A lista e as regras foram cruzadas com as transcrições do Brasil do [WikiPron](https://github.com/CUNY-CL/wikipron): 4.223 palavras do app estão lá. Sem contar sotaque (t/d antes de i, L e R no fim da sílaba, e/i e o/u fracos, vogal de apoio), sobram 14 diferenças: nenhuma nas vogais do dia a dia, só siglas, palavras de fora e variantes (*donas*, *topos*, *moro* do verbo morar). As demais palavras não têm transcrição lá e valem pela lista e pelas regras.
+A lista e as regras foram cruzadas com as transcrições do Brasil do [WikiPron](https://github.com/CUNY-CL/wikipron): 4.223 palavras do app estão lá. Sem contar sotaque (t/d antes de i, L e R no fim da sílaba, e/i e o/u fracos, vogal de apoio), sobram poucas diferenças: nenhuma nas vogais do dia a dia, só siglas, palavras de fora e variantes (*donas*, *topos*, *moro* do verbo morar). Em 2026-12-30 a conferência passou a incluir também os textos, temas e frases do app, e 31 formas mudaram de som (*perde*, *parece*, *segue*, *escolhe* são abertos; *pela* é fechado). As demais palavras não têm transcrição lá e valem pela lista e pelas regras.
 
+## Palavras com mais de uma pronúncia (2026-12-30)
+
+- **Duas pronúncias reais:** a lista `DUPLAS` de `app/src/motor/timbre.js` guarda as palavras em que o E ou o O forte pode ser aberto ou fechado, por sotaque (*destro*, *poça*) ou porque a mesma grafia é de duas palavras (*sede*, *jogo*, *gosto*). Nos exercícios de montar e escrever, o app aceita as duas formas e avisa: "Também se diz com E fechado". A segunda forma nunca aparece como opção errada.
+- **Vogal fraca:** na sílaba fraca, Ê, É e I valem um pelo outro ao montar, e Ô, Ó e U também (*menino*, *recado*).
+- **Sem variação:** nas outras palavras o timbre certo continua exigido (*avó* não é *avô*).
+- **"Falo diferente":** quem errou só porque fala de outro jeito pode contar a resposta como certa. A palavra vai para o log de correções.
+- **Fora disso:** R, S no fim da sílaba e T/D antes de I mudam com a região, mas o app não separa essas variantes, então elas não causam erro.

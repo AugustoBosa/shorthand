@@ -27,6 +27,12 @@ npm run build
 | `app/test/` | Tests (Vitest) |
 | `docs/` | Study notes (in Portuguese) |
 
+## Pronunciation and correction log
+
+- `app/src/motor/timbre.js` says whether a stressed E or O is open or closed. `DUPLAS` lists the words where both are valid.
+- `variacoes()`, in `app/src/motor/index.js`, returns the accepted forms of a word.
+- `app/src/notas.js` stores the errors reported in the app, in `localStorage` only. The `#/notas` screen downloads the log as Markdown, with the same data as JSON at the end. Each note carries the build commit.
+
 ## Deploy
 
 Each push to `main` runs the tests, builds the app and publishes it on GitHub Pages.

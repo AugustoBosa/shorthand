@@ -27,6 +27,12 @@ npm run build
 | `app/test/` | Testes (Vitest) |
 | `docs/` | Material de estudo |
 
+## Pronúncia e log de correções
+
+- `app/src/motor/timbre.js` diz se o E ou o O forte é aberto ou fechado. `DUPLAS` lista as palavras em que os dois valem.
+- `variacoes()`, em `app/src/motor/index.js`, devolve as formas aceitas de uma palavra.
+- `app/src/notas.js` guarda os erros apontados no app, só no `localStorage`. A tela `#/notas` baixa o log em Markdown, com os mesmos dados em JSON no fim. Cada nota leva o commit do build.
+
 ## Publicar
 
 Cada push na `main` roda os testes, compila o app e publica no GitHub Pages.
