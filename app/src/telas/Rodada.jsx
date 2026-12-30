@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { EXERCICIOS, tipoDe, Cronometro, Ritmo } from "../exercicios/index.js";
 import { usePref, lerPref } from "../prefs.js";
 import { dizer } from "../dizer.js";
+import { criarNota, mudarNota, notaDe } from "../notas.js";
 
 // Toca uma lista de questões. Erro na 1ª tentativa volta no fim (sem contar de novo); 2 erros seguidos põem
 // uma questão mais fácil logo depois; o tempo vai até a resposta ser verificada.
 // robo = segundos por acerto do adversário, primeiro a 10 ganha; tempo = segundos da rodada inteira; semErro = para no 1º erro; zen = sem fim, a pessoa para quando quiser
-export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoTerminar, pausada = false, tempo = 0, semErro = false, zen = false, robo = 0 }) {
+export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoTerminar, pausada = false, tempo = 0, semErro = false, zen = false, robo = 0, onde }) {
   const [fila, setFila] = useState(questoes);
   const [k, setK] = useState(0);
   const [seguidos, setSeguidos] = useState(0), [combo, setCombo] = useState(0);
@@ -54,12 +55,15 @@ export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoT
     return () => removeEventListener("keydown", tecla);
   }, [pausada]);
 
-  function responder(certo, extra = {}) {
+  function responder(certo0, extra0 = {}) {
     if (acabou.current) return;
+    // "falo diferente": vale como certa, e os sinais que saíram com outro som não contam como erro
+    const { notas = [], aceita, ...extrasDaVez } = extras.current, certo = certo0 || !!aceita, extra = aceita ? { ...extra0, partes: undefined } : extra0;
+    notas.forEach(id => mudarNota(id, { dada: extra.dada ?? null, acertou: certo }));
     const tempoMs = Math.round((verificado.current ?? performance.now()) - inicio.current);
     const estourou = !!q.limiteMs && tempoMs > q.limiteMs;
     const primeira = !q.repeticao;
-    aoResponder(q, { ...extras.current, certo, dada: extra.dada, falhas: extra.falhas, gabarito: extra.gabarito, partes: extra.partes, tempoMs, estourou, tentativa: q.repeticao || q.refazer ? 2 : 1 });
+    aoResponder(q, { ...extrasDaVez, certo, dada: extra.dada, falhas: extra.falhas, gabarito: extra.gabarito, partes: extra.partes, tempoMs, estourou, tentativa: q.repeticao || q.refazer ? 2 : 1 });
     if (primeira && !q.facil) resultados.current.push({ q, certo: certo && !estourou, tempoMs });
     setCombo(certo ? combo + 1 : 0);
     if (semErro && !certo) return acabar();
@@ -72,7 +76,13 @@ export default function Rodada({ questoes, titulo, sair, aoResponder, facil, aoT
     if (k + 1 < nova.length) { setFila(nova); setK(k + 1); setAgora(0); return; }
     acabar();
   }
-  const ritmo = useMemo(() => ({ rapido: !!tempo, certeza: v => { extras.current.certeza = v; }, palavra: q?.item?.palavra ?? q?.palavra ?? null, confundiu: q?.tipo === "som" ? null : v => { extras.current.causa = v; } }), [tempo, q]);
+  const ritmo = useMemo(() => ({ rapido: !!tempo, certeza: v => { extras.current.certeza = v; }, palavra: q?.item?.palavra ?? q?.palavra ?? null, confundiu: q?.tipo === "som" ? null : v => { extras.current.causa = v; },
+    questao: q, onde, anotou: id => { (extras.current.notas ??= []).push(id); },
+    falaDiferente: ["som", "montar", "tela", "completar"].includes(q?.tipo) ? () => {
+      const n = notaDe({ questao: q, onde, tela: location.hash, tipo: "pronuncia", automatica: true });
+      extras.current.aceita = true;
+      if (criarNota(n)) (extras.current.notas ??= []).push(n.id);
+    } : null }), [tempo, q, onde?.modulo, onde?.passo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!q) return <main className="sessao vazia"><h1>Ainda sem material</h1><p>Este treino usa sinais ou regras que você ainda não estudou. Faça mais módulos do curso ou volte aqui depois.</p><a className="botao principal" href={sair}>Voltar</a></main>;
   const tipo = tipoDe(q, movimento), Exercicio = EXERCICIOS[tipo], desenha = ["tela", "papel", "contornar", "medir"].includes(q.tipo);

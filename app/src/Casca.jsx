@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { tracar } from "./motor/index.js";
 import { Tracos } from "./Sinal.jsx";
 import { dizer, fala } from "./dizer.js";
+import Apontar from "./Apontar.jsx";
 
 // palavra em Gregg como desenho solto (menu, títulos): sem pauta nem bolinha, ajustada à caixa
 export function Gregg({ palavra, className = "gregg", animado }) {
@@ -21,6 +22,7 @@ export default function Casca({ atual, children }) {
         {ITENS.map(([g, nome, href]) => <a key={href} href={href} aria-current={atual === href ? "page" : undefined}><Gregg palavra={g} /><span>{nome}</span></a>)}
       </nav>
       {children}
+      <Apontar key={location.hash} />
     </div>
   );
 }

@@ -103,6 +103,7 @@ export default function Perfil({ progresso, atualizar, eventos }) {
       <Marca v={movimento} set={setMovimento}>Estou em movimento: trocar desenho por toque</Marca>
       <p>No teclado: 1 a 9 escolhem a opção; Enter confere e continua.</p>
       <h2>Seus dados</h2>
+      <p><a href="#/notas">Log de correções</a>: os erros do app que você apontou, para baixar e mandar para análise.</p>
       <p>O progresso fica só neste navegador. Para usar em outro aparelho, exporte aqui e importe lá.</p>
       <div className="acoes">
         <button onClick={resumo}>Baixar resumo em imagem</button>

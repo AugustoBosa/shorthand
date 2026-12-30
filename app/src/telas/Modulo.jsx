@@ -8,6 +8,7 @@ import Sinal from "../Sinal.jsx";
 import { Ouvir } from "../Casca.jsx";
 import { tracar } from "../motor/index.js";
 import { dizer } from "../dizer.js";
+import Apontar from "../Apontar.jsx";
 import { estado, marcarModulo, limiteMs } from "../curso.js";
 import { exemplosDe, montarModulo, passoMeta, META, taxa } from "../modulo.js";
 import { fracos } from "../historico.js";
@@ -33,6 +34,7 @@ function Guia({ modulo, aoFechar, primeira }) {
       {modulo.tipo !== "som" && exemplosDe(modulo).map(it => (
         <figure key={it.palavra} className="cartao-sinal"><Sinal montado={tracar("gregg", it).montado} /><figcaption><strong>{it.palavra}</strong> <Ouvir palavra={it.palavra} /><span>toque para ver o traço de novo</span></figcaption></figure>
       ))}
+      <Apontar onde={{ modulo: modulo.id, passo: "guia" }} />
       <footer className="retorno"><button className="principal" onClick={aoFechar}>{primeira ? "Começar" : "Voltar aos exercícios"}</button>{primeira && <a className="botao leve" href={`#/pular/${modulo.id}`}>Já sei isto: fazer só o teste</a>}</footer>
     </main>
   );
@@ -91,7 +93,7 @@ export default function Modulo({ achado, progresso, atualizar, eventos, anotar, 
       {guia && <Guia modulo={modulo} primeira={primeira} aoFechar={fecharGuia} />}
       {comecou && !(guia && remontar.current) && (
         <div hidden={guia}>
-          <Rodada key={`${p}-${rodada}`} questoes={questoes} sair="#/curso" pausada={guia}
+          <Rodada key={`${p}-${rodada}`} questoes={questoes} sair="#/curso" pausada={guia} onde={{ modulo: modulo.id, passo }}
             titulo={<p className="passo"><strong>{modulo.titulo}</strong> · passo {p} de {passos.length - 1}: {NOME[passo]} {aviso && <span className="aviso">{aviso}</span>} <button className="rever" onClick={() => { setGuia(true); setViuGuia(true); }}>rever explicação</button></p>}
             aoResponder={anotar({ sessao, unidade: unidade.id, modulo: modulo.id, passo, viuGuia })}
             facil={p > 1 ? () => embaralhar(plano.questoes[passos[p - 1]])[0] ?? null : null}

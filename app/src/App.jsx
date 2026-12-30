@@ -19,6 +19,7 @@ import Aquecer from "./telas/Aquecer.jsx";
 import Vocabulario from "./telas/Vocabulario.jsx";
 import Imprimir from "./telas/Imprimir.jsx";
 import Dupla from "./telas/Dupla.jsx";
+import Notas from "./telas/Notas.jsx";
 import { curso, SINAIS_DO_CURSO, acharModulo, estado, moduloLiberado, unidadeLiberada, marcarModulo, marcarUnidade, limiteMs, unidadeFeita } from "./curso.js";
 import { montarDesafioUnidade, montarNivelamento, montarReforco, montarPasso, passoMeta, taxa, META } from "./modulo.js";
 import { PARADAS } from "./progressao.js";
@@ -41,7 +42,7 @@ function RodadaRota({ montar, titulo, ctx, aoAcabar = p => p, anotar, atualizar,
   const [sessao] = useState(() => `${ctx.modulo ?? ctx.unidade}-${Date.now()}`);
   const responder = anotar({ sessao, passo: null, viuGuia: false, ...ctx });
   return (
-    <Rodada questoes={questoes} sair={voltar} titulo={<p className="passo"><strong>{titulo}</strong></p>} {...opcoes}
+    <Rodada questoes={questoes} sair={voltar} onde={{ modulo: ctx.modulo, passo: ctx.passo }} titulo={<p className="passo"><strong>{titulo}</strong></p>} {...opcoes}
       aoResponder={(q, r) => { r.partes?.forEach(p => { if (!p.ok) erros.current.set(p.s, p.m ?? "saiu diferente"); }); responder(q, r); }}
       aoTerminar={res => { const n = res.filter(x => x.certo).length;
         atualizar(ant => concluirLicao(aoAcabar(ant, res), null, n).progresso);
@@ -136,6 +137,7 @@ export default function App() {
   if (tela === "escrita") return casca(null, <Escrita eventos={eventos} />);
   if (["curso", "modulo", "curso-desafio", "praticar", "pratica", "parada"].includes(tela)) return casca("#/curso", <Curso progresso={progresso} />);
   if (tela === "historico") return casca(null, <Historico eventos={eventos} setEventos={setEventos} />);
+  if (tela === "notas") return casca(null, <Notas />);
   if (tela === "progresso" || tela === "perfil") return casca(null, <Perfil progresso={progresso} atualizar={atualizar} eventos={eventos} />);
   if (tela === "sinais") return casca("#/sinais", <Sinais sistema="gregg" progresso={progresso} aba={id} />);
   if (tela === "escrever") return casca("#/escrever", <Escrever inicial={id} />);

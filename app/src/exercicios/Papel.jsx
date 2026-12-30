@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { tracar, adiantadas } from "../motor/index.js";
+import { tracar, adiantadas, variacoes } from "../motor/index.js";
 import Nota from "./Nota.jsx";
 import Sinal from "../Sinal.jsx";
 
@@ -18,7 +18,7 @@ export default function Papel({ questao, sistema, aoResponder }) {
           <Sinal montado={montado} />
           {questao.checklist && <ul className="roteiro">{ROTEIRO.map(t => <li key={t}><label className="marcar"><input type="checkbox" checked={feitos.includes(t)} onChange={e => setFeitos(l => (e.target.checked ? [...l, t] : l.filter(x => x !== t)))} /> {t}</label></li>)}</ul>}
           <footer className="retorno">
-            <Nota ad={ad} />
+            <Nota ad={ad} outra={variacoes(sistema, questao.item).outra} />
             <p>O seu traçado ficou igual?</p>
             <div className="duplo">
               <button className="errada" onClick={() => aoResponder(false, { dada: feitos })}>Errei</button>

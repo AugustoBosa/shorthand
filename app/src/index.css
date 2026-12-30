@@ -364,3 +364,10 @@ progress::-moz-progress-bar { background: var(--ok); }
   .quebra { break-before: page; }
 }
 @media (max-width: 420px) { h1 { font-size: 23px; } .duplo.tres > button { font-size: 15px; } .impressa .faixa strong { width: 80px; } .calendario i { width: 18px; height: 18px; } }
+/* apontar erro: discreto no exercício e no pé das telas */
+.apontar { margin: 0; font-size: 15px; }
+.apontar.aberto { display: grid; gap: 8px; }
+.apontar.aberto .campo { margin: 0; }
+.casca > .apontar { max-width: 600px; margin: -88px auto 0; padding: 0 16px 104px; }
+@media print { .apontar { display: none; } }
+.retorno:has(.apontar.aberto) > .principal, .retorno:has(.apontar.aberto) > .duplo { display: none; } /* senão "Continuar" jogaria fora o comentário */

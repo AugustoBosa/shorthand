@@ -1,5 +1,5 @@
 import { useContext, useEffect, useMemo, useState } from "react";
-import { tracar, adiantadas } from "../motor/index.js";
+import { tracar, adiantadas, variacoes } from "../motor/index.js";
 import { diagnosticar, ler, traduzir, modeloDe, compr } from "../motor/leitura.js";
 import { comparar } from "../correcao.js";
 import { vocabDe } from "../nivel.js";
@@ -26,6 +26,7 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
   const { montado } = useMemo(() => tracar(sistema, item), [sistema, item]);
   const modelo = useMemo(() => modeloDe(montado), [montado]);
   const ad = useMemo(() => adiantadas(sistema, item), [sistema, item]);
+  const va = useMemo(() => variacoes(sistema, item), [sistema, item]);
   const [tracos, setTracos] = useState([]), [d, setD] = useState(null), [feitas, setFeitas] = useState([]);
   const [verGuia, setVerGuia] = useState(!!modo.guia), [dicas, setDicas] = useState(0), [limpo, setLimpo] = useState(false);
   const [vivo, setVivo] = usePref("vivo", true), marcar = useContext(Cronometro);
@@ -38,16 +39,18 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
     marcar?.();
     const ts = util(tracos), escala = (modo.altura ?? 64) / 60;
     // a forma da lição primeiro; se não bater, as formas mais curtas de capítulos adiante também valem
-    let r = diagnosticar(ts, montado, { modelo, escala }), curta = null;
+    let r = diagnosticar(ts, montado, { modelo, escala }), curta = null, variou = null;
+    // a mesma palavra com outro sotaque também vale
+    if (!r.certo) for (const f of va.formas) { const x = diagnosticar(ts, f.montado, { escala }); if (x.certo) { r = x; variou = f; break; } }
     if (!r.certo) for (const f of ad.formas) { const x = diagnosticar(ts, f.montado, { escala }); if (x.certo) { r = x; curta = f; break; } }
     const levantou = modo.umTraco && ts.filter(t => compr(t) > 18).length > 1;
     // nada bate: talvez seja outra palavra da sessão
     const outra = r.certas < r.partes.length / 2 ? traduzir(ts, vocabDe([...new Set(palavras.map(i => i.palavra))].filter(w => w !== item.palavra && /^\p{Ll}+$/u.test(w)), item.cap)).palavras[0] : null;
-    const res = { ...r, curta, levantou, certo: r.certo && !levantou, outra: outra && outra.custo < 0.7 ? outra.palavra : null, tracos: ts };
+    const res = { ...r, curta, variou, levantou, certo: r.certo && !levantou, outra: outra && outra.custo < 0.7 ? outra.palavra : null, tracos: ts };
     if (feitas.length + 1 < vezes) { setFeitas(l => [...l, res]); setTracos([]); return; }
     setFeitas(l => [...l, res]); setD(res);
   }
-  const partes = d?.curta ? [] : (d?.partes ?? []).map(p => ({ s: p.rotulo, ok: p.ok, m: p.texto || undefined, p: p.parece }));
+  const partes = d?.curta || d?.variou ? [] : (d?.partes ?? []).map(p => ({ s: p.rotulo, ok: p.ok, m: p.texto || undefined, p: p.parece }));
   const responder = certo => aoResponder(certo, { dada: reduzirTracos(tracos), partes });
   // consistência: quanto as escritas diferem entre si
   const variacao = vezes > 1 && feitas.length === vezes ? feitas.flatMap((a, i) => feitas.slice(i + 1).map(b => comparar(a.tracos, b.tracos).distancia)).reduce((x, y) => x + y, 0) / (vezes * (vezes - 1) / 2) : null;
@@ -61,7 +64,7 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
       {modo.mostra && !d && <Sinal montado={montado} k={0.7} />}
       {dicas > 0 && !d && <div className="lendo" aria-label="Dica">{modelo.partes.slice(0, dicas).map((p, i) => <Mini key={i} nome={p.rotulo} />)}</div>}
       <Quadro tracos={tracos} aoMudar={setTracos} travado={!!d} guia altura={modo.altura} inclinada={modo.inclinada} some={modo.some && !d}
-        modelo={(verGuia && !d) || limpo ? sobre(montado) : null} pintado={d && !d.curta ? pintar(d) : undefined} />
+        modelo={(verGuia && !d) || limpo ? sobre(montado) : null} pintado={d && !d.curta && !d.variou ? pintar(d) : undefined} />
       {!d && vivo && (aberto ? agora && <Partes d={agora} resumido /> : (
         <div className="lendo" aria-label="O que o app está lendo">
           {agora?.length ? <><small>Lendo</small>{agora.map((s, i) => <span key={i} title={s.rotulo}><Mini nome={s.rotulo} /></span>)}</> : <small>Escreva: o app lê os sinais enquanto você traça.</small>}
@@ -69,12 +72,12 @@ export default function Tela({ questao, sistema, aoResponder, palavras = [] }) {
       ))}
       {d ? (
         <>
-          {!d.curta && <Partes d={d} />}
-          <div className="modelo-certo"><small>Modelo (toque para repetir)</small><Sinal montado={d.curta?.montado ?? montado} k={0.8} /></div>
+          {!d.curta && !d.variou && <Partes d={d} />}
+          <div className="modelo-certo"><small>Modelo (toque para repetir)</small><Sinal montado={(d.curta ?? d.variou)?.montado ?? montado} k={0.8} /></div>
           <Retorno certo={certo}
             titulo={certo ? undefined : vezes > 1 ? `${feitas.filter(f => f.certo).length} de ${vezes} certas` : d.outra ? `Parece “${d.outra}”.` : d.levantou && d.certas === d.partes.length ? "Os sinais estão certos, mas a caneta levantou." : `${d.certas} de ${d.partes.length} sinais certos`}
             motivo={d.partes.filter(p => !p.ok).slice(0, 2).map(p => `${p.rotulo}: ${p.texto}`).join(". ")}
-            nota={<>{variacao !== null && <p>Diferença entre as três: {variacao < 0.05 ? "quase nenhuma" : variacao < 0.1 ? "pequena" : "grande"}.</p>}{certo && <Nota ad={ad} usouCurta={!!d.curta} />}</>}
+            nota={<>{variacao !== null && <p>Diferença entre as três: {variacao < 0.05 ? "quase nenhuma" : variacao < 0.1 ? "pequena" : "grande"}.</p>}{certo && <Nota ad={ad} usouCurta={!!d.curta} outra={va.outra} variou={!!d.variou} />}</>}
             acao={certo ? undefined : <div className="duplo"><button onClick={() => responder(true)}>Contar como certo</button><button className="principal" autoFocus onClick={() => responder(false)}>Continuar</button></div>}
             aoContinuar={() => responder(true)} />
         </>
