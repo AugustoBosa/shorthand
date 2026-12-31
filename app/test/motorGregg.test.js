@@ -137,6 +137,13 @@ describe("motor Gregg", () => {
     expect(sg("admirar")).toEqual(["A", "M", "I", "R"]); // R do radical antes do -ar
   });
 
+  it("R falado entre vogais sempre se escreve, ainda que o sufixo o encoste numa consoante (§§49, 50 e 118)", () => {
+    const sg = w => sinaisGregg(w).ids;
+    expect(sg("arável")).toEqual(["A", "R", "V"]);
+    for (const w of ["morando", "ferindo", "coragem", "caríssimo", "durável", "geral", "curava"]) expect(sg(w), w).toContain("R");
+    for (const w of ["porta", "surdo", "margem", "termo"]) expect(sg(w), w).not.toContain("R"); // R antes de consoante na fala: §73
+  });
+
   it("prefixos desunidos acima da linha", () => {
     const sg = w => sinaisGregg(w).ids;
     expect(sg("contrato")).toEqual(["K", "DESUNE", "T"]); // contr + a

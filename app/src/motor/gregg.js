@@ -140,6 +140,7 @@ export function qualidades(palavra) {
     pos.push(i);
   }
   q.letras = pos.map(p => w[p]);
+  q.pos = pos; // onde cada vogal está na palavra
   // q.tonica: índice da vogal tônica (o risco só vale para U átono)
   const acentuada = [/[áâéêíóôú]/, /[ãõ]/].map(r => pos.findIndex(p => r.test(w[p]))).find(k => k >= 0);
   if (acentuada !== undefined) return Object.assign(q, { tonica: acentuada }); // o acento já diz a tônica e a qualidade
@@ -220,6 +221,9 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false, forca = null }
   // para não pegar pares que o corte junta ("Bragança")
   if (ate >= 13) f = f.filter((c, j) => !(j > 0 && ((c === "d" && /^[mvj]$/.test(f[j + 1] ?? "")) || (c === "g" && f[j + 1] === "n") || (c === "p" && f[j + 1] === "t"))));
   const antes = f.length;
+  // R falado entre vogais sempre se escreve, mesmo que o sufixo perca a vogal e o encoste numa consoante (arável, morando, coragem: §§49, 50 e 118).
+  // Os sufixos só cortam depois dele, então o índice continua valendo; N = -am átono
+  const inteiros = [...f], rFalado = i => inteiros[i] === "r" && ehVogal(inteiros[i - 1] ?? "-") && (ehVogal(inteiros[i + 1] ?? "-") || inteiros[i + 1] === "N");
   // sufixos desunidos, escritos ao lado (SEPARA) ou acima (SOBE) do resto
   let semCao = false;
   if (ate >= 15 && !atono && !plural && f.length >= 5) {
@@ -301,8 +305,9 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false, forca = null }
     if (ate >= 7 && c === "r") {
       // depois do radical pode vir o sufixo (admir-ar): ele é o próximo traço
       const vog = out.at(-1), ant = out.at(-2), prox = n1 && !ehVogal(n1) ? CONS[n1] : !n1 && sufixo ? [].concat(sufixo)[0] : null;
+      const some = !rFalado(i) || prox === "R"; // dois R seguidos viram um (admirar, horário)
       // R depois de O ou U, antes de consoante, não se escreve
-      if (/^[OÓÔU]/.test(vog ?? "") && prox) continue;
+      if (some && /^[OÓÔU]/.test(vog ?? "") && prox) continue;
       if (CIRCULO_R.has(vog) && (prox || !n1)) {
         const [da, dp] = [RETA[ant], RETA[prox]];
         // círculo ao contrário = vogal + R. (a) antes ou depois de reta, ou entre retas no mesmo sentido;
@@ -310,7 +315,7 @@ export function sinaisGregg(palavra, { ate = 99, estrito = false, forca = null }
         const r71 = (!ant && dp) || (da && !prox && !n1) || (da && da === dp) || (HORIZ.test(ant ?? "") && dp === "sobe")
           || (DESCE.has(ant) && /^(T|D|N|M)$/.test(prox ?? ""));
         if (r71) { out.push("R (círculo)"); continue; }
-        if (ant && prox) continue; // no meio da palavra, depois do círculo, o R some
+        if (some && ant && prox) continue; // no meio da palavra, depois do círculo, o R some
       }
     }
     // con-, com- = K antes de consoante
