@@ -23,6 +23,12 @@ const TODAS = [...new Set([...CANDIDATAS, ...textos.join(" ").toLowerCase().matc
 const ATONAS = /^(de|que|se|me|te|lhe|os|do|dos|no|nos|lhes|pro|ao|aos)$/, FORA = /^(kg|km|cep)$/;
 
 describe("timbre de e/o", () => {
+  it("ditongo: -oia e -oico são abertos, os outros ficam fechados", () => {
+    for (const w of ["joia", "jiboia", "apoiam", "heroico", "paranoicas"]) expect(pronuncia(w), w).toContain("ó");
+    for (const w of ["noite", "joio", "goiaba", "moinho"]) expect(pronuncia(w), w).not.toContain("ó");
+    for (const w of ["ideia", "plateia"]) expect(pronuncia(w), w).toContain("é");
+    for (const w of ["aldeia", "meia", "peixe"]) expect(pronuncia(w), w).toContain("ê");
+  });
   it("palavra fora das listas avisa e diz como tirar a dúvida; as do app nunca avisam", () => {
     expect(somIncerto("prole")).toEqual({ letra: "O", aberto: "próle", fechado: "prôle" });
     for (const w of ["próle", "prôle", "mesa", "festa", "casa", "de", "outro", "340", "A.", "tempo"]) expect(somIncerto(w), w).toBe(null);

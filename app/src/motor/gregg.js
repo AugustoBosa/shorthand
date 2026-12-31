@@ -156,7 +156,7 @@ export function qualidades(palavra) {
   const fixo = timbre(w, t);
   if (fixo) { q[k] = fixo; return q; }
   const fechada = /^(m|n)/.test(w.slice(pos[k] + 1)) || /(or|er|ez|eza|esa|oso)$/.test(w);
-  const aberta = /(ol|el|ela|ola|osa|osas|osos)$/.test(w);
+  const aberta = /(ol|el|ela|ola|osa|osas|osos|oi(a|as|am|c[oa]s?))$/.test(w); // jiboia, heroico: sempre aberto
   if (fechada) q[k] = t === "e" ? "Ê" : "Ô";
   else if (aberta) q[k] = t === "e" ? "É" : "Ó";
   return q;

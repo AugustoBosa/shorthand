@@ -34,7 +34,7 @@ export function sonsDe(palavra, { outro = false } = {}) {
   return { ids: r, fracas };
 }
 // palavra digitada com e/o forte que nem o acento, nem a lista, nem as regras resolvem: as duas grafias que tiram a dúvida (null = sem dúvida)
-// ponytail: ditongo (ei, eu, oi, ou) fica de fora, quase sempre é fechado; ideia e joia digitadas sem acento não avisam
+// ditongo fica de fora: -oia e -oico são abertos por regra (qualidades), os outros quase sempre fechados, e o sinal de EI é o mesmo nos dois timbres
 export function somIncerto(palavra) {
   const w = palavra.toLowerCase().normalize("NFC");
   if (!/^\p{Ll}{2,}$/u.test(w) || ATONAS.test(w)) return null;

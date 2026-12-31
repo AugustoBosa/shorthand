@@ -64,7 +64,7 @@ boa contexto escreva mesma mesmas nele pela reconheça soa`);
 // Vale a grafia exata: "jogos" é só aberto, por isso só "jogo" está aqui. A resposta com o outro timbre também conta como certa
 export const DUPLAS = lista(`
 extra extras destro destros destra feltro feltros fecha fecham fechas fecho mexe mexem senhora senhoras poça poças blefe blefes grelha termo topos
-aborto acerto acordo almoço aperto apoio aposto azeda azedas azedo cerca cercas cerco choro cobre colher começo concerto conserto contorno controle controles
+aborto acerto acordo almoço aperto apoio aposto azeda azedas azedo cerca cercas cerco choro cobre colher comboio comboios começo concerto conserto contorno controle controles
 corte cortes desespero dobro emprego endereço enredo enrolo escova esforço esgoto espeto fora força forças forma formas forro gelo gosto governo interesse
 jogo modelo molho namoro olho pega pegas pego pela peso porto posto reforço rego retorno rodo rogo rolo seca secas seco sede sedes selo sobre solta soltas
 solto sopro tempero toco topo torno troco zelo`);
