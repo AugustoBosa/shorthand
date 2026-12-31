@@ -1,9 +1,10 @@
 // Alfabeto fonético do português do Brasil, para consulta: os sons do curso (sons.js) mais os que o curso deixa de fora
-// (vogais fracas, semivogais, nasais ẽ ĩ ũ e variações de região). Exemplos: as letras do som vão entre colchetes.
+// (vogais fracas, semivogais, nasais ẽ ĩ ũ e variações de região).
+// simples: o som escrito com letras comuns do português. Exemplos: as letras do som vão entre colchetes.
 import { SONS } from "./sons.js";
 
-const som = (ipa, como, ...exemplos) => ({ ipa, como, exemplos });
-const doCurso = (id, como, ...mais) => som(SONS[id].ipa, como, ...SONS[id].grafias.map(g => g.ex.replace(g.letras, "[$&]")), ...mais);
+const som = (ipa, simples, como, ...exemplos) => ({ ipa, simples, como, exemplos });
+const doCurso = (id, como, ...mais) => som(SONS[id].ipa, id === "x" ? "ch" : id, como, ...SONS[id].grafias.map(g => g.ex.replace(g.letras, "[$&]")), ...mais);
 
 export const GRUPOS = [
   { id: "vogais", nome: "Vogais", texto: "O ar sai livre pela boca.", sons: [
@@ -16,22 +17,22 @@ export const GRUPOS = [
     doCurso("u", "Lábios redondos, quase fechados."),
   ] },
   { id: "fracas", nome: "Vogais fracas do fim", texto: "No fim da palavra, sem força, três vogais ficam mais curtas e fechadas.", variante: true, sons: [
-    som("ɐ", "A fraco, menos aberto.", "cam[a]"),
-    som("ɪ", "E final que soa quase I.", "leit[e]"),
-    som("ʊ", "O final que soa quase U.", "gat[o]"),
+    som("ɐ", "a", "A fraco, menos aberto.", "cam[a]"),
+    som("ɪ", "i", "E final que soa quase I.", "leit[e]"),
+    som("ʊ", "u", "O final que soa quase U.", "gat[o]"),
   ] },
   { id: "nasais", nome: "Vogais nasais", texto: "O ar sai pela boca e pelo nariz. O til em cima do símbolo marca isso.", sons: [
     doCurso("ã", "A nasal. Também se escreve /ɐ̃/.", "c[am]po", "c[an]to"),
-    som("ẽ", "E nasal.", "d[en]te", "t[em]po"),
-    som("ĩ", "I nasal.", "c[in]co", "l[im]po"),
+    som("ẽ", "en", "E nasal.", "d[en]te", "t[em]po"),
+    som("ĩ", "in", "I nasal.", "c[in]co", "l[im]po"),
     doCurso("õ", "O nasal.", "p[on]te", "b[om]ba"),
-    som("ũ", "U nasal.", "m[un]do", "ch[um]bo"),
+    som("ũ", "un", "U nasal.", "m[un]do", "ch[um]bo"),
   ] },
   { id: "semivogais", nome: "Semivogais", texto: "I e U rápidos, colados em outra vogal. Com ela formam o ditongo.", sons: [
-    som("j", "I rápido. Não é a letra J.", "pa[i]", "le[i]te"),
-    som("w", "U rápido.", "ma[u]", "q[u]atro"),
-    som("j̃", "I rápido e nasal.", "mã[e]", "põ[e]"),
-    som("w̃", "U rápido e nasal.", "pã[o]", "mã[o]"),
+    som("j", "i", "I rápido. Não é a letra J.", "pa[i]", "le[i]te"),
+    som("w", "u", "U rápido.", "ma[u]", "q[u]atro"),
+    som("j̃", "i", "I rápido e nasal.", "mã[e]", "põ[e]"),
+    som("w̃", "u", "U rápido e nasal.", "pã[o]", "mã[o]"),
   ] },
   { id: "oclusivas", nome: "Consoantes que estouram", texto: "O ar para e sai de uma vez. No segundo som de cada par a garganta vibra.", sons: [
     doCurso("p", "Lábios fechados, sem vibrar."),
@@ -60,32 +61,31 @@ export const GRUPOS = [
     doCurso("r", "R fraco: uma batida rápida da língua. No fim da sílaba, varia com a região."),
     doCurso("rr", "R forte: o ar raspa no fundo da boca."),
   ] },
-  { id: "regiao", nome: "Conforme a região e a pessoa", texto: "A mesma palavra, outro jeito de falar. Entre colchetes [ ] vai o som exato que se ouve.", variante: true, sons: [
-    som("tʃ", "T antes do som de I, na maior parte do Brasil.", "[t]ia", "noi[t]e"),
-    som("dʒ", "D antes do som de I, na maior parte do Brasil.", "[d]ia", "tar[d]e"),
-    som("w", "L no fim da sílaba, na maior parte do Brasil.", "sa[l]", "Brasi[l]"),
-    som("ʃ", "S chiado no fim da sílaba, como no Rio de Janeiro e em partes do Nordeste.", "fe[s]ta"),
-    som("ʒ", "O mesmo S chiado antes de consoante que vibra.", "me[s]mo"),
-    som("j̃", "NH sem encostar a língua, na maior parte do Brasil.", "ni[nh]o"),
-    som("h", "R forte soprado, bem leve. Em muitos lugares, também no fim da sílaba.", "[r]ato", "ca[rr]o", "po[r]ta"),
-    som("x", "R forte raspado no fundo da boca. Não é a letra X.", "[r]ato", "ca[rr]o"),
-    som("r", "R vibrante, com várias batidas da língua, em partes de São Paulo e do Sul.", "[r]ato", "ca[rr]o"),
-    som("ɻ", "R caipira, com a língua dobrada para trás, no interior de São Paulo e em áreas vizinhas.", "po[r]ta"),
-    som("ŋ", "N antes de K e G, com o fundo da língua, na fala de muita gente.", "ba[n]co", "ma[n]ga"),
+  { id: "regiao", nome: "Conforme a região e a pessoa", texto: "A mesma palavra, outro jeito de falar.", variante: true, sons: [
+    som("tʃ", "tch", "T antes do som de I, na maior parte do Brasil.", "[t]ia", "noi[t]e"),
+    som("dʒ", "dj", "D antes do som de I, na maior parte do Brasil.", "[d]ia", "tar[d]e"),
+    som("w", "u", "L no fim da sílaba, na maior parte do Brasil.", "sa[l]", "Brasi[l]"),
+    som("ʃ", "ch", "S chiado no fim da sílaba, como no Rio de Janeiro e em partes do Nordeste.", "fe[s]ta"),
+    som("ʒ", "j", "O mesmo S chiado antes de consoante que vibra.", "me[s]mo"),
+    som("j̃", "i", "NH sem encostar a língua, na maior parte do Brasil.", "ni[nh]o"),
+    som("h", "rr", "R forte soprado, bem leve. Em muitos lugares, também no fim da sílaba.", "[r]ato", "ca[rr]o", "po[r]ta"),
+    som("x", "rr", "R forte raspado no fundo da boca. Não é a letra X.", "[r]ato", "ca[rr]o"),
+    som("r", "rr", "R vibrante, com várias batidas da língua, em partes de São Paulo e do Sul.", "[r]ato", "ca[rr]o"),
+    som("ɻ", "r", "R caipira, com a língua dobrada para trás, no interior de São Paulo e em áreas vizinhas.", "po[r]ta"),
+    som("ŋ", "n", "N antes de K e G, com o fundo da língua, na fala de muita gente.", "ba[n]co", "ma[n]ga"),
   ] },
 ];
 
 // vogal + semivogal na mesma sílaba
 export const DITONGOS = [
-  ["aj", "pai"], ["ej", "lei"], ["ɛj", "papéis"], ["oj", "boi"], ["ɔj", "herói"], ["uj", "azuis"],
-  ["aw", "mau"], ["ew", "meu"], ["ɛw", "céu"], ["iw", "viu"], ["ow", "vou"],
-  ["ãw̃", "pão"], ["ãj̃", "mãe"], ["õj̃", "põe"], ["ẽj̃", "bem"], ["ũj̃", "muito"],
+  ["aj", "ai", "pai"], ["ej", "êi", "lei"], ["ɛj", "éi", "papéis"], ["oj", "ôi", "boi"], ["ɔj", "ói", "herói"], ["uj", "ui", "azuis"],
+  ["aw", "au", "mau"], ["ew", "êu", "meu"], ["ɛw", "éu", "céu"], ["iw", "iu", "viu"], ["ow", "ôu", "vou"],
+  ["ãw̃", "ão", "pão"], ["ãj̃", "ãi", "mãe"], ["õj̃", "õi", "põe"], ["ẽj̃", "ein", "bem"], ["ũj̃", "uin", "muito"],
 ];
 
 export const MARCAS = [
-  ["/ /", "Barras: o som em geral, sem olhar o sotaque."],
-  ["[ ]", "Colchetes: o som exato que a pessoa fez."],
+  ["/ /", "Barras: o que está entre elas é som, não letra."],
   ["ˈ", "Vem antes da sílaba forte: café é /kaˈfɛ/."],
-  [".", "Separa as sílabas: vida é [ˈvi.dɐ]."],
+  [".", "Separa as sílabas: vida é /ˈvi.dɐ/."],
   ["˜", "Em cima do símbolo: som nasal, como em /lã/."],
 ];
