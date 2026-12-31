@@ -76,6 +76,10 @@ O inventário foi cruzado com [Portuguese phonology](https://en.wikipedia.org/wi
 - O /ʁ/ e o /s/ ou /z/ no fim de sílaba mudam com a região; o app usa a pronúncia mais neutra.
 - As vogais nasais *ẽ ĩ ũ* aparecem na pronúncia das palavras (*dente*, *cinco*, *muito*), mas não têm cartão nem pergunta própria: só *ã* e *õ* têm sinal próprio no Gregg.
 
+## Conferência do alfabeto completo (2026-12-30)
+
+A página "Alfabeto fonético" foi cruzada com [Portuguese phonology](https://en.wikipedia.org/wiki/Portuguese_phonology) e [Brazilian Portuguese](https://en.wikipedia.org/wiki/Brazilian_Portuguese): sons, ditongos e variações batem. A fonte escreve o A nasal como /ɐ̃/; o app mantém /ã/ e avisa. As descrições de como a boca faz cada som são texto nosso, simplificado.
+
 ## Conferência palavra por palavra (2026-12-25)
 
 Os sons de cada palavra saem de `app/src/fonetica/pronuncia.js`, separado de `fonemas()` (que serve ao desenho e guarda o que se escreve). Regras: -e e -o finais fracos soam /i/ e /u/ (*leite*, *gato*); vogal antes de M/N no fim da sílaba é nasal (*campo*); S antes de consoante sonora é /z/ (*mesmo*); X tem os quatro sons (*peixe*, *fixo*, *próximo*, *exame*); o U de *tranquilo* e *frequência* soa.
