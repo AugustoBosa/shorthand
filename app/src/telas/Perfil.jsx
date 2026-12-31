@@ -60,7 +60,7 @@ export default function Perfil({ progresso, atualizar, eventos }) {
   const Marca = ({ v, set, children }) => <label className="marcar"><input type="checkbox" checked={v} onChange={e => set(e.target.checked)} /> {children}</label>;
   return (
     <main>
-      <Topo titulo="Seu progresso" volta="#/"><a className="placar" href="#/historico">Histórico</a></Topo>
+      <Topo titulo="Seu progresso" volta="#/hoje"><a className="placar" href="#/historico">Histórico</a></Topo>
       <ul className="numeros">
         <li><strong>{sequenciaAtual(progresso)}</strong> {sequenciaAtual(progresso) === 1 ? "dia seguido" : "dias seguidos"}</li>
         <li><strong>{xpHoje(progresso)}</strong> XP hoje</li>

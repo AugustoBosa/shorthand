@@ -12,7 +12,7 @@ export function Gregg({ palavra, className = "gregg", animado }) {
   return <svg className={`tracado ${className}${animado ? " escrevendo" : ""}`} style={{ "--fio": px / Math.min(w / (x1 - x0 + 10), h / (y1 - y0 + 10)) }} viewBox={`${x0 - 5} ${y0 - 5} ${x1 - x0 + 10} ${y1 - y0 + 10}`} aria-hidden="true"><Tracos montado={m} /></svg>;
 }
 
-const ITENS = [["hoje", "Hoje", "#/"], ["curso", "Curso", "#/curso"], ["escrever", "Escrever", "#/escrever"], ["sinais", "Sinais", "#/sinais"]];
+const ITENS = [["hoje", "Hoje", "#/hoje"], ["curso", "Curso", "#/curso"], ["escrever", "Escrever", "#/escrever"], ["sinais", "Sinais", "#/sinais"]];
 
 // menu fixo: embaixo no celular, à esquerda na tela larga. Nas sessões ele não aparece (menos distração)
 export default function Casca({ atual, children }) {

@@ -16,7 +16,7 @@ const Quadrinho = ({ e, vez, legenda }) => <figure className={e.certo ? "certa" 
 export default function Escrita({ eventos }) {
   const ws = useMemo(() => porPalavra(eventos), [eventos]), [palavra, setPalavra] = useState(null), [vez, setVez] = useState(0), [quantas, setQuantas] = useState(24);
   const atual = ws.find(x => x.w === palavra) ?? ws.find(x => x.l.length > 1), todas = useMemo(() => ws.flatMap(x => x.l).sort((a, b) => b.ts - a.ts), [ws]);
-  if (!ws.length) return <main><Topo titulo="Sua escrita" volta="#/progresso" /><p>O que você escrever nos módulos aparece aqui, com a data.</p><a className="botao principal" href="#/">Continuar o curso</a></main>;
+  if (!ws.length) return <main><Topo titulo="Sua escrita" volta="#/progresso" /><p>O que você escrever nos módulos aparece aqui, com a data.</p><a className="botao principal" href="#/hoje">Continuar o curso</a></main>;
   return (
     <main className="larga">
       <Topo titulo="Sua escrita" volta="#/progresso" />

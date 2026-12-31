@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { carregar, salvar, registrarSinais, registrarEscrita, concluirLicao, hoje } from "./progresso.js";
 import Casca from "./Casca.jsx";
+import Portal from "./telas/Portal.jsx";
+import Sons from "./telas/Sons.jsx";
 import Inicio from "./telas/Inicio.jsx";
 import Fim from "./telas/Fim.jsx";
 import Perfil from "./telas/Perfil.jsx";
@@ -80,7 +82,7 @@ export default function App() {
   const rodada = props => <RodadaRota key={location.hash} {...{ anotar, atualizar, fim }} {...props} />;
   const casca = (atual, dentro) => <Casca atual={atual}>{dentro}</Casca>;
   const nivel = () => nivelDe(progresso, lerPref("tudo", false));
-  const treino = (modulo, titulo, montar, mais) => rodada({ montar, titulo, voltar: "#/", ctx: { unidade: null, modulo, passo: "pratica" }, ...mais });
+  const treino = (modulo, titulo, montar, mais) => rodada({ montar, titulo, voltar: "#/hoje", ctx: { unidade: null, modulo, passo: "pratica" }, ...mais });
 
   // telas próprias (texto, ditado…): abrem soltas, pelo Material do curso, ou dentro de uma parada
   const telaPropria = (t, x, aoTerminar) => ({
@@ -109,16 +111,16 @@ export default function App() {
         return passou ? marcarUnidade(q, unidade.id, { desafio: true }) : q;
       } });
   }
-  if (tela === "reforco" && valido(id) && valido(nv)) return rodada({ montar: () => montarReforco([id, nv]), titulo: `${nomeDe(id)} e ${nomeDe(nv)}`, voltar: "#/", ctx: { unidade: null, modulo: "reforco", passo: "reforco" } });
-  if (tela === "erros") return !carregado ? null : rodada({ montar: () => montarErros(fracos(eventos), nivel()), titulo: "Meus erros", voltar: "#/", ctx: { unidade: null, modulo: "praticar", passo: "praticar" } });
+  if (tela === "reforco" && valido(id) && valido(nv)) return rodada({ montar: () => montarReforco([id, nv]), titulo: `${nomeDe(id)} e ${nomeDe(nv)}`, voltar: "#/hoje", ctx: { unidade: null, modulo: "reforco", passo: "reforco" } });
+  if (tela === "erros") return !carregado ? null : rodada({ montar: () => montarErros(fracos(eventos), nivel()), titulo: "Meus erros", voltar: "#/hoje", ctx: { unidade: null, modulo: "praticar", passo: "praticar" } });
   if (tela === "foco" && SINAIS_DO_CURSO.has(id)) return treino("foco", `Só o ${id}`, () => montarFoco(id, nivel()));
   // palavras que nunca apareceram para a pessoa: mede se a regra passou para palavra nova
   if (tela === "novas") return !carregado ? null : treino("novas", "Palavras que você nunca viu", () => { const n = nivel(), v = new Set(eventos.map(e => e.palavra)); return colherDe(["digitar", "tela", "ler"], { ...n, palavras: n.palavras.filter(w => !v.has(w)) }, 8); });
   const pular = tela === "pular" && acharModulo(id);
   if (pular && unidadeLiberada(progresso, pular.iu) && moduloLiberado(pular.unidade, progresso, pular.j)) return rodada({ montar: () => montarPasso(pular.modulo, passoMeta(pular.modulo)), titulo: `Teste: ${pular.modulo.titulo}`, ctx: { unidade: pular.unidade.id, modulo: pular.modulo.id, passo: "nivelamento" }, opcoes: { prova: true },
     aoAcabar: (p, res) => (res.length && taxa(res) >= META ? marcarModulo(p, pular.modulo.id, { concluido: true, guiaVista: true, nivelamento: true }) : p) });
-  if (tela === "dia") return treino("dia", "Treino do dia", () => montarDoDia(nivel(), hoje()), { voltar: "#/" });
-  if (tela === "quebra-cabeca") return treino("quebra", "Quebra-cabeça do dia", () => montarQuebraCabeca(hoje()), { voltar: "#/", aoAcabar: p => ({ ...p, quebra: hoje() }) });
+  if (tela === "dia") return treino("dia", "Treino do dia", () => montarDoDia(nivel(), hoje()), { voltar: "#/hoje" });
+  if (tela === "quebra-cabeca") return treino("quebra", "Quebra-cabeça do dia", () => montarQuebraCabeca(hoje()), { voltar: "#/hoje", aoAcabar: p => ({ ...p, quebra: hoje() }) });
   // parada do curso: treino inteiro com o que foi ensinado até ali. As telas próprias levam a faixa com "Concluir"
   const parada = tela === "parada" && PARADAS.find(x => x.id === id), pr = parada && acharPratica(parada.treino), aP = parada && acharModulo(parada.depois);
   const fecha = (p, res = []) => marcarModulo(pr.mede ? registrarEscrita(p, res.filter(r => r.certo).length) : p, parada.id, { concluido: true });
@@ -142,5 +144,7 @@ export default function App() {
   if (tela === "sinais") return casca("#/sinais", <Sinais sistema="gregg" progresso={progresso} aba={id} />);
   if (tela === "escrever") return casca("#/escrever", <Escrever inicial={id} />);
   if (tela === "treino") return casca("#/escrever", <Treino progresso={progresso} />);
-  return casca("#/", <Inicio progresso={progresso} eventos={eventos} />);
+  if (tela === "hoje") return casca("#/hoje", <Inicio progresso={progresso} eventos={eventos} />);
+  if (tela === "sons") return <Sons />;
+  return <Portal progresso={progresso} />;
 }

@@ -27,7 +27,8 @@ export default function Inicio({ progresso, eventos }) {
   return (
     <main>
       <header className="topo">
-        <h1>Taquigrafia</h1>
+        <a href="#/" aria-label="Página inicial">←</a>
+        <h1>Gregg</h1>
         <a className="placar" href="#/progresso">{dias} {dias === 1 ? "dia" : "dias"} · {progresso.xp} XP</a>
       </header>
       <section className="bloco">
