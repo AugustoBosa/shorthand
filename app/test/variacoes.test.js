@@ -4,7 +4,7 @@ import curso from "../src/trilhas/curso.json";
 import { tracar, variacoes, mesmaPalavra } from "../src/motor/index.js";
 import { qualidades } from "../src/motor/gregg.js";
 import { DUPLAS } from "../src/motor/timbre.js";
-import { pronuncia, soaIgual } from "../src/fonetica/pronuncia.js";
+import { pronuncia, soaIgual, somIncerto } from "../src/fonetica/pronuncia.js";
 import { qSons } from "../src/fonetica/questoes.js";
 import { CANDIDATAS } from "../src/palavras.js";
 import { SINAIS_DO_CURSO } from "../src/curso.js";
@@ -23,6 +23,11 @@ const TODAS = [...new Set([...CANDIDATAS, ...textos.join(" ").toLowerCase().matc
 const ATONAS = /^(de|que|se|me|te|lhe|os|do|dos|no|nos|lhes|pro|ao|aos)$/, FORA = /^(kg|km|cep)$/;
 
 describe("timbre de e/o", () => {
+  it("palavra fora das listas avisa e diz como tirar a dúvida; as do app nunca avisam", () => {
+    expect(somIncerto("prole")).toEqual({ letra: "O", aberto: "próle", fechado: "prôle" });
+    for (const w of ["próle", "prôle", "mesa", "festa", "casa", "de", "outro", "340", "A.", "tempo"]) expect(somIncerto(w), w).toBe(null);
+    expect(TODAS.filter(w => !FORA.test(w) && somIncerto(w))).toEqual([]);
+  });
   it("toda palavra do app com e/o na sílaba forte tem o timbre conferido", () => {
     const sem = TODAS.filter(w => { const q = qualidades(w), k = q.tonica, l = q.letras; return !ATONAS.test(w) && !FORA.test(w) && "eo".includes(l[k]) && !/[eo][iu]/.test(w) && !q[k]; });
     expect(sem).toEqual([]);

@@ -89,4 +89,5 @@ A lista e as regras foram cruzadas com as transcrições do Brasil do [WikiPron]
 - **Vogal fraca:** na sílaba fraca, Ê, É e I valem um pelo outro ao montar, e Ô, Ó e U também (*menino*, *recado*).
 - **Sem variação:** nas outras palavras o timbre certo continua exigido (*avó* não é *avô*).
 - **"Falo diferente":** quem errou só porque fala de outro jeito pode contar a resposta como certa. A palavra vai para o log de correções.
+- **Palavra digitada fora das listas:** em Escrever, se o E ou o O forte não tem acento e o app não conhece o som, um aviso mostra as duas grafias que tiram a dúvida (*próle* ou *prôle*).
 - **Fora disso:** R, S no fim da sílaba e T/D antes de I mudam com a região, mas o app não separa essas variantes, então elas não causam erro.

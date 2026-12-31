@@ -5,12 +5,14 @@ import Sinal from "../Sinal.jsx";
 import { Topo, Ouvir } from "../Casca.jsx";
 import { paraSvg, baixar, baixarPng, copiar } from "../compartilhar.js";
 import Abas from "./Abas.jsx";
+import { somIncerto } from "../fonetica/pronuncia.js";
 
 
 function Palavra({ palavra, abrev }) {
   // palavras de 5 letras ou mais abreviam (dentro de frase também); as curtas e os sinais soltos (números, pontuação, iniciais) seguem pelo motor
   const item = useMemo(() => abrev && /^[\p{Ll}\s]*\p{Ll}{5}[\p{Ll}\s]*$/u.test(palavra) ? { palavra, abrev } : { palavra }, [palavra, abrev]);
   const t = useMemo(() => tracar("gregg", item), [item]);
+  const incertas = useMemo(() => item.abrev ? [] : palavra.split(/\s+/).map(somIncerto).filter(Boolean), [item, palavra]);
   return (
     <figure className="cartao-sinal">
       <Sinal montado={t.montado} />
@@ -18,6 +20,7 @@ function Palavra({ palavra, abrev }) {
         <strong>{palavra}</strong> <Ouvir palavra={palavra} />
         <span>{t.rotulos.join(" · ")}</span>
         {t.avisos.map(a => <small key={a} className="selo">{a}</small>)}
+        {incertas.map(s => <small key={s.aberto}>Som do {s.letra} não conferido. Escreva “{s.aberto}” (aberto) ou “{s.fechado}” (fechado).</small>)}
       </figcaption>
     </figure>
   );
